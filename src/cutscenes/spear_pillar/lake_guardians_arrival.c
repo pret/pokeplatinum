@@ -67,7 +67,7 @@ void *LakeGuardiansArrival_Init(SpearPillarCutsceneData *cutscene)
     G2S_BlendNone();
     G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, 7, 8);
 
-    SpearPillarCutscene_SwapDisplay(1);
+    SpearPillarCutscene_SwapDisplay(DS_SCREEN_SUB);
     Sound_FadeOutBGM(0, 10);
 
     return context;

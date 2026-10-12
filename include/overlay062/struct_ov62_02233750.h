@@ -2,7 +2,7 @@
 #define POKEPLATINUM_STRUCT_OV62_02233750_H
 
 typedef struct {
-    int unk_00;
+    enum DSScreen screen;
     BOOL unk_04;
 } UnkStruct_ov62_02233750;
 

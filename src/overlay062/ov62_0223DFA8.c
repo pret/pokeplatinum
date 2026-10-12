@@ -502,7 +502,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:
@@ -992,7 +992,7 @@ static BOOL ov62_0223F218(UnkStruct_0208C06C *param0)
         Bg_SetPriority(BG_LAYER_SUB_1, 3);
         Bg_SetPriority(BG_LAYER_SUB_2, 0);
         Bg_SetPriority(BG_LAYER_SUB_3, 2);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         param0->unk_08++;
         break;
@@ -1121,7 +1121,7 @@ static BOOL ov62_0223F348(UnkStruct_0208C06C *param0)
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 6:
@@ -1375,7 +1375,7 @@ static BOOL ov62_0223FB74(UnkStruct_0208C06C *a0)
         ov62_02231688(&r4->unk_08);
         ov62_0223146C(r5);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(r5, 1);
+        ov62_0223376C(r5, DS_SCREEN_SUB);
         r5->unk_08++;
         break;
     default:

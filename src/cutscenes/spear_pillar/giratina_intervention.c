@@ -303,7 +303,7 @@ void *GiratinaIntervention_Init(SpearPillarCutsceneData *cutscene)
     GiratinaIntervention_InitCamera(context->graphics->camera, &context->graphics->cameraTarget);
     context->graphics->cameraTarget.y = FX32_CONST(0);
 
-    SpearPillarCutscene_SwapDisplay(1);
+    SpearPillarCutscene_SwapDisplay(DS_SCREEN_SUB);
     SpearPillarCutscene_SetBrightness(cutscene, +16);
 
     return context;

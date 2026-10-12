@@ -397,15 +397,15 @@ static void ov62_0222F670(BgConfig *param0)
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, 0);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, 1);
 
-    ov62_0222F824(1);
+    ov62_0222F824(DS_SCREEN_SUB);
 
     G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 7, 8);
     G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 7, 8);
 }
 
-void ov62_0222F824(int param0)
+void ov62_0222F824(enum DSScreen screenIs3D)
 {
-    gSystem.whichScreenIs3D = param0;
+    gSystem.whichScreenIs3D = screenIs3D;
     GXLayers_SwapDisplay();
 }
 

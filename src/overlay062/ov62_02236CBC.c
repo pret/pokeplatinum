@@ -621,7 +621,7 @@ static BOOL ov62_02237884(UnkStruct_0208C06C *param0)
         ov62_02234540(param0, 1);
         ov62_02231454(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         ov62_02234314();
         Bg_SetPriority(BG_LAYER_SUB_2, 2);
@@ -724,7 +724,7 @@ static BOOL ov62_02237B00(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     case 3:
-        ov62_0222F824(1);
+        ov62_0222F824(DS_SCREEN_SUB);
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);

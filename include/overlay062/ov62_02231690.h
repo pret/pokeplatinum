@@ -67,7 +67,7 @@ void ov62_02233638(UnkStruct_ov62_0223359C *param0, UnkStruct_ov62_02233310 *par
 void ov62_02233664(UnkStruct_ov62_0223359C *param0);
 void ov62_02233704(UnkStruct_0208C06C *param0, u32 param1);
 void ov62_0223371C(UnkStruct_0208C06C *param0);
-void ov62_0223376C(UnkStruct_0208C06C *param0, int param1);
+void ov62_0223376C(UnkStruct_0208C06C *param0, enum DSScreen screen);
 BOOL ov62_02233790(UnkStruct_0208C06C *param0);
 void ov62_022337D4(UnkStruct_0208C06C *param0);
 BOOL ov62_022337F0(UnkStruct_0208C06C *param0, int param1, u8 param2);

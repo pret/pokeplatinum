@@ -953,7 +953,7 @@ static BOOL ov62_02241ECC(UnkStruct_0208C06C *param0)
         ov62_02245D50(param0);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:
@@ -2555,7 +2555,7 @@ static BOOL ov62_02243E20(UnkStruct_0208C06C *param0)
     default:
         switch (param0->unk_86C) {
         case 200:
-            ov62_0223376C(param0, 0);
+            ov62_0223376C(param0, DS_SCREEN_MAIN);
             sub_0208B9E0(param0->unk_6F0, 0);
 
             if (ov62_022300BC(param0) == 1) {
@@ -2567,7 +2567,7 @@ static BOOL ov62_02243E20(UnkStruct_0208C06C *param0)
             break;
 
         case 210:
-            ov62_0223376C(param0, 0);
+            ov62_0223376C(param0, DS_SCREEN_MAIN);
             sub_0208B9E0(param0->unk_6F0, 0);
 
             if (ov62_022300BC(param0) == 1) {
@@ -2587,7 +2587,7 @@ static BOOL ov62_02243E20(UnkStruct_0208C06C *param0)
             sub_0208B9E0(param0->unk_6F0, 0);
             break;
         default:
-            ov62_0223376C(param0, 0);
+            ov62_0223376C(param0, DS_SCREEN_MAIN);
             sub_0208B9E0(param0->unk_6F0, 0);
             ov62_0222FB60(param0, 2);
             break;
@@ -2769,7 +2769,7 @@ static BOOL ov62_02244258(UnkStruct_0208C06C *param0)
             Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             G2_BlendNone();
             ov62_022348B8(param0, 8, v2->unk_0C, v2->unk_04);
-            ov62_0223376C(param0, 0);
+            ov62_0223376C(param0, DS_SCREEN_MAIN);
             param0->unk_08++;
             v0->unk_4B8 = 0;
         } else {
@@ -2786,7 +2786,7 @@ static BOOL ov62_02244258(UnkStruct_0208C06C *param0)
         sub_0208BA08(param0->unk_6F4, 0, 0);
         break;
     case 3:
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 4:
@@ -2841,7 +2841,7 @@ static BOOL ov62_022444BC(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         param0->unk_08++;
         break;
     case 1:
@@ -2980,7 +2980,7 @@ static BOOL ov62_02244720(UnkStruct_0208C06C *param0)
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 3:
@@ -3249,7 +3249,7 @@ static BOOL ov62_02244CD4(UnkStruct_0208C06C *param0)
             ov62_022444A0(param0);
             ov62_0223146C(param0);
             ov62_02234540(param0, 0);
-            ov62_0223376C(param0, 1);
+            ov62_0223376C(param0, DS_SCREEN_SUB);
             param0->unk_08++;
             break;
         default:
@@ -3386,7 +3386,7 @@ static BOOL ov62_02245018(UnkStruct_0208C06C *param0)
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
         Graphics_LoadTilesToBgLayerFromOpenNARC(param0->unk_14.unk_00, 62, param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
         Graphics_LoadTilesToBgLayerFromOpenNARC(param0->unk_14.unk_00, 62, param0->unk_14.unk_10, 7, 0, 0, 0, HEAP_ID_102);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         param0->unk_08++;
         break;
     case 1:
@@ -3564,7 +3564,7 @@ static BOOL ov62_022454D8(UnkStruct_0208C06C *param0)
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:
@@ -4318,7 +4318,7 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:

@@ -1721,15 +1721,15 @@ static void ov62_02233750(SysTask *param0, void *param1)
 {
     UnkStruct_ov62_02233750 *v0 = param1;
 
-    ov62_0222F824(v0->unk_00);
+    ov62_0222F824(v0->screen);
     NetworkIcon_Update();
     v0->unk_04 = 1;
     SysTask_Done(param0);
 }
 
-void ov62_0223376C(UnkStruct_0208C06C *param0, int param1)
+void ov62_0223376C(UnkStruct_0208C06C *param0, enum DSScreen screen)
 {
-    param0->unk_52C.unk_00 = param1;
+    param0->unk_52C.screen = screen;
     param0->unk_52C.unk_04 = 0;
 
     SysTask_ExecuteOnVBlank(ov62_02233750, &param0->unk_52C, 4);
