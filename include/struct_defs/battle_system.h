@@ -5,6 +5,7 @@
 
 #include "constants/battle.h"
 #include "constants/rtc.h"
+#include "constants/time_of_day.h"
 
 #include "struct_defs/battler_data.h"
 #include "struct_defs/trainer.h"
