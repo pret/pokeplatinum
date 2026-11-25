@@ -632,7 +632,7 @@ static int sub_0207E714(PartyMenuApplication *application)
     switch (Menu_ProcessInputAndHandleExit(application->contextMenu, HEAP_ID_PARTY_MENU)) {
     case 0:
         return application->yesnoCallbacks.onYes(application);
-    case 0xfffffffe:
+    case MENU_CANCEL:
         return application->yesnoCallbacks.onNo(application);
     }
 
@@ -2429,9 +2429,9 @@ static u8 HandleWindowInputEvent(PartyMenuApplication *application, int *partyMe
     u32 v0 = Menu_ProcessInput(application->contextMenu);
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         break;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Window_EraseMessageBox(&application->windows[33], 1);
         PartyMenu_ClearContextWindow(application);
 
@@ -2922,7 +2922,7 @@ static int ProcessPokemonItemSwap(PartyMenuApplication *application)
         PartyMenu_AddLongMessagePrinter(application);
     }
         return v0;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         return ResetWindowOnInput(application);
     }
 

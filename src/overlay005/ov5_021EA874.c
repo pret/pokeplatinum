@@ -143,7 +143,7 @@ static BOOL ov5_021EA9F8(UnkStruct_ov5_021EAE78 *param0)
     int v2;
     int v3 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
-    if (v3 == 0xffffffff) {
+    if (v3 == MENU_NOTHING_CHOSEN) {
         return 0;
     } else if (v3 == 0) {
         WiFiList *v4 = SaveData_GetWiFiList(param0->saveData);
@@ -184,7 +184,7 @@ static BOOL ov5_021EAAA8(UnkStruct_ov5_021EAE78 *param0)
     int v3;
     int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
-    if (v4 == 0xffffffff) {
+    if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
     } else if (v4 == 0) {
         param0->unk_48 = 8;
@@ -216,7 +216,7 @@ static BOOL ov5_021EAB28(UnkStruct_ov5_021EAE78 *param0)
     int v3;
     int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
-    if (v4 == 0xffffffff) {
+    if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
     } else if (v4 == 0) {
         param0->unk_48 = 12;
@@ -273,7 +273,7 @@ static BOOL ov5_021EAB58(UnkStruct_ov5_021EAE78 *param0)
             }
         }
 
-        StringList_AddFromMessageBank(param0->unk_00, param0->unk_3C, 11, 0xfffffffe);
+        StringList_AddFromMessageBank(param0->unk_00, param0->unk_3C, 11, MENU_CANCEL);
     }
 
     v1 = Unk_ov5_021FAF08;
@@ -298,9 +298,9 @@ static BOOL ov5_021EAC44(UnkStruct_ov5_021EAE78 *param0)
     int v1 = ListMenu_ProcessInput(param0->unk_04);
 
     switch (v1) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return 0;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
         v0 = CommInfo_TrainerInfo(param0->unk_8C);
         StringTemplate_SetPlayerName(param0->unk_38, 0, v0);
@@ -349,7 +349,7 @@ static BOOL ov5_021EAD38(UnkStruct_ov5_021EAE78 *param0)
     String *v3;
     int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
-    if (v4 == 0xffffffff) {
+    if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
     } else if (v4 == 0) {
         BattleFrontierSave_ClearFriendStatsAndShift(SaveData_GetBattleFrontier(param0->saveData), param0->unk_90);

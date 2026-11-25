@@ -217,7 +217,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         case 0:
             (*param1) = 4;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             ov67_0225D294(&v0->unk_40);
             (*param1) = 7;
             break;
@@ -326,7 +326,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
             CommManager_LogoutWifiPlaza();
             (*param1) = 13;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             (*param1) = 14;
             break;
         }

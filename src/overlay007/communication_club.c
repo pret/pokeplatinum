@@ -453,14 +453,14 @@ static void ov7_02249FFC(SysTask *task, void *param1)
         if (!sub_02033870()) {
             v0 = ListMenu_ProcessInput(sCommClubMan->unk_5C);
         } else {
-            v0 = 0xffffffff;
+            v0 = MENU_NOTHING_CHOSEN;
         }
 
         switch (v0) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             ov7_0224A0C8(commClubMan);
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
             sCommClubMan->retCode = COMM_CLUB_RET_CANCEL;
             CommClubMan_Disconnect();
@@ -607,7 +607,7 @@ static void CommClubTask_LeaveGroup(SysTask *task, void *data)
         CommClubMan_DestroyList(task, v0);
         CommClubMan_PrintMessage(pl_msg_00000353_00006, FALSE); // You have left the group.
         ov7_0224B348(v0);
-    } else if (v1 != 0xffffffff) {
+    } else if (v1 != MENU_NOTHING_CHOSEN) {
         CommClubMan_SetTask(CommClubTask_SelectServerList);
     }
 }
@@ -855,7 +855,7 @@ static void ov7_0224A72C(SysTask *task, void *param1)
 static void ov7_0224A7D0(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    u32 v1 = 0xffffffff;
+    u32 v1 = MENU_NOTHING_CHOSEN;
     int v2;
 
     ov7_0224A64C(commClubMan);
@@ -898,9 +898,9 @@ static void ov7_0224A7D0(SysTask *task, void *param1)
         sCommClubMan->retCode = COMM_CLUB_RET_ERROR;
     } else {
         switch (v1) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             CommClubMan_SetTask(ov7_0224AE10);
             break;
         default:
@@ -955,7 +955,7 @@ static void ov7_0224A7D0(SysTask *task, void *param1)
 static void ov7_0224A97C(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    u32 v1 = 0xffffffff;
+    u32 v1 = MENU_NOTHING_CHOSEN;
     int v2;
 
     ov7_0224A64C(commClubMan);
@@ -964,7 +964,7 @@ static void ov7_0224A97C(SysTask *task, void *param1)
     v1 = Menu_ProcessInputAndHandleExit(commClubMan->unk_60, HEAP_ID_FIELD1);
 
     if (!CommSys_IsPlayerConnected(commClubMan->unk_95)) {
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             Menu_DestroyForExit(commClubMan->unk_60, HEAP_ID_FIELD1);
         }
 
@@ -984,7 +984,7 @@ static void ov7_0224A97C(SysTask *task, void *param1)
             CommClubMan_SetTask(ov7_0224ABA4);
         }
     } else if (CommSys_CheckError() || ov7_0224B4E4()) {
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             Menu_DestroyForExit(commClubMan->unk_60, HEAP_ID_FIELD1);
         }
 
@@ -1141,7 +1141,7 @@ static void ov7_0224AC48(SysTask *task, void *param1)
 static void ov7_0224ACA4(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    u32 v1 = 0xffffffff;
+    u32 v1 = MENU_NOTHING_CHOSEN;
     int v2;
 
     ov7_0224A64C(commClubMan);
@@ -1150,7 +1150,7 @@ static void ov7_0224ACA4(SysTask *task, void *param1)
     v1 = Menu_ProcessInputAndHandleExit(commClubMan->unk_60, HEAP_ID_FIELD1);
 
     if (CommSys_CheckError() || (CommSys_ConnectedCount() != commClubMan->connectedCnt)) {
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             Menu_DestroyForExit(commClubMan->unk_60, HEAP_ID_FIELD1);
         }
 
@@ -1168,7 +1168,7 @@ static void ov7_0224ACA4(SysTask *task, void *param1)
 
         CommTiming_StartSync(10);
         CommClubMan_SetTask(ov7_0224AF2C);
-    } else if (v1 != 0xffffffff) {
+    } else if (v1 != MENU_NOTHING_CHOSEN) {
         CommManager_SetWirelessEntry(1);
         CommClubMan_Disconnect();
         CommClubMan_DestroyList(task, commClubMan);
@@ -1306,7 +1306,7 @@ static void ov7_0224AE78(SysTask *task, void *param1)
 static void ov7_0224AECC(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    u32 v1 = 0xffffffff;
+    u32 v1 = MENU_NOTHING_CHOSEN;
 
     ov7_0224A64C(commClubMan);
 
@@ -1314,14 +1314,14 @@ static void ov7_0224AECC(SysTask *task, void *param1)
     v1 = Menu_ProcessInputAndHandleExit(commClubMan->unk_60, HEAP_ID_FIELD1);
 
     if (CommSys_CheckError()) {
-        v1 = 0xfffffffe;
+        v1 = MENU_CANCEL;
     }
 
     if (v1 == 0) {
         CommClubMan_Disconnect();
         CommClubMan_DestroyList(task, commClubMan);
         sCommClubMan->retCode = COMM_CLUB_RET_CANCEL;
-    } else if (v1 != 0xffffffff) {
+    } else if (v1 != MENU_NOTHING_CHOSEN) {
         ov7_0224A5D0();
         CommClubMan_SetTask(ov7_0224ABE0);
     }

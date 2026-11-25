@@ -745,9 +745,9 @@ static BOOL ov70_02263414(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DE
         v6 = ov70_0225E0D4(param1);
 
         switch (v6) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 0:
             v0->unk_28 = 0;
@@ -810,9 +810,9 @@ static BOOL ov70_02263414(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DE
         v10 = ov70_0225E0D4(param1);
 
         switch (v10) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 0:
             v0->unk_2A = 0;
