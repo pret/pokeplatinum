@@ -1911,7 +1911,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                     v12 %= 256;
                 }
 
-                G2x_SetBGyAffine_((u32)&v2[v1].unk_00, &v5, 0, 0, v12, v13);
+                G2x_SetBGyAffine_((uPtr)&v2[v1].unk_00, &v5, 0, 0, v12, v13);
 
                 v12 = v8 + v4->unk_00[v0].unk_08;
                 v13 = v9 + v4->unk_00[v0].unk_0A;
@@ -1931,7 +1931,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                     v12 %= 256;
                 }
 
-                G2x_SetBGyAffine_((u32)&v2[v1].unk_10, &v5, 0, 0, v12, v13);
+                G2x_SetBGyAffine_((uPtr)&v2[v1].unk_10, &v5, 0, 0, v12, v13);
             }
         }
 
@@ -1976,7 +1976,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                 v16 %= 256;
             }
 
-            G2x_SetBGyAffine_((u32)&v2[v1].unk_00, &v5, 0, 0, v16, v17);
+            G2x_SetBGyAffine_((uPtr)&v2[v1].unk_00, &v5, 0, 0, v16, v17);
 
             v16 = v8 + v4->unk_00[v0].unk_08;
             v17 = v9 + v4->unk_00[v0].unk_0A;
@@ -1996,7 +1996,7 @@ static void ov104_022313FC(SysTask *param0, void *param1)
                 v16 %= 256;
             }
 
-            G2x_SetBGyAffine_((u32)&v2[v1].unk_10, &v5, 0, 0, v16, v17);
+            G2x_SetBGyAffine_((uPtr)&v2[v1].unk_10, &v5, 0, 0, v16, v17);
         }
     }
 }
@@ -2020,7 +2020,7 @@ static BOOL ov104_02231720(UnkStruct_ov104_02231148 *param0)
         param0->unk_10 = 0;
         param0->unk_24 = Heap_Alloc(HEAP_ID_94, sizeof(UnkStruct_ov104_022313FC));
         param0->unk_24->unk_604 = 1;
-        param0->unk_24->unk_600 = ov104_0223F1B4((u32)&reg_G2_BG2PA, &v0, HEAP_ID_94);
+        param0->unk_24->unk_600 = ov104_0223F1B4((uPtr)&reg_G2_BG2PA, &v0, HEAP_ID_94);
 
         int v1;
 
@@ -2078,7 +2078,7 @@ static BOOL ov104_02231864(UnkStruct_ov104_02231148 *param0)
         param0->unk_10 = 0;
         param0->unk_24 = Heap_Alloc(HEAP_ID_94, sizeof(UnkStruct_ov104_022313FC));
         param0->unk_24->unk_604 = 2;
-        param0->unk_24->unk_600 = ov104_0223F1B4((u32)&reg_G2_BG2PA, &v0, HEAP_ID_94);
+        param0->unk_24->unk_600 = ov104_0223F1B4((uPtr)&reg_G2_BG2PA, &v0, HEAP_ID_94);
 
         int v1;
 
@@ -2135,7 +2135,7 @@ static BOOL ov104_022319CC(UnkStruct_ov104_02231148 *param0)
         param0->unk_04++;
         break;
     case 1:
-        ov104_0223F0B0(&param0->unk_18, 0, 191, (0xFFFF / 192) * 2, FX32_CONST(18), 4 * 100, REG_BG3HOFS_ADDR, 0, 5 - 1);
+        ov104_0223F0B0(&param0->unk_18, 0, 191, (0xFFFF / 192) * 2, FX32_CONST(18), 4 * 100, (uPtr)REG_BG3HOFS_ADDR, 0, 5 - 1);
         param0->unk_04++;
         break;
     default:
