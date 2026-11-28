@@ -439,13 +439,13 @@ static Buffer ScanGlobalScriptLabels(FILE *build)
 }
 
 #ifdef _WIN32
-static char * FixupPath(const char * path) {
-    if(path) {
-        int newPathLen = strlen(path);
-        char * newPath = malloc(sizeof(char) * newPathLen + 1);
+static char* FixupPath(const char *path) {
+    if (path) {
+        int   newPathLen = strlen(path);
+        char* newPath    = malloc(sizeof(char) * newPathLen + 1);
         strcpy(newPath, path);
 
-        if(newPath[0] != '/' && isupper(newPath[0])) {
+        if (newPath[0] != '/' && isupper(newPath[0])) {
             char driveLetter = newPath[0];
             newPath[0] = '/';
             newPath[1] = tolower(driveLetter);
