@@ -87,11 +87,11 @@ static const ScriptRange sGlobalScriptRanges[] = {
 
 static int MakeDirectory(const char * path)
 {
-    #ifdef _WIN32
+#ifdef _WIN32
     return mkdir(path);
-    #else
+#else
     return mkdir(path, S_IRWXU | S_IRWXG | S_IRWXO);
-    #endif
+#endif
 }
 
 static void EnsureDir(const char *path)
