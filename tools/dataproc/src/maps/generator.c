@@ -87,13 +87,7 @@ static const ScriptRange sGlobalScriptRanges[] = {
 
 static void EnsureDir(const char *path)
 {
-    if (
-        #ifdef _WIN32
-        mkdir(path)
-        #else
-        mkdir(path, S_IRWXU | S_IRWXG | S_IRWXO)
-        #endif
-         && errno != EEXIST) {
+    if (MakeDirectory(path) && errno != EEXIST) {
         Driver_Fail("failed to ensure directory '%s': %s", path, strerror(errno));
     }
 }
