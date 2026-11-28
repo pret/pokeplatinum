@@ -321,18 +321,19 @@ FILE* TextFile_Stream(int id)
     return state->stream;
 }
 
+static int CloseStream(TextFileState *state) {
+#ifdef _WIN32
+    return close_memstream(state->stream, &state->buffer, &state->size);
+#else
+    return fclose(state->stream) ;
+#endif
+}
+
 static bool FlushStream(const char *path, TextFileState *state)
 {
     if (state->stream == NULL) return true;
 
-    if (
-    #ifdef _WIN32
-        close_memstream(state->stream, &state->buffer, &state->size)
-    #else
-        fclose(state->stream) 
-    #endif
-        != 0
-    ) {
+    if (CloseStream(state) != 0) {
         fprintf(stderr, "error writing stream for file '%s': %s\n", path, strerror(errno));
         state->stream = NULL;
         return false;
