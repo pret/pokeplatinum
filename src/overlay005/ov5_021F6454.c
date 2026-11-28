@@ -102,8 +102,8 @@ static void BattleHallRecordSelector_AddOption(BattleHallRecordSelector *selecto
 static void BattleHallRecordSelector_UpdateMessageLoader(BattleHallRecordSelector *selector, MessageLoader *msgLoader);
 static void BattleHallRecordSelector_AddToMenu(BattleHallRecordSelector *selector, u32 entryID, u32 unused, u32 value);
 static void BattleHallRecordSelector_InitListMenuTemplate(BattleHallRecordSelector *selector);
-static void UpdateItemColor(ListMenu *menu, u32 item, u8 yOffset);
-static void UpdateListPosition(ListMenu *listMenu, u32 item, u8 onInit);
+static void UpdateItemColor(ListMenu *menu, MenuSelection item, u8 yOffset);
+static void UpdateListPosition(ListMenu *listMenu, MenuSelection item, u8 onInit);
 
 static void CalcHiddenPowerTypeAndPower(Pokemon *mon, int *outPower, int *outType);
 
@@ -313,7 +313,7 @@ static void BattleHallRecordSelector_InitListMenuTemplate(BattleHallRecordSelect
     selector->menuTemplate.parent = selector;
 }
 
-static void UpdateItemColor(ListMenu *menu, u32 item, u8 yOffset)
+static void UpdateItemColor(ListMenu *menu, MenuSelection item, u8 yOffset)
 {
     if (item == MENU_HEADER) {
         ListMenu_SetAltTextColors(menu, 3, 15, 4);
@@ -322,7 +322,7 @@ static void UpdateItemColor(ListMenu *menu, u32 item, u8 yOffset)
     }
 }
 
-static void UpdateListPosition(ListMenu *listMenu, u32 item, u8 onInit)
+static void UpdateListPosition(ListMenu *listMenu, MenuSelection item, u8 onInit)
 {
     u16 listPos = 0;
     u16 cursorPos = 0;
@@ -349,7 +349,7 @@ static void BattleHallRecordSelector_Process(SysTask *task, void *context)
         return;
     }
 
-    u32 input = ListMenu_ProcessInput(selector->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(selector->listMenu);
     u16 oldPos = selector->menuPos;
 
     ListMenu_CalcTrueCursorPos(selector->listMenu, &selector->menuPos);

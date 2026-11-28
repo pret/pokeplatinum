@@ -796,7 +796,7 @@ void UndergroundMenu_RemoveSelectedTrap(enum Trap trapID)
     }
 }
 
-void UndergroundMenu_PrintTrapDescription(ListMenu *listMenu, u32 index, u8 onInit)
+void UndergroundMenu_PrintTrapDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getTrap = menu->getItem;
@@ -928,7 +928,7 @@ static BOOL UndergroundMenu_HandleTrapSelectedMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
@@ -976,7 +976,7 @@ void UndergroundMenu_RemoveSelectedSphere(enum SphereType sphereType)
     Underground_RemoveSphereAtSlot(ctx->underground, ctx->selectedSlot);
 }
 
-static void UndergroundMenu_PrintSphereDescription(ListMenu *listMenu, u32 index, u8 onInit)
+static void UndergroundMenu_PrintSphereDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getSphereType = menu->getItem;
@@ -1103,7 +1103,7 @@ static BOOL UndergroundMenu_HandleSphereSelectedMenu(SysTask *sysTask, void *dat
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
@@ -1148,7 +1148,7 @@ static BOOL UndergroundMenu_HandleSphereSelectedMenu(SysTask *sysTask, void *dat
     return TRUE;
 }
 
-void UndergroundMenu_PrintTreasureDescription(ListMenu *listMenu, u32 index, u8 onInit)
+void UndergroundMenu_PrintTreasureDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getTreasure = menu->getItem;
@@ -1271,7 +1271,7 @@ static BOOL UndergroundMenu_HandleTreasureSelectedMenu(SysTask *sysTask, void *d
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);
@@ -1360,7 +1360,7 @@ static void UndergroundMenu_ConfirmReturnToSurface(SysTask *sysTask, void *data)
 static void UndergroundMenu_CheckForReturnYesNo(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
-    int result = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
 
     if (result == MENU_NOTHING_CHOSEN) {
         return;
@@ -1418,7 +1418,7 @@ static void UndergroundMenu_ConfirmThrowAwayFlag(UndergroundMenu *menu)
 
 static void UndergroundMenu_CheckForThrowAwayYesNo(UndergroundMenu *menu)
 {
-    int input = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
+    MenuSelection input = Menu_ProcessInputAndHandleExit(menu->yesNoMenu, HEAP_ID_FIELD1);
 
     if (input == MENU_NOTHING_CHOSEN) {
         return;
@@ -1500,7 +1500,7 @@ static void UndergroundMenu_MainHoldingFlag(SysTask *sysTask, void *data)
     }
 }
 
-void UndergroundMenu_PrintGoodDescription(ListMenu *listMenu, u32 index, u8 onInit)
+void UndergroundMenu_PrintGoodDescription(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     GetItemFunc getGood = menu->getItem;
@@ -1516,7 +1516,7 @@ void UndergroundMenu_PrintGoodDescription(ListMenu *listMenu, u32 index, u8 onIn
     UndergroundTextPrinter_PrintTextInstant(UndergroundMan_GetItemNameTextPrinter(), bankEntry, FALSE, NULL);
 }
 
-static void UndergroundMenu_ColorPlacedGoods(ListMenu *listMenu, u32 index, u8 yOffset)
+static void UndergroundMenu_ColorPlacedGoods(ListMenu *listMenu, MenuSelection index, u8 yOffset)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     Underground *underground = SaveData_GetUnderground(FieldSystem_GetSaveData(menu->fieldSystem));
@@ -1659,7 +1659,7 @@ static BOOL UndergroundMenu_HandleGoodSelectedMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->itemSelectedMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->itemSelectedMenu);
     u16 prevPos = menu->itemSelectedMenuPos;
 
     ListMenu_CalcTrueCursorPos(menu->itemSelectedMenu, &menu->itemSelectedMenuPos);

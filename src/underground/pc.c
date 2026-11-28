@@ -279,7 +279,7 @@ static int UndergroundPC_TryWithdrawGood(int slot, UndergroundMenu *menu)
     return FALSE;
 }
 
-static void UndergroundPC_PrintMenuItemDescription(ListMenu *listMenu, u32 menuItemIdx, u8 unused)
+static void UndergroundPC_PrintMenuItemDescription(ListMenu *listMenu, MenuSelection menuItemIdx, u8 unused)
 {
     ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     int index = menuItemIdx;
@@ -291,7 +291,7 @@ static void UndergroundPC_PrintMenuItemDescription(ListMenu *listMenu, u32 menuI
     UndergroundTextPrinter_PrintTextInstant(UndergroundMan_GetMiscTextPrinter(), UndergroundPC_Text_DecorateDescription + index, FALSE, NULL);
 }
 
-static void UndergroundPC_PrintRadarMenuItemDescription(ListMenu *listMenu, u32 menuItemIdx, u8 unused)
+static void UndergroundPC_PrintRadarMenuItemDescription(ListMenu *listMenu, MenuSelection menuItemIdx, u8 unused)
 {
     ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
     int index = menuItemIdx;
@@ -307,7 +307,7 @@ static BOOL UndergroundPC_HandleMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->listMenu);
     u16 listPos, cursorPos;
     ListMenu_GetListAndCursorPos(menu->listMenu, &listPos, &cursorPos);
 
@@ -448,7 +448,7 @@ static BOOL UndergroundPC_HandleRadarMenu(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
 
-    u32 input = ListMenu_ProcessInput(menu->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(menu->listMenu);
 
     u16 listPos, cursorPos;
     ListMenu_GetListAndCursorPos(menu->listMenu, &listPos, &cursorPos);
@@ -871,7 +871,7 @@ static void UndergroundPC_TakeFlagPromptTask(SysTask *sysTask, void *data)
         }
         break;
     case TAKE_FLAG_PROMPT_STATE_MAIN:
-        int input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
+        MenuSelection input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
 
         if (input == MENU_NOTHING_CHOSEN) {
             return;

@@ -307,7 +307,7 @@ static void ov64_0222FE70(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E2
 static BOOL ov64_0222FEFC(const UnkStruct_ov64_0222F0C4 *param0);
 static void ov64_0222FF18(UnkStruct_ov64_0222F0C4 *param0);
 static u32 ov64_0222FF38(const UnkStruct_ov64_0222F0C4 *param0);
-static void ov64_0222FF48(ListMenu *param0, u32 param1, u8 param2);
+static void ov64_0222FF48(ListMenu *param0, MenuSelection param1, u8 param2);
 static void ov64_0222FF5C(UnkStruct_ov64_0222F0C4 *param0);
 static BOOL ov64_02230008(UnkStruct_ov64_0222F0C4 *param0);
 static void ov64_02230044(UnkStruct_ov64_0222F0C4 *param0);
@@ -1306,7 +1306,7 @@ static int ov64_0222EA70(UnkStruct_ov64_0222F038 *param0, UnkStruct_ov64_0222E06
         param1->unk_04 = 9;
         break;
     case 9: {
-        int v3;
+        MenuSelection v3;
         u32 v4;
         static const u8 v5[3] = {
             0,
@@ -1569,7 +1569,7 @@ static void ov64_0222F09C(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E0
 
 static int ov64_0222F0C4(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E060 *param1, UnkStruct_ov64_0222E21C *param2, enum HeapID heapID)
 {
-    u32 v0;
+    MenuSelection v0;
     WiFiList *v1;
     u32 v2;
 
@@ -2095,7 +2095,7 @@ static void ov64_0222FA70(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E0
 
 static u32 ov64_0222FB24(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E060 *param1, UnkStruct_ov64_0222E21C *param2, enum HeapID heapID)
 {
-    u32 v0;
+    MenuSelection v0;
     u32 v1 = 6;
 
     if (ov64_0222FEFC(param0) == 0) {
@@ -2267,7 +2267,7 @@ static u32 ov64_0222FF38(const UnkStruct_ov64_0222F0C4 *param0)
     return v0;
 }
 
-static void ov64_0222FF48(ListMenu *param0, u32 param1, u8 param2)
+static void ov64_0222FF48(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (param2 == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);

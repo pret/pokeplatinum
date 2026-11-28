@@ -168,7 +168,7 @@ static void ov68_0225D2A0(UnkStruct_ov68_0225D128 *param0);
 static BOOL ov68_0225D2B4(const UnkStruct_ov68_0225D128 *param0);
 static void ov68_0225D2CC(UnkStruct_ov68_0225D128 *param0);
 static void ov68_0225D304(UnkStruct_ov68_0225D128 *param0, UnkStruct_ov68_0225C91C *param1, enum HeapID heapID);
-static u32 ov68_0225D330(UnkStruct_ov68_0225D128 *param0, enum HeapID heapID);
+static MenuSelection ov68_0225D330(UnkStruct_ov68_0225D128 *param0, enum HeapID heapID);
 static void ov68_0225D348(UnkStruct_ov68_0225D128 *param0, enum HeapID heapID);
 
 static const CharTransferTemplate Unk_ov68_0225DD58 = {
@@ -703,7 +703,7 @@ static BOOL ov68_0225CE48(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB
         param0->unk_28 = 2;
         break;
     case 2: {
-        u32 v2;
+        MenuSelection v2;
 
         v2 = ov68_0225D330(param3, heapID);
 
@@ -960,9 +960,9 @@ static void ov68_0225D304(UnkStruct_ov68_0225D128 *param0, UnkStruct_ov68_0225C9
     param0->unk_20 = Menu_MakeYesNoChoice(param1->unk_00, &Unk_ov68_0225DD38, 1 + (18 + 12), 6, heapID);
 }
 
-static u32 ov68_0225D330(UnkStruct_ov68_0225D128 *param0, enum HeapID heapID)
+static MenuSelection ov68_0225D330(UnkStruct_ov68_0225D128 *param0, enum HeapID heapID)
 {
-    u32 v0 = Menu_ProcessInputAndHandleExit(param0->unk_20, heapID);
+    MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_20, heapID);
 
     if (v0 != MENU_NOTHING_CHOSEN) {
         param0->unk_20 = NULL;
@@ -1118,7 +1118,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         param0->unk_60 = 8;
         break;
     case 8: {
-        u32 v6;
+        MenuSelection v6;
 
         v6 = ov68_0225D330(param3, heapID);
 
