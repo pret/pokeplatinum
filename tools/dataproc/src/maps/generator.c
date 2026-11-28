@@ -471,11 +471,11 @@ int main(int argc, char **argv)
 {
     Driver_Init(&driver, argc, argv);
 
-    #ifdef _WIN32
+#ifdef _WIN32
     // Fixup the paths of python scripts on windows
     zukanScriptPath = FixupPath(zukanScriptPath);
     labelScannerPath = FixupPath(labelScannerPath);
-    #endif
+#endif
 
     // NOTE: we need to record the build directory, because the paths given to
     // us by meson's generated build.ninja may be relative to the outer ninja's
