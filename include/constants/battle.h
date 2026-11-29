@@ -9,7 +9,6 @@
 #include "constants/battle/system_control.h"
 #include "constants/battle/terrain.h"
 #include "constants/battle/turn_flags.h"
-#include "generated/battle_boot_states.h"
 #include "generated/battle_context_params.h"
 #include "generated/battle_message_tags.h"
 #include "generated/battle_mon_params.h"
@@ -26,6 +25,12 @@ enum BattleAction {
     BATTLE_ACTION_TEMP_VALUE,
     BATTLE_ACTION_SELECTED_COMMAND,
     MAX_BATTLE_ACTIONS,
+};
+
+enum BattleBootState {
+    BATTLER_BOOT_STATE_NORMAL = 0,
+    BATTLER_BOOT_STATE_AI,
+    BATTLER_BOOT_STATE_LINK,
 };
 
 #define BATTLE_TYPE_SINGLES        (0 << 0)
