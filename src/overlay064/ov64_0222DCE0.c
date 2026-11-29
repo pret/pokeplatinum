@@ -2295,8 +2295,8 @@ static void ov64_0222FF5C(UnkStruct_ov64_0222F0C4 *param0)
 
     Sprite_SetPosition(param0->unk_104, &v0);
 
-    G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2, 0);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+    G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BGALL ^ GX_WND_PLANEMASK_BG3, FALSE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
 
     Sound_PlayEffect(SEQ_SE_DP_UG_025_sseq);

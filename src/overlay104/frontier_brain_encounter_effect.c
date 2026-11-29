@@ -14,6 +14,7 @@
 #include "bg_window.h"
 #include "brightness_controller.h"
 #include "char_transfer.h"
+#include "enums.h"
 #include "font.h"
 #include "graphics.h"
 #include "heap.h"
@@ -647,9 +648,9 @@ static VecFx32 CreateScaleVector(fx32 x, fx32 y, fx32 z)
 static void SetupBannerAndBannerTask(FrontierBrainEncounterEffect *encEffect, const FrontierBrainEncounterParams *encParams)
 {
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
-    G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
-    G2_SetWndOutsidePlane((GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ) ^ GX_WND_PLANEMASK_BG1, TRUE);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2_SetWndOutsidePlane((GX_WND_PLANEMASK_ALL) ^ GX_WND_PLANEMASK_BG1, TRUE);
     G2_SetWnd0Position(0, 0, 0, 0);
     G2_SetWnd1Position(0, 0, 0, 0);
 
