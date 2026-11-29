@@ -4,12 +4,12 @@
 #include <string.h>
 
 #include "constants/battle/battle_anim.h"
+#include "constants/battle/battle_boot_states.h"
 #include "constants/battle/battle_controller.h"
 #include "constants/battle/battle_script.h"
 #include "constants/heap.h"
 #include "constants/sound.h"
 #include "constants/species.h"
-#include "generated/battle_boot_states.h"
 #include "generated/battle_message_tags.h"
 #include "generated/items.h"
 #include "generated/trainer_classes.h"
