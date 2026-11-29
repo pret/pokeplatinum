@@ -767,9 +767,9 @@ static int ov98_02247B98(UnkStruct_ov98_02247704 *param0)
         v0 = ListMenu_ProcessInput(param0->unk_A4);
 
         switch (v0) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
             ov98_02246E88(param0->unk_00, 6, 0);
             param0->unk_9C = 29;
@@ -822,8 +822,8 @@ static int ov98_02247D50(UnkStruct_ov98_02247704 *param0)
     case 2: {
         int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 ov98_02249714(param0, param0->unk_34, 27, TEXT_SPEED_FAST, 0xf0f);
                 sub_02030D5C(param0->unk_00->saveData, 0, 0);
             } else {
@@ -860,8 +860,8 @@ static int ov98_02247E38(UnkStruct_ov98_02247704 *param0)
     case 2: {
         int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_08 = 0;
             } else {
                 ov98_02249714(param0, param0->unk_34, 29, TEXT_SPEED_FAST, 0xf0f);
@@ -1109,8 +1109,8 @@ static int ov98_02248684(UnkStruct_ov98_02247704 *param0)
     case 2: {
         int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_94++;
             } else {
                 ov98_02249714(param0, param0->unk_34, 9, TEXT_SPEED_FAST, 0xf0f);
@@ -1135,8 +1135,8 @@ static int ov98_02248684(UnkStruct_ov98_02247704 *param0)
     default: {
         int v2 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v2 != 0xffffffff) {
-            if (v2 == 0xfffffffe) {
+        if (v2 != MENU_NOTHING_CHOSEN) {
+            if (v2 == MENU_CANCEL) {
                 ov98_02249714(param0, param0->unk_34, 10, TEXT_SPEED_FAST, 0xf0f);
                 ov98_02247AE8(param0, 34, 0);
             } else {
@@ -1198,8 +1198,8 @@ static int ov98_02248804(UnkStruct_ov98_02247704 *param0)
     case 3: {
         int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 ov98_02247AE8(param0, 34, 0);
             } else {
                 param0->unk_94++;
@@ -1225,8 +1225,8 @@ static int ov98_022488F8(UnkStruct_ov98_02247704 *param0)
 {
     int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-    if (v0 != 0xffffffff) {
-        if (v0 == 0xfffffffe) {
+    if (v0 != MENU_NOTHING_CHOSEN) {
+        if (v0 == MENU_CANCEL) {
             CommManager_EndWifiMail();
             ov98_02246E88(param0->unk_00, 6, 0);
             param0->unk_08 = 29;
@@ -1589,8 +1589,8 @@ static int ov98_02248DF4(UnkStruct_ov98_02247704 *param0)
     case 2: {
         int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_08 = 21;
             } else {
                 param0->unk_94++;
@@ -1633,8 +1633,8 @@ static int ov98_02248EE0(UnkStruct_ov98_02247704 *param0)
     case 2: {
         int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_08 = 19;
             } else {
                 ov98_02247AE8(param0, 26, 0);

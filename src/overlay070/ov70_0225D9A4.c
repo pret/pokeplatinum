@@ -1025,7 +1025,7 @@ int ov70_0225E1C4(UnkStruct_ov70_0225DEE8 *param0)
     u32 v0 = ov70_0225EED8(&param0->unk_39C);
 
     switch (v0) {
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
     case 1:
         return 1;
@@ -1740,14 +1740,14 @@ static u32 ov70_0225EED8(UnkStruct_ov70_0225EC20 *param0)
     u32 v0;
 
     if (param0->unk_30 == NULL) {
-        return 0xfffffffe;
+        return MENU_CANCEL;
     }
 
     v0 = ListMenu_ProcessInput(param0->unk_30);
 
     switch (v0) {
-    case 0xffffffff:
-    case 0xfffffffe:
+    case MENU_NOTHING_CHOSEN:
+    case MENU_CANCEL:
         ov70_0225EF70(param0);
         break;
     default:
