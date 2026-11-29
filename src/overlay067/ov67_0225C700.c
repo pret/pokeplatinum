@@ -214,7 +214,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         v2 = Menu_ProcessInputAndHandleExit(v0->unk_D0, HEAP_ID_112);
 
         switch (v2) {
-        case 0:
+        case MENU_YES:
             (*param1) = 4;
             break;
         case MENU_CANCEL:
@@ -322,7 +322,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         v11 = Menu_ProcessInputAndHandleExit(v0->unk_D0, HEAP_ID_112);
 
         switch (v11) {
-        case 0:
+        case MENU_YES:
             CommManager_LogoutWifiPlaza();
             (*param1) = 13;
             break;

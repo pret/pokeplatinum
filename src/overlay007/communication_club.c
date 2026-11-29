@@ -603,7 +603,7 @@ static void CommClubTask_LeaveGroup(SysTask *task, void *data)
 
     v1 = Menu_ProcessInputAndHandleExit(v0->unk_60, HEAP_ID_FIELD1);
 
-    if (v1 == 0) {
+    if (v1 == MENU_YES) {
         CommClubMan_DestroyList(task, v0);
         CommClubMan_PrintMessage(pl_msg_00000353_00006, FALSE); // You have left the group.
         ov7_0224B348(v0);
@@ -991,7 +991,7 @@ static void ov7_0224A97C(SysTask *task, void *param1)
         CommInfo_InitPlayer(commClubMan->unk_95);
         CommClubMan_PrintMessage(0, FALSE);
         CommClubMan_SetTask(ov7_0224ABA4);
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         if ((commClubMan->commType == COMM_TYPE_SINGLE_BATTLE) || (commClubMan->commType == COMM_TYPE_DOUBLE_BATTLE)) {
             if (!CommInfo_CheckBattleRegulation()) {
                 CommClubMan_PrintMessage(pl_msg_00000353_00097, FALSE); // Players have chosen different rules. The same rules must be chosen.
@@ -1017,7 +1017,7 @@ static void ov7_0224A97C(SysTask *task, void *param1)
             ov7_0224A5D0();
             CommClubMan_SetTask(ov7_0224ABE0);
         }
-    } else if (v1 != 0xffffffff) {
+    } else if (v1 != MENU_NOTHING_CHOSEN) {
         if (commClubMan->commType == COMM_TYPE_CONTEST) {
             for (v2 = 1; v2 < CommClubMan_MaxPlayers(); v2++) {
                 if (CommSys_IsPlayerConnected(v2)) {
@@ -1156,7 +1156,7 @@ static void ov7_0224ACA4(SysTask *task, void *param1)
 
         commClubMan->unk_60 = NULL;
         CommClubMan_SetTask(ov7_0224AD68);
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         if (commClubMan->commType == COMM_TYPE_CONTEST) {
             for (v2 = 1; v2 < CommSys_ConnectedCount(); v2++) {
                 if (!CommSys_IsPlayerConnected(v2)) {
@@ -1317,7 +1317,7 @@ static void ov7_0224AECC(SysTask *task, void *param1)
         v1 = MENU_CANCEL;
     }
 
-    if (v1 == 0) {
+    if (v1 == MENU_YES) {
         CommClubMan_Disconnect();
         CommClubMan_DestroyList(task, commClubMan);
         sCommClubMan->retCode = COMM_CLUB_RET_CANCEL;

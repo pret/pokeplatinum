@@ -145,7 +145,7 @@ static BOOL ov5_021EA9F8(UnkStruct_ov5_021EAE78 *param0)
 
     if (v3 == MENU_NOTHING_CHOSEN) {
         return 0;
-    } else if (v3 == 0) {
+    } else if (v3 == MENU_YES) {
         WiFiList *v4 = SaveData_GetWiFiList(param0->saveData);
 
         for (v2 = 0; v2 < 32; v2++) {
@@ -186,7 +186,7 @@ static BOOL ov5_021EAAA8(UnkStruct_ov5_021EAE78 *param0)
 
     if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
-    } else if (v4 == 0) {
+    } else if (v4 == MENU_YES) {
         param0->unk_48 = 8;
     } else {
         v0 = CommInfo_TrainerInfo(param0->unk_8C);
@@ -218,7 +218,7 @@ static BOOL ov5_021EAB28(UnkStruct_ov5_021EAE78 *param0)
 
     if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
-    } else if (v4 == 0) {
+    } else if (v4 == MENU_YES) {
         param0->unk_48 = 12;
     } else {
         ov5_021EAE78(param0, 58);
@@ -351,7 +351,7 @@ static BOOL ov5_021EAD38(UnkStruct_ov5_021EAE78 *param0)
 
     if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
-    } else if (v4 == 0) {
+    } else if (v4 == MENU_YES) {
         BattleFrontierSave_ClearFriendStatsAndShift(SaveData_GetBattleFrontier(param0->saveData), param0->unk_90);
         sub_0202AFD4(v0, param0->unk_90);
         sub_02039298(param0->saveData, param0->unk_8C, 32 - 1, HEAP_ID_FIELD1, 0);

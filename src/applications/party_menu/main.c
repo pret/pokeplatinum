@@ -630,7 +630,7 @@ static int DrawYesNoChoice(PartyMenuApplication *application)
 static int sub_0207E714(PartyMenuApplication *application)
 {
     switch (Menu_ProcessInputAndHandleExit(application->contextMenu, HEAP_ID_PARTY_MENU)) {
-    case 0:
+    case MENU_YES:
         return application->yesnoCallbacks.onYes(application);
     case MENU_CANCEL:
         return application->yesnoCallbacks.onNo(application);

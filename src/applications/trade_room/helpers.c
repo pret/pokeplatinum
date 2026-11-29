@@ -152,7 +152,7 @@ static const WindowTemplate yesNoWindowTemplate = {
 
 u32 TradeRoom_ProcessYesNoChoice(BgConfig *bgConfig, Menu **menu, int *step)
 {
-    u32 input = 0xffffffff;
+    u32 input = MENU_NOTHING_CHOSEN;
 
     switch (*step) {
     case YES_NO_STEP_CREATE_MENU:
@@ -162,7 +162,7 @@ u32 TradeRoom_ProcessYesNoChoice(BgConfig *bgConfig, Menu **menu, int *step)
     case YES_NO_STEP_POLL_INPUT:
         input = Menu_ProcessInputAndHandleExit(*menu, HEAP_ID_TRADE_ROOM);
 
-        if (input != 0xffffffff) {
+        if (input != MENU_NOTHING_CHOSEN) {
             (*step) = YES_NO_STEP_CREATE_MENU;
         }
     }

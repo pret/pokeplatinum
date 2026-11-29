@@ -1117,7 +1117,7 @@ static void sub_020733E0(UnkStruct_02072334 *param0)
 static int sub_0207340C(UnkStruct_02072334 *param0)
 {
     switch (Menu_ProcessInputAndHandleExit(param0->unk_168, param0->heapID)) {
-    case 0:
+    case MENU_YES:
         return 1;
     case MENU_CANCEL:
         return 0;
