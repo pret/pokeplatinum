@@ -1181,10 +1181,10 @@ static void SecretBases_EnterBasePromptTask(SysTask *sysTask, void *data)
     case ENTER_PROMPT_STATE_CLOSE_DOOR_MENU:
         input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
 
-        if (input == MENU_YES) {
+        if (input == 0) {
             ctx->menu = NULL;
             ctx->state = ENTER_PROMPT_STATE_ENTER_AFTER_TEXT;
-        } else if (input == MENU_NO) {
+        } else if (input == 1) {
             ctx->menu = NULL;
             ctx->state = ENTER_PROMPT_STATE_CLOSE_DOOR_COMMS;
         } else if (input != MENU_NOTHING_CHOSEN) {
