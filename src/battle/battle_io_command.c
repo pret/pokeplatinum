@@ -3,8 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/battle/battle_boot_states.h"
 #include "constants/battle/battle_controller.h"
-#include "generated/battle_boot_states.h"
 
 #include "struct_decls/battle_system.h"
 #include "struct_defs/battler_data.h"
