@@ -162,9 +162,18 @@ static void SortScriptLabels(Buffer *labels, const char *source)
     }
 }
 
+static int MakeDirectory(const char * path)
+{
+#ifdef _WIN32
+    return mkdir(path);
+#else
+    return mkdir(path, S_IRWXU | S_IRWXG | S_IRWXO);
+#endif
+}
+
 static void EnsureDir(const char *path)
 {
-    if (mkdir(path, S_IRWXU | S_IRWXG | S_IRWXO) && errno != EEXIST) {
+    if (MakeDirectory(path) && errno != EEXIST) {
         Driver_Fail("failed to ensure directory '%s': %s", path, strerror(errno));
     }
 }
@@ -789,12 +798,11 @@ static void ScanLocalScriptLabels(const char *filename)
     FILE *f = fopen(filename, "r");
     if (!f) Driver_Fail("cannot open '%s': %s", filename, strerror(errno));
 
-    char  *line    = NULL;
-    size_t cap     = 0;
+    char   line[4096];
     size_t lineNum = 0;
     long   id      = 1;
 
-    while (getline(&line, &cap, f) != -1) {
+    while (fgets(line, sizeof(line), f)) {
         lineNum++;
         line[strcspn(line, "\r\n")] = '\0';
 
@@ -808,7 +816,6 @@ static void ScanLocalScriptLabels(const char *filename)
         }
     }
 
-    free(line);
     fclose(f);
 
     SortScriptLabels(&sLocalScriptLabels, filename);
