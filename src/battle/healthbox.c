@@ -1663,7 +1663,7 @@ u8 HealthBox_Type(int battlerType, u32 battleType)
 
     default:
         GF_ASSERT(FALSE);
-        return NULL;
+        return 0;
     }
 }
 
