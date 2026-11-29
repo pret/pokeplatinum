@@ -16,6 +16,7 @@
 #include "brightness_controller.h"
 #include "camera.h"
 #include "easy3d.h"
+#include "enums.h"
 #include "g3d_pipeline.h"
 #include "graphics.h"
 #include "gx_layers.h"
@@ -886,11 +887,11 @@ static void ov77_021D2B38(void *param0)
 static void ov77_021D2C80(void)
 {
     GX_SetVisibleWnd(GX_WNDMASK_W0);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, 1);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, TRUE);
     GXS_SetVisibleWnd(GX_WNDMASK_W0);
-    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, 1);
+    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, TRUE);
 }
 
 static void ov77_021D2CE8(void)
@@ -2182,8 +2183,8 @@ static void ov77_021D4BE4(UnkStruct_ov77_021D37C0 *param0)
 static void ov77_021D4C04(UnkStruct_ov77_021D37C0 *param0, int param1)
 {
     if (param1 == (65 * 30 - 15 - 15 - 45 - 15)) {
-        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
 
         param0->unk_24A = 0;
         param0->unk_24C = 255;
@@ -2192,9 +2193,9 @@ static void ov77_021D4C04(UnkStruct_ov77_021D37C0 *param0, int param1)
 
         G2_SetWnd0Position(param0->unk_24A, param0->unk_24E, param0->unk_24C, param0->unk_250);
         GX_SetVisibleWnd(GX_WNDMASK_W0);
-        G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+        G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
+        G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
 
         param0->unk_252 = 0;
         param0->unk_254 = 255;

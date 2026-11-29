@@ -3620,12 +3620,12 @@ static void ov114_0225F9B8(UnkStruct_ov114_0225FAB8 *param0, UnkStruct_ov114_022
     v1 &= ~GX_WNDMASK_W0;
 
     GX_SetVisibleWnd(v1);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWnd0Position(0, 0, 0, 0);
 
     param0->unk_190 = G2_GetWndOutsidePlane();
     param0->unk_194 = GX_GetVisibleWnd() & GX_WNDMASK_W1;
-    param0->battlerType.planeMask = GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3;
+    param0->battlerType.planeMask = GX_WND_PLANEMASK_BGALL;
     param0->battlerType.effect = 1;
 
     SetHBlankCallback(ov114_0225FCF0, param0);

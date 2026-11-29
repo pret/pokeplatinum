@@ -242,8 +242,8 @@ static void ov17_02247B00(UnkStruct_ov17_0224F30C *param0, void *param1, const U
     }
 
     {
-        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 0);
+        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, FALSE);
         G2_SetBlendBrightness(GX_BLEND_PLANEMASK_BG0, -16);
         GX_SetVisibleWnd(GX_WNDMASK_W0);
 
@@ -267,7 +267,7 @@ static void ov17_02247C5C(SysTask *param0, void *param1)
         v0->unk_10++;
         break;
     case 1:
-        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG0, TRUE);
         v1 = Pokemon_DPSpriteYOffset(v0->unk_00->unk_0C.unk_00->contestMons[v0->unk_11], 2);
         ov22_0225B158(v0->unk_00->unk_F18[v0->unk_11].unk_00, v0->unk_00->unk_F18[v0->unk_11].unk_04, v0->unk_00->unk_F18[v0->unk_11].unk_08, v1);
         ov22_0225B074(v0->unk_00->unk_F18[v0->unk_11].unk_00, 1);
@@ -277,7 +277,7 @@ static void ov17_02247C5C(SysTask *param0, void *param1)
         v0->unk_10++;
         break;
     case 3:
-        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
         PaletteData_BlendMulti(v0->unk_00->unk_0C.unk_44, PLTTBUF_MAIN_BG, 0x1fff, 0, 0x0);
         PaletteData_BlendMulti(v0->unk_00->unk_0C.unk_44, PLTTBUF_MAIN_OBJ, 0x3fff, 0, 0x0);
         Sound_PlayEffect(SEQ_SE_DP_CON_019_sseq);
@@ -1209,8 +1209,8 @@ static void ov17_02248EC4(SysTask *param0, void *param1)
     switch (v0->unk_10) {
     case 0:
         if (v0->unk_00->unk_00->isLinkContest == TRUE) {
-            G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 0);
-            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+            G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, FALSE);
+            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
             GX_SetVisibleWnd(GX_WNDMASK_W1);
 
             v0->unk_00->unk_F5C = 256 - 16;

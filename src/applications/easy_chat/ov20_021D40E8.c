@@ -155,12 +155,12 @@ void ov20_021D42E4(UnkStruct_ov20_021D4210 *param0)
 {
     G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_ALL, 0, 16);
     Bg_ToggleLayer(BG_LAYER_MAIN_2, 1);
-    G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, 1);
+    G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
 
     param0->unk_84 = G2_GetWndOutsidePlane();
     param0->unk_88 = GX_GetVisibleWnd();
 
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG2, 1);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG2, TRUE);
     G2_SetWnd1Position(0, 46, 255, 176);
     GX_SetVisibleWnd(GX_WNDMASK_W1);
 
