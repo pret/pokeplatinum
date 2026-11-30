@@ -351,7 +351,7 @@ int sub_0209C16C(void)
 
 void *sub_0209C188(UnkStruct_0209BDF8 *param0, int param1)
 {
-    u32 v0 = (u32)(param0->unk_50);
+    uPtr v0 = (uPtr)(param0->unk_50);
     v0 += param1 * (236 * 6 + 4 * 2);
 
     return (void *)v0;

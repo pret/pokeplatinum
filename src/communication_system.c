@@ -138,7 +138,7 @@ static BOOL sub_02035730(u8 *param0);
 static void CommSys_Transmission(void);
 static BOOL sub_0203594C(void);
 
-static u32 Unk_021C07C8 = 0;
+static uPtr Unk_021C07C8 = 0;
 static CommunicationSystem *sCommunicationSystem = NULL;
 static volatile u8 Unk_021C07C5 = 0;
 static volatile u8 Unk_02100A1C = 4;
@@ -161,7 +161,7 @@ static BOOL CommSys_Init(BOOL shouldAlloc, int maxPacketSize)
 
         CommTool_Init(HEAP_ID_COMMUNICATION);
 
-        Unk_021C07C8 = (u32)Heap_Alloc(HEAP_ID_COMMUNICATION, sizeof(CommunicationSystem) + 32);
+        Unk_021C07C8 = (uPtr)Heap_Alloc(HEAP_ID_COMMUNICATION, sizeof(CommunicationSystem) + 32);
         sCommunicationSystem = (CommunicationSystem *)(32 - (Unk_021C07C8 % 32) + Unk_021C07C8);
 
         MI_CpuClear8(sCommunicationSystem, sizeof(CommunicationSystem));
