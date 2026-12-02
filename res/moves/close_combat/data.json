@@ -13,7 +13,7 @@
     "accuracy": 100,
     "pp": 5,
     "effect": {
-        "type": "BATTLE_EFFECT_DEF_SPD_DOWN_HIT",
+        "type": "BATTLE_EFFECT_DEF_SP_DEF_DOWN_HIT",
         "chance": 0
     },
     "range": "RANGE_SINGLE_TARGET",

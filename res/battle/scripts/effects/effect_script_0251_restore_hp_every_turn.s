@@ -1,0 +1,14 @@
+#include "macros/btlcmd.inc"
+
+
+RestoreHPEveryTurn:
+    CompareMonDataToValue OPCODE_FLAG_SET, BTLSCR_ATTACKER, BATTLEMON_MOVE_EFFECTS_MASK, MOVE_EFFECT_AQUA_RING, MoveFailed
+    UpdateMonData OPCODE_FLAG_ON, BTLSCR_ATTACKER, BATTLEMON_MOVE_EFFECTS_MASK, MOVE_EFFECT_AQUA_RING
+    // {0} surrounded itself with a veil of water!
+    BufferMessage BattleStrings_Text_PokemonSurroundedItselfWithAVeilOfWater_Ally, TAG_NICKNAME, BTLSCR_ATTACKER
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_DIRECT, MOVE_SIDE_EFFECT_ON_HIT|MOVE_SUBSCRIPT_PTR_PRINT_MESSAGE_AND_PLAY_ANIMATION
+    End 
+
+MoveFailed:
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, MOVE_STATUS_FAILED
+    End 

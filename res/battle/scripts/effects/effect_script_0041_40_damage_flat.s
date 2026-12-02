@@ -1,0 +1,12 @@
+#include "macros/btlcmd.inc"
+
+
+_40DamageFlat:
+    CompareVarToValue OPCODE_FLAG_SET, BTLVAR_REGULATION_FLAG, 1, MoveFailed
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, SYSCTL_IGNORE_TYPE_CHECKS
+    UpdateVar OPCODE_SET, BTLVAR_DAMAGE, -40
+    End 
+
+MoveFailed:
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, MOVE_STATUS_FAILED
+    End 
