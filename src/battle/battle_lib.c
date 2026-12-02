@@ -6940,7 +6940,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         }
     }
 
-    if (MOVE_DATA(move).effect == BATTLE_EFFECT_HALVE_DEFENSE) {
+    if (MOVE_DATA(move).effect == BATTLE_EFFECT_FAINT_SELF_HALVE_TARGET_DEFENSE) {
         defenseStat = defenseStat / 2;
     }
 

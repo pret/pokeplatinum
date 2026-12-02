@@ -1,0 +1,6 @@
+#include "macros/btlcmd.inc"
+
+
+Conversion2:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_DIRECT, MOVE_SIDE_EFFECT_ON_HIT|MOVE_SUBSCRIPT_PTR_CONVERSION_2
+    End 

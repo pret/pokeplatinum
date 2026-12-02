@@ -25,6 +25,7 @@ be_seq_narc = custom_target(be_seq_target_name,
     command: [
         nitroarc_exe,
         '--create',
+        '--files-from', effect_scripts_order,
         '--file', '@OUTPUT0@',
         '@PRIVATE_DIR@',
     ],
