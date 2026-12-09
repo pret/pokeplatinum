@@ -4,10 +4,10 @@
 #include "enums.h"
 
 typedef struct {
-    UnkEnum_ov101_021D9AE4 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
-} UnkStruct_ov101_021D9AE4;
+    SlotsMinigame_ContinueChanceBucket continueChanceBucketFloor; // Inclusive lower bound of the continue-chance bucket that selects this row.
+    u32 continueAnimationFullChance; // Chance of the Full continue animation; this branch continues the streak.
+    u32 continueAnimationShortChance; // Chance of the Short continue animation; this branch continues the streak.
+    u32 continueAnimationPikachuChance; // Chance of the Pikachu continue animation; records the remainder and continues the streak.
+} SlotsMinigame_PointingRoundContinueAnimationChance;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D9AE4_H

@@ -2,8 +2,8 @@
 #define POKEPLATINUM_STRUCT_OV101_021D95C8_SUB1_H
 
 typedef struct {
-    u16 unk_00;
-    u16 unk_02;
-} UnkStruct_ov101_021D95C8_sub1;
+    u16 highBitWeight;
+    u16 lowBitWeight;
+} SlotsMinigame_WeightPair;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D95C8_SUB1_H

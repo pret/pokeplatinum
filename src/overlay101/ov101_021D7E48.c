@@ -15,79 +15,79 @@
 #include "vram_transfer.h"
 
 typedef struct {
-    u16 unk_00;
+    u16 id;
     u16 unk_02;
-    SpriteResource *unk_04;
-} UnkStruct_ov101_021D7E48_sub1;
+    SpriteResource *spriteResource;
+} SlotsMinigame_SpriteResourceReference;
 
 typedef struct UnkStruct_ov101_021D7E48_t {
     enum HeapID heapID;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    u8 unk_08;
-    u8 unk_09;
-    u8 unk_0A;
-    u8 unk_0B;
-    SpriteList *unk_0C;
-    G2dRenderer unk_10;
-    NNSG2dCellTransferState *unk_19C;
-    SpriteResourceCollection *unk_1A0;
-    SpriteResourceCollection *unk_1A4;
-    SpriteResourceCollection *unk_1A8;
-    SpriteResourceCollection *unk_1AC;
-    UnkStruct_ov101_021D7E48_sub1 *unk_1B0;
-    UnkStruct_ov101_021D7E48_sub1 *unk_1B4;
-    UnkStruct_ov101_021D7E48_sub1 *unk_1B8;
-    UnkStruct_ov101_021D7E48_sub1 *unk_1BC;
-} UnkStruct_ov101_021D7E48;
+    u8 charCapacity;
+    u8 paletteCapacity;
+    u8 cellCapacity;
+    u8 animationCapacity;
+    u8 charFreeID;
+    u8 paletteFreeID;
+    u8 cellFreeID;
+    u8 animationFreeID;
+    SpriteList *spriteList;
+    G2dRenderer renderer;
+    NNSG2dCellTransferState *cellTransferState;
+    SpriteResourceCollection *charResource;
+    SpriteResourceCollection *paletteResource;
+    SpriteResourceCollection *cellResource;
+    SpriteResourceCollection *animationResource;
+    SlotsMinigame_SpriteResourceReference *charBuffer;
+    SlotsMinigame_SpriteResourceReference *paletteBuffer;
+    SlotsMinigame_SpriteResourceReference *cellBuffer;
+    SlotsMinigame_SpriteResourceReference *animationBuffer;
+} SlotsMinigame_SpriteResourceManager;
 
-UnkStruct_ov101_021D7E48 *ov101_021D7E48(u32 heapID, u32 param1, u32 param2, u32 param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, u32 param9, u32 param10)
+SlotsMinigame_SpriteResourceManager *SlotsMinigame_SpriteResourceManager_Create(u32 heapID, u32 elements, u32 vramTransferCapacity, u32 charCapacity, u32 paletteCapacity, u32 cellCapacity, u32 animationCapacity, u32 charFreeID, u32 paletteFreeID, u32 cellFreeID, u32 animationFreeID)
 {
-    UnkStruct_ov101_021D7E48 *v0 = Heap_Alloc(heapID, (sizeof(UnkStruct_ov101_021D7E48)));
+    SlotsMinigame_SpriteResourceManager *v0 = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceManager)));
 
     GF_ASSERT(v0 != NULL);
 
     v0->heapID = heapID;
-    v0->unk_04 = param3;
-    v0->unk_05 = param4;
-    v0->unk_06 = param5;
-    v0->unk_07 = param6;
-    v0->unk_08 = param7;
-    v0->unk_09 = param8;
-    v0->unk_0A = param9;
-    v0->unk_0B = param10;
-    v0->unk_0C = SpriteList_InitRendering(param1, &v0->unk_10, heapID);
-    v0->unk_19C = CellTransfer_New(param2, heapID);
+    v0->charCapacity = charCapacity;
+    v0->paletteCapacity = paletteCapacity;
+    v0->cellCapacity = cellCapacity;
+    v0->animationCapacity = animationCapacity;
+    v0->charFreeID = charFreeID;
+    v0->paletteFreeID = paletteFreeID;
+    v0->cellFreeID = cellFreeID;
+    v0->animationFreeID = animationFreeID;
+    v0->spriteList = SpriteList_InitRendering(elements, &v0->renderer, heapID);
+    v0->cellTransferState = CellTransfer_New(vramTransferCapacity, heapID);
 
-    VramTransfer_New(param2, heapID);
+    VramTransfer_New(vramTransferCapacity, heapID);
 
-    v0->unk_1A0 = SpriteResourceCollection_New(param3, 0, heapID);
-    v0->unk_1A4 = SpriteResourceCollection_New(param4, 1, heapID);
-    v0->unk_1A8 = SpriteResourceCollection_New(param5, 2, heapID);
-    v0->unk_1AC = SpriteResourceCollection_New(param6, 3, heapID);
-    v0->unk_1B0 = Heap_Alloc(heapID, (sizeof(UnkStruct_ov101_021D7E48_sub1)) * param3);
-    v0->unk_1B4 = Heap_Alloc(heapID, (sizeof(UnkStruct_ov101_021D7E48_sub1)) * param4);
-    v0->unk_1B8 = Heap_Alloc(heapID, (sizeof(UnkStruct_ov101_021D7E48_sub1)) * param5);
-    v0->unk_1BC = Heap_Alloc(heapID, (sizeof(UnkStruct_ov101_021D7E48_sub1)) * param6);
+    v0->charResource = SpriteResourceCollection_New(charCapacity, 0, heapID);
+    v0->paletteResource = SpriteResourceCollection_New(paletteCapacity, 1, heapID);
+    v0->cellResource = SpriteResourceCollection_New(cellCapacity, 2, heapID);
+    v0->animationResource = SpriteResourceCollection_New(animationCapacity, 3, heapID);
+    v0->charBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * charCapacity);
+    v0->paletteBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * paletteCapacity);
+    v0->cellBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * cellCapacity);
+    v0->animationBuffer = Heap_Alloc(heapID, (sizeof(SlotsMinigame_SpriteResourceReference)) * animationCapacity);
 
     {
         u32 v1;
 
-        for (v1 = 0; v1 < param3; v0->unk_1B0[v1].unk_00 = param7, v1++) {
+        for (v1 = 0; v1 < charCapacity; v0->charBuffer[v1].id = charFreeID, v1++) {
             (void)0;
         }
 
-        for (v1 = 0; v1 < param4; v0->unk_1B4[v1].unk_00 = param8, v1++) {
+        for (v1 = 0; v1 < paletteCapacity; v0->paletteBuffer[v1].id = paletteFreeID, v1++) {
             (void)0;
         }
 
-        for (v1 = 0; v1 < param5; v0->unk_1B8[v1].unk_00 = param9, v1++) {
+        for (v1 = 0; v1 < cellCapacity; v0->cellBuffer[v1].id = cellFreeID, v1++) {
             (void)0;
         }
 
-        for (v1 = 0; v1 < param6; v0->unk_1BC[v1].unk_00 = param10, v1++) {
+        for (v1 = 0; v1 < animationCapacity; v0->animationBuffer[v1].id = animationFreeID, v1++) {
             (void)0;
         }
     }
@@ -95,64 +95,64 @@ UnkStruct_ov101_021D7E48 *ov101_021D7E48(u32 heapID, u32 param1, u32 param2, u32
     return v0;
 }
 
-void ov101_021D7FB4(UnkStruct_ov101_021D7E48 *param0)
+void SlotsMinigame_SpriteResourceManager_Destroy(SlotsMinigame_SpriteResourceManager *spriteResourceManager)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1B0[v0].unk_00 != param0->unk_08) {
-            SpriteTransfer_ResetCharTransfer(param0->unk_1B0[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->charBuffer[v0].id != spriteResourceManager->charFreeID) {
+            SpriteTransfer_ResetCharTransfer(spriteResourceManager->charBuffer[v0].spriteResource);
         }
     }
 
-    for (v0 = 0; v0 < param0->unk_05; v0++) {
-        if (param0->unk_1B4[v0].unk_00 != param0->unk_09) {
-            SpriteTransfer_ResetPlttTransfer(param0->unk_1B4[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->paletteCapacity; v0++) {
+        if (spriteResourceManager->paletteBuffer[v0].id != spriteResourceManager->paletteFreeID) {
+            SpriteTransfer_ResetPlttTransfer(spriteResourceManager->paletteBuffer[v0].spriteResource);
         }
     }
 
-    for (v0 = 0; v0 < param0->unk_06; v0++) {
-        if (param0->unk_1B8[v0].unk_00 != param0->unk_0A) {
-            SpriteResource_ReleaseData(param0->unk_1B8[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->cellCapacity; v0++) {
+        if (spriteResourceManager->cellBuffer[v0].id != spriteResourceManager->cellFreeID) {
+            SpriteResource_ReleaseData(spriteResourceManager->cellBuffer[v0].spriteResource);
         }
     }
 
-    for (v0 = 0; v0 < param0->unk_07; v0++) {
-        if (param0->unk_1BC[v0].unk_00 != param0->unk_0B) {
-            SpriteResource_ReleaseData(param0->unk_1BC[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->animationCapacity; v0++) {
+        if (spriteResourceManager->animationBuffer[v0].id != spriteResourceManager->animationFreeID) {
+            SpriteResource_ReleaseData(spriteResourceManager->animationBuffer[v0].spriteResource);
         }
     }
 
-    SpriteResourceCollection_Delete(param0->unk_1A0);
-    SpriteResourceCollection_Delete(param0->unk_1A4);
-    SpriteResourceCollection_Delete(param0->unk_1A8);
-    SpriteResourceCollection_Delete(param0->unk_1AC);
-    Heap_Free(param0->unk_1B0);
-    Heap_Free(param0->unk_1B4);
-    Heap_Free(param0->unk_1B8);
-    Heap_Free(param0->unk_1BC);
+    SpriteResourceCollection_Delete(spriteResourceManager->charResource);
+    SpriteResourceCollection_Delete(spriteResourceManager->paletteResource);
+    SpriteResourceCollection_Delete(spriteResourceManager->cellResource);
+    SpriteResourceCollection_Delete(spriteResourceManager->animationResource);
+    Heap_Free(spriteResourceManager->charBuffer);
+    Heap_Free(spriteResourceManager->paletteBuffer);
+    Heap_Free(spriteResourceManager->cellBuffer);
+    Heap_Free(spriteResourceManager->animationBuffer);
     VramTransfer_Free();
-    CellTransfer_Free(param0->unk_19C);
-    SpriteList_DeleteAll(param0->unk_0C);
-    SpriteList_Delete(param0->unk_0C);
-    Heap_Free(param0);
+    CellTransfer_Free(spriteResourceManager->cellTransferState);
+    SpriteList_DeleteAll(spriteResourceManager->spriteList);
+    SpriteList_Delete(spriteResourceManager->spriteList);
+    Heap_Free(spriteResourceManager);
 }
 
-void ov101_021D80D4(UnkStruct_ov101_021D7E48 *param0)
+void SlotsMinigame_SpriteResourceManager_Update(SlotsMinigame_SpriteResourceManager *spriteResourceManager)
 {
-    SpriteList_Update(param0->unk_0C);
+    SpriteList_Update(spriteResourceManager->spriteList);
     CellTransfer_Update();
 }
 
-void ov101_021D80E4(UnkStruct_ov101_021D7E48 *param0, u32 param1, NARC *param2, u32 param3, u32 param4)
+void SlotsMinigame_SpriteResourceManager_LoadTiles(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 vramType, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1B0[v0].unk_00 == param0->unk_08) {
-            param0->unk_1B0[v0].unk_00 = param4;
-            param0->unk_1B0[v0].unk_02 = 0;
-            param0->unk_1B0[v0].unk_04 = SpriteResourceCollection_AddTilesFrom(param0->unk_1A0, param2, param3, 0, param4, param1, param0->heapID);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->charBuffer[v0].id == spriteResourceManager->charFreeID) {
+            spriteResourceManager->charBuffer[v0].id = id;
+            spriteResourceManager->charBuffer[v0].unk_02 = 0;
+            spriteResourceManager->charBuffer[v0].spriteResource = SpriteResourceCollection_AddTilesFrom(spriteResourceManager->charResource, narc, memberIndex, 0, id, vramType, spriteResourceManager->heapID);
             return;
         }
     }
@@ -160,13 +160,13 @@ void ov101_021D80E4(UnkStruct_ov101_021D7E48 *param0, u32 param1, NARC *param2, 
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D814C(UnkStruct_ov101_021D7E48 *param0, u32 param1)
+void SlotsMinigame_SpriteResourceManager_RequestChar(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1B0[v0].unk_00 == param1) {
-            SpriteTransfer_RequestCharAtEnd(param0->unk_1B0[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->charBuffer[v0].id == id) {
+            SpriteTransfer_RequestCharAtEnd(spriteResourceManager->charBuffer[v0].spriteResource);
             return;
         }
     }
@@ -174,13 +174,13 @@ void ov101_021D814C(UnkStruct_ov101_021D7E48 *param0, u32 param1)
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D8180(UnkStruct_ov101_021D7E48 *param0, u32 param1)
+void SlotsMinigame_SpriteResourceManager_FreeChar(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1B0[v0].unk_00 == param1) {
-            SpriteResource_ReleaseData(param0->unk_1B0[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->charBuffer[v0].id == id) {
+            SpriteResource_ReleaseData(spriteResourceManager->charBuffer[v0].spriteResource);
             return;
         }
     }
@@ -188,15 +188,15 @@ void ov101_021D8180(UnkStruct_ov101_021D7E48 *param0, u32 param1)
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D81B4(UnkStruct_ov101_021D7E48 *param0, u32 param1, NARC *param2, u32 param3, u32 param4)
+void SlotsMinigame_SpriteResourceManager_LoadPalettes(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 vramType, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1B4[v0].unk_00 == param0->unk_09) {
-            param0->unk_1B4[v0].unk_00 = param4;
-            param0->unk_1B4[v0].unk_02 = 0;
-            param0->unk_1B4[v0].unk_04 = SpriteResourceCollection_AddPaletteFrom(param0->unk_1A4, param2, param3, 0, param4, param1, 1, param0->heapID);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->paletteBuffer[v0].id == spriteResourceManager->paletteFreeID) {
+            spriteResourceManager->paletteBuffer[v0].id = id;
+            spriteResourceManager->paletteBuffer[v0].unk_02 = 0;
+            spriteResourceManager->paletteBuffer[v0].spriteResource = SpriteResourceCollection_AddPaletteFrom(spriteResourceManager->paletteResource, narc, memberIndex, 0, id, vramType, 1, spriteResourceManager->heapID);
             return;
         }
     }
@@ -204,13 +204,13 @@ void ov101_021D81B4(UnkStruct_ov101_021D7E48 *param0, u32 param1, NARC *param2, 
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D8220(UnkStruct_ov101_021D7E48 *param0, u32 param1)
+void SlotsMinigame_SpriteResourceManager_RequestPalette(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_05; v0++) {
-        if (param0->unk_1B4[v0].unk_00 == param1) {
-            SpriteTransfer_RequestPlttFreeSpace(param0->unk_1B4[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->paletteCapacity; v0++) {
+        if (spriteResourceManager->paletteBuffer[v0].id == id) {
+            SpriteTransfer_RequestPlttFreeSpace(spriteResourceManager->paletteBuffer[v0].spriteResource);
             return;
         }
     }
@@ -218,13 +218,13 @@ void ov101_021D8220(UnkStruct_ov101_021D7E48 *param0, u32 param1)
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D8254(UnkStruct_ov101_021D7E48 *param0, u32 param1)
+void SlotsMinigame_SpriteResourceManager_FreePalette(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_05; v0++) {
-        if (param0->unk_1B4[v0].unk_00 == param1) {
-            SpriteResource_ReleaseData(param0->unk_1B4[v0].unk_04);
+    for (v0 = 0; v0 < spriteResourceManager->paletteCapacity; v0++) {
+        if (spriteResourceManager->paletteBuffer[v0].id == id) {
+            SpriteResource_ReleaseData(spriteResourceManager->paletteBuffer[v0].spriteResource);
             return;
         }
     }
@@ -232,15 +232,15 @@ void ov101_021D8254(UnkStruct_ov101_021D7E48 *param0, u32 param1)
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D8288(UnkStruct_ov101_021D7E48 *param0, NARC *param1, u32 param2, u32 param3)
+void SlotsMinigame_SpriteResourceManager_LoadCells(SlotsMinigame_SpriteResourceManager *spriteResourceManager, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1B8[v0].unk_00 == param0->unk_0A) {
-            param0->unk_1B8[v0].unk_00 = param3;
-            param0->unk_1B8[v0].unk_02 = 0;
-            param0->unk_1B8[v0].unk_04 = SpriteResourceCollection_AddFrom(param0->unk_1A8, param1, param2, 0, param3, 2, param0->heapID);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->cellBuffer[v0].id == spriteResourceManager->cellFreeID) {
+            spriteResourceManager->cellBuffer[v0].id = id;
+            spriteResourceManager->cellBuffer[v0].unk_02 = 0;
+            spriteResourceManager->cellBuffer[v0].spriteResource = SpriteResourceCollection_AddFrom(spriteResourceManager->cellResource, narc, memberIndex, 0, id, 2, spriteResourceManager->heapID);
             return;
         }
     }
@@ -248,15 +248,15 @@ void ov101_021D8288(UnkStruct_ov101_021D7E48 *param0, NARC *param1, u32 param2, 
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D82F0(UnkStruct_ov101_021D7E48 *param0, NARC *param1, u32 param2, u32 param3)
+void SlotsMinigame_SpriteResourceManager_LoadAnimations(SlotsMinigame_SpriteResourceManager *spriteResourceManager, NARC *narc, u32 memberIndex, u32 id)
 {
     u32 v0;
 
-    for (v0 = 0; v0 < param0->unk_04; v0++) {
-        if (param0->unk_1BC[v0].unk_00 == param0->unk_0B) {
-            param0->unk_1BC[v0].unk_00 = param3;
-            param0->unk_1BC[v0].unk_02 = 0;
-            param0->unk_1BC[v0].unk_04 = SpriteResourceCollection_AddFrom(param0->unk_1AC, param1, param2, 0, param3, 3, param0->heapID);
+    for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+        if (spriteResourceManager->animationBuffer[v0].id == spriteResourceManager->animationFreeID) {
+            spriteResourceManager->animationBuffer[v0].id = id;
+            spriteResourceManager->animationBuffer[v0].unk_02 = 0;
+            spriteResourceManager->animationBuffer[v0].spriteResource = SpriteResourceCollection_AddFrom(spriteResourceManager->animationResource, narc, memberIndex, 0, id, 3, spriteResourceManager->heapID);
             return;
         }
     }
@@ -264,104 +264,104 @@ void ov101_021D82F0(UnkStruct_ov101_021D7E48 *param0, NARC *param1, u32 param2, 
     GF_ASSERT(FALSE);
 }
 
-void ov101_021D8358(UnkStruct_ov101_021D7E48 *param0, u32 param1, u32 param2, u32 param3, u32 param4)
+void SlotsMinigame_SpriteResourceManager_FreeAll(SlotsMinigame_SpriteResourceManager *spriteResourceManager, u32 charID, u32 paletteID, u32 cellID, u32 animationID)
 {
     u32 v0;
 
-    if (param1 != param0->unk_08) {
-        for (v0 = 0; v0 < param0->unk_04; v0++) {
-            if (param0->unk_1B0[v0].unk_00 == param1) {
-                SpriteTransfer_ResetCharTransfer(param0->unk_1B0[v0].unk_04);
-                SpriteResourceCollection_Remove(param0->unk_1A0, param0->unk_1B0[v0].unk_04);
-                param0->unk_1B0[v0].unk_00 = param0->unk_08;
+    if (charID != spriteResourceManager->charFreeID) {
+        for (v0 = 0; v0 < spriteResourceManager->charCapacity; v0++) {
+            if (spriteResourceManager->charBuffer[v0].id == charID) {
+                SpriteTransfer_ResetCharTransfer(spriteResourceManager->charBuffer[v0].spriteResource);
+                SpriteResourceCollection_Remove(spriteResourceManager->charResource, spriteResourceManager->charBuffer[v0].spriteResource);
+                spriteResourceManager->charBuffer[v0].id = spriteResourceManager->charFreeID;
                 break;
             }
         }
     }
 
-    if (param2 != param0->unk_09) {
-        for (v0 = 0; v0 < param0->unk_05; v0++) {
-            if (param0->unk_1B4[v0].unk_00 == param2) {
-                SpriteTransfer_ResetPlttTransfer(param0->unk_1B4[v0].unk_04);
-                SpriteResourceCollection_Remove(param0->unk_1A4, param0->unk_1B4[v0].unk_04);
-                param0->unk_1B4[v0].unk_00 = param0->unk_09;
+    if (paletteID != spriteResourceManager->paletteFreeID) {
+        for (v0 = 0; v0 < spriteResourceManager->paletteCapacity; v0++) {
+            if (spriteResourceManager->paletteBuffer[v0].id == paletteID) {
+                SpriteTransfer_ResetPlttTransfer(spriteResourceManager->paletteBuffer[v0].spriteResource);
+                SpriteResourceCollection_Remove(spriteResourceManager->paletteResource, spriteResourceManager->paletteBuffer[v0].spriteResource);
+                spriteResourceManager->paletteBuffer[v0].id = spriteResourceManager->paletteFreeID;
                 break;
             }
         }
     }
 
-    if (param3 != param0->unk_0A) {
-        for (v0 = 0; v0 < param0->unk_06; v0++) {
-            if (param0->unk_1B8[v0].unk_00 == param3) {
-                SpriteResource_ReleaseData(param0->unk_1B8[v0].unk_04);
-                SpriteResourceCollection_Remove(param0->unk_1A8, param0->unk_1B8[v0].unk_04);
-                param0->unk_1B8[v0].unk_00 = param0->unk_0A;
+    if (cellID != spriteResourceManager->cellFreeID) {
+        for (v0 = 0; v0 < spriteResourceManager->cellCapacity; v0++) {
+            if (spriteResourceManager->cellBuffer[v0].id == cellID) {
+                SpriteResource_ReleaseData(spriteResourceManager->cellBuffer[v0].spriteResource);
+                SpriteResourceCollection_Remove(spriteResourceManager->cellResource, spriteResourceManager->cellBuffer[v0].spriteResource);
+                spriteResourceManager->cellBuffer[v0].id = spriteResourceManager->cellFreeID;
                 break;
             }
         }
     }
 
-    if (param4 != param0->unk_0B) {
-        for (v0 = 0; v0 < param0->unk_07; v0++) {
-            if (param0->unk_1BC[v0].unk_00 == param4) {
-                SpriteResource_ReleaseData(param0->unk_1BC[v0].unk_04);
-                SpriteResourceCollection_Remove(param0->unk_1AC, param0->unk_1BC[v0].unk_04);
-                param0->unk_1BC[v0].unk_00 = param0->unk_0B;
+    if (animationID != spriteResourceManager->animationFreeID) {
+        for (v0 = 0; v0 < spriteResourceManager->animationCapacity; v0++) {
+            if (spriteResourceManager->animationBuffer[v0].id == animationID) {
+                SpriteResource_ReleaseData(spriteResourceManager->animationBuffer[v0].spriteResource);
+                SpriteResourceCollection_Remove(spriteResourceManager->animationResource, spriteResourceManager->animationBuffer[v0].spriteResource);
+                spriteResourceManager->animationBuffer[v0].id = spriteResourceManager->animationFreeID;
                 break;
             }
         }
     }
 }
 
-void ov101_021D84A4(UnkStruct_ov101_021D7E48 *param0, UnkStruct_ov101_021D8544 *param1, const VecFx32 *param2, u32 param3, int param4, u32 param5, u32 param6, u32 param7, u32 param8, int param9, int param10)
+void SlotsMinigame_SpriteResourceManager_CreateSprite(SlotsMinigame_SpriteResourceManager *spriteResourceManager, SlotsMinigame_Sprite *slotsMinigameSprite, const VecFx32 *positionVector, u32 vramType, int vramTransfer, u32 charResourceID, u32 paletteResourceID, u32 cellResourceID, u32 animationResourceID, int resourcePriority, int spritePriority)
 {
     SpriteResourcesHeader v0;
     SpriteListTemplate v1;
     Sprite *v2;
 
-    if (param8 == param0->unk_0B) {
-        param8 = 0xffffffff;
+    if (animationResourceID == spriteResourceManager->animationFreeID) {
+        animationResourceID = 0xffffffff;
     }
 
     SpriteResourcesHeader_Init(
-        &v0, param5, param6, param7, param8, 0xffffffff, 0xffffffff, param4, param9, param0->unk_1A0, param0->unk_1A4, param0->unk_1A8, param0->unk_1AC, NULL, NULL);
+        &v0, charResourceID, paletteResourceID, cellResourceID, animationResourceID, 0xffffffff, 0xffffffff, vramTransfer, resourcePriority, spriteResourceManager->charResource, spriteResourceManager->paletteResource, spriteResourceManager->cellResource, spriteResourceManager->animationResource, NULL, NULL);
 
-    if (param4 == 1) {
-        param1->unk_08 = v0.imageProxy;
-        param1->unk_00 = 1;
+    if (vramTransfer == 1) {
+        slotsMinigameSprite->imageProxy = v0.imageProxy;
+        slotsMinigameSprite->hasImageProxy = 1;
     } else {
-        param1->unk_00 = 0;
+        slotsMinigameSprite->hasImageProxy = 0;
     }
 
-    v1.list = param0->unk_0C;
+    v1.list = spriteResourceManager->spriteList;
     v1.resourceData = &v0;
-    v1.position = *param2;
-    v1.priority = param10;
-    v1.vramType = param3;
-    v1.heapID = param0->heapID;
+    v1.position = *positionVector;
+    v1.priority = spritePriority;
+    v1.vramType = vramType;
+    v1.heapID = spriteResourceManager->heapID;
 
-    param1->unk_04 = SpriteList_Add(&v1);
-    GF_ASSERT(param1->unk_04 != NULL);
+    slotsMinigameSprite->sprite = SpriteList_Add(&v1);
+    GF_ASSERT(slotsMinigameSprite->sprite != NULL);
 }
 
-void ov101_021D8544(UnkStruct_ov101_021D8544 *param0)
+void SlotsMinigame_DeleteSprite(SlotsMinigame_Sprite *sprite)
 {
-    if (param0->unk_00 == 1) {
-        SpriteTransfer_DeleteCharTransfer(param0->unk_08);
+    if (sprite->hasImageProxy == 1) {
+        SpriteTransfer_DeleteCharTransfer(sprite->imageProxy);
     }
 
-    Sprite_Delete(param0->unk_04);
-    param0->unk_04 = NULL;
+    Sprite_Delete(sprite->sprite);
+    sprite->sprite = NULL;
 }
 
-void ov101_021D8560(Sprite *param0, VecFx32 *param1)
+void SlotsMinigame_Sprite_GetPosition(Sprite *sprite, VecFx32 *outVector)
 {
-    const VecFx32 *v0 = Sprite_GetPosition(param0);
-    *param1 = *v0;
+    const VecFx32 *v0 = Sprite_GetPosition(sprite);
+    *outVector = *v0;
 }
 
-void ov101_021D8574(Sprite *param0, VecFx32 *param1)
+void SlotsMinigame_Sprite_GetAffineScale(Sprite *sprite, VecFx32 *outVector)
 {
-    const VecFx32 *v0 = Sprite_GetAffineScale(param0);
-    *param1 = *v0;
+    const VecFx32 *v0 = Sprite_GetAffineScale(sprite);
+    *outVector = *v0;
 }

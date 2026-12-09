@@ -3,6 +3,6 @@
 
 #include "enums.h"
 
-extern const UnkEnum_ov101_021D9688 Unk_ov101_021D9688[3][21];
+extern const SlotsMinigame_ReelSymbol sSlotsMinigame_ReelStrips[3][21];
 
 #endif // POKEPLATINUM_CONST_OV101_021D9688_H

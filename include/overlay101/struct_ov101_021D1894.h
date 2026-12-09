@@ -5,11 +5,11 @@
 #include "sys_task_manager.h"
 
 typedef struct {
-    u32 unk_00;
-    int unk_04;
-    UnkEnum_ov101_021D1894 unk_08;
-    UnkEnum_ov101_021D1894 unk_0C;
-    SysTask *unk_10;
-} UnkStruct_ov101_021D1894;
+    u32 command; // 0 No Change, 1, Stop/Pause, 2 Play
+    int isSoundSequenceChangeActive;
+    SlotsMinigame_SoundSequenceID formerSequenceID;
+    SlotsMinigame_SoundSequenceID currentSequenceID;
+    SysTask *task;
+} SlotsMinigame_SoundSequenceController;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D1894_H

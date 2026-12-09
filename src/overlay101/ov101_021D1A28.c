@@ -43,201 +43,201 @@
 #include "system.h"
 
 typedef struct {
-    u16 unk_00_0 : 5;
-    u16 unk_00_5 : 5;
-    u16 unk_00_10 : 5;
-    u16 unk_00_15 : 1;
-} UnkStruct_ov101_021D4EC0;
+    u16 red : 5;
+    u16 green : 5;
+    u16 blue : 5;
+    u16 unused : 1;
+} SlotsMinigame_Color555;
 
 typedef struct {
-    u32 unk_00[3];
-    UnkEnum_ov101_021D679C unk_0C[3];
-} UnkStruct_ov101_021D87A8;
+    u32 buttons[3];
+    SlotsMinigame_ClefairyAnimation clefairyAnimations[3];
+} SlotsMinigame_InputSequenceVariant;
 
 typedef struct {
-    UnkEnum_ov101_021D4F58 unk_00;
-    u32 unk_04;
-    UnkStruct_ov101_021D13C8 *unk_08;
-} UnkStruct_ov101_021D5068;
+    SlotsMinigame_PaylineIndex payline;
+    u32 payout;
+    SlotsMinigame_OverlayState *overlayState;
+} SlotsMinigame_PlayTask_AnimationManager_UserData;
 
 typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    int unk_0C;
-    UnkEnum_ov101_021D4F58 unk_10;
-    u32 unk_14;
-    fx32 unk_18;
-    UnkStruct_ov101_021D13C8 *unk_1C;
-    UnkStruct_ov101_021D4F58 *unk_20;
-} UnkStruct_ov101_021D505C;
+    int state;
+    int step;
+    int done;
+    int vblankStage;
+    SlotsMinigame_PaylineIndex payline;
+    u32 payout;
+    fx32 yOffset;
+    SlotsMinigame_OverlayState *overlayState;
+    SlotsMinigame_RawPaletteData *rawPaletteData;
+} SlotsMinigame_AnimationManager_Context;
 
 typedef struct {
-    int unk_00;
-    int unk_04;
-    int unk_08;
-    fx32 unk_0C;
-    UnkEnum_ov101_021D4F58 unk_10;
-    fx32 unk_14[5];
-    UnkStruct_ov101_021D13C8 *unk_28;
-    UnkStruct_ov101_021D4F58 *unk_2C;
-} UnkStruct_ov101_021D5388;
+    int unused_00;
+    int keyframeIndex;
+    int initialized;
+    fx32 waitTimer;
+    SlotsMinigame_PaylineIndex unusedPayline;
+    fx32 blendAmounts[5];
+    SlotsMinigame_OverlayState *overlayState;
+    SlotsMinigame_RawPaletteData *rawPaletteData;
+} SlotsMinigame_PaylinePaletteAnimationContext;
 
 typedef struct {
-    u32 unk_00;
-    fx32 unk_04;
-    fx32 unk_08;
-    fx32 unk_0C;
-} UnkStruct_ov101_021D8938;
+    u32 paylineMask;
+    fx32 startValue;
+    fx32 endValue;
+    fx32 step;
+} SlotsMinigame_PaylinePaletteKeyframe;
 
 typedef struct {
-    int unk_00;
-    fx32 unk_04;
-    int unk_08;
-    UnkStruct_ov101_021D13C8 *unk_0C;
-} UnkStruct_ov101_021D53B0;
+    int state;
+    fx32 blendAmount;
+    int flashPalette;
+    SlotsMinigame_OverlayState *overlayState;
+} SlotsMinigame_PaletteFadeTask;
 
-static void ov101_021D1A68(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D2B8C(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D2BC0(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D2BDC(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1);
-static void ov101_021D2BF4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1);
-static int ov101_021D2C04(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1);
-static void ov101_021D2C10(SysTask *param0, void *param1);
-static int ov101_021D2D88(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D2DC0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D2DE0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D2E1C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D2E58(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D2E94(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2);
-static int ov101_021D2FAC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2);
-static int ov101_021D32EC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2);
-static int ov101_021D3394(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2);
-static int ov101_021D3738(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2);
-static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D3AF0(UnkStruct_ov101_021D13C8 *param0, int param1);
-static int ov101_021D3B34(UnkStruct_ov101_021D13C8 *param0, int param1, UnkEnum_ov101_021D9688 param2);
-static int ov101_021D3B50(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2);
-static int ov101_021D3C9C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2);
-static int ov101_021D3DD4(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2);
-static int ov101_021D3F0C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2);
-static int ov101_021D3F58(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2);
-static int ov101_021D3FA0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2);
-static int ov101_021D38E4(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D38FC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1);
-static int ov101_021D394C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int *param2, int *param3, int *param4);
-static void ov101_021D3FE8(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1, fx32 param2);
-static fx32 ov101_021D4024(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1, fx32 param2);
-static u32 ov101_021D405C(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D406C(u32 param0, u32 *param1);
-static int ov101_021D4084(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D40A8(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D41EC(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4210(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D42D0(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D4370(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4394(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D44C4(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D44A0(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D44E8(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D44FC(UnkStruct_ov101_021D13C8 *param0);
-static UnkEnum_ov101_021D4550 ov101_021D4550(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D45B0(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D45C4(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D45E8(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D45F8(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D460C(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4614(SysTask *param0, void *param1);
-static void ov101_021D4714(UnkStruct_ov101_021D4714 *param0);
-static void ov101_021D4764(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4788(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4798(UnkStruct_ov101_021D13C8 *param0, u32 param1);
-static int ov101_021D47AC(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D47B4(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D47F0(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4D38(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4EA4(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4EA8(NNSG2dPaletteData *param0, int param1, u16 *param2);
-static void ov101_021D4EC0(u16 param0, u16 param1, u16 param2, u16 *param3);
-static void ov101_021D4F18(const u16 *param0, const u16 *param1, u16 param2, u16 *param3);
-static void ov101_021D4F40(UnkStruct_ov101_021D13C8 *param0, u32 param1, int param2, u16 *param3);
-static void ov101_021D4F58(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1);
-static void ov101_021D4F78(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1);
-static void ov101_021D4FB8(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1);
-static void ov101_021D4FF8(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D5010(UnkStruct_ov101_021D13C8 *param0);
-static OverworldAnimManager *ov101_021D5028(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1, u32 param2);
-static int ov101_021D505C(OverworldAnimManager *param0);
-static void ov101_021D5200(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D5244(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D53B0(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D53D4(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D53F8(UnkStruct_ov101_021D13C8 *param0, int param1);
-static int ov101_021D55F8(u32 param0);
-static UnkEnum_ov101_021D9688 ov101_021D5618(u32 param0);
-static UnkEnum_ov101_021D9688 ov101_021D5660(UnkStruct_ov101_021D13C8 *param0);
-static UnkEnum_ov101_021D9688 ov101_021D5698(UnkStruct_ov101_021D13C8 *param0);
-static UnkEnum_ov101_021D9688 ov101_021D56D0(UnkStruct_ov101_021D13C8 *param0);
-static UnkEnum_ov101_021D9688 ov101_021D5708(UnkStruct_ov101_021D13C8 *param0);
-static UnkEnum_ov101_021D9688 ov101_021D5740(UnkStruct_ov101_021D13C8 *param0);
-static UnkEnum_ov101_021D9688 ov101_021D5778(UnkStruct_ov101_021D13C8 *param0, u32 param1, u32 *param2);
-static UnkEnum_ov101_021D9688 ov101_021D57EC(UnkStruct_ov101_021D13C8 *param0, u32 param1, u32 *param2);
-static UnkEnum_ov101_021D5814 ov101_021D5814(u32 param0);
-static void ov101_021D5848(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D5858(UnkStruct_ov101_021D13C8 *param0, u32 param1);
-static int ov101_021D5880(UnkStruct_ov101_021D13C8 *param0);
-static int ov101_021D58C0(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D58F4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1);
-static void ov101_021D5938(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1);
-static u32 ov101_021D597C(UnkStruct_ov101_021D13C8 *param0);
-static void ov101_021D4824(SysTask *param0, void *param1);
-static void ov101_021D542C(SysTask *param0, void *param1);
-static void ov101_021D548C(SysTask *param0, void *param1);
-static void ov101_021D54EC(SysTask *param0, void *param1);
+static void SlotsMinigame_RandomizeReelPositions(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_InitReelTasks(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_DoneReelTasks(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_StartReelStop(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static void SlotsMinigame_SetReelTaskState(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static int SlotsMinigame_IsReelTaskDone(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static void SlotsMinigame_ReelTaskCallback(SysTask *task, void *reelTask);
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
+static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
+static int SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
+static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
+static int SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol);
+static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(SlotsMinigame_OverlayState *overlayState, int offset);
+static int SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(SlotsMinigame_OverlayState *overlayState, int offset, SlotsMinigame_ReelSymbol symbol);
+static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static int SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static int SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static int SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset);
+static int SlotsMinigame_CountStoppedReels(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_AreOtherReelsSpinning(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int *offset0, int *offset1, int *offset2);
+static void SlotsMinigame_AdvanceReelPosition(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 delta);
+static fx32 SlotsMinigame_AdvanceReelToSymbolBoundary(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 maxDelta);
+static u32 SlotsMinigame_RandMod100(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer);
+static int SlotsMinigame_NormalRound_RollBallBonusCheck(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_NormalRound_RollVariantChanceCheck(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PointingRound_RollTargetSymbolCheck(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PointingRound_RollClefairyVariantCheck(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_ClappingRound_RollLowBallBonusCheck(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_PointingRound_RollContinuePenaltyCheck(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_PointingRound_RollBackupContinueCheck(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_PointingRound_RollInitialContinueCheck(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsMinigame_OverlayState *overlayState);
+static SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PointingRound_DeriveDesiredSequence(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PlayTask_StartTask(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PlayTask_DoneTask(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_PlayTask_StartPayoutCollection(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args);
+static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_TaskArgs *taskArgs);
+static void SlotsMinigame_InitAnimationManagerTask(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_DoneAnimationManagerTask(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_SetAnimationState(SlotsMinigame_OverlayState *overlayState, u32 animationState);
+static int SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_LoadRawPaletteData(SlotsMinigame_OverlayState *overlayState);
+static void ov101_021D4EA4(SlotsMinigame_OverlayState *param0);
+static void SlotsMinigame_CopyPaletteBank(NNSG2dPaletteData *paletteData, int bank, u16 *outPalette);
+static void SlotsMinigame_BlendColor555(u16 colorA, u16 colorB, u16 blend, u16 *outColor);
+static void SlotsMinigame_BlendPalette(const u16 *paletteA, const u16 *paletteB, u16 blend, u16 *outPalette);
+static void SlotsMinigame_LoadPalette(SlotsMinigame_OverlayState *overlayState, u32 paletteSlot, int vramOffset, u16 *palette);
+static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline);
+static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline);
+static void SlotsMinigame_LoadPaylinePalettePointingRound(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline);
+static void SlotsMinigame_LoadAllPaylinePalettesNormal(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_LoadAllPaylinePalettesHighlighted(SlotsMinigame_OverlayState *overlayState);
+static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex play_1_0_state, u32 payout);
+static int SlotsMinigame_PaylinePaletteAnimation_IsDone(OverworldAnimManager *animationManager);
+static void SlotsMinigame_StartPaylinePaletteKeyframeAnimation(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_StopPaylinePaletteKeyframeAnimation(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_StartReelWindowPaletteFadeIn(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_StartReelWindowPaletteFadeOut(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_StartReelWindowPaletteFlash(SlotsMinigame_OverlayState *overlayState, int flashPalette);
+static int SlotsMinigame_GetButtonPressState(u32 buttonMask);
+static SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags);
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_OverlayState *overlayState);
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_OverlayState *overlayState);
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_OverlayState *overlayState);
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMinigame_OverlayState *overlayState);
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMinigame_OverlayState *overlayState);
+static SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask);
+static SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask);
+static SlotsMinigame_Ball SlotsMinigame_GetBallFromFlags(u32 symbolFlags);
+static void SlotsMinigame_ClearInputSequence(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_AppendInputSequence(SlotsMinigame_OverlayState *overlayState, u32 button);
+static int SlotsMinigame_IsInputSequenceCorrect(SlotsMinigame_OverlayState *overlayState);
+static int SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex);
+static u32 SlotsMinigame_GetPayout(SlotsMinigame_OverlayState *overlayState);
+static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr);
+static void SlotsMinigame_ReelWindowPaletteFadeInTask(SysTask *task, void *context);
+static void SlotsMinigame_ReelWindowPaletteFadeOutTask(SysTask *task, void *context);
+static void SlotsMinigame_ReelWindowPaletteFlashTask(SysTask *task, void *context);
 
-static const UnkStruct_ov101_021D87A8 Unk_ov101_021D87A8[6];
-static const int Unk_ov101_021D8740[3][2];
-static int (*const Unk_ov101_021D8838[64])(UnkStruct_ov101_021D13C8 *);
-static int (*const Unk_ov101_021D86C4[5])(UnkStruct_ov101_021D2D88 *, UnkStruct_ov101_021D13C8 *);
-static int (*const *const Unk_ov101_021D8774[13])(UnkStruct_ov101_021D4764 *);
+static const SlotsMinigame_InputSequenceVariant sSlotsMinigame_InputSequenceVariants[SLOTSMINIGAME_DESIRED_SEQUENCE_COUNT];
+static const int sSlotsMinigame_ReelWindowTilemapCoords[3][2];
+static int (*const sSlotsMinigame_PlayStateFuncs[64])(SlotsMinigame_OverlayState *);
+static int (*const sSlotsMinigame_ReelTaskFuncs[5])(SlotsMinigame_ReelTask *, SlotsMinigame_OverlayState *);
+static int (*const *const SlotsMinigame_PointerToPointerToAnimationFunction[13])(SlotsMinigame_AnimationManager *);
 
-void ov101_021D1A28(UnkStruct_ov101_021D13C8 *param0)
+void SlotsMinigame_Play_Start(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D1A68(param0);
-    ov101_021D2B8C(param0);
-    ov101_021D45C4(param0);
-    ov101_021D4764(param0);
-    ov101_021D4D38(param0);
+    SlotsMinigame_RandomizeReelPositions(overlayState);
+    SlotsMinigame_InitReelTasks(overlayState);
+    SlotsMinigame_PlayTask_StartTask(overlayState);
+    SlotsMinigame_InitAnimationManagerTask(overlayState);
+    SlotsMinigame_LoadRawPaletteData(overlayState);
 }
 
-void ov101_021D1A4C(UnkStruct_ov101_021D13C8 *param0)
+void SlotsMinigame_Play_End(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D2BC0(param0);
-    ov101_021D45E8(param0);
-    ov101_021D4788(param0);
-    ov101_021D4EA4(param0);
+    SlotsMinigame_DoneReelTasks(overlayState);
+    SlotsMinigame_PlayTask_DoneTask(overlayState);
+    SlotsMinigame_DoneAnimationManagerTask(overlayState);
+    ov101_021D4EA4(overlayState);
 }
 
-static void ov101_021D1A68(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_RandomizeReelPositions(SlotsMinigame_OverlayState *overlayState)
 {
     int v0, v1;
     fx32 v2;
 
     for (v0 = 0; v0 < 3; v0++) {
         v1 = (int)LCRNG_Next() % 21;
-        param0->unk_A8[v0] = v1;
-        param0->unk_90[v0] = (FX32_ONE * (21 * 32)) - (FX32_ONE * ((v1) * 32));
-        param0->unk_90[v0] %= (FX32_ONE * (21 * 32));
+        overlayState->reelOffsets[v0] = v1;
+        overlayState->reelPositions[v0] = (FX32_ONE * (21 * 32)) - (FX32_ONE * ((v1) * 32));
+        overlayState->reelPositions[v0] %= (FX32_ONE * (21 * 32));
     }
 }
 
-int ov101_021D1AAC(UnkStruct_ov101_021D13C8 *param0)
+int SlotsMinigame_Play_Update(SlotsMinigame_OverlayState *overlayState)
 {
     int v0;
 
     do {
-        v0 = Unk_ov101_021D8838[param0->unk_00](param0);
+        v0 = sSlotsMinigame_PlayStateFuncs[overlayState->state](overlayState);
     } while (v0 == 1);
 
     if (v0 == 2) {
@@ -247,51 +247,51 @@ int ov101_021D1AAC(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D1AD0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_InitRound(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = 0;
-    param0->unk_68 = 0;
-    param0->unk_8C = (FX32_ONE * 16);
-    param0->unk_74 = 0;
-    param0->unk_08 = 0;
-    param0->unk_00 = 1;
+    overlayState->currentPayout = 0;
+    overlayState->unused_68 = 0;
+    overlayState->reelSpeed = (FX32_ONE * 16);
+    overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
+    overlayState->isPointingRoundSpin = 0;
+    overlayState->state = 1;
 
-    ov101_021D5938(param0, 0);
-    ov101_021D5938(param0, 1);
-    ov101_021D5938(param0, 2);
-    ov101_021D4FF8(param0);
-    ov101_021D5200(param0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 1);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 2);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_StartPaylinePaletteKeyframeAnimation(overlayState);
 
-    if (param0->unk_60 == 0) {
-        param0->unk_00 = 60;
-        param0->unk_04 = 63;
-    } else if (param0->unk_60 < 3) {
-        param0->unk_00 = 59;
-        param0->unk_04 = 63;
-    } else if (param0->unk_60 >= 50000) {
-        param0->unk_00 = 61;
-        param0->unk_04 = 1;
+    if (overlayState->coins == 0) {
+        overlayState->state = 60;
+        overlayState->nextState = 63;
+    } else if (overlayState->coins < 3) {
+        overlayState->state = 59;
+        overlayState->nextState = 63;
+    } else if (overlayState->coins >= 50000) {
+        overlayState->state = 61;
+        overlayState->nextState = 1;
     }
 
     return 1;
 }
 
-static int ov101_021D1B40(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForWager(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_START) != 0) {
-        ov101_021D5244(param0);
-        param0->unk_00 = 63;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
+        SlotsMinigame_StopPaylinePaletteKeyframeAnimation(overlayState);
+        overlayState->state = 63;
         return 0;
     }
 
-    if (ov101_021D55F8(PAD_BUTTON_X) != 0) {
-        param0->unk_60 -= 3;
-        param0->unk_45C += 3;
-        param0->unk_00 = 2;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_X) != 0) {
+        overlayState->coins -= 3;
+        overlayState->coinsSpent += 3;
+        overlayState->state = 2;
 
         Sound_PlayEffect(SEQ_SE_DP_ZUKAN02_sseq);
-        ov101_021D5244(param0);
-        ov101_021D5010(param0);
+        SlotsMinigame_StopPaylinePaletteKeyframeAnimation(overlayState);
+        SlotsMinigame_LoadAllPaylinePalettesHighlighted(overlayState);
 
         return 0;
     }
@@ -299,344 +299,246 @@ static int ov101_021D1B40(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D1B9C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ConfirmWager(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_START) != 0) {
-        param0->unk_60 += 3;
-        param0->unk_00 = 63;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
+        overlayState->coins += 3;
+        overlayState->state = 63;
         return 0;
     }
 
-    if (ov101_021D55F8(PAD_KEY_DOWN | PAD_BUTTON_X) != 0) {
-        param0->unk_00 = 3;
+    if (SlotsMinigame_GetButtonPressState(PAD_KEY_DOWN | PAD_BUTTON_X) != 0) {
+        overlayState->state = 3;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D1BD0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_StartSpin(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D40A8(param0);
+    SlotsMinigame_NormalRound_RollSymbolFlagsCheck(overlayState);
 
-    param0->unk_460++;
-    param0->unk_464++;
-    param0->unk_70 = 0;
+    overlayState->spinCount++;
+    overlayState->singleCoinSpinCount++;
+    overlayState->fullReelTargetSearch = 0;
 
-    if (param0->unk_74 & ((1 << 0) | (1 << 1) | (1 << 4) | (1 << 5))) {
-        param0->unk_70 = 1;
+    if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_REPLAY | SLOTSMINIGAME_PAYLINE_REPLAY_BONUS | SLOTSMINIGAME_PAYLINE_PIKACHU | SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS)) {
+        overlayState->fullReelTargetSearch = 1;
     }
 
-    param0->unk_30 = 0;
+    overlayState->luckyStopActive = 0;
 
-    if (param0->unk_74 != 0) {
-        if (ov101_021D41EC(param0) == 0) {
-            param0->unk_13C.unk_18 = UnkEnum_ov101_021D5814_04;
+    if (overlayState->paylineFlags != 0) {
+        if (SlotsMinigame_NormalRound_RollVariantChanceCheck(overlayState) == 0) {
+            overlayState->animationManager.ball = SLOTSMINIGAME_BALL_PREMIER;
         } else {
-            param0->unk_13C.unk_18 = ov101_021D5814(param0->unk_74);
-            param0->unk_490++;
+            overlayState->animationManager.ball = SlotsMinigame_GetBallFromFlags(overlayState->paylineFlags);
+            overlayState->ballBonusChanceRollCount++;
         }
 
-        param0->unk_30 = 1;
-        ov101_021D4798(param0, 1);
+        overlayState->luckyStopActive = 1;
+        SlotsMinigame_SetAnimationState(overlayState, 1);
     }
 
-    ov101_021D5938(param0, 0);
-    ov101_021D5938(param0, 1);
-    ov101_021D5938(param0, 2);
-    ov101_021D5010(param0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 1);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 2);
+    SlotsMinigame_LoadAllPaylinePalettesHighlighted(overlayState);
 
-    ov101_021D2BDC(param0, 0);
-    ov101_021D2BDC(param0, 1);
-    ov101_021D2BDC(param0, 2);
-    ov101_021D5848(param0);
+    SlotsMinigame_StartReelStop(overlayState, 0);
+    SlotsMinigame_StartReelStop(overlayState, 1);
+    SlotsMinigame_StartReelStop(overlayState, 2);
+    SlotsMinigame_ClearInputSequence(overlayState);
 
-    param0->unk_7C[0] = 1;
-    param0->unk_7C[1] = 1;
-    param0->unk_7C[2] = 1;
-    param0->unk_6C = 0;
-    param0->unk_00 = 4;
+    overlayState->buttonStates[0] = 1;
+    overlayState->buttonStates[1] = 1;
+    overlayState->buttonStates[2] = 1;
+    overlayState->stateTimer = 0;
+    overlayState->state = 4;
 
     Sound_PlayEffect(SEQ_SE_DP_OPEN2_sseq);
 
     return 1;
 }
 
-static int ov101_021D1C9C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForLuckyStop(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C >= (FX32_ONE * 8)) {
-        param0->unk_6C = 0;
-        param0->unk_00 = 5;
+    if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        overlayState->stateTimer = 0;
+        overlayState->state = 5;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D1CBC(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_LuckyStopInput(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = gSystem.pressedKeys;
 
-    if ((param0->unk_7C[0] == 1) && (v0 & PAD_BUTTON_Y)) {
-        param0->unk_7C[0] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_Y);
+    if ((overlayState->buttonStates[0] == 1) && (v0 & PAD_BUTTON_Y)) {
+        overlayState->buttonStates[0] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_Y);
 
-        if (ov101_021D5880(param0) == 0) {
-            param0->unk_70 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
         }
 
-        ov101_021D58F4(param0, 0);
-        ov101_021D2BF4(param0, 0);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 0);
+        SlotsMinigame_SetReelTaskState(overlayState, 0);
         Sound_PlayEffect(SEQ_SE_DP_UG_022_sseq);
-    } else if ((param0->unk_7C[1] == 1) && (v0 & PAD_BUTTON_B)) {
-        param0->unk_7C[1] = 2;
+    } else if ((overlayState->buttonStates[1] == 1) && (v0 & PAD_BUTTON_B)) {
+        overlayState->buttonStates[1] = 2;
 
-        ov101_021D5858(param0, PAD_BUTTON_B);
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_B);
 
-        if (ov101_021D5880(param0) == 0) {
-            param0->unk_70 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
         }
 
-        ov101_021D58F4(param0, 1);
-        ov101_021D2BF4(param0, 1);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 1);
+        SlotsMinigame_SetReelTaskState(overlayState, 1);
         Sound_PlayEffect(SEQ_SE_DP_UG_022_sseq);
-    } else if ((param0->unk_7C[2] == 1) && (v0 & PAD_BUTTON_A)) {
-        param0->unk_7C[2] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_A);
+    } else if ((overlayState->buttonStates[2] == 1) && (v0 & PAD_BUTTON_A)) {
+        overlayState->buttonStates[2] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_A);
 
-        if (ov101_021D5880(param0) == 0) {
-            param0->unk_70 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
         }
 
-        ov101_021D58F4(param0, 2);
-        ov101_021D2BF4(param0, 2);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 2);
+        SlotsMinigame_SetReelTaskState(overlayState, 2);
         Sound_PlayEffect(SEQ_SE_DP_UG_022_sseq);
     }
 
-    if ((param0->unk_7C[0] == 2) && (param0->unk_7C[1] == 2) && (param0->unk_7C[2] == 2)) {
-        param0->unk_00 = 6;
+    if ((overlayState->buttonStates[0] == 2) && (overlayState->buttonStates[1] == 2) && (overlayState->buttonStates[2] == 2)) {
+        overlayState->state = 6;
     }
 
     return 0;
 }
 
-static int ov101_021D1DB4(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForReels(SlotsMinigame_OverlayState *overlayState)
 {
-    if ((ov101_021D2C04(param0, 0) == 1) || (ov101_021D2C04(param0, 1) == 1) || (ov101_021D2C04(param0, 2) == 1)) {
+    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == 1)) {
         return 0;
     }
 
-    ov101_021D4FF8(param0);
-    param0->unk_00 = 7;
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    overlayState->state = SLOTSMINIGAME_PLAY_ROUND_NORMAL;
     return 1;
 }
 
-static int ov101_021D1DEC(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_NormalRound(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D9688 v0 = ov101_021D5778(param0, param0->unk_74, &param0->unk_48);
+    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetWinningLines(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
 
-    param0->unk_44 = v0;
+    overlayState->winningSymbol = v0;
 
     if (v0 == 6) {
-        if (param0->unk_74 & ((1 << 1) | (1 << 3) | (1 << 5) | (1 << 7))) {
-            param0->unk_00 = 16;
+        if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_REPLAY_BONUS | SLOTSMINIGAME_PAYLINE_CHERRY_BONUS | SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS | SLOTSMINIGAME_PAYLINE_RUPEE_BONUS)) {
+            overlayState->state = 16;
             return 1;
         }
 
-        if (param0->unk_74 != 0) {
-            param0->unk_00 = 10;
+        if (overlayState->paylineFlags != 0) {
+            overlayState->state = 10;
             return 1;
         }
 
-        param0->unk_00 = 8;
+        overlayState->state = 8;
         return 1;
     }
 
-    if (param0->unk_74 & ((1 << 1) | (1 << 3) | (1 << 5) | (1 << 7))) {
-        if (param0->unk_74 & (1 << 1)) {
-            param0->unk_00 = 21;
+    if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_REPLAY_BONUS | SLOTSMINIGAME_PAYLINE_CHERRY_BONUS | SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS | SLOTSMINIGAME_PAYLINE_RUPEE_BONUS)) {
+        if (overlayState->paylineFlags & SLOTSMINIGAME_PAYLINE_REPLAY_BONUS) {
+            overlayState->state = 21;
         } else {
-            param0->unk_00 = 19;
+            overlayState->state = 19;
         }
 
         return 1;
     }
 
     if (v0 == 2) {
-        param0->unk_00 = 14;
+        overlayState->state = 14;
         return 1;
     }
 
-    param0->unk_00 = 12;
+    overlayState->state = 12;
     return 1;
 }
 
-static int ov101_021D1E54(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_NoPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D4FF8(param0);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
 
-    param0->unk_6C = 0;
-    param0->unk_00 = 9;
+    overlayState->stateTimer = 0;
+    overlayState->state = 9;
 
     return 1;
 }
 
-static int ov101_021D1E68(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForNoPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C >= (FX32_ONE * 8)) {
-        param0->unk_6C = 0;
-        param0->unk_00 = 0;
+    if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        overlayState->stateTimer = 0;
+        overlayState->state = 0;
     }
 
     return 0;
 }
 
-static int ov101_021D1E84(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_NoPayoutWithSymbolFlags(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D4FF8(param0);
-    ov101_021D4798(param0, 2);
-    param0->unk_00 = 11;
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 2);
+    overlayState->state = 11;
 
     return 0;
 }
 
-static int ov101_021D1E9C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForNoPayoutAnimation(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D47AC(param0) == 1) {
-        ov101_021D4798(param0, 0);
-        param0->unk_00 = 0;
-        return 1;
-    }
-
-    return 0;
-}
-
-static int ov101_021D1EBC(UnkStruct_ov101_021D13C8 *param0)
-{
-    param0->unk_64 = ov101_021D597C(param0);
-    param0->unk_458 += param0->unk_64;
-    param0->unk_6C = 0;
-    param0->unk_00 = 13;
-
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 11);
-
-    return 0;
-}
-
-static int ov101_021D1EEC(UnkStruct_ov101_021D13C8 *param0)
-{
-    param0->unk_6C += FX32_ONE;
-
-    if (param0->unk_6C == (FX32_ONE * 30)) {
-        ov101_021D4798(param0, 2);
-    } else if (param0->unk_6C > (FX32_ONE * 30)) {
-        if ((ov101_021D460C(param0) == 1) && (ov101_021D47AC(param0) == 1)) {
-            ov101_021D4798(param0, 0);
-            param0->unk_6C = 0;
-            param0->unk_00 = 0;
-            return 1;
-        }
-    }
-
-    return 0;
-}
-
-static int ov101_021D1F34(UnkStruct_ov101_021D13C8 *param0)
-{
-    param0->unk_64 = 0;
-    param0->unk_6C = 0;
-    param0->unk_00 = 15;
-
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 11);
-
-    return 0;
-}
-
-static int ov101_021D1F54(UnkStruct_ov101_021D13C8 *param0)
-{
-    param0->unk_6C += FX32_ONE;
-
-    if (param0->unk_6C == (FX32_ONE * 15)) {
-        ov101_021D4798(param0, 2);
-    } else if (param0->unk_6C > (FX32_ONE * 15)) {
-        if ((ov101_021D460C(param0) == 1) && (ov101_021D47AC(param0) == 1)) {
-            ov101_021D4798(param0, 0);
-            param0->unk_6C = 0;
-            param0->unk_00 = 3;
-            return 1;
-        }
-    }
-
-    return 0;
-}
-
-static int ov101_021D1FA0(UnkStruct_ov101_021D13C8 *param0)
-{
-    ov101_021D4FF8(param0);
-    ov101_021D4210(param0);
-    ov101_021D42D0(param0);
-    ov101_021D4798(param0, 11);
-
-    param0->unk_6C = 0;
-    param0->unk_00 = 17;
-
-    return 0;
-}
-
-static int ov101_021D1FC8(UnkStruct_ov101_021D13C8 *param0)
-{
-    param0->unk_6C += FX32_ONE;
-
-    if (param0->unk_6C >= (FX32_ONE * 8)) {
-        ov101_021D4798(param0, 3);
-        ov101_021D1894(param0, UnkEnum_ov101_021D1894_01);
-        param0->unk_00 = 18;
-    }
-
-    return 0;
-}
-
-static int ov101_021D1FF4(UnkStruct_ov101_021D13C8 *param0)
-{
-    if (ov101_021D47AC(param0) == 1) {
-        param0->unk_00 = 23;
+    if (SlotsMinigame_IsAnimationDone(overlayState) == 1) {
+        SlotsMinigame_SetAnimationState(overlayState, 0);
+        overlayState->state = 0;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D200C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_Win(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = ov101_021D597C(param0);
-    param0->unk_6C = 0;
-    param0->unk_00 = 20;
+    overlayState->currentPayout = SlotsMinigame_GetPayout(overlayState);
+    overlayState->totalPayout += overlayState->currentPayout;
+    overlayState->stateTimer = 0;
+    overlayState->state = 13;
 
-    ov101_021D45F8(param0);
-    ov101_021D4210(param0);
-    ov101_021D42D0(param0);
-    ov101_021D4798(param0, 11);
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 11);
 
     return 0;
 }
 
-static int ov101_021D203C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForWinPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C == (FX32_ONE * 30)) {
-        ov101_021D1894(param0, UnkEnum_ov101_021D1894_01);
-        ov101_021D4798(param0, 3);
-    } else if (param0->unk_6C >= (FX32_ONE * 30)) {
-        if ((ov101_021D460C(param0) == 1) && (ov101_021D47AC(param0) == 1)) {
-            param0->unk_6C = 0;
-            param0->unk_00 = 23;
+    if (overlayState->stateTimer == (FX32_ONE * 30)) {
+        SlotsMinigame_SetAnimationState(overlayState, 2);
+    } else if (overlayState->stateTimer > (FX32_ONE * 30)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+            SlotsMinigame_SetAnimationState(overlayState, 0);
+            overlayState->stateTimer = 0;
+            overlayState->state = 0;
             return 1;
         }
     }
@@ -644,30 +546,29 @@ static int ov101_021D203C(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D2088(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ClefairyReplay(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C = 0;
-    param0->unk_00 = 22;
+    overlayState->currentPayout = 0;
+    overlayState->stateTimer = 0;
+    overlayState->state = 15;
 
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 11);
-    ov101_021D4210(param0);
-    ov101_021D42D0(param0);
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 11);
 
     return 0;
 }
 
-static int ov101_021D20B0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForNormalRoundReplaySpin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C == (FX32_ONE * 8)) {
-        ov101_021D4798(param0, 3);
-        ov101_021D1894(param0, UnkEnum_ov101_021D1894_01);
-    } else if (param0->unk_6C >= (FX32_ONE * 8)) {
-        if ((ov101_021D460C(param0) == 1) && (ov101_021D47AC(param0) == 1)) {
-            param0->unk_6C = 0;
-            param0->unk_00 = 24;
+    if (overlayState->stateTimer == (FX32_ONE * 15)) {
+        SlotsMinigame_SetAnimationState(overlayState, 2);
+    } else if (overlayState->stateTimer > (FX32_ONE * 15)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+            SlotsMinigame_SetAnimationState(overlayState, 0);
+            overlayState->stateTimer = 0;
+            overlayState->state = 3;
             return 1;
         }
     }
@@ -675,65 +576,164 @@ static int ov101_021D20B0(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D20FC(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_NoPaylineMatchWithBonusFlags(SlotsMinigame_OverlayState *overlayState)
 {
-    GF_ASSERT(param0->unk_50 < UnkEnum_ov101_021D9934_06);
-    param0->unk_00 = 25;
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_PointingRound_RollTargetSymbolCheck(overlayState);
+    SlotsMinigame_PointingRound_RollClefairyVariantCheck(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 11);
+
+    overlayState->stateTimer = 0;
+    overlayState->state = 17;
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_StartBonusFlagsAnimation(SlotsMinigame_OverlayState *overlayState)
+{
+    overlayState->stateTimer += FX32_ONE;
+
+    if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        SlotsMinigame_SetAnimationState(overlayState, 3);
+        SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_ATARI);
+        overlayState->state = 18;
+    }
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_WaitForBonusFlagsAnimation(SlotsMinigame_OverlayState *overlayState)
+{
+    if (SlotsMinigame_IsAnimationDone(overlayState) == 1) {
+        overlayState->state = 23;
+        return 1;
+    }
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_ClefairyFlagBonus(SlotsMinigame_OverlayState *overlayState)
+{
+    overlayState->currentPayout = SlotsMinigame_GetPayout(overlayState);
+    overlayState->stateTimer = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_INIT;
+
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_PointingRound_RollTargetSymbolCheck(overlayState);
+    SlotsMinigame_PointingRound_RollClefairyVariantCheck(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 11);
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_WaitForClefairyFlagBonus(SlotsMinigame_OverlayState *overlayState)
+{
+    overlayState->stateTimer += FX32_ONE;
+
+    if (overlayState->stateTimer == (FX32_ONE * 30)) {
+        SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_ATARI);
+        SlotsMinigame_SetAnimationState(overlayState, 3);
+    } else if (overlayState->stateTimer >= (FX32_ONE * 30)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+            overlayState->stateTimer = 0;
+            overlayState->state = 23;
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_SymbolFlagBonus(SlotsMinigame_OverlayState *overlayState)
+{
+    overlayState->stateTimer = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_CLAPPING_WAIT_SKIP;
+
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 11);
+    SlotsMinigame_PointingRound_RollTargetSymbolCheck(overlayState);
+    SlotsMinigame_PointingRound_RollClefairyVariantCheck(overlayState);
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_WaitForSymbolFlagBonus(SlotsMinigame_OverlayState *overlayState)
+{
+    overlayState->stateTimer += FX32_ONE;
+
+    if (overlayState->stateTimer == (FX32_ONE * 8)) {
+        SlotsMinigame_SetAnimationState(overlayState, 3);
+        SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_ATARI);
+    } else if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        if ((SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) && (SlotsMinigame_IsAnimationDone(overlayState) == 1)) {
+            overlayState->stateTimer = 0;
+            overlayState->state = 24;
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+static int SlotsMinigame_PlayState_EnterClappingRound(SlotsMinigame_OverlayState *overlayState)
+{
+    GF_ASSERT(overlayState->targetSymbolIndex < SLOTSMINIGAME_SYMBOL_COUNT);
+    overlayState->state = 25;
     return 1;
 }
 
-static int ov101_021D2114(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_StartFreeClappingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    GF_ASSERT(param0->unk_50 < UnkEnum_ov101_021D9934_06);
-    param0->unk_00 = 28;
+    GF_ASSERT(overlayState->targetSymbolIndex < SLOTSMINIGAME_SYMBOL_COUNT);
+    overlayState->state = 28;
 
     return 1;
 }
 
-static int ov101_021D212C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_InitClappingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = 0;
-    param0->unk_68 = 0;
-    param0->unk_00 = 26;
-    param0->unk_74 = 0;
+    overlayState->currentPayout = 0;
+    overlayState->unused_68 = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_CLAPPING_WAIT;
+    overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
 
-    ov101_021D5938(param0, 0);
-    ov101_021D5938(param0, 1);
-    ov101_021D5938(param0, 2);
-    ov101_021D4FF8(param0);
-    ov101_021D5200(param0);
-    ov101_021D4798(param0, 7);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 1);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 2);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_StartPaylinePaletteKeyframeAnimation(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 7);
 
-    if (param0->unk_60 == 0) {
-        param0->unk_00 = 60;
-        param0->unk_04 = 63;
-    } else if (param0->unk_60 < 3) {
-        param0->unk_00 = 59;
-        param0->unk_04 = 63;
-    } else if (param0->unk_60 >= 50000) {
-        param0->unk_00 = 61;
-        param0->unk_04 = 26;
+    if (overlayState->coins == 0) {
+        overlayState->state = 60;
+        overlayState->nextState = 63;
+    } else if (overlayState->coins < 3) {
+        overlayState->state = 59;
+        overlayState->nextState = 63;
+    } else if (overlayState->coins >= 50000) {
+        overlayState->state = 61;
+        overlayState->nextState = 26;
     }
 
     return 1;
 }
 
-static int ov101_021D2198(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundWager(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_START) != 0) {
-        param0->unk_00 = 63;
-        ov101_021D5244(param0);
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
+        overlayState->state = 63;
+        SlotsMinigame_StopPaylinePaletteKeyframeAnimation(overlayState);
         return 0;
     }
 
-    if (ov101_021D55F8(PAD_BUTTON_X) != 0) {
-        param0->unk_60 -= 3;
-        param0->unk_45C += 3;
-        param0->unk_00 = 27;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_X) != 0) {
+        overlayState->coins -= 3;
+        overlayState->coinsSpent += 3;
+        overlayState->state = 27;
 
         Sound_PlayEffect(SEQ_SE_DP_ZUKAN02_sseq);
-        ov101_021D5244(param0);
-        ov101_021D5010(param0);
+        SlotsMinigame_StopPaylinePaletteKeyframeAnimation(overlayState);
+        SlotsMinigame_LoadAllPaylinePalettesHighlighted(overlayState);
 
         return 0;
     }
@@ -741,70 +741,70 @@ static int ov101_021D2198(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D21F4(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ConfirmClappingRoundWager(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_START) != 0) {
-        param0->unk_60 += 3;
-        param0->unk_00 = 63;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
+        overlayState->coins += 3;
+        overlayState->state = 63;
         return 0;
     }
 
-    if (ov101_021D55F8(PAD_KEY_DOWN | PAD_BUTTON_X) != 0) {
-        param0->unk_00 = 28;
+    if (SlotsMinigame_GetButtonPressState(PAD_KEY_DOWN | PAD_BUTTON_X) != 0) {
+        overlayState->state = 28;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D2228(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_StartClappingRoundSpin(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D4394(param0);
+    SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(overlayState);
 
-    param0->unk_460++;
-    param0->unk_468++;
-    param0->unk_70 = 0;
+    overlayState->spinCount++;
+    overlayState->clappingRoundSpinCount++;
+    overlayState->fullReelTargetSearch = 0;
 
-    if (param0->unk_74 & ((1 << 0) | (1 << 1) | (1 << 4) | (1 << 5))) {
-        param0->unk_70 = 1;
+    if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_REPLAY | SLOTSMINIGAME_PAYLINE_REPLAY_BONUS | SLOTSMINIGAME_PAYLINE_PIKACHU | SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS)) {
+        overlayState->fullReelTargetSearch = 1;
     }
 
-    param0->unk_30 = 0;
+    overlayState->luckyStopActive = 0;
 
-    if (param0->unk_74 != 0) {
-        param0->unk_30 = 1;
+    if (overlayState->paylineFlags != 0) {
+        overlayState->luckyStopActive = 1;
     }
 
-    ov101_021D5938(param0, 0);
-    ov101_021D5938(param0, 1);
-    ov101_021D5938(param0, 2);
-    ov101_021D5010(param0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 1);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 2);
+    SlotsMinigame_LoadAllPaylinePalettesHighlighted(overlayState);
 
-    ov101_021D2BDC(param0, 0);
-    ov101_021D2BDC(param0, 1);
-    ov101_021D2BDC(param0, 2);
-    ov101_021D5848(param0);
+    SlotsMinigame_StartReelStop(overlayState, 0);
+    SlotsMinigame_StartReelStop(overlayState, 1);
+    SlotsMinigame_StartReelStop(overlayState, 2);
+    SlotsMinigame_ClearInputSequence(overlayState);
 
-    ov101_021D4798(param0, 9);
+    SlotsMinigame_SetAnimationState(overlayState, 9);
 
-    param0->unk_7C[0] = 1;
-    param0->unk_7C[1] = 1;
-    param0->unk_7C[2] = 1;
-    param0->unk_6C = 0;
-    param0->unk_00 = 29;
+    overlayState->buttonStates[0] = 1;
+    overlayState->buttonStates[1] = 1;
+    overlayState->buttonStates[2] = 1;
+    overlayState->stateTimer = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_CLAPPING;
 
     Sound_PlayEffect(SEQ_SE_DP_OPEN2_sseq);
 
     return 1;
 }
 
-static int ov101_021D22D0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundLuckyStop(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C >= (FX32_ONE * 8)) {
-        param0->unk_6C = 0;
-        param0->unk_00 = 30;
+    if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        overlayState->stateTimer = 0;
+        overlayState->state = 30;
 
         return 1;
     }
@@ -812,107 +812,107 @@ static int ov101_021D22D0(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D22F0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ClappingRoundLuckyStopInput(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = gSystem.pressedKeys;
 
-    if ((param0->unk_7C[0] == 1) && (v0 & PAD_BUTTON_Y)) {
-        param0->unk_7C[0] = 2;
+    if ((overlayState->buttonStates[0] == 1) && (v0 & PAD_BUTTON_Y)) {
+        overlayState->buttonStates[0] = 2;
 
-        ov101_021D5858(param0, PAD_BUTTON_Y);
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_Y);
 
-        if (ov101_021D5880(param0) == 0) {
-            param0->unk_70 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
         }
 
-        ov101_021D58F4(param0, 0);
-        ov101_021D2BF4(param0, 0);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 0);
+        SlotsMinigame_SetReelTaskState(overlayState, 0);
         Sound_PlayEffect(SEQ_SE_DP_UG_022_sseq);
-    } else if ((param0->unk_7C[1] == 1) && (v0 & PAD_BUTTON_B)) {
-        param0->unk_7C[1] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_B);
+    } else if ((overlayState->buttonStates[1] == 1) && (v0 & PAD_BUTTON_B)) {
+        overlayState->buttonStates[1] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_B);
 
-        if (ov101_021D5880(param0) == 0) {
-            param0->unk_70 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
         }
 
-        ov101_021D58F4(param0, 1);
-        ov101_021D2BF4(param0, 1);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 1);
+        SlotsMinigame_SetReelTaskState(overlayState, 1);
         Sound_PlayEffect(SEQ_SE_DP_UG_022_sseq);
-    } else if ((param0->unk_7C[2] == 1) && (v0 & PAD_BUTTON_A)) {
-        param0->unk_7C[2] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_A);
+    } else if ((overlayState->buttonStates[2] == 1) && (v0 & PAD_BUTTON_A)) {
+        overlayState->buttonStates[2] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_A);
 
-        if (ov101_021D5880(param0) == 0) {
-            param0->unk_70 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrect(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
         }
 
-        ov101_021D58F4(param0, 2);
-        ov101_021D2BF4(param0, 2);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 2);
+        SlotsMinigame_SetReelTaskState(overlayState, 2);
         Sound_PlayEffect(SEQ_SE_DP_UG_022_sseq);
     }
 
-    if ((param0->unk_7C[0] == 2) && (param0->unk_7C[1] == 2) && (param0->unk_7C[2] == 2)) {
-        param0->unk_00 = 31;
+    if ((overlayState->buttonStates[0] == 2) && (overlayState->buttonStates[1] == 2) && (overlayState->buttonStates[2] == 2)) {
+        overlayState->state = 31;
     }
 
     return 0;
 }
 
-static int ov101_021D23E8(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundReels(SlotsMinigame_OverlayState *overlayState)
 {
-    if ((ov101_021D2C04(param0, 0) == 1) || (ov101_021D2C04(param0, 1) == 1) || (ov101_021D2C04(param0, 2) == 1)) {
+    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == 1)) {
         return 0;
     }
 
-    ov101_021D4FF8(param0);
-    param0->unk_00 = 32;
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    overlayState->state = SLOTSMINIGAME_PLAY_ROUND_BONUS_CLAPPING;
     return 1;
 }
 
-static int ov101_021D2420(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_BonusClappingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D9688 v0 = ov101_021D5778(param0, param0->unk_74, &param0->unk_48);
+    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetWinningLines(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
 
-    param0->unk_44 = v0;
+    overlayState->winningSymbol = v0;
 
     if (v0 == 6) {
-        param0->unk_00 = 33;
+        overlayState->state = 33;
         return 1;
     }
 
-    if (param0->unk_74 & ((1 << 8) | (1 << 9))) {
-        param0->unk_00 = 39;
+    if (overlayState->paylineFlags & (SLOTSMINIGAME_PAYLINE_GALACTIC_BONUS | SLOTSMINIGAME_PAYLINE_RED7_BONUS)) {
+        overlayState->state = 39;
         return 1;
     }
 
     if (v0 == 2) {
-        param0->unk_00 = 37;
+        overlayState->state = 37;
         return 1;
     }
 
-    param0->unk_00 = 35;
+    overlayState->state = 35;
     return 1;
 }
 
-static int ov101_021D2464(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ClappingRoundNoPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D4FF8(param0);
-    ov101_021D4798(param0, 7);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 7);
 
-    param0->unk_6C = 0;
-    param0->unk_00 = 34;
+    overlayState->stateTimer = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_CLAPPING_FAILURE;
 
     return 1;
 }
 
-static int ov101_021D2480(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundNoPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C >= (FX32_ONE * 8)) {
-        param0->unk_6C = 0;
-        param0->unk_00 = 25;
+    if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        overlayState->stateTimer = 0;
+        overlayState->state = 25;
 
         return 1;
     }
@@ -920,53 +920,53 @@ static int ov101_021D2480(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D24A0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ClappingRoundWin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = ov101_021D597C(param0);
-    param0->unk_458 += param0->unk_64;
-    param0->unk_6C = 0;
-    param0->unk_00 = 36;
+    overlayState->currentPayout = SlotsMinigame_GetPayout(overlayState);
+    overlayState->totalPayout += overlayState->currentPayout;
+    overlayState->stateTimer = 0;
+    overlayState->state = 36;
 
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 10);
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 10);
 
     return 0;
 }
 
-static int ov101_021D24D0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundWinPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D460C(param0) == 1) {
-        ov101_021D4798(param0, 7);
-        param0->unk_00 = 25;
+    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) {
+        SlotsMinigame_SetAnimationState(overlayState, 7);
+        overlayState->state = 25;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D24F0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ClappingRoundClefairyReplay(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = 0;
-    param0->unk_6C = 0;
-    param0->unk_00 = 38;
+    overlayState->currentPayout = 0;
+    overlayState->stateTimer = 0;
+    overlayState->state = 38;
 
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 10);
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 10);
 
     return 0;
 }
 
-static int ov101_021D2510(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundReplaySpin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C > (FX32_ONE * 15)) {
-        if (ov101_021D460C(param0) == 1) {
-            ov101_021D4798(param0, 7);
-            ov101_021D4FF8(param0);
+    if (overlayState->stateTimer > (FX32_ONE * 15)) {
+        if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) {
+            SlotsMinigame_SetAnimationState(overlayState, 7);
+            SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
 
-            param0->unk_6C = 0;
-            param0->unk_00 = 28;
+            overlayState->stateTimer = 0;
+            overlayState->state = 28;
 
             return 1;
         }
@@ -975,121 +975,122 @@ static int ov101_021D2510(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D254C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ClappingRoundBigWin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = ov101_021D597C(param0);
-    param0->unk_458 += param0->unk_64;
-    param0->unk_6C = 0;
-    param0->unk_00 = 40;
+    overlayState->currentPayout = SlotsMinigame_GetPayout(overlayState);
+    overlayState->totalPayout += overlayState->currentPayout;
+    overlayState->stateTimer = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_TRIPLE_SEVEN;
 
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 10);
-    ov101_021D53B0(param0);
-    ov101_021D1894(param0, UnkEnum_ov101_021D1894_02);
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 10);
+    SlotsMinigame_StartReelWindowPaletteFadeIn(overlayState);
+    SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_00ATARI);
 
-    param0->unk_454 = ov101_021D7B08(param0);
+    overlayState->overworldAnimationManager = SlotsMinigame_Play_InitWinLineAnimationManager(overlayState);
 
     return 0;
 }
 
-static int ov101_021D2598(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForClappingRoundBigWinPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D460C(param0) == 1) {
-        OverworldAnimManager_Finish(param0->unk_454);
-        ov101_021D4798(param0, 7);
-        param0->unk_00 = 41;
+    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 1) {
+        OverworldAnimManager_Finish(overlayState->overworldAnimationManager);
+        SlotsMinigame_SetAnimationState(overlayState, 7);
+        overlayState->state = 41;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D25C4(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_StartPointingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D47B4(param0);
+    SlotsMinigame_InitPointingRoundDisplays(overlayState);
 
-    param0->unk_1C = 0;
-    param0->unk_14 = 0;
-    param0->unk_08 = 1;
-    param0->unk_00 = 42;
+    overlayState->pointingRoundStreak = 0;
+    overlayState->pointingRoundPayout = 0;
+    overlayState->isPointingRoundSpin = 1;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_STREAK_CONTINUE;
 
     return 1;
 }
 
-static int ov101_021D25DC(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_InitPointingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_0C++;
-    param0->unk_1C++;
+    overlayState->pointingRoundSpinCount++;
+    overlayState->pointingRoundStreak++;
 
-    if (param0->unk_1C > 999) {
-        param0->unk_1C = 999;
+    if (overlayState->pointingRoundStreak > 999) {
+        overlayState->pointingRoundStreak = 999;
     }
 
-    ov101_021D79BC(param0, param0->unk_1C);
+    SlotsMinigame_Play_InitPointingRoundPayoutNumber(overlayState, overlayState->pointingRoundStreak);
 
-    param0->unk_10 = 15 + 1;
-    param0->unk_08 = 1;
-    param0->unk_24 = 0;
-    param0->unk_28 = 0;
-    param0->unk_2C = 0;
+    overlayState->remainingPointingRoundSpins = 15 + 1;
+    overlayState->isPointingRoundSpin = 1;
+    overlayState->backupContinueState = 0;
+    overlayState->pointingRoundContinuePenaltyState = 0;
+    overlayState->continueChanceCheckState = 0;
 
-    if (ov101_021D44E8(param0) == 0) {
-        param0->unk_2C = 1;
+    if (SlotsMinigame_PointingRound_RollInitialContinueCheck(overlayState) == 0) {
+        overlayState->continueChanceCheckState = 1;
     }
 
-    param0->unk_00 = 43;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_IGNORED;
     return 1;
 }
 
-static int ov101_021D2628(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_InitPointingRoundSpin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_10--;
-    GF_ASSERT((int)param0->unk_10 >= 1);
 
-    ov101_021D5938(param0, 0);
-    ov101_021D5938(param0, 1);
-    ov101_021D5938(param0, 2);
-    ov101_021D4FF8(param0);
-    ov101_021D5200(param0);
-    ov101_021D4798(param0, 7);
+    overlayState->remainingPointingRoundSpins--;
+    GF_ASSERT((int)overlayState->remainingPointingRoundSpins >= 1);
 
-    param0->unk_00 = 44;
+    SlotsMinigame_SetReelWindowNormal(overlayState, 0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 1);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 2);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_StartPaylinePaletteKeyframeAnimation(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 7);
 
-    if (param0->unk_60 == 0) {
-        param0->unk_00 = 60;
-        param0->unk_04 = 63;
-    } else if (param0->unk_60 < 1) {
-        param0->unk_00 = 60;
-        param0->unk_04 = 63;
-    } else if (param0->unk_60 >= 50000) {
-        param0->unk_00 = 61;
-        param0->unk_04 = 44;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_WAIT;
+
+    if (overlayState->coins == 0) {
+        overlayState->state = 60;
+        overlayState->nextState = 63;
+    } else if (overlayState->coins < 1) {
+        overlayState->state = 60;
+        overlayState->nextState = 63;
+    } else if (overlayState->coins >= 50000) {
+        overlayState->state = 61;
+        overlayState->nextState = 44;
     }
 
     return 1;
 }
 
-static int ov101_021D269C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForPointingRoundWager(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_START) != 0) {
-        param0->unk_00 = 63;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
+        overlayState->state = 63;
         return 0;
     }
 
-    if (ov101_021D55F8(PAD_BUTTON_X) != 0) {
-        param0->unk_60 -= 1;
-        param0->unk_14 -= 1;
-        param0->unk_45C += 1;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_X) != 0) {
+        overlayState->coins -= 1;
+        overlayState->pointingRoundPayout -= 1;
+        overlayState->coinsSpent += 1;
 
-        if ((int)param0->unk_14 < 0) {
-            param0->unk_14 = 0;
+        if ((int)overlayState->pointingRoundPayout < 0) {
+            overlayState->pointingRoundPayout = 0;
         }
 
-        param0->unk_00 = 45;
+        overlayState->state = 45;
 
         Sound_PlayEffect(SEQ_SE_DP_ZUKAN02_sseq);
-        ov101_021D5244(param0);
-        ov101_021D4FB8(param0, UnkEnum_ov101_021D4F58_00);
+        SlotsMinigame_StopPaylinePaletteKeyframeAnimation(overlayState);
+        SlotsMinigame_LoadPaylinePalettePointingRound(overlayState, SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE);
 
         return 0;
     }
@@ -1097,527 +1098,528 @@ static int ov101_021D269C(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D2704(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ConfirmPointingRoundWager(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_START) != 0) {
-        param0->unk_60 += 1;
-        param0->unk_00 = 63;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_START) != 0) {
+        overlayState->coins += 1;
+        overlayState->state = 63;
         return 0;
     }
 
-    if (ov101_021D55F8(PAD_KEY_DOWN | PAD_BUTTON_X) != 0) {
-        param0->unk_00 = 46;
+    if (SlotsMinigame_GetButtonPressState(PAD_KEY_DOWN | PAD_BUTTON_X) != 0) {
+        overlayState->state = 46;
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D2738(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_StartPointingRoundSpin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_460++;
-    param0->unk_46C++;
-    param0->unk_74 = (1 << 0);
-    param0->unk_30 = 1;
-    param0->unk_70 = 1;
+    overlayState->spinCount++;
+    overlayState->pointingRoundSpinStatCount++;
+    overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_REPLAY;
+    overlayState->luckyStopActive = 1;
+    overlayState->fullReelTargetSearch = 1;
 
-    ov101_021D5938(param0, 0);
-    ov101_021D5938(param0, 1);
-    ov101_021D5938(param0, 2);
-    ov101_021D4FB8(param0, UnkEnum_ov101_021D4F58_00);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 0);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 1);
+    SlotsMinigame_SetReelWindowNormal(overlayState, 2);
+    SlotsMinigame_LoadPaylinePalettePointingRound(overlayState, SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE);
 
-    ov101_021D2BDC(param0, 0);
-    ov101_021D2BDC(param0, 1);
-    ov101_021D2BDC(param0, 2);
-    ov101_021D5848(param0);
-    ov101_021D45B0(param0);
+    SlotsMinigame_StartReelStop(overlayState, 0);
+    SlotsMinigame_StartReelStop(overlayState, 1);
+    SlotsMinigame_StartReelStop(overlayState, 2);
+    SlotsMinigame_ClearInputSequence(overlayState);
+    SlotsMinigame_PointingRound_DeriveDesiredSequence(overlayState);
 
-    param0->unk_7C[0] = 1;
-    param0->unk_7C[1] = 1;
-    param0->unk_7C[2] = 1;
-    param0->unk_6C = 0;
-    param0->unk_00 = 47;
+    overlayState->buttonStates[0] = 1;
+    overlayState->buttonStates[1] = 1;
+    overlayState->buttonStates[2] = 1;
+    overlayState->stateTimer = 0;
+    overlayState->state = 47;
 
     Sound_PlayEffect(SEQ_SE_DP_OPEN2_sseq);
 
-    if ((param0->unk_24 == 0) && (param0->unk_28 == 0)) {
-        if (ov101_021D44C4(param0) == 1) {
-            param0->unk_28 = 1;
-            param0->unk_4C0++;
+    if ((overlayState->backupContinueState == 0) && (overlayState->pointingRoundContinuePenaltyState == 0)) {
+        if (SlotsMinigame_PointingRound_RollContinuePenaltyCheck(overlayState) == 1) {
+            overlayState->pointingRoundContinuePenaltyState = 1;
+            overlayState->pointingRoundContinuePenaltyStateCount++;
         }
 
-        if (param0->unk_28 == 1) {
-            ov101_021D53F8(param0, 1);
+        if (overlayState->pointingRoundContinuePenaltyState == 1) {
+            SlotsMinigame_StartReelWindowPaletteFlash(overlayState, 1); // Flash the continue-penalty palette.
         }
     }
 
-    if ((param0->unk_24 == 0) && (param0->unk_28 == 0)) {
-        if (ov101_021D44A0(param0) == 1) {
-            param0->unk_24 = 1;
-            param0->unk_4BC++;
+    if ((overlayState->backupContinueState == 0) && (overlayState->pointingRoundContinuePenaltyState == 0)) {
+        if (SlotsMinigame_PointingRound_RollBackupContinueCheck(overlayState) == 1) {
+            overlayState->backupContinueState = 1;
+            overlayState->backupContinueStateCount++;
         }
 
-        if (param0->unk_24 == 1) {
-            ov101_021D53F8(param0, 0);
+        if (overlayState->backupContinueState == 1) {
+            SlotsMinigame_StartReelWindowPaletteFlash(overlayState, 0); // Flash the backup-continue palette.
         }
     }
 
     return 1;
 }
 
-static int ov101_021D2828(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForPointingRoundLuckyStop(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_6C += FX32_ONE;
+    overlayState->stateTimer += FX32_ONE;
 
-    if (param0->unk_6C >= (FX32_ONE * 8)) {
-        param0->unk_6C = 0;
-        param0->unk_00 = 48;
-        ov101_021D4798(param0, 6);
+    if (overlayState->stateTimer >= (FX32_ONE * 8)) {
+        overlayState->stateTimer = 0;
+        overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING;
+        SlotsMinigame_SetAnimationState(overlayState, 6);
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D2850(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_PointingRoundLuckyStopInput(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = gSystem.pressedKeys;
 
-    if ((param0->unk_7C[0] == 1) && (v0 & PAD_BUTTON_Y)) {
-        param0->unk_7C[0] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_Y);
+    if ((overlayState->buttonStates[0] == 1) && (v0 & PAD_BUTTON_Y)) {
+        overlayState->buttonStates[0] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_Y);
 
-        if (ov101_021D58C0(param0) == 0) {
-            param0->unk_70 = 0;
-            param0->unk_30 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
+            overlayState->luckyStopActive = 0;
         }
 
-        ov101_021D58F4(param0, 0);
-        ov101_021D2BF4(param0, 0);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 0);
+        SlotsMinigame_SetReelTaskState(overlayState, 0);
         Sound_PlayEffect(SE_CONFIRM_sseq_6);
-    } else if ((param0->unk_7C[1] == 1) && (v0 & PAD_BUTTON_B)) {
-        param0->unk_7C[1] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_B);
+    } else if ((overlayState->buttonStates[1] == 1) && (v0 & PAD_BUTTON_B)) {
+        overlayState->buttonStates[1] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_B);
 
-        if (ov101_021D58C0(param0) == 0) {
-            param0->unk_70 = 0;
-            param0->unk_30 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
+            overlayState->luckyStopActive = 0;
         }
 
-        ov101_021D58F4(param0, 1);
-        ov101_021D2BF4(param0, 1);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 1);
+        SlotsMinigame_SetReelTaskState(overlayState, 1);
         Sound_PlayEffect(SE_CONFIRM_sseq_6);
-    } else if ((param0->unk_7C[2] == 1) && (v0 & PAD_BUTTON_A)) {
-        param0->unk_7C[2] = 2;
-        ov101_021D5858(param0, PAD_BUTTON_A);
+    } else if ((overlayState->buttonStates[2] == 1) && (v0 & PAD_BUTTON_A)) {
+        overlayState->buttonStates[2] = 2;
+        SlotsMinigame_AppendInputSequence(overlayState, PAD_BUTTON_A);
 
-        if (ov101_021D58C0(param0) == 0) {
-            param0->unk_70 = 0;
-            param0->unk_30 = 0;
+        if (SlotsMinigame_IsInputSequenceCorrectForRandom(overlayState) == 0) {
+            overlayState->fullReelTargetSearch = 0;
+            overlayState->luckyStopActive = 0;
         }
 
-        ov101_021D58F4(param0, 2);
-        ov101_021D2BF4(param0, 2);
+        SlotsMinigame_SetReelWindowHighlighted(overlayState, 2);
+        SlotsMinigame_SetReelTaskState(overlayState, 2);
         Sound_PlayEffect(SE_CONFIRM_sseq_6);
     }
 
-    if ((param0->unk_7C[0] == 2) && (param0->unk_7C[1] == 2) && (param0->unk_7C[2] == 2)) {
-        param0->unk_00 = 49;
+    if ((overlayState->buttonStates[0] == 2) && (overlayState->buttonStates[1] == 2) && (overlayState->buttonStates[2] == 2)) {
+        overlayState->state = 49;
     }
 
     return 0;
 }
 
-static int ov101_021D2950(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForPointingRoundReels(SlotsMinigame_OverlayState *overlayState)
 {
-    if ((ov101_021D2C04(param0, 0) == 1) || (ov101_021D2C04(param0, 1) == 1) || (ov101_021D2C04(param0, 2) == 1)) {
+    if ((SlotsMinigame_IsReelTaskDone(overlayState, 0) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 1) == 1) || (SlotsMinigame_IsReelTaskDone(overlayState, 2) == 1)) {
         return 0;
     }
 
-    ov101_021D4FF8(param0);
-    param0->unk_00 = 50;
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    overlayState->state = SLOTSMINIGAME_PLAY_ROUND_BONUS_POINTING;
     return 1;
 }
 
-static int ov101_021D2988(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_BonusPointingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D9688 v0 = ov101_021D57EC(param0, param0->unk_74, &param0->unk_48);
+    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetMiddleLineWin(overlayState, overlayState->paylineFlags, &overlayState->winningPaylineMask);
 
-    param0->unk_44 = v0;
+    overlayState->winningSymbol = v0;
 
     if (v0 == 6) {
-        if (param0->unk_28 == 1) {
-            param0->unk_28 = 3;
+        if (overlayState->pointingRoundContinuePenaltyState == 1) {
+            overlayState->pointingRoundContinuePenaltyState = 3;
         }
 
-        param0->unk_00 = 51;
+        overlayState->state = 51;
         return 1;
     }
 
-    if (param0->unk_28 == 1) {
-        param0->unk_28 = 2;
+    if (overlayState->pointingRoundContinuePenaltyState == 1) {
+        overlayState->pointingRoundContinuePenaltyState = 2;
     }
 
-    param0->unk_00 = 52;
+    overlayState->state = 52;
 
     return 1;
 }
 
-static int ov101_021D29C0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_PointingRoundNoPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D4FF8(param0);
-    ov101_021D4798(param0, 7);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 7);
 
-    if ((int)param0->unk_10 <= 1) {
-        param0->unk_00 = 54;
+    if ((int)overlayState->remainingPointingRoundSpins <= 1) {
+        overlayState->state = 54; // State 54: EndPointingRoundSpins.
     } else {
-        param0->unk_00 = 43;
+        overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_IGNORED;
     }
 
     return 0;
 }
 
-static int ov101_021D29E4(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_PointingRoundWin(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_64 = Unk_ov101_021D94F0[param0->unk_44];
-    param0->unk_458 += param0->unk_64;
+    overlayState->currentPayout = sSlotsMinigame_PointingRoundLinePayouts[overlayState->winningSymbol];
+    overlayState->totalPayout += overlayState->currentPayout;
 
-    ov101_021D45F8(param0);
-    ov101_021D4798(param0, 10);
+    SlotsMinigame_PlayTask_StartPayoutCollection(overlayState);
+    SlotsMinigame_SetAnimationState(overlayState, 10);
 
-    param0->unk_6C = 0;
-    param0->unk_00 = 53;
+    overlayState->stateTimer = 0;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_PAYOUT;
 
     return 0;
 }
 
-static int ov101_021D2A18(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForPointingRoundPayout(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D460C(param0) == 0) {
+    if (SlotsMinigame_PlayTask_IsPayoutCollected(overlayState) == 0) {
         return 0;
     }
 
-    ov101_021D4798(param0, 7);
+    SlotsMinigame_SetAnimationState(overlayState, 7);
 
-    if ((int)param0->unk_10 <= 1) {
-        param0->unk_00 = 54;
+    if ((int)overlayState->remainingPointingRoundSpins <= 1) {
+        overlayState->state = 54; // State 54: EndPointingRoundSpins.
     } else {
-        param0->unk_00 = 43;
+        overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_IGNORED;
     }
 
     return 1;
 }
 
-static int ov101_021D2A44(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_EndPointingRoundSpins(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_10--;
-    GF_ASSERT(param0->unk_10 == 0);
+    overlayState->remainingPointingRoundSpins--;
+    GF_ASSERT(overlayState->remainingPointingRoundSpins == 0);
 
-    if ((param0->unk_2C == 1) && (param0->unk_24 == 0)) {
-        ov101_021D4798(param0, 8);
-        param0->unk_00 = 58;
+    if ((overlayState->continueChanceCheckState == 1) && (overlayState->backupContinueState == 0)) {
+        SlotsMinigame_SetAnimationState(overlayState, 8);
+        overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_STREAK_END;
         return 0;
     }
 
-    param0->unk_00 = 55;
+    overlayState->state = 55; // State 55: ResolvePointingRoundContinue.
     return 1;
 }
 
-static int ov101_021D2A78(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ResolvePointingRoundContinue(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D4550 v0;
+    SlotsMinigame_ContinueAnimation v0;
 
-    ov101_021D44FC(param0);
-    v0 = ov101_021D4550(param0);
+    SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(overlayState);
+    v0 = SlotsMinigame_PointingRound_RollContinueAnimationCheck(overlayState);
 
-    if (param0->unk_24 == 1) {
-        v0 = UnkEnum_ov101_021D4550_02;
+    if (overlayState->backupContinueState == 1) {
+        v0 = SLOTSMINIGAME_CONTINUE_ANIMATION_PIKACHU;
     }
 
-    if (v0 == UnkEnum_ov101_021D4550_02) {
-        ov101_021D4798(param0, 5);
-        param0->unk_00 = 56;
+    if (v0 == SLOTSMINIGAME_CONTINUE_ANIMATION_PIKACHU) {
+        SlotsMinigame_SetAnimationState(overlayState, 5);
+        overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_CONTINUE_ANIMATION_PIKACHU;
         return 0;
     }
 
-    if (v0 == UnkEnum_ov101_021D4550_01) {
-        ov101_021D4798(param0, 12);
-        param0->unk_00 = 57;
+    if (v0 == SLOTSMINIGAME_CONTINUE_ANIMATION_FULL) {
+        SlotsMinigame_SetAnimationState(overlayState, 12);
+        overlayState->state = 57; // State 57: WaitForPointingRoundContinueAnimationFull.
         return 0;
     }
 
+    // ContinueAnimation_Short: Clefairy cry only, no animation.
     Sound_PlayPokemonCry(SPECIES_CLEFAIRY, 0);
-    param0->unk_00 = 42;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_STREAK_CONTINUE;
     return 0;
 }
 
-static int ov101_021D2AC8(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationPikachu(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D47AC(param0) == 0) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == 0) {
         return 0;
     }
 
-    param0->unk_00 = 42;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_STREAK_CONTINUE;
     return 1;
 }
 
-static int ov101_021D2AE0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationFull(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D47AC(param0) == 0) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == 0) {
         return 0;
     }
 
-    param0->unk_00 = 42;
+    overlayState->state = SLOTSMINIGAME_PLAY_CLEFAIRY_POINTING_STREAK_CONTINUE;
     return 1;
 }
 
-static int ov101_021D2AF8(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_FinishPointingRound(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D47AC(param0) == 0) {
+    if (SlotsMinigame_IsAnimationDone(overlayState) == 0) {
         return 0;
     }
 
-    if (param0->unk_1C > param0->unk_20) {
-        param0->unk_20 = param0->unk_1C;
+    if (overlayState->pointingRoundStreak > overlayState->bestPointingRoundStreak) {
+        overlayState->bestPointingRoundStreak = overlayState->pointingRoundStreak;
     }
 
-    ov101_021D1894(param0, UnkEnum_ov101_021D1894_00);
-    ov101_021D53D4(param0);
-    param0->unk_00 = 0;
+    SlotsMinigame_SoundSequence_StartChange(overlayState, BGM_FIELD);
+    SlotsMinigame_StartReelWindowPaletteFadeOut(overlayState);
+    overlayState->state = 0;
 
     return 1;
 }
 
-static int ov101_021D2B28(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ShowNeedThreeCoinsMessage(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D148C(param0, 0);
-    param0->unk_00 = 62;
+    SlotsMinigame_DrawMessageBox(overlayState, 0);
+    overlayState->state = 62;
     return 0;
 }
 
-static int ov101_021D2B3C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ShowNoCoinsMessage(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D148C(param0, 2);
-    param0->unk_00 = 62;
+    SlotsMinigame_DrawMessageBox(overlayState, 2);
+    overlayState->state = 62;
     return 0;
 }
 
-static int ov101_021D2B50(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_ShowCoinLimitMessage(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D148C(param0, 1);
-    param0->unk_00 = 62;
+    SlotsMinigame_DrawMessageBox(overlayState, 1);
+    overlayState->state = 62;
     return 0;
 }
 
-static int ov101_021D2B64(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayState_WaitForMessageDismiss(SlotsMinigame_OverlayState *overlayState)
 {
-    if (ov101_021D55F8(PAD_BUTTON_A | PAD_BUTTON_B)) {
-        ov101_021D14E4(param0);
-        param0->unk_00 = param0->unk_04;
+    if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_A | PAD_BUTTON_B)) {
+        SlotsMinigame_FreeMessageBox(overlayState);
+        overlayState->state = overlayState->nextState;
     }
 
     return 0;
 }
 
-static int ov101_021D2B80(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_Play_Exit(SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D5244(param0);
+    SlotsMinigame_StopPaylinePaletteKeyframeAnimation(overlayState);
     return 2;
 }
 
-static int (*const Unk_ov101_021D8838[64])(UnkStruct_ov101_021D13C8 *) = {
-    ov101_021D1AD0,
-    ov101_021D1B40,
-    ov101_021D1B9C,
-    ov101_021D1BD0,
-    ov101_021D1C9C,
-    ov101_021D1CBC,
-    ov101_021D1DB4,
-    ov101_021D1DEC,
-    ov101_021D1E54,
-    ov101_021D1E68,
-    ov101_021D1E84,
-    ov101_021D1E9C,
-    ov101_021D1EBC,
-    ov101_021D1EEC,
-    ov101_021D1F34,
-    ov101_021D1F54,
-    ov101_021D1FA0,
-    ov101_021D1FC8,
-    ov101_021D1FF4,
-    ov101_021D200C,
-    ov101_021D203C,
-    ov101_021D2088,
-    ov101_021D20B0,
-    ov101_021D20FC,
-    ov101_021D2114,
-    ov101_021D212C,
-    ov101_021D2198,
-    ov101_021D21F4,
-    ov101_021D2228,
-    ov101_021D22D0,
-    ov101_021D22F0,
-    ov101_021D23E8,
-    ov101_021D2420,
-    ov101_021D2464,
-    ov101_021D2480,
-    ov101_021D24A0,
-    ov101_021D24D0,
-    ov101_021D24F0,
-    ov101_021D2510,
-    ov101_021D254C,
-    ov101_021D2598,
-    ov101_021D25C4,
-    ov101_021D25DC,
-    ov101_021D2628,
-    ov101_021D269C,
-    ov101_021D2704,
-    ov101_021D2738,
-    ov101_021D2828,
-    ov101_021D2850,
-    ov101_021D2950,
-    ov101_021D2988,
-    ov101_021D29C0,
-    ov101_021D29E4,
-    ov101_021D2A18,
-    ov101_021D2A44,
-    ov101_021D2A78,
-    ov101_021D2AC8,
-    ov101_021D2AE0,
-    ov101_021D2AF8,
-    ov101_021D2B28,
-    ov101_021D2B3C,
-    ov101_021D2B50,
-    ov101_021D2B64,
-    ov101_021D2B80
+static int (*const sSlotsMinigame_PlayStateFuncs[64])(SlotsMinigame_OverlayState *) = {
+    SlotsMinigame_PlayState_InitRound,
+    SlotsMinigame_PlayState_WaitForWager,
+    SlotsMinigame_PlayState_ConfirmWager,
+    SlotsMinigame_PlayState_StartSpin,
+    SlotsMinigame_PlayState_WaitForLuckyStop,
+    SlotsMinigame_PlayState_LuckyStopInput,
+    SlotsMinigame_PlayState_WaitForReels,
+    SlotsMinigame_PlayState_NormalRound,
+    SlotsMinigame_PlayState_NoPayout,
+    SlotsMinigame_PlayState_WaitForNoPayout,
+    SlotsMinigame_PlayState_NoPayoutWithSymbolFlags,
+    SlotsMinigame_PlayState_WaitForNoPayoutAnimation,
+    SlotsMinigame_PlayState_Win,
+    SlotsMinigame_PlayState_WaitForWinPayout,
+    SlotsMinigame_PlayState_ClefairyReplay,
+    SlotsMinigame_PlayState_WaitForNormalRoundReplaySpin,
+    SlotsMinigame_PlayState_NoPaylineMatchWithBonusFlags,
+    SlotsMinigame_PlayState_StartBonusFlagsAnimation,
+    SlotsMinigame_PlayState_WaitForBonusFlagsAnimation,
+    SlotsMinigame_PlayState_ClefairyFlagBonus,
+    SlotsMinigame_PlayState_WaitForClefairyFlagBonus,
+    SlotsMinigame_PlayState_SymbolFlagBonus,
+    SlotsMinigame_PlayState_WaitForSymbolFlagBonus,
+    SlotsMinigame_PlayState_EnterClappingRound,
+    SlotsMinigame_PlayState_StartFreeClappingRound,
+    SlotsMinigame_PlayState_InitClappingRound,
+    SlotsMinigame_PlayState_WaitForClappingRoundWager,
+    SlotsMinigame_PlayState_ConfirmClappingRoundWager,
+    SlotsMinigame_PlayState_StartClappingRoundSpin,
+    SlotsMinigame_PlayState_WaitForClappingRoundLuckyStop,
+    SlotsMinigame_PlayState_ClappingRoundLuckyStopInput,
+    SlotsMinigame_PlayState_WaitForClappingRoundReels,
+    SlotsMinigame_PlayState_BonusClappingRound,
+    SlotsMinigame_PlayState_ClappingRoundNoPayout,
+    SlotsMinigame_PlayState_WaitForClappingRoundNoPayout,
+    SlotsMinigame_PlayState_ClappingRoundWin,
+    SlotsMinigame_PlayState_WaitForClappingRoundWinPayout,
+    SlotsMinigame_PlayState_ClappingRoundClefairyReplay,
+    SlotsMinigame_PlayState_WaitForClappingRoundReplaySpin,
+    SlotsMinigame_PlayState_ClappingRoundBigWin,
+    SlotsMinigame_PlayState_WaitForClappingRoundBigWinPayout,
+    SlotsMinigame_PlayState_StartPointingRound,
+    SlotsMinigame_PlayState_InitPointingRound,
+    SlotsMinigame_PlayState_InitPointingRoundSpin,
+    SlotsMinigame_PlayState_WaitForPointingRoundWager,
+    SlotsMinigame_PlayState_ConfirmPointingRoundWager,
+    SlotsMinigame_PlayState_StartPointingRoundSpin,
+    SlotsMinigame_PlayState_WaitForPointingRoundLuckyStop,
+    SlotsMinigame_PlayState_PointingRoundLuckyStopInput,
+    SlotsMinigame_PlayState_WaitForPointingRoundReels,
+    SlotsMinigame_PlayState_BonusPointingRound,
+    SlotsMinigame_PlayState_PointingRoundNoPayout,
+    SlotsMinigame_PlayState_PointingRoundWin,
+    SlotsMinigame_PlayState_WaitForPointingRoundPayout,
+    SlotsMinigame_PlayState_EndPointingRoundSpins,
+    SlotsMinigame_PlayState_ResolvePointingRoundContinue,
+    SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationPikachu,
+    SlotsMinigame_PlayState_WaitForPointingRoundContinueAnimationFull,
+    SlotsMinigame_PlayState_FinishPointingRound,
+    SlotsMinigame_PlayState_ShowNeedThreeCoinsMessage,
+    SlotsMinigame_PlayState_ShowNoCoinsMessage,
+    SlotsMinigame_PlayState_ShowCoinLimitMessage,
+    SlotsMinigame_PlayState_WaitForMessageDismiss,
+    SlotsMinigame_Play_Exit
 };
 
-static void ov101_021D2B8C(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_InitReelTasks(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = 0;
-    UnkStruct_ov101_021D2D88 *v1 = param0->unk_B4;
+    SlotsMinigame_ReelTask *v1 = overlayState->reelTasks;
 
     do {
-        v1->unk_00 = 0;
-        v1->unk_10 = v0;
-        v1->unk_20 = param0;
-        v1->unk_1C = SysTask_Start(ov101_021D2C10, &param0->unk_B4[v0], 129 + v0);
+        v1->state = 0;
+        v1->reelIndex = v0;
+        v1->overlayState = overlayState;
+        v1->task = SysTask_Start(SlotsMinigame_ReelTaskCallback, &overlayState->reelTasks[v0], 129 + v0);
         v1++;
         v0++;
     } while (v0 < 3);
 }
 
-static void ov101_021D2BC0(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_DoneReelTasks(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = 0;
 
     do {
-        SysTask_Done(param0->unk_B4[v0].unk_1C);
+        SysTask_Done(overlayState->reelTasks[v0].task);
         v0++;
     } while (v0 < 3);
 }
 
-static void ov101_021D2BDC(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1)
+static void SlotsMinigame_StartReelStop(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
 {
-    param0->unk_B4[param1].unk_00 = 1;
-    param0->unk_B4[param1].unk_04 = 1;
+    overlayState->reelTasks[reelIndex].state = 1;
+    overlayState->reelTasks[reelIndex].done = 1;
 }
 
-static void ov101_021D2BF4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1)
+static void SlotsMinigame_SetReelTaskState(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
 {
-    param0->unk_B4[param1].unk_00 = 2;
+    overlayState->reelTasks[reelIndex].state = 2;
 }
 
-static int ov101_021D2C04(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1)
+static int SlotsMinigame_IsReelTaskDone(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
 {
-    return param0->unk_B4[param1].unk_04;
+    return overlayState->reelTasks[reelIndex].done;
 }
 
-static void ov101_021D2C10(SysTask *param0, void *param1)
+static void SlotsMinigame_ReelTaskCallback(SysTask *task, void *reelTask)
 {
-    UnkStruct_ov101_021D2D88 *v0 = param1;
-    UnkStruct_ov101_021D13C8 *v1 = v0->unk_20;
+    SlotsMinigame_ReelTask *v0 = reelTask;
+    SlotsMinigame_OverlayState *v1 = v0->overlayState;
 
-    while (Unk_ov101_021D86C4[v0->unk_00](v0, v1) == 1) {
+    while (sSlotsMinigame_ReelTaskFuncs[v0->state](v0, v1) == 1) {
         (void)0;
     }
 }
 
-static int ov101_021D2C30(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_Idle(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     return 0;
 }
 
-static int ov101_021D2C34(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_Spin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    ov101_021D3FE8(param1, param0->unk_10, param1->unk_8C);
+    SlotsMinigame_AdvanceReelPosition(overlayState, reelTask->reelIndex, overlayState->reelSpeed);
     return 0;
 }
 
-static int ov101_021D2C4C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_Stop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_00++;
-    param0->unk_14 = 0;
-    param0->unk_18 = 0;
+    reelTask->state++;
+    reelTask->targetOffset = 0;
+    reelTask->remainingSteps = 0;
 
-    if (param1->unk_30 == 1) {
-        if (param1->unk_08 == 0) {
-            if (ov101_021D2D88(param0, param1) == 0) {
-                ov101_021D3780(param0, param1);
-                param1->unk_30 = 0;
+    if (overlayState->luckyStopActive == 1) {
+        if (overlayState->isPointingRoundSpin == 0) {
+            if (SlotsMinigame_ReelTask_DeriveLuckyStopTarget(reelTask, overlayState) == 0) {
+                SlotsMinigame_ReelTask_DeriveNoPayoutStop(reelTask, overlayState);
+                overlayState->luckyStopActive = 0;
             }
         } else {
-            if (ov101_021D2DC0(param0, param1) == 0) {
-                ov101_021D3830(param0, param1);
-                param1->unk_30 = 0;
+            if (SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(reelTask, overlayState) == 0) {
+                SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(reelTask, overlayState);
+                overlayState->luckyStopActive = 0;
             }
         }
     } else {
-        if (param1->unk_08 == 0) {
-            ov101_021D3780(param0, param1);
+        if (overlayState->isPointingRoundSpin == 0) {
+            SlotsMinigame_ReelTask_DeriveNoPayoutStop(reelTask, overlayState);
         } else {
-            ov101_021D3830(param0, param1);
+            SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(reelTask, overlayState);
         }
     }
 
     return 1;
 }
 
-static int ov101_021D2CA8(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_Bounce(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     fx32 v0, v1;
-    int v2 = param0->unk_10;
+    int v2 = reelTask->reelIndex;
     int v3 = 0;
 
-    v0 = param1->unk_90[v2] % (FX32_ONE * 32);
+    v0 = overlayState->reelPositions[v2] % (FX32_ONE * 32);
 
     if (v0) {
         v3 = 1;
-        v1 = param1->unk_8C;
+        v1 = overlayState->reelSpeed;
 
         if (v0 < v1) {
             v1 = v0;
         }
 
-        v0 = ov101_021D4024(param1, v2, v1);
-    } else if (param0->unk_18) {
+        v0 = SlotsMinigame_AdvanceReelToSymbolBoundary(overlayState, v2, v1);
+    } else if (reelTask->remainingSteps) {
         v3 = 1;
-        param0->unk_18--;
-        ov101_021D3FE8(param1, v2, param1->unk_8C);
-        v0 = param1->unk_90[v2] % (FX32_ONE * 32);
+        reelTask->remainingSteps--;
+        SlotsMinigame_AdvanceReelPosition(overlayState, v2, overlayState->reelSpeed);
+        v0 = overlayState->reelPositions[v2] % (FX32_ONE * 32);
     }
 
-    if ((v0 == 0) && (param0->unk_18 == 0)) {
+    if ((v0 == 0) && (reelTask->remainingSteps == 0)) {
         fx32 v4[5] = { (FX32_ONE * 4), (FX32_ONE * 8), (FX32_ONE * 8), (FX32_ONE * 8), (FX32_ONE * 16) };
-        s32 v5 = param0->unk_18;
+        s32 v5 = reelTask->remainingSteps;
 
         if (v5 > 4) {
             v5 = 4;
         }
 
-        param0->unk_08 = v4[v5];
-        param0->unk_0C = 0;
-        param0->unk_00++;
+        reelTask->bounceOffset = v4[v5];
+        reelTask->bounceFrame = 0;
+        reelTask->state++;
 
         if (v3 == 0) {
             return 1;
@@ -1627,122 +1629,122 @@ static int ov101_021D2CA8(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D2D50(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_Done(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    int v0 = param0->unk_10;
+    int v0 = reelTask->reelIndex;
 
-    param1->unk_9C[v0] = param0->unk_08;
-    param0->unk_08 = -param0->unk_08;
-    param0->unk_0C++;
+    overlayState->reelYOffsets[v0] = reelTask->bounceOffset;
+    reelTask->bounceOffset = -reelTask->bounceOffset;
+    reelTask->bounceFrame++;
 
-    if ((param0->unk_0C & 0x1) == 0) {
-        param0->unk_08 >>= 2;
+    if ((reelTask->bounceFrame & 0x1) == 0) {
+        reelTask->bounceOffset >>= 2;
     }
 
-    if (param0->unk_08 == 0) {
-        param0->unk_00 = 0;
-        param0->unk_04 = 0;
-        param1->unk_9C[v0] = 0;
+    if (reelTask->bounceOffset == 0) {
+        reelTask->state = 0;
+        reelTask->done = 0;
+        overlayState->reelYOffsets[v0] = 0;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D86C4[5])(UnkStruct_ov101_021D2D88 *, UnkStruct_ov101_021D13C8 *) = {
-    ov101_021D2C30,
-    ov101_021D2C34,
-    ov101_021D2C4C,
-    ov101_021D2CA8,
-    ov101_021D2D50,
+static int (*const sSlotsMinigame_ReelTaskFuncs[5])(SlotsMinigame_ReelTask *, SlotsMinigame_OverlayState *) = {
+    SlotsMinigame_ReelTask_Idle,
+    SlotsMinigame_ReelTask_Spin,
+    SlotsMinigame_ReelTask_Stop,
+    SlotsMinigame_ReelTask_Bounce,
+    SlotsMinigame_ReelTask_Done,
 };
 
-static int ov101_021D2D88(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    if (param1->unk_74 == 0) {
+    if (overlayState->paylineFlags == 0) {
         return 0;
     }
 
-    switch (param0->unk_10) {
+    switch (reelTask->reelIndex) {
     case 0:
-        return ov101_021D2DE0(param0, param1);
+        return SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(reelTask, overlayState);
     case 1:
-        return ov101_021D2E1C(param0, param1);
+        return SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(reelTask, overlayState);
     case 2:
-        return ov101_021D2E58(param0, param1);
+        return SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(reelTask, overlayState);
     }
 
     GF_ASSERT(FALSE);
     return 0;
 }
 
-static int ov101_021D2DC0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_DerivePointingRoundLuckyStopTarget(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    if (param1->unk_74 == 0) {
+    if (overlayState->paylineFlags == 0) {
         return 0;
     }
 
     {
-        UnkEnum_ov101_021D9688 v0 = ov101_021D5618(param1->unk_74);
-        return ov101_021D3738(param0, param1, v0);
+        SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
+        return SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(reelTask, overlayState, v0);
     }
 }
 
-static int ov101_021D2DE0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D9688 v0 = ov101_021D5618(param1->unk_74);
+    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
 
     if (v0 == 6) {
         return 0;
     }
 
-    if (ov101_021D38FC(param0, param1) == 1) {
-        return ov101_021D2E94(param0, param1, v0);
+    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == 1) {
+        return SlotsMinigame_ReelTask_FindTargetSymbolForReel0(reelTask, overlayState, v0);
     }
 
-    return ov101_021D2FAC(param0, param1, v0);
+    return SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(reelTask, overlayState, v0);
 }
 
-static int ov101_021D2E1C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel1(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D9688 v0 = ov101_021D5618(param1->unk_74);
+    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
 
     if (v0 == 6) {
         return 0;
     }
 
-    if (ov101_021D38FC(param0, param1) == 1) {
-        return ov101_021D32EC(param0, param1, v0);
+    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == 1) {
+        return SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(reelTask, overlayState, v0);
     }
 
-    return ov101_021D3394(param0, param1, v0);
+    return SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(reelTask, overlayState, v0);
 }
 
-static int ov101_021D2E58(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_DeriveLuckyStopTargetForReel2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    UnkEnum_ov101_021D9688 v0 = ov101_021D5618(param1->unk_74);
+    SlotsMinigame_ReelSymbol v0 = SlotsMinigame_GetSymbolFromFlags(overlayState->paylineFlags);
 
     if (v0 == 6) {
         return 0;
     }
 
-    if (ov101_021D38FC(param0, param1) == 1) {
-        return ov101_021D32EC(param0, param1, v0);
+    if (SlotsMinigame_ReelTask_AreOtherReelsSpinning(reelTask, overlayState) == 1) {
+        return SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(reelTask, overlayState, v0);
     }
 
-    return ov101_021D3394(param0, param1, v0);
+    return SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(reelTask, overlayState, v0);
 }
 
-static int ov101_021D2E94(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2)
+static int SlotsMinigame_ReelTask_FindTargetSymbolForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2, v3, v4;
-    int v5 = param0->unk_10;
+    int v5 = reelTask->reelIndex;
 
     for (v0 = 1; v0 <= 3; v0++) {
-        if (ov101_021D55D4(param1, v5, v0) == param2) {
+        if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v5, v0) == symbol) {
             for (v1 = 0; (v0 + v1) <= 3; v1++) {
-                if (ov101_021D3B34(param1, v1, param2) == 1) {
-                    param0->unk_14 = v0 + v1;
-                    param0->unk_18 = v1;
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v1, symbol) == 1) {
+                    reelTask->targetOffset = v0 + v1;
+                    reelTask->remainingSteps = v1;
                     return 1;
                 }
             }
@@ -1751,36 +1753,36 @@ static int ov101_021D2E94(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
 
     v2 = 4;
 
-    if (param1->unk_70 == 1) {
+    if (overlayState->fullReelTargetSearch == 1) {
         v2 = 21;
     }
 
-    v4 = (int)param1->unk_A8[0];
+    v4 = (int)overlayState->reelOffsets[0];
 
     for (v0 = 1; v0 <= v2; v0++) {
-        if (ov101_021D55D4(param1, v5, 1 - v0) == param2) {
+        if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v5, 1 - v0) == symbol) {
             for (v1 = 0; v1 < 3; v1++) {
-                if (ov101_021D3B34(param1, v0 + v1, param2) == 1) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + v1, symbol) == 1) {
                     if (v1 == 0) {
                         v3 = v4 % 4;
 
-                        if ((v3 == 0) && (ov101_021D3B34(param1, v0 + 2, param2) == 1)) {
-                            param0->unk_14 = 3;
-                            param0->unk_18 = v0 + 2;
+                        if ((v3 == 0) && (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + 2, symbol) == 1)) {
+                            reelTask->targetOffset = 3;
+                            reelTask->remainingSteps = v0 + 2;
                             return 1;
                         }
                     } else if (v1 == 1) {
                         v3 = v4 % 6;
 
-                        if ((v3 < 2) && (ov101_021D3B34(param1, v0 + 2, param2) == 1)) {
-                            param0->unk_14 = 3;
-                            param0->unk_18 = v0 + 2;
+                        if ((v3 < 2) && (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0 + 2, symbol) == 1)) {
+                            reelTask->targetOffset = 3;
+                            reelTask->remainingSteps = v0 + 2;
                             return 1;
                         }
                     }
 
-                    param0->unk_14 = 1 + v1;
-                    param0->unk_18 = v0 + v1;
+                    reelTask->targetOffset = 1 + v1;
+                    reelTask->remainingSteps = v0 + v1;
                     return 1;
                 }
             }
@@ -1790,47 +1792,47 @@ static int ov101_021D2E94(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D2FAC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2)
+static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel0(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2, v3, v4, v5;
-    int v6 = param0->unk_10;
+    int v6 = reelTask->reelIndex;
 
-    if (ov101_021D394C(param0, param1, &v2, &v3, &v4) == 0) {
+    if (SlotsMinigame_ReelTask_GetCandidateTargetOffsets(reelTask, overlayState, &v2, &v3, &v4) == 0) {
         return 0;
     }
 
-    if (ov101_021D3B34(param1, 0, param2) == 1) {
-        if (ov101_021D55D4(param1, v6, v2) == param2) {
-            param0->unk_14 = v2;
-            param0->unk_18 = 0;
+    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, 0, symbol) == 1) {
+        if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2) == symbol) {
+            reelTask->targetOffset = v2;
+            reelTask->remainingSteps = 0;
             return 1;
         }
 
-        if ((v3 != 0) && (ov101_021D55D4(param1, v6, v3) == param2)) {
-            param0->unk_14 = v3;
-            param0->unk_18 = 0;
+        if ((v3 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3) == symbol)) {
+            reelTask->targetOffset = v3;
+            reelTask->remainingSteps = 0;
             return 1;
         }
 
-        if ((v4 != 0) && (ov101_021D55D4(param1, v6, v4) == param2)) {
-            param0->unk_14 = v4;
-            param0->unk_18 = 0;
+        if ((v4 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v4) == symbol)) {
+            reelTask->targetOffset = v4;
+            reelTask->remainingSteps = 0;
             return 1;
         }
     }
 
     v5 = 4;
 
-    if (param1->unk_70 == 1) {
+    if (overlayState->fullReelTargetSearch == 1) {
         v5 = 21;
     }
 
     if (v3 == 0) {
         for (v0 = 1; v0 <= v5; v0++) {
-            if (ov101_021D55D4(param1, v6, v2 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v2;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v2;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
@@ -1842,34 +1844,34 @@ static int ov101_021D2FAC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     if (v4 == 0) {
         for (v0 = 1; v0 <= v5; v0++) {
             if (v0 & 0x1) {
-                if (ov101_021D55D4(param1, v6, v2 - v0) == param2) {
-                    if (ov101_021D3B34(param1, v0, param2) == 1) {
-                        param0->unk_14 = v2;
-                        param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                        reelTask->targetOffset = v2;
+                        reelTask->remainingSteps = v0;
                         return 1;
                     }
                 }
 
-                if (ov101_021D55D4(param1, v6, v3 - v0) == param2) {
-                    if (ov101_021D3B34(param1, v0, param2) == 1) {
-                        param0->unk_14 = v3;
-                        param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                        reelTask->targetOffset = v3;
+                        reelTask->remainingSteps = v0;
                         return 1;
                     }
                 }
             } else {
-                if (ov101_021D55D4(param1, v6, v3 - v0) == param2) {
-                    if (ov101_021D3B34(param1, v0, param2) == 1) {
-                        param0->unk_14 = v3;
-                        param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                        reelTask->targetOffset = v3;
+                        reelTask->remainingSteps = v0;
                         return 1;
                     }
                 }
 
-                if (ov101_021D55D4(param1, v6, v2 - v0) == param2) {
-                    if (ov101_021D3B34(param1, v0, param2) == 1) {
-                        param0->unk_14 = v2;
-                        param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
+                    if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                        reelTask->targetOffset = v2;
+                        reelTask->remainingSteps = v0;
                         return 1;
                     }
                 }
@@ -1883,66 +1885,66 @@ static int ov101_021D2FAC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
         int v7 = v0 & 0x3;
 
         if (v7 == 0) {
-            if (ov101_021D55D4(param1, v6, v2 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v2;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v2;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
-            if (ov101_021D55D4(param1, v6, v3 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v3;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v3;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
-            if (ov101_021D55D4(param1, v6, v4 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v4;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v4 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v4;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
         } else if (v7 == 1) {
-            if (ov101_021D55D4(param1, v6, v3 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v3;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v3;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
-            if (ov101_021D55D4(param1, v6, v2 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v2;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v2;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
         } else {
-            if (ov101_021D55D4(param1, v6, v4 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v4;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v4 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v4;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
-            if (ov101_021D55D4(param1, v6, v2 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v2;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v2 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v2;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
-            if (ov101_021D55D4(param1, v6, v3 - v0) == param2) {
-                if (ov101_021D3B34(param1, v0, param2) == 1) {
-                    param0->unk_14 = v3;
-                    param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v6, v3 - v0) == symbol) {
+                if (SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(overlayState, v0, symbol) == 1) {
+                    reelTask->targetOffset = v3;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
@@ -1952,43 +1954,43 @@ static int ov101_021D2FAC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D32EC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2)
+static int SlotsMinigame_ReelTask_FindTargetSymbolForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2;
-    int v3 = param0->unk_10;
+    int v3 = reelTask->reelIndex;
 
     for (v0 = 1; v0 <= 3; v0++) {
-        if (ov101_021D55D4(param1, v3, v0) == param2) {
-            param0->unk_14 = v0;
-            param0->unk_18 = 0;
+        if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v3, v0) == symbol) {
+            reelTask->targetOffset = v0;
+            reelTask->remainingSteps = 0;
             return 1;
         }
     }
 
     v2 = 4;
 
-    if (param1->unk_70 == 1) {
+    if (overlayState->fullReelTargetSearch == 1) {
         v2 = 21;
     }
 
     for (v0 = 1; v0 <= v2; v0++) {
-        if (ov101_021D55D4(param1, v3, 1 - v0) == param2) {
+        if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v3, 1 - v0) == symbol) {
             v1 = v0 % 4;
 
             if (v1 == 1) {
-                param0->unk_14 = 3;
-                param0->unk_18 = v0 + 2;
+                reelTask->targetOffset = 3;
+                reelTask->remainingSteps = v0 + 2;
                 return 1;
             }
 
             if ((v1 == 2) || (v1 == 3)) {
-                param0->unk_14 = 2;
-                param0->unk_18 = v0 + 1;
+                reelTask->targetOffset = 2;
+                reelTask->remainingSteps = v0 + 1;
                 return 1;
             }
 
-            param0->unk_14 = 1;
-            param0->unk_18 = v0;
+            reelTask->targetOffset = 1;
+            reelTask->remainingSteps = v0;
             return 1;
         }
     }
@@ -1996,43 +1998,43 @@ static int ov101_021D32EC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3394(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2)
+static int SlotsMinigame_ReelTask_FindTargetSymbolWithStopOrderForReel1Or2(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
 {
-    int v0, v1, v2, v3, v4, v5, v6 = 4, v7 = param0->unk_10;
+    int v0, v1, v2, v3, v4, v5, v6 = 4, v7 = reelTask->reelIndex;
 
-    if (ov101_021D394C(param0, param1, &v3, &v4, &v5) == 0) {
+    if (SlotsMinigame_ReelTask_GetCandidateTargetOffsets(reelTask, overlayState, &v3, &v4, &v5) == 0) {
         return 0;
     }
 
-    if (ov101_021D55D4(param1, v7, v3) == param2) {
-        param0->unk_14 = v3;
-        param0->unk_18 = 0;
+    if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3) == symbol) {
+        reelTask->targetOffset = v3;
+        reelTask->remainingSteps = 0;
         return 1;
     }
 
-    if ((v4 != 0) && (ov101_021D55D4(param1, v7, v4) == param2)) {
-        param0->unk_14 = v4;
-        param0->unk_18 = 0;
+    if ((v4 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4) == symbol)) {
+        reelTask->targetOffset = v4;
+        reelTask->remainingSteps = 0;
         return 1;
     }
 
-    if ((v5 != 0) && (ov101_021D55D4(param1, v7, v5) == param2)) {
-        param0->unk_14 = v5;
-        param0->unk_18 = 0;
+    if ((v5 != 0) && (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5) == symbol)) {
+        reelTask->targetOffset = v5;
+        reelTask->remainingSteps = 0;
         return 1;
     }
 
     v6 = 4;
 
-    if (param1->unk_70 == 1) {
+    if (overlayState->fullReelTargetSearch == 1) {
         v6 = 21;
     }
 
     if (v4 == 0) {
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v3 - v0) == param2) {
-                param0->unk_14 = v3;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
+                reelTask->targetOffset = v3;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
@@ -2040,38 +2042,38 @@ static int ov101_021D3394(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
         return 0;
     }
 
-    v2 = (int)param1->unk_A8[v7];
+    v2 = (int)overlayState->reelOffsets[v7];
 
     if (v5 == 0) {
         if (v2 & 0x1) {
             for (v0 = 1; v0 <= v6; v0++) {
-                if (ov101_021D55D4(param1, v7, v3 - v0) == param2) {
-                    param0->unk_14 = v3;
-                    param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
+                    reelTask->targetOffset = v3;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
             for (v0 = 1; v0 <= v6; v0++) {
-                if (ov101_021D55D4(param1, v7, v4 - v0) == param2) {
-                    param0->unk_14 = v4;
-                    param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
+                    reelTask->targetOffset = v4;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
         } else {
             for (v0 = 1; v0 <= v6; v0++) {
-                if (ov101_021D55D4(param1, v7, v4 - v0) == param2) {
-                    param0->unk_14 = v4;
-                    param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
+                    reelTask->targetOffset = v4;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
 
             for (v0 = 1; v0 <= v6; v0++) {
-                if (ov101_021D55D4(param1, v7, v3 - v0) == param2) {
-                    param0->unk_14 = v3;
-                    param0->unk_18 = v0;
+                if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
+                    reelTask->targetOffset = v3;
+                    reelTask->remainingSteps = v0;
                     return 1;
                 }
             }
@@ -2084,73 +2086,73 @@ static int ov101_021D3394(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
 
     if (v2 == 0) {
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v3 - v0) == param2) {
-                param0->unk_14 = v3;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
+                reelTask->targetOffset = v3;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
 
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v4 - v0) == param2) {
-                param0->unk_14 = v4;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
+                reelTask->targetOffset = v4;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
 
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v5 - v0) == param2) {
-                param0->unk_14 = v5;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5 - v0) == symbol) {
+                reelTask->targetOffset = v5;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
     } else if (v2 == 1) {
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v4 - v0) == param2) {
-                param0->unk_14 = v4;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
+                reelTask->targetOffset = v4;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
 
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v5 - v0) == param2) {
-                param0->unk_14 = v5;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5 - v0) == symbol) {
+                reelTask->targetOffset = v5;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
 
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v3 - v0) == param2) {
-                param0->unk_14 = v3;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
+                reelTask->targetOffset = v3;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
     } else {
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v5 - v0) == param2) {
-                param0->unk_14 = v5;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v5 - v0) == symbol) {
+                reelTask->targetOffset = v5;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
 
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v3 - v0) == param2) {
-                param0->unk_14 = v3;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v3 - v0) == symbol) {
+                reelTask->targetOffset = v3;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
 
         for (v0 = 1; v0 <= v6; v0++) {
-            if (ov101_021D55D4(param1, v7, v4 - v0) == param2) {
-                param0->unk_14 = v4;
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v7, v4 - v0) == symbol) {
+                reelTask->targetOffset = v4;
+                reelTask->remainingSteps = v0;
                 return 1;
             }
         }
@@ -2159,21 +2161,21 @@ static int ov101_021D3394(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3738(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, UnkEnum_ov101_021D9688 param2)
+static int SlotsMinigame_ReelTask_FindPointingRoundTargetSymbol(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelSymbol symbol)
 {
     int v0, v1, v2;
-    int v3 = param0->unk_10;
+    int v3 = reelTask->reelIndex;
 
     v2 = 4;
 
-    if (param1->unk_70 == 1) {
+    if (overlayState->fullReelTargetSearch == 1) {
         v2 = 21;
     }
 
     for (v0 = 0; v0 <= v2; v0++) {
-        if (ov101_021D55D4(param1, v3, 2 - v0) == param2) {
-            param0->unk_14 = 2;
-            param0->unk_18 = v0;
+        if (SlotsMinigame_GetVisibleReelSymbol(overlayState, v3, 2 - v0) == symbol) {
+            reelTask->targetOffset = 2;
+            reelTask->remainingSteps = v0;
             return 1;
         }
     }
@@ -2181,20 +2183,20 @@ static int ov101_021D3738(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static void SlotsMinigame_ReelTask_DeriveNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     int v0, v1;
 
-    v1 = ov101_021D38E4(param1);
+    v1 = SlotsMinigame_CountStoppedReels(overlayState);
 
-    if ((param0->unk_10 != 0) && (v1 < 2)) {
+    if ((reelTask->reelIndex != 0) && (v1 < 2)) {
         return;
     }
 
-    if ((param0->unk_10 == 0) && (v1 < 2)) {
+    if ((reelTask->reelIndex == 0) && (v1 < 2)) {
         for (v0 = 0; v0 <= 21; v0++) {
-            if (ov101_021D3AF0(param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2203,11 +2205,11 @@ static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
         return;
     }
 
-    switch (param0->unk_10) {
+    switch (reelTask->reelIndex) {
     case 0:
         for (v0 = 1; v0 <= 21; v0++) {
-            if (ov101_021D3B50(param0, param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_WouldReel0StopWin(reelTask, overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2216,8 +2218,8 @@ static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
         return;
     case 1:
         for (v0 = 1; v0 <= 21; v0++) {
-            if (ov101_021D3C9C(param0, param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_WouldReel1StopWin(reelTask, overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2227,8 +2229,8 @@ static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
         break;
     case 2:
         for (v0 = 1; v0 <= 21; v0++) {
-            if (ov101_021D3DD4(param0, param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_WouldReel2StopWin(reelTask, overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2240,20 +2242,20 @@ static void ov101_021D3780(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
     GF_ASSERT(FALSE);
 }
 
-static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static void SlotsMinigame_ReelTask_DerivePointingRoundNoPayoutStop(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
     int v0, v1;
 
-    v1 = ov101_021D38E4(param1);
+    v1 = SlotsMinigame_CountStoppedReels(overlayState);
 
-    if ((param0->unk_10 != 0) && (v1 < 2)) {
+    if ((reelTask->reelIndex != 0) && (v1 < 2)) {
         return;
     }
 
-    if ((param0->unk_10 == 0) && (v1 < 2)) {
+    if ((reelTask->reelIndex == 0) && (v1 < 2)) {
         for (v0 = 0; v0 < 21; v0++) {
-            if (ov101_021D55D4(param1, 0, 2 - v0) != 3) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v0) != 3) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2261,11 +2263,11 @@ static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
         GF_ASSERT(FALSE);
     }
 
-    switch (param0->unk_10) {
+    switch (reelTask->reelIndex) {
     case 0:
         for (v0 = 0; v0 < 21; v0++) {
-            if (ov101_021D3F0C(param0, param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(reelTask, overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2274,8 +2276,8 @@ static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
         return;
     case 1:
         for (v0 = 0; v0 <= 21; v0++) {
-            if (ov101_021D3F58(param0, param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(reelTask, overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2284,8 +2286,8 @@ static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
         return;
     case 2:
         for (v0 = 0; v0 <= 21; v0++) {
-            if (ov101_021D3FA0(param0, param1, v0) == 0) {
-                param0->unk_18 = v0;
+            if (SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(reelTask, overlayState, v0) == 0) {
+                reelTask->remainingSteps = v0;
                 return;
             }
         }
@@ -2296,12 +2298,12 @@ static void ov101_021D3830(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021
     GF_ASSERT(FALSE);
 }
 
-static int ov101_021D38E4(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_CountStoppedReels(SlotsMinigame_OverlayState *overlayState)
 {
     int v0 = 0, v1 = 0;
 
     do {
-        if (param0->unk_7C[v0] != 1) {
+        if (overlayState->buttonStates[v0] != 1) {
             v1++;
         }
 
@@ -2311,23 +2313,23 @@ static int ov101_021D38E4(UnkStruct_ov101_021D13C8 *param0)
     return v1;
 }
 
-static int ov101_021D38FC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1)
+static int SlotsMinigame_ReelTask_AreOtherReelsSpinning(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState)
 {
-    switch (param0->unk_10) {
+    switch (reelTask->reelIndex) {
     case 0:
-        if ((param1->unk_7C[1] != 1) || (param1->unk_7C[2] != 1)) {
+        if ((overlayState->buttonStates[1] != 1) || (overlayState->buttonStates[2] != 1)) {
             return 0;
         }
 
         break;
     case 1:
-        if ((param1->unk_7C[0] != 1) || (param1->unk_7C[2] != 1)) {
+        if ((overlayState->buttonStates[0] != 1) || (overlayState->buttonStates[2] != 1)) {
             return 0;
         }
 
         break;
     case 2:
-        if ((param1->unk_7C[0] != 1) || (param1->unk_7C[1] != 1)) {
+        if ((overlayState->buttonStates[0] != 1) || (overlayState->buttonStates[1] != 1)) {
             return 0;
         }
 
@@ -2337,112 +2339,112 @@ static int ov101_021D38FC(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 1;
 }
 
-static int ov101_021D394C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int *param2, int *param3, int *param4)
+static int SlotsMinigame_ReelTask_GetCandidateTargetOffsets(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int *offset0, int *offset1, int *offset2)
 {
-    UnkEnum_ov101_021D394C v0 = param1->unk_7C[0];
-    UnkEnum_ov101_021D394C v1 = param1->unk_7C[1];
-    UnkEnum_ov101_021D394C v2 = param1->unk_7C[2];
-    UnkStruct_ov101_021D2D88 *v3 = &param1->unk_B4[0];
-    UnkStruct_ov101_021D2D88 *v4 = &param1->unk_B4[1];
-    UnkStruct_ov101_021D2D88 *v5 = &param1->unk_B4[2];
-    int v6 = v3->unk_14;
-    int v7 = v4->unk_14;
-    int v8 = v5->unk_14;
+    SlotsMinigame_ButtonState v0 = overlayState->buttonStates[0];
+    SlotsMinigame_ButtonState v1 = overlayState->buttonStates[1];
+    SlotsMinigame_ButtonState v2 = overlayState->buttonStates[2];
+    SlotsMinigame_ReelTask *v3 = &overlayState->reelTasks[0];
+    SlotsMinigame_ReelTask *v4 = &overlayState->reelTasks[1];
+    SlotsMinigame_ReelTask *v5 = &overlayState->reelTasks[2];
+    int v6 = v3->targetOffset;
+    int v7 = v4->targetOffset;
+    int v8 = v5->targetOffset;
 
-    *param2 = 0;
-    *param3 = 0;
-    *param4 = 0;
+    *offset0 = 0;
+    *offset1 = 0;
+    *offset2 = 0;
 
-    switch (param0->unk_10) {
+    switch (reelTask->reelIndex) {
     case 0:
         if ((v1 != 1) && (v2 != 1)) {
             if (v7 == v8) {
-                *param2 = v7;
+                *offset0 = v7;
                 return 1;
             }
 
             if (v8 == 1) {
-                *param2 = 3;
+                *offset0 = 3;
                 return 1;
             }
 
-            *param2 = 1;
+            *offset0 = 1;
             return 1;
         }
 
         if (v1 != 1) {
             if (v7 == 2) {
-                *param2 = 1;
-                *param3 = 2;
-                *param4 = 3;
+                *offset0 = 1;
+                *offset1 = 2;
+                *offset2 = 3;
                 return 1;
             }
 
-            *param2 = v7;
+            *offset0 = v7;
             return 1;
         }
 
         if (v8 == 2) {
-            *param2 = v8;
+            *offset0 = v8;
             return 1;
         }
 
-        *param2 = 1;
-        *param3 = 3;
+        *offset0 = 1;
+        *offset1 = 3;
         return 1;
     case 1:
         if ((v0 != 1) && (v2 != 1)) {
             if (v6 == v8) {
-                *param2 = v6;
+                *offset0 = v6;
                 return 1;
             }
 
-            *param2 = 2;
+            *offset0 = 2;
             return 1;
         }
 
         if (v0 != 1) {
             if (v6 == 2) {
-                *param2 = 2;
+                *offset0 = 2;
                 return 1;
             }
 
             if (v6 == 1) {
-                *param2 = 1;
-                *param3 = 2;
+                *offset0 = 1;
+                *offset1 = 2;
                 return 1;
             }
 
-            *param2 = 2;
-            *param3 = 3;
+            *offset0 = 2;
+            *offset1 = 3;
             return 1;
         }
 
         if (v8 == 2) {
-            *param2 = 2;
+            *offset0 = 2;
             return 1;
         }
 
         if (v8 == 1) {
-            *param2 = 1;
-            *param3 = 2;
+            *offset0 = 1;
+            *offset1 = 2;
             return 1;
         }
 
-        *param2 = 2;
-        *param3 = 3;
+        *offset0 = 2;
+        *offset1 = 3;
         return 1;
     case 2:
         if ((v0 != 1) && (v1 != 1)) {
             if (v6 == v7) {
-                *param2 = v6;
+                *offset0 = v6;
                 return 1;
             }
 
             if (v6 == 1) {
-                *param2 = 3;
+                *offset0 = 3;
             } else {
-                *param2 = 1;
+                *offset0 = 1;
             }
 
             return 1;
@@ -2450,23 +2452,23 @@ static int ov101_021D394C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
 
         if (v0 != 1) {
             if (v6 == 2) {
-                *param2 = 2;
+                *offset0 = 2;
                 return 1;
             }
 
-            *param2 = 1;
-            *param3 = 3;
+            *offset0 = 1;
+            *offset1 = 3;
             return 1;
         }
 
         if (v7 == 2) {
-            *param2 = 1;
-            *param3 = 2;
-            *param4 = 3;
+            *offset0 = 1;
+            *offset1 = 2;
+            *offset2 = 3;
             return 1;
         }
 
-        *param2 = v7;
+        *offset0 = v7;
         return 1;
     }
 
@@ -2474,21 +2476,21 @@ static int ov101_021D394C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3AF0(UnkStruct_ov101_021D13C8 *param0, int param1)
+static int SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(SlotsMinigame_OverlayState *overlayState, int offset)
 {
-    u32 v0 = ov101_021D55D4(param0, 0, 1 - param1);
+    u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - offset);
 
     if (v0 == 3) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param0, 0, 2 - param1);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - offset);
 
     if (v0 == 3) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param0, 0, 3 - param1);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - offset);
 
     if (v0 == 3) {
         return 1;
@@ -2497,60 +2499,60 @@ static int ov101_021D3AF0(UnkStruct_ov101_021D13C8 *param0, int param1)
     return 0;
 }
 
-static int ov101_021D3B34(UnkStruct_ov101_021D13C8 *param0, int param1, UnkEnum_ov101_021D9688 param2)
+static int SlotsMinigame_ReelTask_IsTargetSymbolPlacementValid(SlotsMinigame_OverlayState *overlayState, int offset, SlotsMinigame_ReelSymbol symbol)
 {
-    if (param2 == 3) {
+    if (symbol == 3) {
         return 1;
     }
 
-    if (ov101_021D3AF0(param0, param1) == 0) {
+    if (SlotsMinigame_ReelTask_IsSpecialSymbolInReel0Window(overlayState, offset) == 0) {
         return 1;
     }
 
     return 0;
 }
 
-static int ov101_021D3B50(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2)
+static int SlotsMinigame_ReelTask_WouldReel0StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
-    int v3 = param1->unk_B4[1].unk_18;
-    int v4 = param1->unk_B4[2].unk_18;
+    int v3 = overlayState->reelTasks[1].remainingSteps;
+    int v4 = overlayState->reelTasks[2].remainingSteps;
 
-    v0 = ov101_021D55D4(param1, 0, 1 - param2);
-    v1 = ov101_021D55D4(param1, 1, 1 - v3);
-    v2 = ov101_021D55D4(param1, 2, 1 - v4);
-
-    if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
-        return 1;
-    }
-
-    v0 = ov101_021D55D4(param1, 0, 2 - param2);
-    v1 = ov101_021D55D4(param1, 1, 2 - v3);
-    v2 = ov101_021D55D4(param1, 2, 2 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - targetOffset);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 1 - v3);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param1, 0, 3 - param2);
-    v1 = ov101_021D55D4(param1, 1, 3 - v3);
-    v2 = ov101_021D55D4(param1, 2, 3 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - targetOffset);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v3);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param1, 0, 1 - param2);
-    v1 = ov101_021D55D4(param1, 1, 2 - v3);
-    v2 = ov101_021D55D4(param1, 2, 3 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - targetOffset);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 3 - v3);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param1, 0, 3 - param2);
-    v1 = ov101_021D55D4(param1, 1, 2 - v3);
-    v2 = ov101_021D55D4(param1, 2, 1 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - targetOffset);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v3);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
+
+    if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
+        return 1;
+    }
+
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - targetOffset);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v3);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return 1;
@@ -2559,96 +2561,47 @@ static int ov101_021D3B50(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3C9C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2)
+static int SlotsMinigame_ReelTask_WouldReel1StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
-    int v3 = param1->unk_B4[0].unk_18;
-    int v4 = param1->unk_B4[2].unk_18;
+    int v3 = overlayState->reelTasks[0].remainingSteps;
+    int v4 = overlayState->reelTasks[2].remainingSteps;
 
-    v0 = ov101_021D55D4(param1, 0, 1 - v3);
-    v1 = ov101_021D55D4(param1, 1, 1 - param2);
-    v2 = ov101_021D55D4(param1, 2, 1 - v4);
-
-    if ((v0 == v1) && (v0 == v2)) {
-        return 1;
-    }
-
-    v0 = ov101_021D55D4(param1, 0, 2 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - param2);
-    v2 = ov101_021D55D4(param1, 2, 2 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 1 - targetOffset);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param1, 0, 3 - v3);
-    v1 = ov101_021D55D4(param1, 1, 3 - param2);
-    v2 = ov101_021D55D4(param1, 2, 3 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - targetOffset);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param1, 0, 1 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - param2);
-    v2 = ov101_021D55D4(param1, 2, 3 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 3 - targetOffset);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
     }
 
-    v0 = ov101_021D55D4(param1, 0, 3 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - param2);
-    v2 = ov101_021D55D4(param1, 2, 1 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - targetOffset);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
     }
 
-    return 0;
-}
-
-static int ov101_021D3DD4(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2)
-{
-    u32 v0, v1, v2;
-    int v3 = param1->unk_B4[0].unk_18;
-    int v4 = param1->unk_B4[1].unk_18;
-
-    v0 = ov101_021D55D4(param1, 0, 1 - v3);
-    v1 = ov101_021D55D4(param1, 1, 1 - v4);
-    v2 = ov101_021D55D4(param1, 2, 1 - param2);
-
-    if ((v0 == v1) && (v0 == v2)) {
-        return 1;
-    }
-
-    v0 = ov101_021D55D4(param1, 0, 2 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - v4);
-    v2 = ov101_021D55D4(param1, 2, 2 - param2);
-
-    if ((v0 == v1) && (v0 == v2)) {
-        return 1;
-    }
-
-    v0 = ov101_021D55D4(param1, 0, 3 - v3);
-    v1 = ov101_021D55D4(param1, 1, 3 - v4);
-    v2 = ov101_021D55D4(param1, 2, 3 - param2);
-
-    if ((v0 == v1) && (v0 == v2)) {
-        return 1;
-    }
-
-    v0 = ov101_021D55D4(param1, 0, 1 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - v4);
-    v2 = ov101_021D55D4(param1, 2, 3 - param2);
-
-    if ((v0 == v1) && (v0 == v2)) {
-        return 1;
-    }
-
-    v0 = ov101_021D55D4(param1, 0, 3 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - v4);
-    v2 = ov101_021D55D4(param1, 2, 1 - param2);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - targetOffset);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
@@ -2657,15 +2610,64 @@ static int ov101_021D3DD4(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3F0C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2)
+static int SlotsMinigame_ReelTask_WouldReel2StopWin(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
-    int v3 = param1->unk_B4[1].unk_18;
-    int v4 = param1->unk_B4[2].unk_18;
+    int v3 = overlayState->reelTasks[0].remainingSteps;
+    int v4 = overlayState->reelTasks[1].remainingSteps;
 
-    v0 = ov101_021D55D4(param1, 0, 2 - param2);
-    v1 = ov101_021D55D4(param1, 1, 2 - v3);
-    v2 = ov101_021D55D4(param1, 2, 2 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 1 - v4);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - targetOffset);
+
+    if ((v0 == v1) && (v0 == v2)) {
+        return 1;
+    }
+
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v4);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - targetOffset);
+
+    if ((v0 == v1) && (v0 == v2)) {
+        return 1;
+    }
+
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 3 - v4);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - targetOffset);
+
+    if ((v0 == v1) && (v0 == v2)) {
+        return 1;
+    }
+
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v4);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3 - targetOffset);
+
+    if ((v0 == v1) && (v0 == v2)) {
+        return 1;
+    }
+
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v4);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1 - targetOffset);
+
+    if ((v0 == v1) && (v0 == v2)) {
+        return 1;
+    }
+
+    return 0;
+}
+
+static int SlotsMinigame_ReelTask_WouldReel0StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
+{
+    u32 v0, v1, v2;
+    int v3 = overlayState->reelTasks[1].remainingSteps;
+    int v4 = overlayState->reelTasks[2].remainingSteps;
+
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - targetOffset);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v3);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == 3) || (v0 == v1) && (v0 == v2)) {
         return 1;
@@ -2674,15 +2676,15 @@ static int ov101_021D3F0C(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3F58(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2)
+static int SlotsMinigame_ReelTask_WouldReel1StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
-    int v3 = param1->unk_B4[0].unk_18;
-    int v4 = param1->unk_B4[2].unk_18;
+    int v3 = overlayState->reelTasks[0].remainingSteps;
+    int v4 = overlayState->reelTasks[2].remainingSteps;
 
-    v0 = ov101_021D55D4(param1, 0, 2 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - param2);
-    v2 = ov101_021D55D4(param1, 2, 2 - v4);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - targetOffset);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - v4);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
@@ -2691,15 +2693,15 @@ static int ov101_021D3F58(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static int ov101_021D3FA0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D13C8 *param1, int param2)
+static int SlotsMinigame_ReelTask_WouldReel2StopWinMiddleLine(SlotsMinigame_ReelTask *reelTask, SlotsMinigame_OverlayState *overlayState, int targetOffset)
 {
     u32 v0, v1, v2;
-    int v3 = param1->unk_B4[0].unk_18;
-    int v4 = param1->unk_B4[1].unk_18;
+    int v3 = overlayState->reelTasks[0].remainingSteps;
+    int v4 = overlayState->reelTasks[1].remainingSteps;
 
-    v0 = ov101_021D55D4(param1, 0, 2 - v3);
-    v1 = ov101_021D55D4(param1, 1, 2 - v4);
-    v2 = ov101_021D55D4(param1, 2, 2 - param2);
+    v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2 - v3);
+    v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2 - v4);
+    v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2 - targetOffset);
 
     if ((v0 == v1) && (v0 == v2)) {
         return 1;
@@ -2708,58 +2710,57 @@ static int ov101_021D3FA0(UnkStruct_ov101_021D2D88 *param0, UnkStruct_ov101_021D
     return 0;
 }
 
-static void ov101_021D3FE8(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1, fx32 param2)
+static void SlotsMinigame_AdvanceReelPosition(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 delta)
 {
-    param0->unk_90[param1] += param2;
-    param0->unk_90[param1] %= (FX32_ONE * (21 * 32));
-    param0->unk_A8[param1] = 21 - (((param0->unk_90[param1]) / FX32_ONE) / 32);
+    overlayState->reelPositions[reelIndex] += delta;
+    overlayState->reelPositions[reelIndex] %= (FX32_ONE * (21 * 32));
+    overlayState->reelOffsets[reelIndex] = 21 - (((overlayState->reelPositions[reelIndex]) / FX32_ONE) / 32);
 }
 
-static fx32 ov101_021D4024(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1, fx32 param2)
+static fx32 SlotsMinigame_AdvanceReelToSymbolBoundary(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, fx32 maxDelta)
 {
     fx32 v0;
 
-    v0 = param0->unk_90[param1] % (FX32_ONE * 32);
+    v0 = overlayState->reelPositions[reelIndex] % (FX32_ONE * 32);
 
     if (v0) {
-        if (v0 < param2) {
-            param2 = v0;
+        if (v0 < maxDelta) {
+            maxDelta = v0;
         }
 
-        ov101_021D3FE8(param0, param1, param2);
-        v0 = param0->unk_90[param1] % (FX32_ONE * 32);
+        SlotsMinigame_AdvanceReelPosition(overlayState, reelIndex, maxDelta);
+        v0 = overlayState->reelPositions[reelIndex] % (FX32_ONE * 32);
     }
 
     return v0;
 }
 
-static u32 ov101_021D405C(UnkStruct_ov101_021D13C8 *param0)
+static u32 SlotsMinigame_RandMod100(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0 = ((u32)LCRNG_Next()) % 100;
     return v0;
 }
 
-static int ov101_021D406C(u32 param0, u32 *param1)
+static int SlotsMinigame_UnderflowRandByWeight(u32 weight, u32 *randPointer)
 {
-    u32 v0 = *param1;
+    u32 v0 = *randPointer;
 
-    (*param1) -= param0;
+    (*randPointer) -= weight;
 
-    if ((int)(*param1) < 0) {
-        (*param1) = 0;
+    if ((int)(*randPointer) < 0) {
+        (*randPointer) = 0;
     }
 
-    if (v0 < param0) {
+    if (v0 < weight) {
         return 1;
     }
-
     return 0;
 }
 
-static int ov101_021D4084(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_NormalRound_RollBallBonusCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D405C(param0);
-    u32 v1 = Unk_ov101_021D9520[param0->unk_88];
+    u32 v0 = SlotsMinigame_RandMod100(overlayState);
+    u32 v1 = sSlotsMinigame_NormalRound_BallBonusChance[overlayState->slotMachineVariant];
 
     if (v1 > v0) {
         return 1;
@@ -2768,60 +2769,60 @@ static int ov101_021D4084(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D40A8(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_NormalRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_74 = 0;
+    overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
 
-    if (ov101_021D4084(param0) == 1) {
-        u32 v0 = ov101_021D405C(param0);
-        const UnkStruct_ov101_021D95C8 *v1 = &Unk_ov101_021D95C8[param0->unk_88];
+    if (SlotsMinigame_NormalRound_RollBallBonusCheck(overlayState) == 1) {
+        u32 rand_u32 = SlotsMinigame_RandMod100(overlayState);
+        const SlotsMinigame_SymbolFlagChance *v1 = &sSlotsMinigame_NormalRound_SymbolFlagChance[overlayState->slotMachineVariant];
 
-        param0->unk_470++;
+        overlayState->symbolFlagRollCount++;
 
-        if (ov101_021D406C(v1->unk_00.unk_00, &v0)) {
-            param0->unk_74 |= (1 << 3);
-            param0->unk_4A0++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->cherryWeights.highBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_CHERRY_BONUS;
+            overlayState->symbolFlagBit3Count++;
             return 1;
         }
 
-        if (ov101_021D406C(v1->unk_00.unk_02, &v0)) {
-            param0->unk_74 |= (1 << 2);
-            param0->unk_49C++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->cherryWeights.lowBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_CHERRY;
+            overlayState->symbolFlagBit2Count++;
             return 1;
         }
 
-        if (ov101_021D406C(v1->unk_04.unk_00, &v0)) {
-            param0->unk_74 |= (1 << 7);
-            param0->unk_4B0++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->rupeeWeights.highBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RUPEE_BONUS;
+            overlayState->symbolFlagBit7Count++;
             return 1;
         }
 
-        if (ov101_021D406C(v1->unk_04.unk_02, &v0)) {
-            param0->unk_74 |= (1 << 6);
-            param0->unk_4AC++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->rupeeWeights.lowBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RUPEE;
+            overlayState->symbolFlagBit6Count++;
             return 1;
         }
 
-        if (ov101_021D406C(v1->unk_08.unk_00, &v0)) {
-            param0->unk_74 |= (1 << 5);
-            param0->unk_4A8++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->pikachuWeights.highBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_PIKACHU_BONUS;
+            overlayState->symbolFlagBit5Count++;
             return 1;
         }
 
-        if (ov101_021D406C(v1->unk_08.unk_02, &v0)) {
-            param0->unk_74 |= (1 << 4);
-            param0->unk_4A4++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->pikachuWeights.lowBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_PIKACHU;
+            overlayState->symbolFlagBit4Count++;
             return 1;
         }
 
-        if (ov101_021D406C(v1->unk_0C.unk_00, &v0)) {
-            param0->unk_74 |= (1 << 1);
-            param0->unk_498++;
+        if (SlotsMinigame_UnderflowRandByWeight(v1->replayWeights.highBitWeight, &rand_u32)) {
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_REPLAY_BONUS;
+            overlayState->symbolFlagBit1Count++;
             return 1;
         }
 
-        param0->unk_74 |= (1 << 0);
-        param0->unk_494++;
+        overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_REPLAY;
+        overlayState->symbolFlagBit0Count++;
 
         return 1;
     }
@@ -2829,10 +2830,10 @@ static int ov101_021D40A8(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D41EC(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_NormalRound_RollVariantChanceCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D405C(param0);
-    u32 v1 = Unk_ov101_021D94D8[param0->unk_88];
+    u32 v0 = SlotsMinigame_RandMod100(overlayState);
+    u32 v1 = sSlotsMinigame_NormalRound_VariantChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
         return 1;
@@ -2841,27 +2842,27 @@ static int ov101_021D41EC(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static void ov101_021D4210(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PointingRound_RollTargetSymbolCheck(SlotsMinigame_OverlayState *overlayState)
 {
     int v0;
-    u32 v1 = ov101_021D405C(param0);
-    const UnkStruct_ov101_021D9934 *v2 = Unk_ov101_021D9934[param0->unk_88];
+    u32 v1 = SlotsMinigame_RandMod100(overlayState);
+    const SlotsMinigame_PointingRoundSymbolChance *v2 = sSlotsMinigame_PointingRound_SymbolChance[overlayState->slotMachineVariant];
 
-    for (v0 = 0; v0 < UnkEnum_ov101_021D9934_06; v0++) {
-        if (ov101_021D406C(v2[v0].unk_00, &v1) == 1) {
-            param0->unk_50 = v2[v0].unk_04;
-            param0->unk_4C = v2[v0].unk_08;
-            param0->unk_18 = Unk_ov101_021D9568[param0->unk_50];
+    for (v0 = 0; v0 < SLOTSMINIGAME_SYMBOL_COUNT; v0++) {
+        if (SlotsMinigame_UnderflowRandByWeight(v2[v0].targetSymbolChance, &v1) == 1) {
+            overlayState->targetSymbolIndex = v2[v0].symbol;
+            overlayState->pointingRoundSymbolTier = v2[v0].pointingRoundSymbolTier;
+            overlayState->continueChance = sSlotsMinigame_PointingRound_InitialContinueChance[overlayState->targetSymbolIndex];
 
-            switch (param0->unk_4C) {
-            case UnkEnum_ov101_021D9934_1_00:
-                param0->unk_478++;
+            switch (overlayState->pointingRoundSymbolTier) {
+            case SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_00:
+                overlayState->pointingRoundSymbolTierCount0++;
                 break;
-            case UnkEnum_ov101_021D9934_1_01:
-                param0->unk_47C++;
+            case SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_01:
+                overlayState->pointingRoundSymbolTierCount1++;
                 break;
-            case UnkEnum_ov101_021D9934_1_02:
-                param0->unk_480++;
+            case SLOTSMINIGAME_POINTING_ROUND_SYMBOL_TIER_02:
+                overlayState->pointingRoundSymbolTierCount2++;
                 break;
             }
 
@@ -2871,31 +2872,31 @@ static void ov101_021D4210(UnkStruct_ov101_021D13C8 *param0)
 
     v0--;
 
-    param0->unk_50 = v2[v0].unk_04;
-    param0->unk_4C = v2[v0].unk_08;
-    param0->unk_18 = Unk_ov101_021D9568[param0->unk_50];
+    overlayState->targetSymbolIndex = v2[v0].symbol;
+    overlayState->pointingRoundSymbolTier = v2[v0].pointingRoundSymbolTier;
+    overlayState->continueChance = sSlotsMinigame_PointingRound_InitialContinueChance[overlayState->targetSymbolIndex];
 
     GF_ASSERT(FALSE);
 }
 
-static void ov101_021D42D0(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PointingRound_RollClefairyVariantCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = 0, v1 = ov101_021D405C(param0);
-    const UnkStruct_ov101_021D9784 *v2 = Unk_ov101_021D9784[param0->unk_88][param0->unk_4C];
+    u32 v0 = 0, v1 = SlotsMinigame_RandMod100(overlayState);
+    const SlotsMinigame_PointingRoundClefairyVariantChance *v2 = sSlotsMinigame_PointingRound_ClefairyVariantChance[overlayState->slotMachineVariant][overlayState->pointingRoundSymbolTier];
 
     do {
-        if (ov101_021D406C(v2[v0].unk_00, &v1) == 1) {
-            param0->unk_13C.unk_1C = v2[v0].unk_04;
+        if (SlotsMinigame_UnderflowRandByWeight(v2[v0].weight, &v1) == 1) {
+            overlayState->animationManager.clefairyVariant = v2[v0].clefairyVariant;
 
-            switch (param0->unk_13C.unk_1C) {
-            case UnkEnum_ov101_021D6764_00:
-                param0->unk_488++;
+            switch (overlayState->animationManager.clefairyVariant) {
+            case SLOTSMINIGAME_CLEFAIRY_VARIANT_REGULAR:
+                overlayState->animationVariantCount0++;
                 break;
-            case UnkEnum_ov101_021D6764_01:
-                param0->unk_484++;
+            case SLOTSMINIGAME_CLEFAIRY_VARIANT_DITTO:
+                overlayState->animationVariantCount1++;
                 break;
-            case UnkEnum_ov101_021D6764_02:
-                param0->unk_48C++;
+            case SLOTSMINIGAME_CLEFAIRY_VARIANT_SHINY:
+                overlayState->animationVariantCount2++;
                 break;
             }
 
@@ -2903,81 +2904,82 @@ static void ov101_021D42D0(UnkStruct_ov101_021D13C8 *param0)
         }
 
         v0++;
-    } while (v0 < UnkEnum_ov101_021D6764_03);
+    } while (v0 < SLOTSMINIGAME_CLEFAIRY_VARIANT_COUNT);
 
-    param0->unk_13C.unk_1C = UnkEnum_ov101_021D6764_01;
+    overlayState->animationManager.clefairyVariant = SLOTSMINIGAME_CLEFAIRY_VARIANT_DITTO;
     GF_ASSERT(FALSE);
 }
 
-static int ov101_021D4370(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_ClappingRound_RollLowBallBonusCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = Unk_ov101_021D9538[param0->unk_88];
-    u32 v1 = ov101_021D405C(param0);
+    u32 v0 = sSlotsMinigame_ClappingRound_LowBallBonusChance[overlayState->slotMachineVariant];
+    u32 v1 = SlotsMinigame_RandMod100(overlayState);
 
-    if (v1 < v0) {
+    if (v1 < v0) { // If LCRNG [0,100) less than [25,35]
         return 1;
     }
 
     return 0;
 }
 
-static void ov101_021D4394(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_ClappingRound_RollSymbolFlagsCheck(SlotsMinigame_OverlayState *overlayState)
 {
     u32 v0;
-    const u32 *v1 = Unk_ov101_021D9628[param0->unk_88];
-    u32 v2 = ov101_021D405C(param0);
+    const u32 *v1 = sSlotsMinigame_ClappingRound_SymbolFlagChance[overlayState->slotMachineVariant];
+    u32 v2 = SlotsMinigame_RandMod100(overlayState);
 
-    param0->unk_74 = 0;
+    overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_FAILURE;
 
-    if (ov101_021D4370(param0) == 0) {
-        param0->unk_474++;
+    if (SlotsMinigame_ClappingRound_RollLowBallBonusCheck(overlayState) == 0) {
+        overlayState->lowThresholdMissCount++;
 
-        switch (param0->unk_50) {
-        case UnkEnum_ov101_021D9934_00:
-        case UnkEnum_ov101_021D9934_01:
-        case UnkEnum_ov101_021D9934_02:
-            param0->unk_74 |= (1 << 9);
-            param0->unk_4B8++;
+        switch (overlayState->targetSymbolIndex) {
+        case SLOTSMINIGAME_SYMBOL_RED7:
+        case SLOTSMINIGAME_SYMBOL_GALACTIC:
+        case SLOTSMINIGAME_SYMBOL_REPLAY:
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RED7_BONUS;
+            overlayState->symbolFlagBit9Count++;
             return;
-        case UnkEnum_ov101_021D9934_03:
-        case UnkEnum_ov101_021D9934_04:
-        case UnkEnum_ov101_021D9934_05:
-            param0->unk_74 |= (1 << 8);
-            param0->unk_4B4++;
+        case SLOTSMINIGAME_SYMBOL_CHERRY:
+        case SLOTSMINIGAME_SYMBOL_PIKACHU:
+        case SLOTSMINIGAME_SYMBOL_RUPEE:
+            overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_GALACTIC_BONUS;
+            overlayState->symbolFlagBit8Count++;
             return;
         }
 
         GF_ASSERT(FALSE);
-        param0->unk_74 |= (1 << 9);
+        overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RED7_BONUS;
         return;
     }
 
-    if (ov101_021D406C(v1[0], &v2) == 1) {
-        param0->unk_74 |= (1 << 2);
-        param0->unk_49C++;
+    if (SlotsMinigame_UnderflowRandByWeight(v1[0], &v2) == 1) {
+        overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_CHERRY;
+        overlayState->symbolFlagBit2Count++;
         return;
     }
 
-    if (ov101_021D406C(v1[1], &v2) == 1) {
-        param0->unk_74 |= (1 << 6);
-        param0->unk_4AC++;
+    if (SlotsMinigame_UnderflowRandByWeight(v1[1], &v2) == 1) {
+        overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_RUPEE;
+        overlayState->symbolFlagBit6Count++;
         return;
     }
 
-    if (ov101_021D406C(v1[1], &v2) == 1) {
-        param0->unk_74 |= (1 << 4);
-        param0->unk_4A4++;
+    if (SlotsMinigame_UnderflowRandByWeight(v1[1], &v2) == 1) {
+        overlayState->paylineFlags |= SLOTSMINIGAME_PAYLINE_PIKACHU;
+
+        overlayState->symbolFlagBit4Count++;
         return;
     }
 
-    param0->unk_74 = (1 << 0);
-    param0->unk_494++;
+    overlayState->paylineFlags = SLOTSMINIGAME_PAYLINE_REPLAY;
+    overlayState->symbolFlagBit0Count++;
 }
 
-static int ov101_021D44A0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PointingRound_RollBackupContinueCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D405C(param0);
-    u32 v1 = Unk_ov101_021D9580[param0->unk_88];
+    u32 v0 = SlotsMinigame_RandMod100(overlayState);
+    u32 v1 = sSlotsMinigame_PointingRound_BackupContinueChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
         return 1;
@@ -2986,10 +2988,10 @@ static int ov101_021D44A0(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D44C4(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PointingRound_RollContinuePenaltyCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D405C(param0);
-    u32 v1 = Unk_ov101_021D9508[param0->unk_88];
+    u32 v0 = SlotsMinigame_RandMod100(overlayState);
+    u32 v1 = sSlotsMinigame_PointingRound_ContinuePenaltyChance[overlayState->slotMachineVariant];
 
     if (v0 < v1) {
         return 1;
@@ -2998,10 +3000,10 @@ static int ov101_021D44C4(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static int ov101_021D44E8(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PointingRound_RollInitialContinueCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = param0->unk_18;
-    u32 v1 = ov101_021D405C(param0);
+    u32 v0 = overlayState->continueChance;
+    u32 v1 = SlotsMinigame_RandMod100(overlayState);
 
     if (v1 < v0) {
         return 1;
@@ -3010,132 +3012,132 @@ static int ov101_021D44E8(UnkStruct_ov101_021D13C8 *param0)
     return 0;
 }
 
-static void ov101_021D44FC(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PointingRound_RollContinuePenaltyMagnitudeCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = param0->unk_18;
-    u32 v1 = ov101_021D405C(param0);
-    const u32 *v2 = Unk_ov101_021D9598[param0->unk_88];
+    u32 prob_50_70_90 = overlayState->continueChance;
+    u32 rand = SlotsMinigame_RandMod100(overlayState);
+    const u32 *weight_pair = sSlotsMinigame_PointingRound_ContinuePenaltyMagnitudeChance[overlayState->slotMachineVariant];
 
-    if (param0->unk_28 == 2) {
-        v0 -= 10;
+    if (overlayState->pointingRoundContinuePenaltyState == 2) {
+        prob_50_70_90 -= 10;
     } else {
-        if (ov101_021D406C(v2[0], &v1) == 1) {
-            v0 -= 10;
-        } else if (ov101_021D406C(v2[1], &v1) == 1) {
-            v0 -= 5;
+        if (SlotsMinigame_UnderflowRandByWeight(weight_pair[0], &rand) == 1) {
+            prob_50_70_90 -= 10;
+        } else if (SlotsMinigame_UnderflowRandByWeight(weight_pair[1], &rand) == 1) {
+            prob_50_70_90 -= 5;
         }
     }
 
-    if ((int)v0 < 0) {
-        v0 = 0;
+    if ((int)prob_50_70_90 < 0) {
+        prob_50_70_90 = 0;
     }
 
-    param0->unk_18 = v0;
+    overlayState->continueChance = prob_50_70_90;
 }
 
-static UnkEnum_ov101_021D4550 ov101_021D4550(UnkStruct_ov101_021D13C8 *param0)
+static SlotsMinigame_ContinueAnimation SlotsMinigame_PointingRound_RollContinueAnimationCheck(SlotsMinigame_OverlayState *overlayState)
 {
-    int v0;
-    u32 v1 = param0->unk_18;
-    u32 v2 = ov101_021D405C(param0);
-    const UnkStruct_ov101_021D9AE4 *v3 = Unk_ov101_021D9AE4[param0->unk_88];
+    int prob_enum_index;
+    u32 current_prob = overlayState->continueChance;
+    u32 rand = SlotsMinigame_RandMod100(overlayState);
+    const SlotsMinigame_PointingRoundContinueAnimationChance *v3 = sSlotsMinigame_PointingRound_ContinueAnimationChance[overlayState->slotMachineVariant];
 
-    for (v0 = 0; v0 < UnkEnum_ov101_021D9AE4_09; v0++) {
-        if (v1 >= v3[v0].unk_00) {
-            if (ov101_021D406C(v3[v0].unk_04, &v2) == 1) {
-                return UnkEnum_ov101_021D4550_01;
+    for (prob_enum_index = 0; prob_enum_index < SLOTSMINIGAME_CONTINUE_CHANCE_BUCKET_COUNT; prob_enum_index++) {
+        if (current_prob >= v3[prob_enum_index].continueChanceBucketFloor) {
+            if (SlotsMinigame_UnderflowRandByWeight(v3[prob_enum_index].continueAnimationFullChance, &rand) == 1) {
+                return SLOTSMINIGAME_CONTINUE_ANIMATION_FULL;
             }
 
-            if (ov101_021D406C(v3[v0].unk_08, &v2) == 1) {
-                return UnkEnum_ov101_021D4550_00;
+            if (SlotsMinigame_UnderflowRandByWeight(v3[prob_enum_index].continueAnimationShortChance, &rand) == 1) {
+                return SLOTSMINIGAME_CONTINUE_ANIMATION_SHORT;
             }
 
-            return UnkEnum_ov101_021D4550_02;
+            return SLOTSMINIGAME_CONTINUE_ANIMATION_PIKACHU;
         }
     }
 
     GF_ASSERT(FALSE);
-    return UnkEnum_ov101_021D4550_00;
+    return SLOTSMINIGAME_CONTINUE_ANIMATION_SHORT;
 }
 
-static void ov101_021D45B0(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PointingRound_DeriveDesiredSequence(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_34 = LCRNG_Next() % 6;
+    overlayState->desiredSequence = LCRNG_Next() % SLOTSMINIGAME_DESIRED_SEQUENCE_COUNT;
 }
 
-static void ov101_021D45C4(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PlayTask_StartTask(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkStruct_ov101_021D4714 *v0 = &param0->unk_120;
+    SlotsMinigame_Play_TaskArgs *v0 = &overlayState->playTaskArgs;
 
-    v0->unk_00 = 0;
-    v0->unk_04 = 0;
-    v0->unk_0C = param0;
-    v0->unk_10 = SysTask_Start(ov101_021D4614, v0, 138);
+    v0->state = 0;
+    v0->payoutCollected = 0;
+    v0->overlayState = overlayState;
+    v0->task = SysTask_Start(SlotsMinigame_Play_TaskCallback, v0, 138);
 }
 
-static void ov101_021D45E8(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PlayTask_DoneTask(SlotsMinigame_OverlayState *overlayState)
 {
-    SysTask_Done(param0->unk_120.unk_10);
+    SysTask_Done(overlayState->playTaskArgs.task);
 }
 
-static void ov101_021D45F8(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_PlayTask_StartPayoutCollection(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_120.unk_04 = 0;
-    param0->unk_120.unk_08 = 0;
-    param0->unk_120.unk_00 = 1;
+    overlayState->playTaskArgs.payoutCollected = 0;
+    overlayState->playTaskArgs.payoutFrameCounter = 0;
+    overlayState->playTaskArgs.state = 1;
 }
 
-static int ov101_021D460C(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_PlayTask_IsPayoutCollected(SlotsMinigame_OverlayState *overlayState)
 {
-    return param0->unk_120.unk_04;
+    return overlayState->playTaskArgs.payoutCollected;
 }
 
-static void ov101_021D4614(SysTask *param0, void *param1)
+static void SlotsMinigame_Play_TaskCallback(SysTask *task, void *args)
 {
     int v0;
-    UnkStruct_ov101_021D4714 *v1 = param1;
-    UnkStruct_ov101_021D13C8 *v2 = v1->unk_0C;
+    SlotsMinigame_Play_TaskArgs *v1 = args;
+    SlotsMinigame_OverlayState *v2 = v1->overlayState;
 
-    switch (v1->unk_00) {
+    switch (v1->state) {
     case 0:
         break;
     case 1:
-        ov101_021D4714(v1);
-        v1->unk_00++;
+        SlotsMinigame_PlayTask_InitAnimationManagers(v1);
+        v1->state++;
         break;
     case 2:
-        if (((v1->unk_14 != NULL) && (ov101_021D505C(v1->unk_14) != 1)) || ((v1->unk_18 != NULL) && (ov101_021D505C(v1->unk_18) != 1))) {
+        if (((v1->overworldAnimationManager1 != NULL) && (SlotsMinigame_PaylinePaletteAnimation_IsDone(v1->overworldAnimationManager1) != 1)) || ((v1->overworldAnimationManager2 != NULL) && (SlotsMinigame_PaylinePaletteAnimation_IsDone(v1->overworldAnimationManager2) != 1))) {
             break;
         }
 
-        v1->unk_00++;
+        v1->state++;
     case 3:
-        if (ov101_021D55F8(PAD_BUTTON_X) || (v2->unk_64 == 0)) {
+        if (SlotsMinigame_GetButtonPressState(PAD_BUTTON_X) || (v2->currentPayout == 0)) {
             Sound_PlayEffect(SEQ_SE_DP_DENSI16_sseq);
-            v2->unk_60 += v2->unk_64;
+            v2->coins += v2->currentPayout;
 
-            if (v2->unk_60 >= 50000) {
-                v2->unk_60 = 50000;
+            if (v2->coins >= 50000) {
+                v2->coins = 50000;
             }
 
-            if (v2->unk_08 == 1) {
-                v2->unk_14 += v2->unk_64;
+            if (v2->isPointingRoundSpin == 1) {
+                v2->pointingRoundPayout += v2->currentPayout;
             }
 
-            v2->unk_64 = 0;
+            v2->currentPayout = 0;
 
-            if (v1->unk_14 != NULL) {
-                OverworldAnimManager_Finish(v1->unk_14);
-                v1->unk_14 = NULL;
+            if (v1->overworldAnimationManager1 != NULL) {
+                OverworldAnimManager_Finish(v1->overworldAnimationManager1);
+                v1->overworldAnimationManager1 = NULL;
             }
 
-            if (v1->unk_18 != NULL) {
-                OverworldAnimManager_Finish(v1->unk_18);
-                v1->unk_18 = NULL;
+            if (v1->overworldAnimationManager2 != NULL) {
+                OverworldAnimManager_Finish(v1->overworldAnimationManager2);
+                v1->overworldAnimationManager2 = NULL;
             }
 
-            v1->unk_04 = 1;
-            v1->unk_00 = 0;
+            v1->payoutCollected = 1;
+            v1->state = 0;
 
             return;
         }
@@ -3146,39 +3148,39 @@ static void ov101_021D4614(SysTask *param0, void *param1)
             v0 = 0x1;
         }
 
-        v1->unk_08++;
+        v1->payoutFrameCounter++;
 
-        if ((v1->unk_08 & v0) == 0) {
-            v2->unk_64--;
-            v2->unk_60++;
+        if ((v1->payoutFrameCounter & v0) == 0) {
+            v2->currentPayout--;
+            v2->coins++;
 
-            if (v2->unk_60 >= 50000) {
-                v2->unk_60 = 50000;
+            if (v2->coins >= 50000) {
+                v2->coins = 50000;
             }
 
             Sound_PlayEffect(SEQ_SE_DP_DENSI16_sseq);
 
-            if (v2->unk_08 == 1) {
-                v2->unk_14++;
+            if (v2->isPointingRoundSpin == 1) {
+                v2->pointingRoundPayout++;
             }
         }
     }
 }
 
-static void ov101_021D4714(UnkStruct_ov101_021D4714 *param0)
+static void SlotsMinigame_PlayTask_InitAnimationManagers(SlotsMinigame_Play_TaskArgs *taskArgs)
 {
     int v0;
-    UnkStruct_ov101_021D13C8 *v1 = param0->unk_0C;
-    u32 v2 = v1->unk_48;
+    SlotsMinigame_OverlayState *v1 = taskArgs->overlayState;
+    u32 v2 = v1->winningPaylineMask;
 
     GF_ASSERT(v2 != 0);
 
-    for (v0 = 0; v0 < UnkEnum_ov101_021D4F58_05; v0++, v2 >>= 1) {
+    for (v0 = 0; v0 < SLOTSMINIGAME_PAYLINE_INDEX_COUNT; v0++, v2 >>= 1) {
         if (v2 & 0x1) {
-            if (param0->unk_14 == NULL) {
-                param0->unk_14 = ov101_021D5028(v1, v0, v1->unk_64);
-            } else if (param0->unk_18 == NULL) {
-                param0->unk_18 = ov101_021D5028(v1, v0, v1->unk_64);
+            if (taskArgs->overworldAnimationManager1 == NULL) {
+                taskArgs->overworldAnimationManager1 = SlotsMinigame_PlayTask_InitOverworldAnimationManager(v1, v0, v1->currentPayout);
+            } else if (taskArgs->overworldAnimationManager2 == NULL) {
+                taskArgs->overworldAnimationManager2 = SlotsMinigame_PlayTask_InitOverworldAnimationManager(v1, v0, v1->currentPayout);
             } else {
                 GF_ASSERT(FALSE);
             }
@@ -3186,635 +3188,635 @@ static void ov101_021D4714(UnkStruct_ov101_021D4714 *param0)
     }
 }
 
-static void ov101_021D4764(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_InitAnimationManagerTask(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkStruct_ov101_021D4764 *v0 = &param0->unk_13C;
+    SlotsMinigame_AnimationManager *v0 = &overlayState->animationManager;
 
-    v0->unk_00 = 0;
-    v0->unk_04 = 0;
-    v0->unk_20 = param0;
-    v0->unk_24 = SysTask_Start(ov101_021D4824, v0, 132);
+    v0->animationState = 0;
+    v0->step = 0;
+    v0->overlayState = overlayState;
+    v0->task = SysTask_Start(SlotsMinigame_SystemTask_IterateAnimationFunctions, v0, 132);
 }
 
-static void ov101_021D4788(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_DoneAnimationManagerTask(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkStruct_ov101_021D4764 *v0 = &param0->unk_13C;
-    SysTask_Done(v0->unk_24);
+    SlotsMinigame_AnimationManager *v0 = &overlayState->animationManager;
+    SysTask_Done(v0->task);
 }
 
-static void ov101_021D4798(UnkStruct_ov101_021D13C8 *param0, u32 param1)
+static void SlotsMinigame_SetAnimationState(SlotsMinigame_OverlayState *overlayState, u32 animationState)
 {
-    UnkStruct_ov101_021D4764 *v0 = &param0->unk_13C;
+    SlotsMinigame_AnimationManager *v0 = &overlayState->animationManager;
 
-    v0->unk_00 = param1;
-    v0->unk_04 = 0;
-    v0->unk_08 = 0;
-    v0->unk_10 = 0;
+    v0->animationState = animationState;
+    v0->step = 0;
+    v0->done = 0;
+    v0->frameCounter = 0;
 }
 
-static int ov101_021D47AC(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_IsAnimationDone(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkStruct_ov101_021D4764 *v0 = &param0->unk_13C;
-    return v0->unk_08;
+    SlotsMinigame_AnimationManager *v0 = &overlayState->animationManager;
+    return v0->done;
 }
 
-static void ov101_021D47B4(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_InitPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_13C.unk_0C = 0;
-    param0->unk_13C.unk_38 = ov101_021D7228(param0);
-    param0->unk_13C.unk_3C = ov101_021D73B4(param0);
-    param0->unk_13C.unk_40 = ov101_021D7550(param0);
-    param0->unk_13C.unk_44 = ov101_021D76B4(param0);
+    overlayState->animationManager.hideDisplays = 0;
+    overlayState->animationManager.leftIndicatorManager = SlotsMinigame_Play_InitLeftIndicatorManager(overlayState);
+    overlayState->animationManager.rightIndicatorManager = SlotsMinigame_Play_InitRightIndicatorManager(overlayState);
+    overlayState->animationManager.remainingSpinsCounter = SlotsMinigame_Play_InitRemainingSpinsCounter(overlayState);
+    overlayState->animationManager.pointingRoundPayoutCounter = SlotsMinigame_Play_InitPointingRoundPayoutCounter(overlayState);
 }
 
-static void ov101_021D47F0(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_FinishPointingRoundDisplays(SlotsMinigame_OverlayState *overlayState)
 {
-    param0->unk_13C.unk_0C = 1;
+    overlayState->animationManager.hideDisplays = 1;
 
-    OverworldAnimManager_Finish(param0->unk_13C.unk_38);
-    OverworldAnimManager_Finish(param0->unk_13C.unk_3C);
-    OverworldAnimManager_Finish(param0->unk_13C.unk_40);
-    OverworldAnimManager_Finish(param0->unk_13C.unk_44);
+    OverworldAnimManager_Finish(overlayState->animationManager.leftIndicatorManager);
+    OverworldAnimManager_Finish(overlayState->animationManager.rightIndicatorManager);
+    OverworldAnimManager_Finish(overlayState->animationManager.remainingSpinsCounter);
+    OverworldAnimManager_Finish(overlayState->animationManager.pointingRoundPayoutCounter);
 }
 
-static void ov101_021D4824(SysTask *param0, void *param1)
+static void SlotsMinigame_SystemTask_IterateAnimationFunctions(SysTask *sysTask, void *aniManPtr)
 {
     int v0;
-    UnkStruct_ov101_021D4764 *v1 = param1;
+    SlotsMinigame_AnimationManager *v1 = aniManPtr;
 
-    int (*const *v2)(UnkStruct_ov101_021D4764 *);
+    int (*const *v2)(SlotsMinigame_AnimationManager *);
 
     do {
-        v2 = Unk_ov101_021D8774[v1->unk_00];
-        v0 = v2[v1->unk_04](v1);
+        v2 = SlotsMinigame_PointerToPointerToAnimationFunction[v1->animationState];
+        v0 = v2[v1->step](v1);
     } while (v0 == 1);
 }
 
-static int ov101_021D4844(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_StartSpin_InitBallBonusChance(SlotsMinigame_AnimationManager *animationManager)
 {
-    param0->unk_28 = ov101_021D5D58(param0->unk_20, param0->unk_18);
-    param0->unk_04++;
+    animationManager->ballBonusChanceManager = SlotsMinigame_Play_InitBallBonusChanceManager(animationManager->overlayState, animationManager->ball);
+    animationManager->step++;
 
     return 0;
 }
 
-static int ov101_021D485C(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_StartSpin_SetPopupState1(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 0) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 0) {
         return 0;
     }
 
-    ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_01);
-    param0->unk_04++;
+    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_RISE);
+    animationManager->step++;
 
     return 0;
 }
 
-static int ov101_021D4880(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_StartSpin_SetPopupState5(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 0) {
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 0) {
         return 0;
     }
 
-    ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_05);
-    param0->unk_08 = 1;
-    param0->unk_04++;
+    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SHAKE);
+    animationManager->done = 1;
+    animationManager->step++;
 
     return 0;
 }
 
-static int ov101_021D48A8(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_ReturnZero(SlotsMinigame_AnimationManager *animationManager)
 {
     return 0;
 }
 
-static int (*const Unk_ov101_021D8648[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_IdleSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_ReturnZero,
 };
 
-static int (*const Unk_ov101_021D8690[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4844,
-    ov101_021D485C,
-    ov101_021D4880,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_StartSpinSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_StartSpin_InitBallBonusChance,
+    SlotsMinigame_Animation_StartSpin_SetPopupState1,
+    SlotsMinigame_Animation_StartSpin_SetPopupState5,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D48AC(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_AnimationManager_SetPopupState4(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_04);
-    param0->unk_04++;
+    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
+    animationManager->step++;
     return 0;
 }
 
-static int ov101_021D48C4(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_FinishAnimationManagerOnPopupDone(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        OverworldAnimManager_Finish(param0->unk_28);
-        param0->unk_08 = 1;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
+        animationManager->done = 1;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D8678[])(UnkStruct_ov101_021D4764 *work) = {
-    ov101_021D48AC,
-    ov101_021D48C4,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_HideWinPopupSteps[])(SlotsMinigame_AnimationManager *work) = {
+    SlotsMinigame_AnimationManager_SetPopupState4,
+    SlotsMinigame_FinishAnimationManagerOnPopupDone,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D48E8(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_Win_SetPopupState2(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_02);
-    param0->unk_04++;
+    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_IDLE);
+    animationManager->step++;
     return 0;
 }
 
-static int ov101_021D4900(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        param0->unk_2C = ov101_021D6484(param0->unk_20);
-        param0->unk_30 = ov101_021D6764(param0->unk_20, param0->unk_1C);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
+        animationManager->clefairyManager = SlotsMinigame_Play_InitClefairyManager(animationManager->overlayState, animationManager->clefairyVariant);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D492C(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_Win_SetClefairyState1(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_01);
-        ov101_021D5DA4(param0->unk_28, 1);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT);
+        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 1);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4954(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_Win_Finish(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        OverworldAnimManager_Finish(param0->unk_2C);
-        param0->unk_08 = 1;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
+        animationManager->done = 1;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D8714[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D48E8,
-    ov101_021D4900,
-    ov101_021D492C,
-    ov101_021D4954,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_WinSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_Win_SetPopupState2,
+    SlotsMinigame_Animation_Win_InitPokeBallEffectAndClefairy,
+    SlotsMinigame_Animation_Win_SetClefairyState1,
+    SlotsMinigame_Animation_Win_Finish,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D4978(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect(SlotsMinigame_AnimationManager *animationManager)
 {
-    param0->unk_2C = ov101_021D6484(param0->unk_20);
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_02);
-    param0->unk_04++;
+    animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT);
+    animationManager->step++;
     return 0;
 }
 
-static int ov101_021D4998(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        OverworldAnimManager_Finish(param0->unk_30);
-        OverworldAnimManager_Finish(param0->unk_2C);
-        ov101_021D5DA4(param0->unk_28, 0);
-        ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_03);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->clefairyManager);
+        OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
+        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
+        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D49CC(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_WinNoPopup_SetPopupState4(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_04);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D49EC(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_WinNoPopup_FinishPopup(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        OverworldAnimManager_Finish(param0->unk_28);
-        param0->unk_08 = 1;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
+        animationManager->done = 1;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D86EC[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4978,
-    ov101_021D4998,
-    ov101_021D49CC,
-    ov101_021D49EC,
-    ov101_021D48A8,
+static int (*const Unk_ov101_021D86EC[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_WinNoPopup_InitPokeBallEffect,
+    SlotsMinigame_Animation_WinNoPopup_FinishPokeBallEffectAndClefairy,
+    SlotsMinigame_Animation_WinNoPopup_SetPopupState4,
+    SlotsMinigame_Animation_WinNoPopup_FinishPopup,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D4A10(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationPikachu_Init(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_03);
-    param0->unk_34 = ov101_021D6DF0(param0->unk_20);
-    param0->unk_10 = 0;
-    param0->unk_04++;
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_WAITING);
+    animationManager->pikachuRallyManager = SlotsMinigame_Play_InitPikachuRallyManager(animationManager->overlayState);
+    animationManager->frameCounter = 0;
+    animationManager->step++;
     return 0;
 }
 
-static int ov101_021D4A30(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationPikachu_WaitForCry(SlotsMinigame_AnimationManager *animationManager)
 {
-    param0->unk_10++;
+    animationManager->frameCounter++;
 
-    if (param0->unk_10 >= 48) {
-        param0->unk_10 = 0;
-        param0->unk_04++;
+    if (animationManager->frameCounter >= 48) {
+        animationManager->frameCounter = 0;
+        animationManager->step++;
         Sound_PlayPokemonCry(SPECIES_CLEFAIRY, 0);
-        ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_04);
+        SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_CLAPPING);
     }
 
     return 0;
 }
 
-static int ov101_021D4A5C(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationPikachu_Finish(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D6E1C(param0->unk_34) == 1) {
-        ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_03);
-        OverworldAnimManager_Finish(param0->unk_34);
-        param0->unk_04++;
-        param0->unk_10 = 0;
-        param0->unk_08 = 1;
+    if (SlotsMinigame_Play_IsPikachuRallyDone(animationManager->pikachuRallyManager) == 1) {
+        SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_WAITING);
+        OverworldAnimManager_Finish(animationManager->pikachuRallyManager);
+        animationManager->step++;
+        animationManager->frameCounter = 0;
+        animationManager->done = 1;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D86A0[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4A10,
-    ov101_021D4A30,
-    ov101_021D4A5C,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_ContinueAnimationPikachuSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_ContinueAnimationPikachu_Init,
+    SlotsMinigame_Animation_ContinueAnimationPikachu_WaitForCry,
+    SlotsMinigame_Animation_ContinueAnimationPikachu_Finish,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D4A8C(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_PointingRoundInputSequence_Init(SlotsMinigame_AnimationManager *animationManager)
 {
-    const UnkStruct_ov101_021D87A8 *v0 = &Unk_ov101_021D87A8[param0->unk_20->unk_34];
+    const SlotsMinigame_InputSequenceVariant *v0 = &sSlotsMinigame_InputSequenceVariants[animationManager->overlayState->desiredSequence];
 
-    param0->unk_04++;
-    param0->unk_14 = 0;
+    animationManager->step++;
+    animationManager->inputIndex = 0;
 
-    ov101_021D679C(param0->unk_30, v0->unk_0C[param0->unk_14]);
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, v0->clefairyAnimations[animationManager->inputIndex]);
 
     return 0;
 }
 
-static int ov101_021D4AB8(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_PointingRoundInputSequence_Update(SlotsMinigame_AnimationManager *animationManager)
 {
     int v0, v1 = 0;
 
     for (v0 = 0; v0 < 3; v0++) {
-        if (param0->unk_20->unk_7C[v0] != 1) {
+        if (animationManager->overlayState->buttonStates[v0] != 1) {
             v1++;
         }
     }
 
-    if ((param0->unk_14 < 2) && (param0->unk_14 != v1)) {
-        const UnkStruct_ov101_021D87A8 *v2 = &Unk_ov101_021D87A8[param0->unk_20->unk_34];
+    if ((animationManager->inputIndex < 2) && (animationManager->inputIndex != v1)) {
+        const SlotsMinigame_InputSequenceVariant *v2 = &sSlotsMinigame_InputSequenceVariants[animationManager->overlayState->desiredSequence];
 
-        param0->unk_14 = v1;
-        ov101_021D679C(param0->unk_30, v2->unk_0C[param0->unk_14]);
+        animationManager->inputIndex = v1;
+        SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, v2->clefairyAnimations[animationManager->inputIndex]);
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D8684[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4A8C,
-    ov101_021D4AB8,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_PointingRoundInputSequenceSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_PointingRoundInputSequence_Init,
+    SlotsMinigame_Animation_PointingRoundInputSequence_Update,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D4AFC(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_IdleClefairy_SetClefairyState3(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_03);
-    param0->unk_04++;
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_WAITING);
+    animationManager->step++;
     return 0;
 }
 
-static int (*const Unk_ov101_021D8654[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4AFC,
-    ov101_021D48A8
+static int (*const sSlotsMinigame_Animation_IdleClefairySteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_IdleClefairy_SetClefairyState3,
+    SlotsMinigame_ReturnZero
 };
 
-static int ov101_021D4B14(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_FinishPointingRound_FinishDisplays(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D47F0(param0->unk_20);
-    param0->unk_2C = ov101_021D6484(param0->unk_20);
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_02);
-    param0->unk_04++;
+    SlotsMinigame_FinishPointingRoundDisplays(animationManager->overlayState);
+    animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT);
+    animationManager->step++;
     return 0;
 }
 
-static int ov101_021D4B38(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        OverworldAnimManager_Finish(param0->unk_30);
-        OverworldAnimManager_Finish(param0->unk_2C);
-        ov101_021D5DA4(param0->unk_28, 0);
-        ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_03);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->clefairyManager);
+        OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
+        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
+        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4B6C(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        ov101_021D72D4(param0->unk_20);
-        ov101_021D7460(param0->unk_20);
-        ov101_021D77E4(param0->unk_20, UnkEnum_ov101_021D77E4_00);
-        ov101_021D77E4(param0->unk_20, UnkEnum_ov101_021D77E4_01);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        SlotsMinigame_Play_InitWinTextEffect(animationManager->overlayState);
+        SlotsMinigame_Play_InitPointingRoundTextEffect(animationManager->overlayState);
+        SlotsMinigame_Play_InitNumberDisplay(animationManager->overlayState, SLOTSMINIGAME_NUMBER_DISPLAY_TYPE_00);
+        SlotsMinigame_Play_InitNumberDisplay(animationManager->overlayState, SLOTSMINIGAME_NUMBER_DISPLAY_TYPE_01);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4BA0(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_FinishPointingRound_WaitForPopup(SlotsMinigame_AnimationManager *animationManager)
 {
-    param0->unk_10++;
+    animationManager->frameCounter++;
 
-    if (param0->unk_10 >= 45) {
-        param0->unk_10 = 0;
-        ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_04);
-        param0->unk_04++;
+    if (animationManager->frameCounter >= 45) {
+        animationManager->frameCounter = 0;
+        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_DESCEND);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4BC4(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_FinishPointingRound_FinishPopup(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        OverworldAnimManager_Finish(param0->unk_28);
-        param0->unk_08 = 1;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->ballBonusChanceManager);
+        animationManager->done = 1;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D8728[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4B14,
-    ov101_021D4B38,
-    ov101_021D4B6C,
-    ov101_021D4BA0,
-    ov101_021D4BC4,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_FinishPointingRoundSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_FinishPointingRound_FinishDisplays,
+    SlotsMinigame_Animation_FinishPointingRound_FinishPokeBallEffectAndClefairy,
+    SlotsMinigame_Animation_FinishPointingRound_InitTextAndDisplays,
+    SlotsMinigame_Animation_FinishPointingRound_WaitForPopup,
+    SlotsMinigame_Animation_FinishPointingRound_FinishPopup,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D4BE8(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ClappingRoundSpinStart_SetClefairyState4(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_04);
-    param0->unk_08 = 1;
-    param0->unk_04++;
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_CLAPPING);
+    animationManager->done = 1;
+    animationManager->step++;
     return 0;
 }
 
-static int (*const Unk_ov101_021D8664[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4BE8,
-    ov101_021D48A8
+static int (*const sSlotsMinigame_Animation_ClappingRoundSpinStartSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_ClappingRoundSpinStart_SetClefairyState4,
+    SlotsMinigame_ReturnZero
 };
 
-static int ov101_021D4C04(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ClappingRoundWin_SetClefairyState8(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_08);
-    param0->unk_08 = 1;
-    param0->unk_04++;
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_CELEBRATING);
+    animationManager->done = 1;
+    animationManager->step++;
     return 0;
 }
 
-static int (*const Unk_ov101_021D865C[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4C04,
-    ov101_021D48A8,
+static int (*const sSlotsMinigame_Animation_ClappingRoundWinSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_ClappingRoundWin_SetClefairyState8,
+    SlotsMinigame_ReturnZero,
 };
 
-static int ov101_021D4C20(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_BallBonusChance_SetPopupState6(SlotsMinigame_AnimationManager *animationManager)
 {
-    ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_06);
-    param0->unk_04++;
-    param0->unk_08 = 1;
+    SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_SETTLE);
+    animationManager->step++;
+    animationManager->done = 1;
     return 0;
 }
 
-static int (*const Unk_ov101_021D864C[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4C20,
-    ov101_021D48A8
+static int (*const sSlotsMinigame_Animation_BallBonusChanceSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_BallBonusChance_SetPopupState6,
+    SlotsMinigame_ReturnZero
 };
 
-static int ov101_021D4C3C(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    param0->unk_2C = ov101_021D6484(param0->unk_20);
-    ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_02);
-    param0->unk_0C = 1;
-    param0->unk_04++;
+    animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
+    SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_EXIT);
+    animationManager->hideDisplays = 1;
+    animationManager->step++;
     return 0;
 }
 
-static int ov101_021D4C60(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationFull_FinishPokeBallEffectAndClefairy(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        OverworldAnimManager_Finish(param0->unk_2C);
-        OverworldAnimManager_Finish(param0->unk_30);
-        ov101_021D5DA4(param0->unk_28, 0);
-        ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_03);
-        param0->unk_10 = 0;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
+        OverworldAnimManager_Finish(animationManager->clefairyManager);
+        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 0);
+        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_BOUNCE);
+        animationManager->frameCounter = 0;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4C98(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationFull_WaitForPopup(SlotsMinigame_AnimationManager *animationManager)
 {
-    param0->unk_10++;
+    animationManager->frameCounter++;
 
-    if (param0->unk_10 >= 30) {
-        param0->unk_10 = 0;
-        param0->unk_04++;
-        ov101_021D5D90(param0->unk_28, UnkEnum_ov101_021D5D90_02);
+    if (animationManager->frameCounter >= 30) {
+        animationManager->frameCounter = 0;
+        animationManager->step++;
+        SlotsMinigame_Play_SetBallBonusChanceState(animationManager->ballBonusChanceManager, SLOTSMINIGAME_BALL_BONUS_CHANCE_STATE_IDLE);
     }
 
     return 0;
 }
 
-static int ov101_021D4CBC(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairyAgain(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D5DC4(param0->unk_28) == 1) {
-        param0->unk_2C = ov101_021D6484(param0->unk_20);
-        param0->unk_30 = ov101_021D6764(param0->unk_20, param0->unk_1C);
-        param0->unk_0C = 0;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsBallBonusChanceDone(animationManager->ballBonusChanceManager) == 1) {
+        animationManager->pokeBallEffectManager = SlotsMinigame_Play_InitPokeBallEffectManager(animationManager->overlayState);
+        animationManager->clefairyManager = SlotsMinigame_Play_InitClefairyManager(animationManager->overlayState, animationManager->clefairyVariant);
+        animationManager->hideDisplays = 0;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4CEC(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        ov101_021D679C(param0->unk_30, UnkEnum_ov101_021D679C_01);
-        ov101_021D5DA4(param0->unk_28, 1);
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        SlotsMinigame_Play_SetClefairyAnimation(animationManager->clefairyManager, SLOTSMINIGAME_CLEFAIRY_ANIMATION_INIT);
+        SlotsMinigame_Play_SetBallBonusChanceVisible(animationManager->ballBonusChanceManager, 1);
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int ov101_021D4D14(UnkStruct_ov101_021D4764 *param0)
+static int SlotsMinigame_Animation_ContinueAnimationFull_Finish(SlotsMinigame_AnimationManager *animationManager)
 {
-    if (ov101_021D67B0(param0->unk_30) == 1) {
-        OverworldAnimManager_Finish(param0->unk_2C);
-        param0->unk_08 = 1;
-        param0->unk_04++;
+    if (SlotsMinigame_Play_IsClefairyDone(animationManager->clefairyManager) == 1) {
+        OverworldAnimManager_Finish(animationManager->pokeBallEffectManager);
+        animationManager->done = 1;
+        animationManager->step++;
     }
 
     return 0;
 }
 
-static int (*const Unk_ov101_021D8758[])(UnkStruct_ov101_021D4764 *) = {
-    ov101_021D4C3C,
-    ov101_021D4C60,
-    ov101_021D4C98,
-    ov101_021D4CBC,
-    ov101_021D4CEC,
-    ov101_021D4D14,
-    ov101_021D48A8
+static int (*const sSlotsMinigame_Animation_ContinueAnimationFullSteps[])(SlotsMinigame_AnimationManager *) = {
+    SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairy,
+    SlotsMinigame_Animation_ContinueAnimationFull_FinishPokeBallEffectAndClefairy,
+    SlotsMinigame_Animation_ContinueAnimationFull_WaitForPopup,
+    SlotsMinigame_Animation_ContinueAnimationFull_InitPokeBallEffectAndClefairyAgain,
+    SlotsMinigame_Animation_ContinueAnimationFull_SetClefairyState1,
+    SlotsMinigame_Animation_ContinueAnimationFull_Finish,
+    SlotsMinigame_ReturnZero
 };
 
-static int (*const *const Unk_ov101_021D8774[13])(UnkStruct_ov101_021D4764 *) = {
-    Unk_ov101_021D8648,
-    Unk_ov101_021D8690,
-    Unk_ov101_021D8678,
-    Unk_ov101_021D8714,
+static int (*const *const SlotsMinigame_PointerToPointerToAnimationFunction[13])(SlotsMinigame_AnimationManager *) = {
+    sSlotsMinigame_Animation_IdleSteps,
+    sSlotsMinigame_Animation_StartSpinSteps,
+    sSlotsMinigame_Animation_HideWinPopupSteps,
+    sSlotsMinigame_Animation_WinSteps,
     Unk_ov101_021D86EC,
-    Unk_ov101_021D86A0,
-    Unk_ov101_021D8684,
-    Unk_ov101_021D8654,
-    Unk_ov101_021D8728,
-    Unk_ov101_021D8664,
-    Unk_ov101_021D865C,
-    Unk_ov101_021D864C,
-    Unk_ov101_021D8758,
+    sSlotsMinigame_Animation_ContinueAnimationPikachuSteps,
+    sSlotsMinigame_Animation_PointingRoundInputSequenceSteps,
+    sSlotsMinigame_Animation_IdleClefairySteps,
+    sSlotsMinigame_Animation_FinishPointingRoundSteps,
+    sSlotsMinigame_Animation_ClappingRoundSpinStartSteps,
+    sSlotsMinigame_Animation_ClappingRoundWinSteps,
+    sSlotsMinigame_Animation_BallBonusChanceSteps,
+    sSlotsMinigame_Animation_ContinueAnimationFullSteps,
 };
 
-static void ov101_021D4D38(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_LoadRawPaletteData(SlotsMinigame_OverlayState *overlayState)
 {
     void *v0;
     NNSG2dPaletteData *v1;
-    UnkStruct_ov101_021D4F58 *v2 = &param0->unk_184;
+    SlotsMinigame_RawPaletteData *v2 = &overlayState->rawPaletteData;
 
-    v2->unk_00 = param0;
-    v0 = ov101_021D19E4(param0, 3, 0);
+    v2->overlayState = overlayState;
+    v0 = SlotsMinigame_CopyArchive(overlayState, 3, 0);
 
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
 
-    ov101_021D4EA8(v1, 0x1, v2->unk_04);
-    ov101_021D4EA8(v1, 0x2, v2->unk_A4[UnkEnum_ov101_021D4F58_00]);
-    ov101_021D4EA8(v1, 0x3, v2->unk_A4[UnkEnum_ov101_021D4F58_01]);
-    ov101_021D4EA8(v1, 0x3, v2->unk_A4[UnkEnum_ov101_021D4F58_02]);
-    ov101_021D4EA8(v1, 0x4, v2->unk_A4[UnkEnum_ov101_021D4F58_03]);
-    ov101_021D4EA8(v1, 0x4, v2->unk_A4[UnkEnum_ov101_021D4F58_04]);
+    SlotsMinigame_CopyPaletteBank(v1, 0x1, v2->reelWindowNormalPalette);
+    SlotsMinigame_CopyPaletteBank(v1, 0x2, v2->paylineNormalPalettes[SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE]);
+    SlotsMinigame_CopyPaletteBank(v1, 0x3, v2->paylineNormalPalettes[SLOTSMINIGAME_PAYLINE_INDEX_TOP]);
+    SlotsMinigame_CopyPaletteBank(v1, 0x3, v2->paylineNormalPalettes[SLOTSMINIGAME_PAYLINE_INDEX_BOTTOM]);
+    SlotsMinigame_CopyPaletteBank(v1, 0x4, v2->paylineNormalPalettes[SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_DOWN]);
+    SlotsMinigame_CopyPaletteBank(v1, 0x4, v2->paylineNormalPalettes[SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_UP]);
 
     Heap_Free(v0);
 
-    v0 = ov101_021D19E4(param0, 5, 0);
+    v0 = SlotsMinigame_CopyArchive(overlayState, 5, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
-    ov101_021D4EA8(v1, 0, v2->unk_24);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->reelWindowHighlightedPalette);
     Heap_Free(v0);
 
-    v0 = ov101_021D19E4(param0, 6, 0);
+    v0 = SlotsMinigame_CopyArchive(overlayState, 6, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
-    ov101_021D4EA8(v1, 0, v2->unk_44);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->backupContinueFlashPalette);
     Heap_Free(v0);
 
-    v0 = ov101_021D19E4(param0, 7, 0);
+    v0 = SlotsMinigame_CopyArchive(overlayState, 7, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
-    ov101_021D4EA8(v1, 0, v2->unk_64);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->continuePenaltyFlashPalette);
     Heap_Free(v0);
 
-    v0 = ov101_021D19E4(param0, 74, 0);
+    v0 = SlotsMinigame_CopyArchive(overlayState, 74, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
-    ov101_021D4EA8(v1, 0, v2->unk_144[UnkEnum_ov101_021D4F58_00]);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE]);
     Heap_Free(v0);
 
-    v0 = ov101_021D19E4(param0, 75, 0);
+    v0 = SlotsMinigame_CopyArchive(overlayState, 75, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
-    ov101_021D4EA8(v1, 0, v2->unk_144[UnkEnum_ov101_021D4F58_01]);
-    ov101_021D4EA8(v1, 0, v2->unk_144[UnkEnum_ov101_021D4F58_02]);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_TOP]);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_BOTTOM]);
     Heap_Free(v0);
 
-    v0 = ov101_021D19E4(param0, 76, 0);
+    v0 = SlotsMinigame_CopyArchive(overlayState, 76, 0);
     NNS_G2dGetUnpackedPaletteData(v0, &v1);
-    ov101_021D4EA8(v1, 0, v2->unk_144[UnkEnum_ov101_021D4F58_03]);
-    ov101_021D4EA8(v1, 0, v2->unk_144[UnkEnum_ov101_021D4F58_04]);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_DOWN]);
+    SlotsMinigame_CopyPaletteBank(v1, 0, v2->paylineHighlightedPalettes[SLOTSMINIGAME_PAYLINE_INDEX_DIAGONAL_UP]);
     Heap_Free(v0);
 }
 
-static void ov101_021D4EA4(UnkStruct_ov101_021D13C8 *param0)
+static void ov101_021D4EA4(SlotsMinigame_OverlayState *param0)
 {
     return;
 }
 
-static void ov101_021D4EA8(NNSG2dPaletteData *param0, int param1, u16 *param2)
+static void SlotsMinigame_CopyPaletteBank(NNSG2dPaletteData *paletteData, int bank, u16 *outPalette)
 {
     int v0;
-    u16 *v1 = param0->pRawData;
+    u16 *v1 = paletteData->pRawData;
 
-    v1 = &v1[param1 * 16];
+    v1 = &v1[bank * 16];
 
     for (v0 = 0; v0 < 16; v0++) {
-        param2[v0] = v1[v0];
+        outPalette[v0] = v1[v0];
     }
 }
 
-static void ov101_021D4EC0(u16 param0, u16 param1, u16 param2, u16 *param3)
+static void SlotsMinigame_BlendColor555(u16 colorA, u16 colorB, u16 blend, u16 *outColor)
 {
-    const UnkStruct_ov101_021D4EC0 *v0 = (UnkStruct_ov101_021D4EC0 *)&param0;
-    const UnkStruct_ov101_021D4EC0 *v1 = (UnkStruct_ov101_021D4EC0 *)&param1;
+    const SlotsMinigame_Color555 *v0 = (SlotsMinigame_Color555 *)&colorA;
+    const SlotsMinigame_Color555 *v1 = (SlotsMinigame_Color555 *)&colorB;
 
-    if (param2 > 16) {
-        param2 = 16;
+    if (blend > 16) {
+        blend = 16;
     }
 
-    (*param3) = (v0->unk_00_0 + ((v1->unk_00_0 - v0->unk_00_0) * param2 >> 4)) | ((v0->unk_00_5 + ((v1->unk_00_5 - v0->unk_00_5) * param2 >> 4)) << 5) | ((v0->unk_00_10 + ((v1->unk_00_10 - v0->unk_00_10) * param2 >> 4)) << 10);
+    (*outColor) = (v0->red + ((v1->red - v0->red) * blend >> 4)) | ((v0->green + ((v1->green - v0->green) * blend >> 4)) << 5) | ((v0->blue + ((v1->blue - v0->blue) * blend >> 4)) << 10);
 }
 
-static void ov101_021D4F18(const u16 *param0, const u16 *param1, u16 param2, u16 *param3)
+static void SlotsMinigame_BlendPalette(const u16 *paletteA, const u16 *paletteB, u16 blend, u16 *outPalette)
 {
     int v0 = 0;
 
     do {
-        ov101_021D4EC0(param0[v0], param1[v0], param2, &param3[v0]);
+        SlotsMinigame_BlendColor555(paletteA[v0], paletteB[v0], blend, &outPalette[v0]);
         v0++;
     } while (v0 < 16);
 }
 
-static void ov101_021D4F40(UnkStruct_ov101_021D13C8 *param0, u32 param1, int param2, u16 *param3)
+static void SlotsMinigame_LoadPalette(SlotsMinigame_OverlayState *overlayState, u32 paletteSlot, int vramOffset, u16 *palette)
 {
-    Bg_LoadPalette(param1, param3, PALETTE_SIZE_BYTES, PLTT_OFFSET(param2));
+    Bg_LoadPalette(paletteSlot, palette, PALETTE_SIZE_BYTES, PLTT_OFFSET(vramOffset));
 }
 
-static int Unk_ov101_021D9E60[UnkEnum_ov101_021D4F58_05] = {
+static int sSlotsMinigame_PaylinePaletteSlots[SLOTSMINIGAME_PAYLINE_INDEX_COUNT] = {
     0x2,
     0x3,
     0xc,
@@ -3822,223 +3824,223 @@ static int Unk_ov101_021D9E60[UnkEnum_ov101_021D4F58_05] = {
     0xb,
 };
 
-static void ov101_021D4F58(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1)
+static void SlotsMinigame_LoadPaylinePaletteNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline)
 {
-    UnkStruct_ov101_021D4F58 *v0 = &param0->unk_184;
-    int v1 = Unk_ov101_021D9E60[param1];
+    SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
+    int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
 
-    ov101_021D4F40(param0, 1, v1, v0->unk_A4[param1]);
+    SlotsMinigame_LoadPalette(overlayState, 1, v1, v0->paylineNormalPalettes[payline]);
 }
 
-static void ov101_021D4F78(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1)
+static void SlotsMinigame_LoadPaylinePaletteHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline)
 {
-    UnkStruct_ov101_021D4F58 *v0 = &param0->unk_184;
-    int v1 = Unk_ov101_021D9E60[param1];
-    const u16 *v2 = v0->unk_A4[param1];
-    const u16 *v3 = v0->unk_144[param1];
-    u16 *v4 = v0->unk_1E4[param1];
+    SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
+    int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
+    const u16 *v2 = v0->paylineNormalPalettes[payline];
+    const u16 *v3 = v0->paylineHighlightedPalettes[payline];
+    u16 *v4 = v0->paylineBlendedPalettes[payline];
 
-    ov101_021D4F18(v2, v3, 10, v4);
-    ov101_021D4F40(param0, 1, v1, v4);
+    SlotsMinigame_BlendPalette(v2, v3, 10, v4);
+    SlotsMinigame_LoadPalette(overlayState, 1, v1, v4);
 }
 
-static void ov101_021D4FB8(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1)
+static void SlotsMinigame_LoadPaylinePalettePointingRound(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex payline)
 {
-    UnkStruct_ov101_021D4F58 *v0 = &param0->unk_184;
-    int v1 = Unk_ov101_021D9E60[param1];
-    const u16 *v2 = v0->unk_A4[param1];
-    const u16 *v3 = v0->unk_144[param1];
-    u16 *v4 = v0->unk_1E4[param1];
+    SlotsMinigame_RawPaletteData *v0 = &overlayState->rawPaletteData;
+    int v1 = sSlotsMinigame_PaylinePaletteSlots[payline];
+    const u16 *v2 = v0->paylineNormalPalettes[payline];
+    const u16 *v3 = v0->paylineHighlightedPalettes[payline];
+    u16 *v4 = v0->paylineBlendedPalettes[payline];
 
-    ov101_021D4F18(v2, v3, 12, v4);
-    ov101_021D4F40(param0, 1, v1, v4);
+    SlotsMinigame_BlendPalette(v2, v3, 12, v4);
+    SlotsMinigame_LoadPalette(overlayState, 1, v1, v4);
 }
 
-static void ov101_021D4FF8(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_LoadAllPaylinePalettesNormal(SlotsMinigame_OverlayState *overlayState)
 {
-    int v0 = UnkEnum_ov101_021D4F58_00;
+    int v0 = SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE;
 
     do {
-        ov101_021D4F58(param0, v0);
+        SlotsMinigame_LoadPaylinePaletteNormal(overlayState, v0);
         v0++;
-    } while (v0 < UnkEnum_ov101_021D4F58_05);
+    } while (v0 < SLOTSMINIGAME_PAYLINE_INDEX_COUNT);
 }
 
-static void ov101_021D5010(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_LoadAllPaylinePalettesHighlighted(SlotsMinigame_OverlayState *overlayState)
 {
-    int v0 = UnkEnum_ov101_021D4F58_00;
+    int v0 = SLOTSMINIGAME_PAYLINE_INDEX_MIDDLE;
 
     do {
-        ov101_021D4F78(param0, v0);
+        SlotsMinigame_LoadPaylinePaletteHighlighted(overlayState, v0);
         v0++;
-    } while (v0 < UnkEnum_ov101_021D4F58_05);
+    } while (v0 < SLOTSMINIGAME_PAYLINE_INDEX_COUNT);
 }
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D86B0;
+static const OverworldAnimManagerFuncs sSlotsMinigame_PaylinePaletteAnimationFuncs;
 
-static OverworldAnimManager *ov101_021D5028(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D4F58 param1, u32 param2)
+static OverworldAnimManager *SlotsMinigame_PlayTask_InitOverworldAnimationManager(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_PaylineIndex play_1_0_state, u32 payout)
 {
     OverworldAnimManager *v0;
     VecFx32 v1 = { 0, 0, 0 };
-    UnkStruct_ov101_021D5068 v2;
+    SlotsMinigame_PlayTask_AnimationManager_UserData v2;
 
-    v2.unk_00 = param1;
-    v2.unk_04 = param2;
-    v2.unk_08 = param0;
+    v2.payline = play_1_0_state;
+    v2.payout = payout;
+    v2.overlayState = overlayState;
 
-    v0 = OverworldAnimManagerList_InitManager(param0->unk_44C, &Unk_ov101_021D86B0, &v1, 0, &v2, 143);
+    v0 = OverworldAnimManagerList_InitManager(overlayState->overworldAnimationManagerList, &sSlotsMinigame_PaylinePaletteAnimationFuncs, &v1, 0, &v2, 143);
 
     return v0;
 }
 
-static int ov101_021D505C(OverworldAnimManager *param0)
+static int SlotsMinigame_PaylinePaletteAnimation_IsDone(OverworldAnimManager *animationManager)
 {
-    UnkStruct_ov101_021D505C *v0 = OverworldAnimManager_GetFuncsContext(param0);
-    return v0->unk_0C;
+    SlotsMinigame_AnimationManager_Context *v0 = OverworldAnimManager_GetFuncsContext(animationManager);
+    return v0->vblankStage;
 }
 
-static int ov101_021D5068(OverworldAnimManager *param0, void *param1)
+static int SlotsMinigame_PaylinePaletteAnimation_Init(OverworldAnimManager *animationManager, void *context)
 {
-    const UnkStruct_ov101_021D5068 *v0;
-    UnkStruct_ov101_021D505C *v1 = param1;
+    const SlotsMinigame_PlayTask_AnimationManager_UserData *v0;
+    SlotsMinigame_AnimationManager_Context *v1 = context;
 
-    v0 = (const UnkStruct_ov101_021D5068 *)OverworldAnimManager_GetUserData(param0);
-    v1->unk_1C = v0->unk_08;
-    v1->unk_10 = v0->unk_00;
-    v1->unk_14 = v0->unk_04;
-    v1->unk_20 = &v1->unk_1C->unk_184;
+    v0 = (const SlotsMinigame_PlayTask_AnimationManager_UserData *)OverworldAnimManager_GetUserData(animationManager);
+    v1->overlayState = v0->overlayState;
+    v1->payline = v0->payline;
+    v1->payout = v0->payout;
+    v1->rawPaletteData = &v1->overlayState->rawPaletteData;
 
     return 1;
 }
 
-static void ov101_021D508C(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_PaylinePaletteAnimation_Exit(OverworldAnimManager *animationManager, void *context)
 {
-    UnkStruct_ov101_021D505C *v0 = param1;
-    ov101_021D4F58(v0->unk_1C, v0->unk_10);
+    SlotsMinigame_AnimationManager_Context *v0 = context;
+    SlotsMinigame_LoadPaylinePaletteNormal(v0->overlayState, v0->payline);
 }
 
-static void ov101_021D5098(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_PaylinePaletteAnimation_Tick(OverworldAnimManager *animationManager, void *context)
 {
     int v0;
-    UnkStruct_ov101_021D505C *v1 = param1;
-    int v2 = Unk_ov101_021D9E60[v1->unk_10];
-    u16 *v3 = v1->unk_20->unk_1E4[v1->unk_10];
-    const u16 *v4 = v1->unk_20->unk_A4[v1->unk_10];
-    const u16 *v5 = v1->unk_20->unk_144[v1->unk_10];
+    SlotsMinigame_AnimationManager_Context *v1 = context;
+    int v2 = sSlotsMinigame_PaylinePaletteSlots[v1->payline];
+    u16 *v3 = v1->rawPaletteData->paylineBlendedPalettes[v1->payline];
+    const u16 *v4 = v1->rawPaletteData->paylineNormalPalettes[v1->payline];
+    const u16 *v5 = v1->rawPaletteData->paylineHighlightedPalettes[v1->payline];
 
-    switch (v1->unk_00) {
+    switch (v1->state) {
     case 0:
-        v1->unk_18 += 0x4000;
+        v1->yOffset += 0x4000;
 
-        if (v1->unk_18 > (FX32_ONE * 16)) {
-            v1->unk_18 = (FX32_ONE * 16);
+        if (v1->yOffset > (FX32_ONE * 16)) {
+            v1->yOffset = (FX32_ONE * 16);
         }
 
-        v0 = ((v1->unk_18) / FX32_ONE);
+        v0 = ((v1->yOffset) / FX32_ONE);
 
         if (v0 == 16) {
-            v1->unk_00++;
+            v1->state++;
         }
 
-        ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        SlotsMinigame_BlendPalette(v4, v5, v0, v3);
+        SlotsMinigame_LoadPalette(v1->overlayState, 1, v2, v3);
         break;
     case 1:
-        v1->unk_18 -= 0x4000;
+        v1->yOffset -= 0x4000;
 
-        if (v1->unk_18 < (FX32_ONE * 0)) {
-            v1->unk_18 = (FX32_ONE * 0);
+        if (v1->yOffset < (FX32_ONE * 0)) {
+            v1->yOffset = (FX32_ONE * 0);
         }
 
-        v0 = ((v1->unk_18) / FX32_ONE);
+        v0 = ((v1->yOffset) / FX32_ONE);
 
         if (v0 == 0) {
-            v1->unk_04++;
+            v1->step++;
 
-            if (v1->unk_04 >= 4) {
-                if (v1->unk_14) {
-                    v1->unk_00++;
-                    v1->unk_0C = 1;
+            if (v1->step >= 4) {
+                if (v1->payout) {
+                    v1->state++;
+                    v1->vblankStage = 1;
                 } else {
-                    v1->unk_00 = 4;
-                    v1->unk_0C = 1;
+                    v1->state = 4;
+                    v1->vblankStage = 1;
                 }
             } else {
-                v1->unk_00--;
+                v1->state--;
             }
         }
 
-        ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        SlotsMinigame_BlendPalette(v4, v5, v0, v3);
+        SlotsMinigame_LoadPalette(v1->overlayState, 1, v2, v3);
         break;
     case 2:
-        v1->unk_18 += 0x8000;
+        v1->yOffset += 0x8000;
 
-        if (v1->unk_18 > (FX32_ONE * 16)) {
-            v1->unk_18 = (FX32_ONE * 16);
+        if (v1->yOffset > (FX32_ONE * 16)) {
+            v1->yOffset = (FX32_ONE * 16);
         }
 
-        v0 = ((v1->unk_18) / FX32_ONE);
+        v0 = ((v1->yOffset) / FX32_ONE);
 
         if (v0 == 16) {
-            v1->unk_00++;
+            v1->state++;
         }
 
-        ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        SlotsMinigame_BlendPalette(v4, v5, v0, v3);
+        SlotsMinigame_LoadPalette(v1->overlayState, 1, v2, v3);
         break;
     case 3:
-        v1->unk_18 -= 0x8000;
+        v1->yOffset -= 0x8000;
 
-        if (v1->unk_18 < (FX32_ONE * 0)) {
-            v1->unk_18 = (FX32_ONE * 0);
+        if (v1->yOffset < (FX32_ONE * 0)) {
+            v1->yOffset = (FX32_ONE * 0);
         }
 
-        v0 = ((v1->unk_18) / FX32_ONE);
+        v0 = ((v1->yOffset) / FX32_ONE);
 
         if (v0 == 0) {
-            v1->unk_00--;
+            v1->state--;
         }
 
-        ov101_021D4F18(v4, v5, v0, v3);
-        ov101_021D4F40(v1->unk_1C, 1, v2, v3);
+        SlotsMinigame_BlendPalette(v4, v5, v0, v3);
+        SlotsMinigame_LoadPalette(v1->overlayState, 1, v2, v3);
         break;
     case 4:
         break;
     }
 }
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D86B0 = {
-    sizeof(UnkStruct_ov101_021D505C),
-    ov101_021D5068,
-    ov101_021D508C,
-    ov101_021D5098,
+static const OverworldAnimManagerFuncs sSlotsMinigame_PaylinePaletteAnimationFuncs = {
+    sizeof(SlotsMinigame_AnimationManager_Context),
+    SlotsMinigame_PaylinePaletteAnimation_Init,
+    SlotsMinigame_PaylinePaletteAnimation_Exit,
+    SlotsMinigame_PaylinePaletteAnimation_Tick,
     OverworldAnimManager_DummyRenderFunc
 };
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D8700;
+static const OverworldAnimManagerFuncs sSlotsMinigame_PaylinePaletteKeyframeAnimationFuncs;
 
-static void ov101_021D5200(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_StartPaylinePaletteKeyframeAnimation(SlotsMinigame_OverlayState *overlayState)
 {
     VecFx32 v0 = { 0, 0, 0 };
 
-    GF_ASSERT(param0->unk_120.unk_14 == NULL);
-    param0->unk_120.unk_14 = OverworldAnimManagerList_InitManager(param0->unk_44C, &Unk_ov101_021D8700, &v0, 0, param0, 143);
+    GF_ASSERT(overlayState->playTaskArgs.overworldAnimationManager1 == NULL);
+    overlayState->playTaskArgs.overworldAnimationManager1 = OverworldAnimManagerList_InitManager(overlayState->overworldAnimationManagerList, &sSlotsMinigame_PaylinePaletteKeyframeAnimationFuncs, &v0, 0, overlayState, 143);
 }
 
-static void ov101_021D5244(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_StopPaylinePaletteKeyframeAnimation(SlotsMinigame_OverlayState *overlayState)
 {
-    if (param0->unk_120.unk_14 != NULL) {
-        OverworldAnimManager_Finish(param0->unk_120.unk_14);
-        param0->unk_120.unk_14 = NULL;
+    if (overlayState->playTaskArgs.overworldAnimationManager1 != NULL) {
+        OverworldAnimManager_Finish(overlayState->playTaskArgs.overworldAnimationManager1);
+        overlayState->playTaskArgs.overworldAnimationManager1 = NULL;
     }
 
-    ov101_021D4FF8(param0);
+    SlotsMinigame_LoadAllPaylinePalettesNormal(overlayState);
 }
 
 #define LB_WAIT_DATA(wait) (1 << 5), (FX32_ONE * (wait)), 0, 0
 
-static const UnkStruct_ov101_021D8938 Unk_ov101_021D8938[] = {
+static const SlotsMinigame_PaylinePaletteKeyframe sSlotsMinigame_PaylinePaletteKeyframes[] = {
     { LB_WAIT_DATA(30) },
     { (1 << 0), (FX32_ONE * 0), (FX32_ONE * 14), 0x4000 },
     { LB_WAIT_DATA(2) },
@@ -4123,311 +4125,311 @@ static const UnkStruct_ov101_021D8938 Unk_ov101_021D8938[] = {
     { (1 << 6), 1, 0, 0 },
 };
 
-static void ov101_021D5268(UnkStruct_ov101_021D5388 *param0)
+static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(SlotsMinigame_PaylinePaletteAnimationContext *context)
 {
     u32 v0;
     int v1, v2, v3;
     u16 *v4;
     const u16 *v5, *v6;
-    const UnkStruct_ov101_021D8938 *v7 = &Unk_ov101_021D8938[param0->unk_04];
+    const SlotsMinigame_PaylinePaletteKeyframe *v7 = &sSlotsMinigame_PaylinePaletteKeyframes[context->keyframeIndex];
 
     for (v1 = 0, v2 = 1, v0 = (1 << 0); v0 <= (1 << 4); v1++, v0 <<= 1) {
-        if (v7->unk_00 & v0) {
-            if (param0->unk_08 == 0) {
-                param0->unk_14[v1] = v7->unk_04;
+        if (v7->paylineMask & v0) {
+            if (context->initialized == 0) {
+                context->blendAmounts[v1] = v7->startValue;
                 v2 = 0;
             } else {
-                if (v7->unk_04 < v7->unk_08) {
-                    param0->unk_14[v1] += v7->unk_0C;
+                if (v7->startValue < v7->endValue) {
+                    context->blendAmounts[v1] += v7->step;
 
-                    if (param0->unk_14[v1] >= v7->unk_08) {
-                        param0->unk_14[v1] = v7->unk_08;
+                    if (context->blendAmounts[v1] >= v7->endValue) {
+                        context->blendAmounts[v1] = v7->endValue;
                     } else {
                         v2 = 0;
                     }
                 } else {
-                    param0->unk_14[v1] -= v7->unk_0C;
+                    context->blendAmounts[v1] -= v7->step;
 
-                    if (param0->unk_14[v1] <= v7->unk_08) {
-                        param0->unk_14[v1] = v7->unk_08;
+                    if (context->blendAmounts[v1] <= v7->endValue) {
+                        context->blendAmounts[v1] = v7->endValue;
                     } else {
                         v2 = 0;
                     }
                 }
             }
 
-            v3 = Unk_ov101_021D9E60[v1];
-            v5 = param0->unk_2C->unk_A4[v1];
-            v6 = param0->unk_2C->unk_144[v1];
-            v4 = param0->unk_2C->unk_1E4[v1];
+            v3 = sSlotsMinigame_PaylinePaletteSlots[v1];
+            v5 = context->rawPaletteData->paylineNormalPalettes[v1];
+            v6 = context->rawPaletteData->paylineHighlightedPalettes[v1];
+            v4 = context->rawPaletteData->paylineBlendedPalettes[v1];
 
-            ov101_021D4F18(v5, v6, ((param0->unk_14[v1]) / FX32_ONE), v4);
-            ov101_021D4F40(param0->unk_28, 1, v3, v4);
+            SlotsMinigame_BlendPalette(v5, v6, ((context->blendAmounts[v1]) / FX32_ONE), v4);
+            SlotsMinigame_LoadPalette(context->overlayState, 1, v3, v4);
         }
     }
 
     for (; v0 <= (1 << 5); v0 <<= 1) {
-        if (v7->unk_00 & (1 << 5)) {
-            param0->unk_0C += FX32_ONE;
+        if (v7->paylineMask & (1 << 5)) {
+            context->waitTimer += FX32_ONE;
 
-            if (param0->unk_0C >= v7->unk_04) {
-                param0->unk_0C = 0;
+            if (context->waitTimer >= v7->startValue) {
+                context->waitTimer = 0;
             } else {
                 v2 = 0;
             }
         }
     }
 
-    param0->unk_08 = 1;
+    context->initialized = 1;
 
     if (v2 == 1) {
-        param0->unk_08 = 0;
-        param0->unk_04++;
-        v7 = &Unk_ov101_021D8938[param0->unk_04];
+        context->initialized = 0;
+        context->keyframeIndex++;
+        v7 = &sSlotsMinigame_PaylinePaletteKeyframes[context->keyframeIndex];
 
-        if (v7->unk_00 == (1 << 6)) {
-            param0->unk_04 = (int)v7->unk_04;
-            param0->unk_04 = 0;
+        if (v7->paylineMask == (1 << 6)) {
+            context->keyframeIndex = (int)v7->startValue;
+            context->keyframeIndex = 0;
         }
     }
 }
 
-static int ov101_021D5388(OverworldAnimManager *param0, void *param1)
+static int SlotsMinigame_PaylinePaletteKeyframeAnimation_Init(OverworldAnimManager *animationManager, void *context)
 {
-    UnkStruct_ov101_021D5388 *v0 = param1;
+    SlotsMinigame_PaylinePaletteAnimationContext *v0 = context;
 
-    v0->unk_28 = (UnkStruct_ov101_021D13C8 *)OverworldAnimManager_GetUserData(param0);
-    v0->unk_2C = &v0->unk_28->unk_184;
+    v0->overlayState = (SlotsMinigame_OverlayState *)OverworldAnimManager_GetUserData(animationManager);
+    v0->rawPaletteData = &v0->overlayState->rawPaletteData;
 
     return 1;
 }
 
-static void ov101_021D53A0(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Exit(OverworldAnimManager *animationManager, void *context)
 {
     return;
 }
 
-static void ov101_021D53A4(OverworldAnimManager *param0, void *param1)
+static void SlotsMinigame_PaylinePaletteKeyframeAnimation_Tick(OverworldAnimManager *animationManager, void *context)
 {
-    UnkStruct_ov101_021D5388 *v0 = param1;
-    ov101_021D5268(v0);
+    SlotsMinigame_PaylinePaletteAnimationContext *v0 = context;
+    SlotsMinigame_PaylinePaletteKeyframeAnimation_Update(v0);
 }
 
-static const OverworldAnimManagerFuncs Unk_ov101_021D8700 = {
-    sizeof(UnkStruct_ov101_021D5388),
-    ov101_021D5388,
-    ov101_021D53A0,
-    ov101_021D53A4,
+static const OverworldAnimManagerFuncs sSlotsMinigame_PaylinePaletteKeyframeAnimationFuncs = {
+    sizeof(SlotsMinigame_PaylinePaletteAnimationContext),
+    SlotsMinigame_PaylinePaletteKeyframeAnimation_Init,
+    SlotsMinigame_PaylinePaletteKeyframeAnimation_Exit,
+    SlotsMinigame_PaylinePaletteKeyframeAnimation_Tick,
     OverworldAnimManager_DummyRenderFunc
 };
 
-static void ov101_021D53B0(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_StartReelWindowPaletteFadeIn(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkStruct_ov101_021D53B0 *v0 = Heap_AllocAtEnd(HEAP_ID_79, sizeof(UnkStruct_ov101_021D53B0));
+    SlotsMinigame_PaletteFadeTask *v0 = Heap_AllocAtEnd(HEAP_ID_79, sizeof(SlotsMinigame_PaletteFadeTask));
 
-    v0->unk_00 = 0;
-    v0->unk_04 = 0;
-    v0->unk_0C = param0;
+    v0->state = 0;
+    v0->blendAmount = 0;
+    v0->overlayState = overlayState;
 
-    SysTask_Start(ov101_021D542C, v0, 143);
+    SysTask_Start(SlotsMinigame_ReelWindowPaletteFadeInTask, v0, 143);
 }
 
-static void ov101_021D53D4(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_StartReelWindowPaletteFadeOut(SlotsMinigame_OverlayState *overlayState)
 {
-    UnkStruct_ov101_021D53B0 *v0 = Heap_AllocAtEnd(HEAP_ID_79, sizeof(UnkStruct_ov101_021D53B0));
+    SlotsMinigame_PaletteFadeTask *v0 = Heap_AllocAtEnd(HEAP_ID_79, sizeof(SlotsMinigame_PaletteFadeTask));
 
-    v0->unk_00 = 0;
-    v0->unk_04 = 0;
-    v0->unk_0C = param0;
+    v0->state = 0;
+    v0->blendAmount = 0;
+    v0->overlayState = overlayState;
 
-    SysTask_Start(ov101_021D548C, v0, 143);
+    SysTask_Start(SlotsMinigame_ReelWindowPaletteFadeOutTask, v0, 143);
 }
 
-static void ov101_021D53F8(UnkStruct_ov101_021D13C8 *param0, int param1)
+static void SlotsMinigame_StartReelWindowPaletteFlash(SlotsMinigame_OverlayState *overlayState, int flashPalette)
 {
-    UnkStruct_ov101_021D53B0 *v0 = Heap_AllocAtEnd(HEAP_ID_79, sizeof(UnkStruct_ov101_021D53B0));
+    SlotsMinigame_PaletteFadeTask *v0 = Heap_AllocAtEnd(HEAP_ID_79, sizeof(SlotsMinigame_PaletteFadeTask));
 
-    v0->unk_00 = 0;
-    v0->unk_08 = param1;
-    v0->unk_04 = (FX32_ONE * 8);
-    v0->unk_0C = param0;
+    v0->state = 0;
+    v0->flashPalette = flashPalette;
+    v0->blendAmount = (FX32_ONE * 8);
+    v0->overlayState = overlayState;
 
-    SysTask_Start(ov101_021D54EC, v0, 143);
+    SysTask_Start(SlotsMinigame_ReelWindowPaletteFlashTask, v0, 143);
     Sound_PlayEffect(SEQ_SE_DP_025_sseq);
 }
 
-static void ov101_021D542C(SysTask *param0, void *param1)
+static void SlotsMinigame_ReelWindowPaletteFadeInTask(SysTask *task, void *context)
 {
-    UnkStruct_ov101_021D53B0 *v0 = param1;
-    UnkStruct_ov101_021D4F58 *v1 = &v0->unk_0C->unk_184;
-    const u16 *v2 = v1->unk_04;
-    const u16 *v3 = v1->unk_24;
-    u16 *v4 = v1->unk_84;
+    SlotsMinigame_PaletteFadeTask *v0 = context;
+    SlotsMinigame_RawPaletteData *v1 = &v0->overlayState->rawPaletteData;
+    const u16 *v2 = v1->reelWindowNormalPalette;
+    const u16 *v3 = v1->reelWindowHighlightedPalette;
+    u16 *v4 = v1->reelWindowBlendedPalette;
     u16 v5;
 
-    v0->unk_04 += 0x800;
-    v5 = ((v0->unk_04) / FX32_ONE);
+    v0->blendAmount += 0x800;
+    v5 = ((v0->blendAmount) / FX32_ONE);
 
     if (v5 > 16) {
         v5 = 16;
     }
 
-    ov101_021D4F18(v2, v3, v5, v4);
-    ov101_021D4F40(v0->unk_0C, 7, 0x1, v4);
+    SlotsMinigame_BlendPalette(v2, v3, v5, v4);
+    SlotsMinigame_LoadPalette(v0->overlayState, 7, 0x1, v4);
 
-    if ((v5 == 16) || (v0->unk_0C->unk_00 == 63)) {
+    if ((v5 == 16) || (v0->overlayState->state == 63)) {
         Heap_Free(v0);
-        SysTask_Done(param0);
+        SysTask_Done(task);
     }
 }
 
-static void ov101_021D548C(SysTask *param0, void *param1)
+static void SlotsMinigame_ReelWindowPaletteFadeOutTask(SysTask *task, void *context)
 {
-    UnkStruct_ov101_021D53B0 *v0 = param1;
-    UnkStruct_ov101_021D4F58 *v1 = &v0->unk_0C->unk_184;
-    const u16 *v2 = v1->unk_24;
-    const u16 *v3 = v1->unk_04;
-    u16 *v4 = v1->unk_84;
+    SlotsMinigame_PaletteFadeTask *v0 = context;
+    SlotsMinigame_RawPaletteData *v1 = &v0->overlayState->rawPaletteData;
+    const u16 *v2 = v1->reelWindowHighlightedPalette;
+    const u16 *v3 = v1->reelWindowNormalPalette;
+    u16 *v4 = v1->reelWindowBlendedPalette;
     u16 v5;
 
-    v0->unk_04 += 0x800;
-    v5 = ((v0->unk_04) / FX32_ONE);
+    v0->blendAmount += 0x800;
+    v5 = ((v0->blendAmount) / FX32_ONE);
 
     if (v5 > 16) {
         v5 = 16;
     }
 
-    ov101_021D4F18(v2, v3, v5, v4);
-    ov101_021D4F40(v0->unk_0C, 7, 0x1, v4);
+    SlotsMinigame_BlendPalette(v2, v3, v5, v4);
+    SlotsMinigame_LoadPalette(v0->overlayState, 7, 0x1, v4);
 
-    if ((v5 == 16) || (v0->unk_0C->unk_00 == 63)) {
+    if ((v5 == 16) || (v0->overlayState->state == 63)) {
         Heap_Free(v0);
-        SysTask_Done(param0);
+        SysTask_Done(task);
     }
 }
 
-static void ov101_021D54EC(SysTask *param0, void *param1)
+static void SlotsMinigame_ReelWindowPaletteFlashTask(SysTask *task, void *context)
 {
-    UnkStruct_ov101_021D53B0 *v0 = param1;
-    UnkStruct_ov101_021D4F58 *v1 = &v0->unk_0C->unk_184;
-    const u16 *v2, *v3 = v1->unk_24;
-    u16 *v4 = v1->unk_84;
+    SlotsMinigame_PaletteFadeTask *v0 = context;
+    SlotsMinigame_RawPaletteData *v1 = &v0->overlayState->rawPaletteData;
+    const u16 *v2, *v3 = v1->reelWindowHighlightedPalette;
+    u16 *v4 = v1->reelWindowBlendedPalette;
     int v5;
 
-    if (v0->unk_0C->unk_00 == 63) {
+    if (v0->overlayState->state == 63) {
         Heap_Free(v0);
-        SysTask_Done(param0);
+        SysTask_Done(task);
         return;
     }
 
-    if (v0->unk_08 == 0) {
-        v2 = v1->unk_44;
+    if (v0->flashPalette == 0) {
+        v2 = v1->backupContinueFlashPalette;
     } else {
-        v2 = v1->unk_64;
+        v2 = v1->continuePenaltyFlashPalette;
     }
 
-    switch (v0->unk_00) {
+    switch (v0->state) {
     case 0:
-        v0->unk_04 += 0x1000;
-        v5 = ((v0->unk_04) / FX32_ONE);
+        v0->blendAmount += 0x1000;
+        v5 = ((v0->blendAmount) / FX32_ONE);
 
         if (v5 > 16) {
             v5 = 16;
-            v0->unk_00++;
+            v0->state++;
         }
 
-        ov101_021D4F18(v3, v2, v5, v4);
-        ov101_021D4F40(v0->unk_0C, 7, 0x1, v4);
+        SlotsMinigame_BlendPalette(v3, v2, v5, v4);
+        SlotsMinigame_LoadPalette(v0->overlayState, 7, 0x1, v4);
         break;
     case 1:
-        v0->unk_04 -= 0x400;
-        v5 = ((v0->unk_04) / FX32_ONE);
+        v0->blendAmount -= 0x400;
+        v5 = ((v0->blendAmount) / FX32_ONE);
 
         if (v5 < 0) {
             v5 = 0;
         }
 
-        ov101_021D4F18(v3, v2, v5, v4);
-        ov101_021D4F40(v0->unk_0C, 7, 0x1, v4);
+        SlotsMinigame_BlendPalette(v3, v2, v5, v4);
+        SlotsMinigame_LoadPalette(v0->overlayState, 7, 0x1, v4);
 
         if (v5 == 0) {
             Heap_Free(v0);
-            SysTask_Done(param0);
+            SysTask_Done(task);
         }
     }
 }
 
-UnkEnum_ov101_021D9688 ov101_021D55A4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1, int param2)
+SlotsMinigame_ReelSymbol SlotsMinigame_GetReelSymbolAtOffset(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset)
 {
-    int v0 = (param0->unk_A8[param1] + param2) % 21;
+    int v0 = (overlayState->reelOffsets[reelIndex] + offset) % 21;
 
     if (v0 < 0) {
         v0 = 21 + v0;
     }
 
-    return Unk_ov101_021D9688[param1][v0];
+    return sSlotsMinigame_ReelStrips[reelIndex][v0];
 }
 
-UnkEnum_ov101_021D9688 ov101_021D55D4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1, int param2)
+SlotsMinigame_ReelSymbol SlotsMinigame_GetVisibleReelSymbol(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex, int offset)
 {
     int v0 = 0;
 
-    if (param0->unk_90[param1] % (FX32_ONE * 32)) {
+    if (overlayState->reelPositions[reelIndex] % (FX32_ONE * 32)) {
         v0--;
     }
 
-    return ov101_021D55A4(param0, param1, param2 + v0);
+    return SlotsMinigame_GetReelSymbolAtOffset(overlayState, reelIndex, offset + v0);
 }
 
-static int ov101_021D55F8(u32 param0)
+static int SlotsMinigame_GetButtonPressState(u32 buttonMask)
 {
-    u32 v0 = gSystem.pressedKeys & param0;
+    u32 v0 = gSystem.pressedKeys & buttonMask;
 
-    if (v0 == param0) {
+    if (v0 == buttonMask) {
         return 2;
     }
 
-    if (v0 & param0) {
+    if (v0 & buttonMask) {
         return 1;
     }
 
     return 0;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D5618(u32 param0)
+static SlotsMinigame_ReelSymbol SlotsMinigame_GetSymbolFromFlags(u32 symbolFlags)
 {
-    if (param0 & ((1 << 0) | (1 << 1))) {
+    if (symbolFlags & ((1 << 0) | (1 << 1))) {
         return 2;
     }
 
-    if (param0 & ((1 << 2) | (1 << 3))) {
+    if (symbolFlags & ((1 << 2) | (1 << 3))) {
         return 3;
     }
 
-    if (param0 & ((1 << 4) | (1 << 5))) {
+    if (symbolFlags & ((1 << 4) | (1 << 5))) {
         return 4;
     }
 
-    if (param0 & ((1 << 6) | (1 << 7))) {
+    if (symbolFlags & ((1 << 6) | (1 << 7))) {
         return 5;
     }
 
-    if (param0 & (1 << 8)) {
+    if (symbolFlags & (1 << 8)) {
         return 1;
     }
 
-    if (param0 & (1 << 9)) {
+    if (symbolFlags & (1 << 9)) {
         return 0;
     }
 
     return 6;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D5660(UnkStruct_ov101_021D13C8 *param0)
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckTopPayline(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D55D4(param0, 0, 1);
-    u32 v1 = ov101_021D55D4(param0, 1, 1);
-    u32 v2 = ov101_021D55D4(param0, 2, 1);
+    u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1);
+    u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 1);
+    u32 v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return v0;
@@ -4436,11 +4438,11 @@ static UnkEnum_ov101_021D9688 ov101_021D5660(UnkStruct_ov101_021D13C8 *param0)
     return 6;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D5698(UnkStruct_ov101_021D13C8 *param0)
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckMiddlePayline(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D55D4(param0, 0, 2);
-    u32 v1 = ov101_021D55D4(param0, 1, 2);
-    u32 v2 = ov101_021D55D4(param0, 2, 2);
+    u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 2);
+    u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2);
+    u32 v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 2);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return v0;
@@ -4449,11 +4451,11 @@ static UnkEnum_ov101_021D9688 ov101_021D5698(UnkStruct_ov101_021D13C8 *param0)
     return 6;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D56D0(UnkStruct_ov101_021D13C8 *param0)
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckBottomPayline(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D55D4(param0, 0, 3);
-    u32 v1 = ov101_021D55D4(param0, 1, 3);
-    u32 v2 = ov101_021D55D4(param0, 2, 3);
+    u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3);
+    u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 3);
+    u32 v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return v0;
@@ -4462,11 +4464,11 @@ static UnkEnum_ov101_021D9688 ov101_021D56D0(UnkStruct_ov101_021D13C8 *param0)
     return 6;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D5708(UnkStruct_ov101_021D13C8 *param0)
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalDownPayline(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D55D4(param0, 0, 1);
-    u32 v1 = ov101_021D55D4(param0, 1, 2);
-    u32 v2 = ov101_021D55D4(param0, 2, 3);
+    u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 1);
+    u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2);
+    u32 v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 3);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return v0;
@@ -4475,11 +4477,11 @@ static UnkEnum_ov101_021D9688 ov101_021D5708(UnkStruct_ov101_021D13C8 *param0)
     return 6;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D5740(UnkStruct_ov101_021D13C8 *param0)
+static SlotsMinigame_ReelSymbol SlotsMinigame_CheckDiagonalUpPayline(SlotsMinigame_OverlayState *overlayState)
 {
-    u32 v0 = ov101_021D55D4(param0, 0, 3);
-    u32 v1 = ov101_021D55D4(param0, 1, 2);
-    u32 v2 = ov101_021D55D4(param0, 2, 1);
+    u32 v0 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 0, 3);
+    u32 v1 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 1, 2);
+    u32 v2 = SlotsMinigame_GetVisibleReelSymbol(overlayState, 2, 1);
 
     if ((v0 == 3) || ((v0 == v1) && (v0 == v2))) {
         return v0;
@@ -4488,104 +4490,104 @@ static UnkEnum_ov101_021D9688 ov101_021D5740(UnkStruct_ov101_021D13C8 *param0)
     return 6;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D5778(UnkStruct_ov101_021D13C8 *param0, u32 param1, u32 *param2)
+static SlotsMinigame_ReelSymbol SlotsMinigame_GetWinningLines(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask)
 {
     u32 v0, v1;
 
-    *param2 = 0;
+    *winningPaylineMask = 0;
 
     v1 = 6;
-    v0 = ov101_021D5660(param0);
+    v0 = SlotsMinigame_CheckTopPayline(overlayState);
 
     if (v0 != 6) {
         v1 = v0;
-        *param2 |= (1 << 1);
+        *winningPaylineMask |= (1 << 1);
     }
 
-    v0 = ov101_021D5698(param0);
+    v0 = SlotsMinigame_CheckMiddlePayline(overlayState);
 
     if (v0 != 6) {
         v1 = v0;
-        *param2 |= (1 << 0);
+        *winningPaylineMask |= (1 << 0);
     }
 
-    v0 = ov101_021D56D0(param0);
+    v0 = SlotsMinigame_CheckBottomPayline(overlayState);
 
     if (v0 != 6) {
         v1 = v0;
-        *param2 |= (1 << 2);
+        *winningPaylineMask |= (1 << 2);
     }
 
-    v0 = ov101_021D5708(param0);
+    v0 = SlotsMinigame_CheckDiagonalDownPayline(overlayState);
 
     if (v0 != 6) {
         v1 = v0;
-        *param2 |= (1 << 3);
+        *winningPaylineMask |= (1 << 3);
     }
 
-    v0 = ov101_021D5740(param0);
+    v0 = SlotsMinigame_CheckDiagonalUpPayline(overlayState);
 
     if (v0 != 6) {
         v1 = v0;
-        *param2 |= (1 << 4);
+        *winningPaylineMask |= (1 << 4);
     }
 
     return v1;
 }
 
-static UnkEnum_ov101_021D9688 ov101_021D57EC(UnkStruct_ov101_021D13C8 *param0, u32 param1, u32 *param2)
+static SlotsMinigame_ReelSymbol SlotsMinigame_GetMiddleLineWin(SlotsMinigame_OverlayState *overlayState, u32 symbolFlags, u32 *winningPaylineMask)
 {
     u32 v0;
 
-    *param2 = 0;
-    v0 = ov101_021D5698(param0);
+    *winningPaylineMask = 0;
+    v0 = SlotsMinigame_CheckMiddlePayline(overlayState);
 
     if (v0 != 6) {
         GF_ASSERT(v0 == 2);
-        *param2 |= (1 << 0);
+        *winningPaylineMask |= (1 << 0);
     }
 
     return v0;
 }
 
-static UnkEnum_ov101_021D5814 ov101_021D5814(u32 param0)
+static SlotsMinigame_Ball SlotsMinigame_GetBallFromFlags(u32 symbolFlags)
 {
-    if (param0 & ((1 << 0) | (1 << 1))) {
-        return UnkEnum_ov101_021D5814_01;
+    if (symbolFlags & ((1 << 0) | (1 << 1))) {
+        return SLOTSMINIGAME_BALL_GREAT;
     }
 
-    if (param0 & ((1 << 2) | (1 << 3))) {
-        return UnkEnum_ov101_021D5814_00;
+    if (symbolFlags & ((1 << 2) | (1 << 3))) {
+        return SLOTSMINIGAME_BALL_POKE;
     }
 
-    if (param0 & ((1 << 4) | (1 << 5))) {
-        return UnkEnum_ov101_021D5814_02;
+    if (symbolFlags & ((1 << 4) | (1 << 5))) {
+        return SLOTSMINIGAME_BALL_ULTRA;
     }
 
-    if (param0 & ((1 << 6) | (1 << 7))) {
-        return UnkEnum_ov101_021D5814_03;
+    if (symbolFlags & ((1 << 6) | (1 << 7))) {
+        return SLOTSMINIGAME_BALL_SAFARI;
     }
 
     GF_ASSERT(FALSE);
-    return UnkEnum_ov101_021D5814_04;
+    return SLOTSMINIGAME_BALL_PREMIER;
 }
 
-static void ov101_021D5848(UnkStruct_ov101_021D13C8 *param0)
+static void SlotsMinigame_ClearInputSequence(SlotsMinigame_OverlayState *overlayState)
 {
     int v0 = 0;
 
     do {
-        param0->unk_54[v0] = 0;
+        overlayState->inputSequence[v0] = 0;
         v0++;
     } while (v0 < 3);
 }
 
-static void ov101_021D5858(UnkStruct_ov101_021D13C8 *param0, u32 param1)
+static void SlotsMinigame_AppendInputSequence(SlotsMinigame_OverlayState *overlayState, u32 button)
 {
     int v0 = 0;
 
     do {
-        if (param0->unk_54[v0] == 0) {
+        if (overlayState->inputSequence[v0] == 0) {
             break;
         }
 
@@ -4593,16 +4595,16 @@ static void ov101_021D5858(UnkStruct_ov101_021D13C8 *param0, u32 param1)
     } while (v0 < 3);
 
     GF_ASSERT(v0 < 3);
-    param0->unk_54[v0] = param1;
+    overlayState->inputSequence[v0] = button;
 }
 
-static int ov101_021D5880(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_IsInputSequenceCorrect(SlotsMinigame_OverlayState *overlayState)
 {
     int v0 = 0;
     u32 v1[3] = { PAD_BUTTON_Y, PAD_BUTTON_B, PAD_BUTTON_A };
 
     do {
-        if ((param0->unk_54[v0] != 0) && (param0->unk_54[v0] != v1[v0])) {
+        if ((overlayState->inputSequence[v0] != 0) && (overlayState->inputSequence[v0] != v1[v0])) {
             return 0;
         }
 
@@ -4612,13 +4614,13 @@ static int ov101_021D5880(UnkStruct_ov101_021D13C8 *param0)
     return 1;
 }
 
-static int ov101_021D58C0(UnkStruct_ov101_021D13C8 *param0)
+static int SlotsMinigame_IsInputSequenceCorrectForRandom(SlotsMinigame_OverlayState *overlayState)
 {
     int v0 = 0;
-    const UnkStruct_ov101_021D87A8 *v1 = &Unk_ov101_021D87A8[param0->unk_34];
+    const SlotsMinigame_InputSequenceVariant *v1 = &sSlotsMinigame_InputSequenceVariants[overlayState->desiredSequence];
 
     do {
-        if ((param0->unk_54[v0] != 0) && (param0->unk_54[v0] != v1->unk_00[v0])) {
+        if ((overlayState->inputSequence[v0] != 0) && (overlayState->inputSequence[v0] != v1->buttons[v0])) {
             return 0;
         }
 
@@ -4628,67 +4630,67 @@ static int ov101_021D58C0(UnkStruct_ov101_021D13C8 *param0)
     return 1;
 }
 
-static void ov101_021D58F4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1)
+static void SlotsMinigame_SetReelWindowHighlighted(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
 {
-    const int *v0 = Unk_ov101_021D8740[param1];
+    const int *v0 = sSlotsMinigame_ReelWindowTilemapCoords[reelIndex];
 
-    Bg_ChangeTilemapRectPalette(param0->unk_43C, 1, v0[0], v0[1], 3, 2, 6);
-    Bg_ScheduleTilemapTransfer(param0->unk_43C, 1);
+    Bg_ChangeTilemapRectPalette(overlayState->bgConfig, 1, v0[0], v0[1], 3, 2, 6);
+    Bg_ScheduleTilemapTransfer(overlayState->bgConfig, 1);
 }
 
-static void ov101_021D5938(UnkStruct_ov101_021D13C8 *param0, UnkEnum_ov101_021D2BDC param1)
+static void SlotsMinigame_SetReelWindowNormal(SlotsMinigame_OverlayState *overlayState, SlotsMinigame_ReelIndex reelIndex)
 {
-    const int *v0 = Unk_ov101_021D8740[param1];
+    const int *v0 = sSlotsMinigame_ReelWindowTilemapCoords[reelIndex];
 
-    Bg_ChangeTilemapRectPalette(param0->unk_43C, 1, v0[0], v0[1], 3, 2, 5);
-    Bg_ScheduleTilemapTransfer(param0->unk_43C, 1);
+    Bg_ChangeTilemapRectPalette(overlayState->bgConfig, 1, v0[0], v0[1], 3, 2, 5);
+    Bg_ScheduleTilemapTransfer(overlayState->bgConfig, 1);
 }
 
-static u32 ov101_021D597C(UnkStruct_ov101_021D13C8 *param0)
+static u32 SlotsMinigame_GetPayout(SlotsMinigame_OverlayState *overlayState)
 {
     int v0, v1;
-    UnkEnum_ov101_021D9688 v2 = param0->unk_44;
-    u32 v3 = param0->unk_48;
+    SlotsMinigame_ReelSymbol v2 = overlayState->winningSymbol;
+    u32 v3 = overlayState->winningPaylineMask;
 
     GF_ASSERT(v2 != 6);
 
-    for (v0 = 0, v1 = 0; v0 < UnkEnum_ov101_021D4F58_05; v0++, v3 >>= 1) {
+    for (v0 = 0, v1 = 0; v0 < SLOTSMINIGAME_PAYLINE_INDEX_COUNT; v0++, v3 >>= 1) {
         if (v3 & 0x1) {
-            v1 += Unk_ov101_021D9550[v2];
+            v1 += sSlotsMinigame_NormalLinePayouts[v2];
         }
     }
 
     return v1;
 }
 
-static const UnkStruct_ov101_021D87A8 Unk_ov101_021D87A8[6] = {
+static const SlotsMinigame_InputSequenceVariant sSlotsMinigame_InputSequenceVariants[SLOTSMINIGAME_DESIRED_SEQUENCE_COUNT] = {
     {
         { PAD_BUTTON_Y, PAD_BUTTON_B, PAD_BUTTON_A },
-        { UnkEnum_ov101_021D679C_06, UnkEnum_ov101_021D679C_05, UnkEnum_ov101_021D679C_07 },
+        { SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT },
     },
     {
         { PAD_BUTTON_Y, PAD_BUTTON_A, PAD_BUTTON_B },
-        { UnkEnum_ov101_021D679C_06, UnkEnum_ov101_021D679C_07, UnkEnum_ov101_021D679C_05 },
+        { SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP },
     },
     {
         { PAD_BUTTON_B, PAD_BUTTON_Y, PAD_BUTTON_A },
-        { UnkEnum_ov101_021D679C_05, UnkEnum_ov101_021D679C_06, UnkEnum_ov101_021D679C_07 },
+        { SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT },
     },
     {
         { PAD_BUTTON_B, PAD_BUTTON_A, PAD_BUTTON_Y },
-        { UnkEnum_ov101_021D679C_05, UnkEnum_ov101_021D679C_07, UnkEnum_ov101_021D679C_06 },
+        { SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT },
     },
     {
         { PAD_BUTTON_A, PAD_BUTTON_Y, PAD_BUTTON_B },
-        { UnkEnum_ov101_021D679C_07, UnkEnum_ov101_021D679C_06, UnkEnum_ov101_021D679C_05 },
+        { SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP },
     },
     {
         { PAD_BUTTON_A, PAD_BUTTON_B, PAD_BUTTON_Y },
-        { UnkEnum_ov101_021D679C_07, UnkEnum_ov101_021D679C_05, UnkEnum_ov101_021D679C_06 },
+        { SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_RIGHT, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_UP, SLOTSMINIGAME_CLEFAIRY_ANIMATION_POINTING_LEFT },
     },
 };
 
-static const int Unk_ov101_021D8740[3][2] = {
+static const int sSlotsMinigame_ReelWindowTilemapCoords[3][2] = {
     { 0x7, 0x11 },
     { 0xf, 0x11 },
     { 0x16, 0x11 },

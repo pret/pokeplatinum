@@ -4,9 +4,9 @@
 #include "enums.h"
 
 typedef struct {
-    u32 unk_00;
-    UnkEnum_ov101_021D9934 unk_04;
-    UnkEnum_ov101_021D9934_1 unk_08;
-} UnkStruct_ov101_021D9934;
+    u32 targetSymbolChance; // Chance that this row selects the pointing-round target symbol.
+    SlotsMinigame_Symbol symbol;
+    SlotsMinigame_PointingRoundSymbolTier pointingRoundSymbolTier;
+} SlotsMinigame_PointingRoundSymbolChance;
 
 #endif // POKEPLATINUM_STRUCT_OV101_021D9934_H

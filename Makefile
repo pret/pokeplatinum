@@ -7,11 +7,13 @@
 	distclean     \
 	debug         \
 	format        \
+	logging 	  \
 	meson         \
 	purge         \
 	release       \
 	rom           \
 	setup_debug   \
+	setup_logging \
 	setup_release \
 	skrew         \
 	skrewrm       \
@@ -102,6 +104,9 @@ release: setup_release rom
 debug: setup_debug rom
 	$(NINJA) -C $(BUILD) debug.nef overlay.map
 
+logging: setup_logging rom
+	$(NINJA) -C $(BUILD) overlay.map
+	
 check: rom
 	$(MESON) test -C $(BUILD)
 
@@ -134,6 +139,9 @@ setup_release: $(BUILD)/build.ninja
 
 setup_debug: $(BUILD)/build.ninja
 	$(MESON) configure $(BUILD) -Dgdb_debugging=true -Dlogging_enabled=true
+
+setup_logging: $(BUILD)/build.ninja
+	$(MESON) configure $(BUILD) -Dgdb_debugging=false -Dlogging_enabled=true
 
 configure: $(BUILD)/build.ninja
 
