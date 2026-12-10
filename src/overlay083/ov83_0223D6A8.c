@@ -387,8 +387,8 @@ void ov83_0223DB4C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223DB4C *par
     v1 = 0;
 
     for (v0 = 0; v0 < 4; v0++) {
-        if (param1->unk_00[v0].unk_00 != 0) {
-            ov83_0223D7A8(param2, &param0->unk_28[v1], v2, 70 + ((param1->unk_00[v0].unk_00) - 149), 1, 6 + ((param1->unk_00[v0].unk_00) - 149), 5, 4, 1000 + v0, heapID);
+        if (param1->unk_00[v0].item != 0) {
+            ov83_0223D7A8(param2, &param0->unk_28[v1], v2, 70 + ((param1->unk_00[v0].item) - 149), 1, 6 + ((param1->unk_00[v0].item) - 149), 5, 4, 1000 + v0, heapID);
 
             param0->unk_08[v1] = ov83_0223D9A8(param2, &param0->unk_28[v1], 0, 0, 0, 0, heapID);
             Sprite_SetDrawFlag(param0->unk_08[v1], FALSE);

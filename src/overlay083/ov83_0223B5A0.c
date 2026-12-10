@@ -331,7 +331,7 @@ static int ov83_0223B964(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
         (*param2)++;
         break;
     case 1:
-        param1->unk_1494.unk_00.unk_00 = param0->item;
+        param1->unk_1494.unk_00.item = param0->item;
         {
             int v1;
 
@@ -383,7 +383,7 @@ static int ov83_0223B9EC(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
             param1->unk_1C = 24;
         } else if (v0 != 0) {
             v1 = param1->unk_1494.unk_130[v0 - 2];
-            ov83_0223DF30(&param1->unk_5B0, param1->unk_1494.unk_6C.unk_00[v1].unk_00);
+            ov83_0223DF30(&param1->unk_5B0, param1->unk_1494.unk_6C.unk_00[v1].item);
         }
         break;
     case 3:

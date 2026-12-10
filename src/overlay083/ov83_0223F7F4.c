@@ -3,6 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/flavor.h"
+
 #include "overlay083/struct_ov83_0223DB4C_sub1.h"
 #include "overlay083/struct_ov83_0223F820.h"
 #include "overlay083/struct_ov83_0223F88C.h"
@@ -656,79 +658,81 @@ static int ov83_0223FFA8(u32 param0, u32 param1)
     return v0;
 }
 
-void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *param1, const UnkStruct_ov83_0223FE50 *param2, u32 param3, u32 param4)
+void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStruct_ov83_0223FE50 *param2, u32 param3, u32 heapID)
 {
-    BerryData *v0;
-    int v1, v2;
-    const UnkStruct_ov83_0223DB4C_sub1 *v3 = param2->unk_34.unk_00;
-    s32 v4[5] = { 0, 0, 0, 0, 0 };
-    s32 v5 = 0;
-    s32 v6[5];
-    s32 v7;
-    int v8;
-    int v9;
-    BOOL v10;
-    int v11;
+    BerryData *berryData;
+    int i, j;
+    const UnkStruct_ov83_0223DB4C_sub1 *berries = param2->unk_34.unk_00;
+    s32 flavorSums[FLAVOR_MAX] = { 0, 0, 0, 0, 0 };
+    s32 smoothnessSum = 0;
+    s32 flavorCalc[FLAVOR_MAX];
+    s32 finalSmoothness;
+    int berryCopies;
+    int maxBerryCopies;
+    BOOL isFoul;
+    int weakener;
     int v12;
-    int v13;
+    int negativeCount;
     int v14;
     int v15;
-    u8 v16[5];
+    u8 finalFlavors[FLAVOR_MAX];
     int v17, v18;
 
-    v9 = 0;
+    maxBerryCopies = 0;
 
-    for (v1 = 0; v1 < param3; v1++) {
-        v17 = param2->unk_130[v1];
-        v0 = BerryData_LoadDataByItemID(v3[v17].unk_00, param4);
+    for (i = 0; i < param3; i++) {
+        v17 = param2->unk_130[i];
+        berryData = BerryData_LoadDataByItemID(berries[v17].item, heapID);
 
-        v8 = 0;
+        berryCopies = 0;
 
-        for (v2 = 0; v2 < param3; v2++) {
-            v18 = param2->unk_130[v2];
+        for (j = 0; j < param3; j++) {
+            v18 = param2->unk_130[j];
 
-            if (v3[v17].unk_00 == v3[v18].unk_00) {
-                v8++;
+            if (berries[v17].item == berries[v18].item) {
+                berryCopies++;
             }
         }
 
-        if (v8 > v9) {
-            v9 = v8;
+        if (berryCopies > maxBerryCopies) {
+            maxBerryCopies = berryCopies;
         }
 
-        for (v2 = 0; v2 < 5; v2++) {
-            v4[v2] += BerryData_GetAttribute(v0, 5 + v2);
+        for (j = 0; j < FLAVOR_MAX; j++) {
+            flavorSums[j] += BerryData_GetAttribute(berryData, BERRYATTR_SPICINESS + j);
         }
 
-        v5 += BerryData_GetAttribute(v0, 10);
+        smoothnessSum += BerryData_GetAttribute(berryData, BERRYATTR_SMOOTHNESS);
 
-        Heap_Free(v0);
+        Heap_Free(berryData);
     }
 
-    if ((v9 >= 2) && (param3 > 1)) {
-        v10 = 1;
+    if ((maxBerryCopies >= 2) && (param3 > 1)) {
+        isFoul = TRUE;
     } else {
-        v10 = 0;
+        isFoul = FALSE;
     }
 
-    v7 = (v5 / param3) - param3;
-    v13 = 0;
+    finalSmoothness = (smoothnessSum / param3) - param3;
+    negativeCount = 0;
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v11 = (v1 + 1) % 5;
-        v6[v1] = v4[v1] - v4[v11];
+    // For each Berry flavor total, subtract the Berry flavor total of that flavor's weakening flavor.
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        weakener = (i + 1) % FLAVOR_MAX;
+        flavorCalc[i] = flavorSums[i] - flavorSums[weakener];
 
-        if (v6[v1] < 0) {
-            v13++;
+        if (flavorCalc[i] < 0) {
+            negativeCount++;
         }
     }
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v6[v1] -= v13;
+    // Subtract 1 from each flavor for every flavor that is negative.
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        flavorCalc[i] -= negativeCount;
     }
 
-    if (v13 >= 4) {
-        v10 = 1;
+    if (negativeCount >= 4) {
+        isFoul = TRUE;
     }
 
     v14 = (((20 * 30) * 3) * 1000) / param0->unk_00;
@@ -739,18 +743,18 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *param1, const UnkStr
 
     v14 /= 10;
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v15 = v6[v1] * v14;
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        v15 = flavorCalc[i] * v14;
 
         if ((v15 % 100) >= 50) {
             v15 += 100;
         }
 
         v15 = v15 / 100;
-        v6[v1] = v15 - (param0->unk_30.unk_00 + param0->unk_30.unk_04);
+        flavorCalc[i] = v15 - (param0->unk_30.unk_00 + param0->unk_30.unk_04);
 
-        if (v6[v1] < 0) {
-            v6[v1] = 0;
+        if (flavorCalc[i] < 0) {
+            flavorCalc[i] = 0;
         }
     }
 
@@ -761,19 +765,19 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *param1, const UnkStr
             v12 = 10;
         }
 
-        v7 -= v12;
+        finalSmoothness -= v12;
     }
 
-    if (v7 < 15) {
-        v7 = 15;
+    if (finalSmoothness < 15) {
+        finalSmoothness = 15;
     }
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v16[v1] = v6[v1];
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        finalFlavors[i] = flavorCalc[i];
     }
 
-    param0->unk_04 = Poffin_MakePoffin(param1, v16, v7, v10);
-    param0->unk_08 = Poffin_CalcLevel(param1);
+    param0->unk_04 = Poffin_MakePoffin(poffin, finalFlavors, finalSmoothness, isFoul);
+    param0->unk_08 = Poffin_CalcLevel(poffin);
 }
 
 void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int param2)
