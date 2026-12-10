@@ -2,6 +2,7 @@
 #define POKEPLATINUM_POFFIN_H
 
 #include "constants/heap.h"
+#include "constants/poffin.h"
 
 #include "savedata.h"
 
@@ -45,7 +46,7 @@ void Poffin_Clear(Poffin *poffin);
 Poffin *Poffin_New(enum HeapID heapID);
 void Poffin_Copy(Poffin *src, Poffin *dest);
 u8 Poffin_GetAttribute(Poffin *poffin, enum PoffinAttributeID attributeID);
-int Poffin_MakePoffin(Poffin *poffin, u8 *flavors, u8 smoothness, BOOL isFoul);
+enum PoffinType Poffin_MakePoffin(Poffin *poffin, u8 *flavors, u8 smoothness, BOOL isFoul);
 void Poffin_StoreAttributesToArray(Poffin *poffin, u8 *dest);
 u8 Poffin_CalcLevel(Poffin *poffin);
 PoffinCase *SaveData_GetPoffinCase(SaveData *saveData);

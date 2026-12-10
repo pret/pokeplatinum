@@ -101,7 +101,7 @@ static void Poffin_MakeFoul(Poffin *poffin, u8 param1)
     poffin->smoothness = param1;
 }
 
-int Poffin_MakePoffin(Poffin *poffin, u8 *flavors, u8 smoothness, BOOL isFoul)
+enum PoffinType Poffin_MakePoffin(Poffin *poffin, u8 *flavors, u8 smoothness, BOOL isFoul)
 {
     int i, flavorCount = 0;
     u8 poffinFlavors[FLAVOR_MAX];
