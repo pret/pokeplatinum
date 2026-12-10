@@ -110,7 +110,7 @@ void ov83_0223F4CC(UnkStruct_ov83_0223F4AC *param0, UnkStruct_ov83_0223D784 *par
 void ov83_0223F510(UnkStruct_ov83_0223F4AC *param0);
 void ov83_0223F52C(UnkStruct_ov83_0223F4AC *param0);
 void ov83_0223F544(UnkStruct_ov83_0223F4AC *param0, int param1, int param2);
-void ov83_0223F730(UnkStruct_ov83_0223F770 *param0, int param1, int param2, int param3, int param4);
+void ov83_0223F730(UnkStruct_ov83_0223F770 *param0, int param1, int param2, enum PoffinType type, int param4);
 void ov83_0223F770(UnkStruct_ov83_0223F770 *param0);
 void ov83_0223F784(UnkStruct_ov83_0223F770 *param0);
 void ov83_0223F790(UnkStruct_ov83_0223F7A4 *param0, enum HeapID heapID, BgConfig *param2);

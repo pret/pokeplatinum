@@ -776,7 +776,7 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStr
         finalFlavors[i] = flavorCalc[i];
     }
 
-    param0->unk_04 = Poffin_MakePoffin(poffin, finalFlavors, finalSmoothness, isFoul);
+    param0->type = Poffin_MakePoffin(poffin, finalFlavors, finalSmoothness, isFoul);
     param0->level = Poffin_CalcLevel(poffin);
 }
 
@@ -788,7 +788,7 @@ void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *par
     v0->unk_00 = param0->unk_30.unk_04;
     v0->unk_04 = param0->unk_30.unk_00;
     v0->unk_08 = ov83_0223FFA8(param0->unk_58.unk_00, param2);
-    v0->unk_0C = param0->unk_04;
+    v0->type = param0->type;
     v0->level = param0->level;
 
     v1 = param0->unk_00;

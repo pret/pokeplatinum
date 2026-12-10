@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_STRUCT_OV83_0223FDB0_H
 #define POKEPLATINUM_STRUCT_OV83_0223FDB0_H
 
+#include "constants/poffin.h"
+
 #include "overlay083/struct_ov83_0223F8AC.h"
 #include "overlay083/struct_ov83_0223FAAC.h"
 #include "overlay083/struct_ov83_0223FBA4.h"
@@ -9,7 +11,7 @@
 
 typedef struct {
     u32 unk_00;
-    u32 unk_04;
+    enum PoffinType type;
     u32 level;
     UnkStruct_ov83_0223FBA4 unk_0C;
     UnkStruct_ov83_0223F8AC unk_1C;

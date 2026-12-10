@@ -1201,7 +1201,7 @@ static void ov83_0223EA6C(UnkStruct_ov83_0223E824 *param0)
 
 static void ov83_0223EBD8(UnkStruct_ov83_0223E824 *param0)
 {
-    StringTemplate_SetPoffinName(param0->unk_1C->unk_04, 3, param0->unk_24->unk_58.unk_0C);
+    StringTemplate_SetPoffinName(param0->unk_1C->unk_04, 3, param0->unk_24->unk_58.type);
     StringTemplate_SetNumber(param0->unk_1C->unk_04, 1, param0->unk_24->unk_58.level, 2, 2, 1);
     StringTemplate_SetNumber(param0->unk_1C->unk_04, 2, param0->unk_20, 2, 2, 1);
     StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[7]);
@@ -1810,10 +1810,10 @@ static void ov83_0223F6CC(UnkStruct_ov83_0223F670 *param0, int param1, fx32 para
     param0->unk_04 = 0;
 }
 
-void ov83_0223F730(UnkStruct_ov83_0223F770 *param0, int param1, int param2, int param3, int param4)
+void ov83_0223F730(UnkStruct_ov83_0223F770 *param0, int param1, int param2, enum PoffinType type, int param4)
 {
     param0->unk_00 = PoffinSpriteManager_New(param4, 1, 1, NNS_G2D_VRAM_TYPE_2DMAIN, 2);
-    param0->unk_04 = PoffinSprite_New(param0->unk_00, param3, param1, param2, 0, 0, 0, 0);
+    param0->unk_04 = PoffinSprite_New(param0->unk_00, type, param1, param2, 0, 0, 0, 0);
 }
 
 void ov83_0223F770(UnkStruct_ov83_0223F770 *param0)
