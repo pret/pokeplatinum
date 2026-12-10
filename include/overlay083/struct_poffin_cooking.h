@@ -1,0 +1,11 @@
+#ifndef POKEPLATINUM_STRUCT_POFFIN_COOKING_H
+#define POKEPLATINUM_STRUCT_POFFIN_COOKING_H
+
+#include "poffin_sprite.h"
+
+typedef struct {
+    PoffinSpriteManager *spriteMan;
+    PoffinSprite *sprite;
+} PoffinCookingResultSprite;
+
+#endif // POKEPLATINUM_STRUCT_POFFIN_COOKING_H

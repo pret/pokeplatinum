@@ -23,10 +23,10 @@
 #include "overlay083/struct_ov83_0223F410.h"
 #include "overlay083/struct_ov83_0223F4AC.h"
 #include "overlay083/struct_ov83_0223F670.h"
-#include "overlay083/struct_ov83_0223F770.h"
 #include "overlay083/struct_ov83_0223F7A4.h"
 #include "overlay083/struct_ov83_0223FCE8.h"
 #include "overlay083/struct_ov83_0223FE50.h"
+#include "overlay083/struct_poffin_cooking.h"
 
 #include "bg_window.h"
 #include "font.h"
@@ -1810,21 +1810,21 @@ static void ov83_0223F6CC(UnkStruct_ov83_0223F670 *param0, int param1, fx32 para
     param0->unk_04 = 0;
 }
 
-void ov83_0223F730(UnkStruct_ov83_0223F770 *param0, int param1, int param2, enum PoffinType type, int param4)
+void PoffinCookingResultSprite_New(PoffinCookingResultSprite *result, int x, int y, enum PoffinType type, enum HeapID heapID)
 {
-    param0->unk_00 = PoffinSpriteManager_New(param4, 1, 1, NNS_G2D_VRAM_TYPE_2DMAIN, 2);
-    param0->unk_04 = PoffinSprite_New(param0->unk_00, type, param1, param2, 0, 0, 0, 0);
+    result->spriteMan = PoffinSpriteManager_New(heapID, 1, 1, NNS_G2D_VRAM_TYPE_2DMAIN, 2);
+    result->sprite = PoffinSprite_New(result->spriteMan, type, x, y, 0, 0, 0, 0);
 }
 
-void ov83_0223F770(UnkStruct_ov83_0223F770 *param0)
+void PoffinCookingResultSprite_Free(PoffinCookingResultSprite *result)
 {
-    PoffinSprite_Free(param0->unk_00, param0->unk_04);
-    PoffinSpriteManager_Free(param0->unk_00);
+    PoffinSprite_Free(result->spriteMan, result->sprite);
+    PoffinSpriteManager_Free(result->spriteMan);
 }
 
-void ov83_0223F784(UnkStruct_ov83_0223F770 *param0)
+void PoffinCookingResultSprite_Draw(PoffinCookingResultSprite *result)
 {
-    PoffinSpriteManager_DrawSprites(param0->unk_00);
+    PoffinSpriteManager_DrawSprites(result->spriteMan);
 }
 
 void ov83_0223F790(UnkStruct_ov83_0223F7A4 *param0, enum HeapID heapID, BgConfig *param2)

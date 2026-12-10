@@ -642,7 +642,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
 
         param1->unk_31C = 0;
 
-        ov83_0223F730(&param1->unk_1478, 128, 144, param1->unk_1494.unk_58.type, param1->heapID);
+        PoffinCookingResultSprite_New(&param1->resultSprite, 128, 144, param1->unk_1494.unk_58.type, param1->heapID);
         StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, param1->heapID);
         (*param2)++;
         break;
@@ -667,7 +667,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
 
         if (param1->unk_1C < 0) {
             ov83_0223EC4C(&param1->unk_6A0, 2);
-            ov83_0223F784(&param1->unk_1478);
+            PoffinCookingResultSprite_Draw(&param1->resultSprite);
             Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
             (*param2)++;
             param1->unk_1C = (30 * 20);
@@ -681,10 +681,10 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
             break;
         }
 
-        ov83_0223F784(&param1->unk_1478);
+        PoffinCookingResultSprite_Draw(&param1->resultSprite);
         break;
     case 5:
-        ov83_0223F770(&param1->unk_1478);
+        PoffinCookingResultSprite_Free(&param1->resultSprite);
         ov83_0223EC70(&param1->unk_6A0);
         ov83_0223C8B0(param0, param1->unk_1494.unk_100, param1->unk_1488);
         ov83_0223EC8C(&param1->unk_6A0, 0);

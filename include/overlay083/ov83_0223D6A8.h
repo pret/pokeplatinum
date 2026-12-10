@@ -19,9 +19,9 @@
 #include "overlay083/struct_ov83_0223ED3C.h"
 #include "overlay083/struct_ov83_0223F29C.h"
 #include "overlay083/struct_ov83_0223F4AC.h"
-#include "overlay083/struct_ov83_0223F770.h"
 #include "overlay083/struct_ov83_0223F7A4.h"
 #include "overlay083/struct_ov83_0223FE50.h"
+#include "overlay083/struct_poffin_cooking.h"
 
 #include "bg_window.h"
 #include "narc.h"
@@ -110,9 +110,9 @@ void ov83_0223F4CC(UnkStruct_ov83_0223F4AC *param0, UnkStruct_ov83_0223D784 *par
 void ov83_0223F510(UnkStruct_ov83_0223F4AC *param0);
 void ov83_0223F52C(UnkStruct_ov83_0223F4AC *param0);
 void ov83_0223F544(UnkStruct_ov83_0223F4AC *param0, int param1, int param2);
-void ov83_0223F730(UnkStruct_ov83_0223F770 *param0, int param1, int param2, enum PoffinType type, int param4);
-void ov83_0223F770(UnkStruct_ov83_0223F770 *param0);
-void ov83_0223F784(UnkStruct_ov83_0223F770 *param0);
+void PoffinCookingResultSprite_New(PoffinCookingResultSprite *result, int x, int y, enum PoffinType type, enum HeapID heapID);
+void PoffinCookingResultSprite_Free(PoffinCookingResultSprite *result);
+void PoffinCookingResultSprite_Draw(PoffinCookingResultSprite *result);
 void ov83_0223F790(UnkStruct_ov83_0223F7A4 *param0, enum HeapID heapID, BgConfig *param2);
 void ov83_0223F7A4(UnkStruct_ov83_0223F7A4 *param0);
 void ov83_0223F7B0(UnkStruct_ov83_0223F7A4 *param0);
