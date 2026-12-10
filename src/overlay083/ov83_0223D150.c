@@ -25,9 +25,9 @@ void ov83_0223D150(UnkStruct_ov83_0223B784 *param0, TrainerInfo *param1)
     int v1;
 
     if (param0->unk_1490 == 1) {
-        param0->unk_1488 = CommSys_ConnectedCount();
+        param0->playerCount = CommSys_ConnectedCount();
     } else {
-        param0->unk_1488 = 1;
+        param0->playerCount = 1;
     }
 
     param0->unk_148C = ov83_0223D4CC(ov83_0223D144(), ov83_0223D14C(), param0, param0->unk_1490, param0->heapID);
@@ -95,8 +95,8 @@ void ov83_0223D258(int param0, int param1, void *param2, void *param3)
             }
         }
 
-        if (v2 >= v0->unk_1488) {
-            ov83_0223FF44(&v0->unk_34C, &v0->unk_1494.unk_34.unk_10, v0->unk_1488);
+        if (v2 >= v0->playerCount) {
+            ov83_0223FF44(&v0->unk_34C, &v0->unk_1494.unk_34.unk_10, v0->playerCount);
             ov83_0223D508(24, &v0->unk_1494.unk_34, ov83_0223D4B4(), v0->unk_148C);
         }
     }
@@ -205,7 +205,7 @@ void ov83_0223D430(int param0, int param1, void *param2, void *param3)
             }
         }
 
-        if (v2 >= v0->unk_1488) {
+        if (v2 >= v0->playerCount) {
             ov83_0223D508(29, &v3, ov83_0223D4B0(), v0->unk_148C);
         }
     }

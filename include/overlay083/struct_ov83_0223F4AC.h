@@ -5,7 +5,7 @@
 
 typedef struct {
     int unk_00;
-    int unk_04;
+    int playerCount;
     int unk_08;
     UnkStruct_ov83_0223F670 unk_0C[32];
 } UnkStruct_ov83_0223F4AC;

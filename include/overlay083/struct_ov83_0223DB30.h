@@ -12,7 +12,7 @@ typedef struct {
     Sprite *unk_08[4];
     Sprite *unk_18[4];
     UnkStruct_ov83_0223D95C unk_28[4];
-    int unk_108;
+    int playerCount;
     UnkStruct_ov83_0223DA94 unk_10C[4];
     UnkStruct_ov83_0223DA94 unk_16C[4];
     int unk_1CC[4];

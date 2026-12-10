@@ -367,10 +367,10 @@ static const UnkStruct_ov83_02240460 Unk_ov83_02240460[4] = {
     { FX32_CONST(0), FX32_CONST(0), 0x80, 0x74, 0xFFFFFFFFFFFFFFE0, 0x60, 0x20, 0x20 }
 };
 
-void ov83_0223DB18(UnkStruct_ov83_0223DB30 *param0, int param1)
+void ov83_0223DB18(UnkStruct_ov83_0223DB30 *param0, int playerCount)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223DB30));
-    param0->unk_108 = param1;
+    param0->playerCount = playerCount;
 }
 
 void ov83_0223DB30(UnkStruct_ov83_0223DB30 *param0)
@@ -399,7 +399,7 @@ void ov83_0223DB4C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223DB4C *par
             v1++;
         }
 
-        if (param0->unk_108 == v1) {
+        if (param0->playerCount == v1) {
             break;
         }
     }
@@ -415,7 +415,7 @@ void ov83_0223DC1C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223D784 *par
 
     GF_ASSERT(param0->unk_00 == 1);
 
-    for (v0 = 0; v0 < param0->unk_108; v0++) {
+    for (v0 = 0; v0 < param0->playerCount; v0++) {
         Sprite_Delete(param0->unk_08[v0]);
         Sprite_Delete(param0->unk_18[v0]);
         ov83_0223D95C(param1, &param0->unk_28[v0]);
@@ -431,7 +431,7 @@ void ov83_0223DC68(UnkStruct_ov83_0223DB30 *param0)
 
     GF_ASSERT(param0->unk_04 == 0);
 
-    for (v0 = 0; v0 < param0->unk_108; v0++) {
+    for (v0 = 0; v0 < param0->playerCount; v0++) {
         ov83_0223DA34(&param0->unk_10C[v0], Unk_ov83_02240460[v0].unk_08 * FX32_ONE, Unk_ov83_02240460[v0].unk_0A * FX32_ONE, Unk_ov83_02240460[v0].unk_00, Unk_ov83_02240460[v0].unk_10);
         ov83_0223DA34(&param0->unk_16C[v0], Unk_ov83_02240460[v0].unk_0C * FX32_ONE, Unk_ov83_02240460[v0].unk_0E * FX32_ONE, Unk_ov83_02240460[v0].unk_04, Unk_ov83_02240460[v0].unk_10);
 
@@ -457,7 +457,7 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
         return 1;
     }
 
-    if (param0->unk_1EC < param0->unk_108) {
+    if (param0->unk_1EC < param0->playerCount) {
         param0->unk_1DC[param0->unk_1EC]--;
 
         if (param0->unk_1DC[param0->unk_1EC] <= 0) {
@@ -469,7 +469,7 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
         }
     }
 
-    for (v0 = 0; v0 < param0->unk_108; v0++) {
+    for (v0 = 0; v0 < param0->playerCount; v0++) {
         switch (param0->unk_1CC[v0]) {
         case 0:
             break;
@@ -503,7 +503,7 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
         }
     }
 
-    if (param0->unk_1CC[param0->unk_108 - 1] == 3) {
+    if (param0->unk_1CC[param0->playerCount - 1] == 3) {
         param0->unk_04 = 0;
         return 1;
     }
@@ -511,11 +511,11 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
     return v3;
 }
 
-void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int param1, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, int param4, u32 param5)
+void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, int param4, u32 param5)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E138));
     param0->unk_18 = param2;
-    param0->unk_14 = param1;
+    param0->playerCount = playerCount;
     param0->unk_00 = param5;
     param0->unk_1C = param3;
     param0->unk_10 = param4;
@@ -581,11 +581,11 @@ void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0)
     int v5;
     int v6, v7;
 
-    if (param0->unk_14 == 1) {
+    if (param0->playerCount == 1) {
         return;
     }
 
-    for (v0 = 0; v0 < param0->unk_14; v0++) {
+    for (v0 = 0; v0 < param0->playerCount; v0++) {
         v1 = v0 % 2;
         v2 = (v0 / 2);
         v3 = v1 * 12;
@@ -638,7 +638,7 @@ static void ov83_0223E15C(UnkStruct_ov83_0223E138 *param0, enum HeapID heapID, N
     Graphics_LoadPaletteFromOpenNARC(param2, 1, 4, 2 * 32, 2 * 32, heapID);
     Graphics_LoadTilesToBgLayerFromOpenNARC(param2, 0, param0->unk_04, 5, 0, 0, 0, heapID);
 
-    if (param0->unk_14 == 1) {
+    if (param0->playerCount == 1) {
         v0 = 2;
     } else {
         v0 = 3;
@@ -919,11 +919,11 @@ void ov83_0223E51C(UnkStruct_ov83_0223E340 *param0, int param1)
     }
 }
 
-void ov83_0223E5A4(UnkStruct_ov83_0223E5C0 *param0, const UnkStruct_ov83_0223FE50 *param1, u32 param2, UnkStruct_ov83_0223D4CC *param3)
+void ov83_0223E5A4(UnkStruct_ov83_0223E5C0 *param0, const UnkStruct_ov83_0223FE50 *param1, u32 playerCount, UnkStruct_ov83_0223D4CC *param3)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E5C0));
     param0->unk_14 = param1;
-    param0->unk_18 = param2;
+    param0->playerCount = playerCount;
     param0->unk_1C = param3;
 }
 
@@ -969,7 +969,7 @@ void ov83_0223E658(UnkStruct_ov83_0223E5C0 *param0)
     VecFx32 v2;
     const UnkStruct_ov83_0223FCE8 *v3 = &param0->unk_14->unk_90[0].unk_08;
 
-    for (v0 = 0; v0 < param0->unk_18; v0++) {
+    for (v0 = 0; v0 < param0->playerCount; v0++) {
         v1 = param0->unk_14->unk_130[v0];
         v2.x = v3->unk_00[v1] * FX32_ONE;
         v2.y = v3->unk_04[v1] * FX32_ONE;
@@ -982,7 +982,7 @@ void ov83_0223E69C(UnkStruct_ov83_0223E5C0 *param0, BOOL param1)
     int v0;
     int v1;
 
-    for (v0 = 0; v0 < param0->unk_18; v0++) {
+    for (v0 = 0; v0 < param0->playerCount; v0++) {
         v1 = param0->unk_14->unk_130[v0];
 
         if (ov83_0223D570(param0->unk_1C) != v1) {
@@ -991,11 +991,11 @@ void ov83_0223E69C(UnkStruct_ov83_0223E5C0 *param0, BOOL param1)
     }
 }
 
-void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int param1, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, int param4, u32 param5)
+void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, int param4, u32 param5)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E824));
     param0->unk_1C = param2;
-    param0->unk_20 = param1;
+    param0->playerCount = playerCount;
     param0->unk_00 = param5;
     param0->unk_24 = param3;
     param0->unk_18 = param4;
@@ -1203,7 +1203,7 @@ static void ov83_0223EBD8(UnkStruct_ov83_0223E824 *param0)
 {
     StringTemplate_SetPoffinName(param0->unk_1C->unk_04, 3, param0->unk_24->unk_58.type);
     StringTemplate_SetNumber(param0->unk_1C->unk_04, 1, param0->unk_24->unk_58.level, 2, 2, 1);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 2, param0->unk_20, 2, 2, 1);
+    StringTemplate_SetNumber(param0->unk_1C->unk_04, 2, param0->playerCount, 2, 2, 1);
     StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[7]);
     Text_AddPrinterWithParamsAndColor(param0->unk_08[2], FONT_SYSTEM, param0->unk_1C->unk_08, 16, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     Window_ScheduleCopyToVRAM(param0->unk_08[2]);
@@ -1676,10 +1676,10 @@ static void ov83_0223F458(UnkStruct_ov83_0223F410 *param0)
     param0->unk_04++;
 }
 
-void ov83_0223F494(UnkStruct_ov83_0223F4AC *param0, int param1)
+void ov83_0223F494(UnkStruct_ov83_0223F4AC *param0, int playerCount)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223F4AC));
-    param0->unk_04 = param1;
+    param0->playerCount = playerCount;
 }
 
 void ov83_0223F4AC(UnkStruct_ov83_0223F4AC *param0)
@@ -1745,7 +1745,7 @@ void ov83_0223F544(UnkStruct_ov83_0223F4AC *param0, int param1, int param2)
         ov83_0223F6CC(v0, param0->unk_08, param1 * FX32_ONE, param2 * FX32_ONE, (128 * FX32_ONE) - v2, (96 * FX32_ONE) - v3, -v4, -v5);
     }
 
-    param0->unk_08 = (param0->unk_08 + 1) % param0->unk_04;
+    param0->unk_08 = (param0->unk_08 + 1) % param0->playerCount;
 }
 
 static UnkStruct_ov83_0223F670 *ov83_0223F650(UnkStruct_ov83_0223F4AC *param0)

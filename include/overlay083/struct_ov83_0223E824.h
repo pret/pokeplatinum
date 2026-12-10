@@ -13,7 +13,7 @@ typedef struct {
     Window *unk_08[4];
     int unk_18;
     UnkStruct_ov83_0223DEA0 *unk_1C;
-    int unk_20;
+    int playerCount;
     UnkStruct_ov83_0223FE50 *unk_24;
     BOOL unk_28;
     SysTask *unk_2C;

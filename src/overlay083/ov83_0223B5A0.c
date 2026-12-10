@@ -256,23 +256,23 @@ static int ov83_0223B78C(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
             ov83_0223FDB0(&param1->unk_34C);
         }
 
-        ov83_0223DEA0(&param1->unk_5B0, param1->unk_1488, &param1->unk_15E0, &param1->unk_1494, param1->unk_24, param1->heapID);
+        ov83_0223DEA0(&param1->unk_5B0, param1->playerCount, &param1->unk_15E0, &param1->unk_1494, param1->unk_24, param1->heapID);
         ov83_0223E340(&param1->unk_608);
-        ov83_0223E6D4(&param1->unk_6A0, param1->unk_1488, &param1->unk_15E0, &param1->unk_1494, param1->unk_24, param1->heapID);
+        ov83_0223E6D4(&param1->unk_6A0, param1->playerCount, &param1->unk_15E0, &param1->unk_1494, param1->unk_24, param1->heapID);
         ov83_0223E244(&param1->unk_5E4);
         ov83_0223E244(&param1->unk_5F0);
         ov83_0223E244(&param1->unk_5FC);
-        ov83_0223E5A4(&param1->unk_680, &param1->unk_1494, param1->unk_1488, param1->unk_148C);
+        ov83_0223E5A4(&param1->unk_680, &param1->unk_1494, param1->playerCount, param1->unk_148C);
         ov83_0223ED3C(&param1->unk_6D8);
         ov83_0223F29C(&param1->unk_AEC);
-        ov83_0223F494(&param1->unk_B6C, param1->unk_1488);
+        ov83_0223F494(&param1->unk_B6C, param1->playerCount);
         ov83_0223F820(&param1->unk_334);
         ov83_0223C958(param1);
 
         NetworkIcon_Init();
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_OBJ, 1);
 
-        if (param1->unk_1488 > 1) {
+        if (param1->playerCount > 1) {
             ov83_0223DF84(&param1->unk_5B0);
         }
 
@@ -327,7 +327,7 @@ static int ov83_0223B964(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
 
     switch (*param2) {
     case 0:
-        ov83_0223DB18(&param1->unk_3C0, param1->unk_1488);
+        ov83_0223DB18(&param1->unk_3C0, param1->playerCount);
         (*param2)++;
         break;
     case 1:
@@ -440,7 +440,7 @@ static int ov83_0223BB40(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
     ov83_0223F88C(&param1->unk_1494.unk_04.unk_00, &param1->unk_334);
 
     if (ov83_0223D570(param1->unk_148C) == 0) {
-        v0 = ov83_0223FDD8(&param1->unk_34C, &param1->unk_1494, param1->unk_1488);
+        v0 = ov83_0223FDD8(&param1->unk_34C, &param1->unk_1494, param1->playerCount);
 
         if (v0 == 1) {
             v0 = ov83_0223D508(23, NULL, 0, param1->unk_148C);
@@ -449,10 +449,10 @@ static int ov83_0223BB40(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
             ov83_0223FFA0(&param1->unk_34C);
 
             if (param1->unk_15DC == 0) {
-                ov83_0223FE50(&param1->unk_34C, &param1->unk_1494, param1->unk_1488);
+                ov83_0223FE50(&param1->unk_34C, &param1->unk_1494, param1->playerCount);
                 param1->unk_15DC = 1;
             } else {
-                ov83_0223FEC0(&param1->unk_34C, &param1->unk_1494, param1->unk_1488);
+                ov83_0223FEC0(&param1->unk_34C, &param1->unk_1494, param1->playerCount);
             }
         }
     }
@@ -573,7 +573,7 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
             int v7;
             DWCFriendData *v8;
 
-            for (v4 = 0; v4 < param1->unk_1488; v4++) {
+            for (v4 = 0; v4 < param1->playerCount; v4++) {
                 v5 = param1->unk_1494.unk_130[v4];
                 v8 = CommInfo_DWCFriendData(v5);
                 v6 = sub_0203909C(param0->ctx->saveData, v8, &v7);
@@ -594,7 +594,7 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
     case 4:
         if (ov83_0223D570(param1->unk_148C) == 0) {
             v0 = Poffin_New(param1->heapID);
-            ov83_0223FFD4(&param1->unk_34C, v0, &param1->unk_1494, param1->unk_1488, param1->heapID);
+            ov83_0223FFD4(&param1->unk_34C, v0, &param1->unk_1494, param1->playerCount, param1->heapID);
             v1 = ov83_0223D508(28, v0, Poffin_SizeOf(), param1->unk_148C);
             Heap_Free(v0);
 
@@ -607,7 +607,7 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
         break;
     case 5:
         if (ov83_0223D570(param1->unk_148C) == 0) {
-            ov83_022401AC(&param1->unk_34C, &param1->unk_1494, param1->unk_1488);
+            ov83_022401AC(&param1->unk_34C, &param1->unk_1494, param1->playerCount);
             v1 = ov83_0223D508(27, &param1->unk_1494.unk_20, ov83_0223D4C0(), param1->unk_148C);
 
             if (v1 == 1) {
@@ -686,7 +686,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
     case 5:
         PoffinCookingResultSprite_Free(&param1->resultSprite);
         ov83_0223EC70(&param1->unk_6A0);
-        ov83_0223C8B0(param0, param1->unk_1494.unk_100, param1->unk_1488);
+        ov83_0223C8B0(param0, param1->unk_1494.unk_100, param1->playerCount);
         ov83_0223EC8C(&param1->unk_6A0, 0);
         param1->unk_1C = (30 * 5);
         (*param2)++;
@@ -727,7 +727,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
                 (*param2) = 11;
             }
 
-            if (param1->unk_1488 > 1) {
+            if (param1->playerCount > 1) {
                 ov83_0223EC8C(&param1->unk_6A0, 6);
                 ov83_0223E9BC(&param1->unk_6A0);
             }
@@ -745,7 +745,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
         param1->unk_1C--;
 
         if ((gSystem.touchPressed) || (param1->unk_1C < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            if (param1->unk_1488 > 1) {
+            if (param1->playerCount > 1) {
                 ov83_0223EC8C(&param1->unk_6A0, 6);
                 ov83_0223E9BC(&param1->unk_6A0);
             }
@@ -783,7 +783,7 @@ static int ov83_0223C258(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
         } else {
             param0->unk_20 = FALSE;
 
-            if (param1->unk_1488 <= 1) {
+            if (param1->playerCount <= 1) {
                 (*param2) = 2;
                 break;
             } else {

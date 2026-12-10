@@ -14,7 +14,7 @@ typedef struct {
     Window *unk_08;
     Window *unk_0C;
     int unk_10;
-    int unk_14;
+    int playerCount;
     UnkStruct_ov83_0223DEA0 *unk_18;
     UnkStruct_ov83_0223FE50 *unk_1C;
     void *unk_20;
