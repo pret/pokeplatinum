@@ -1202,7 +1202,7 @@ static void ov83_0223EA6C(UnkStruct_ov83_0223E824 *param0)
 static void ov83_0223EBD8(UnkStruct_ov83_0223E824 *param0)
 {
     StringTemplate_SetPoffinName(param0->unk_1C->unk_04, 3, param0->unk_24->unk_58.unk_0C);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 1, param0->unk_24->unk_58.unk_0D, 2, 2, 1);
+    StringTemplate_SetNumber(param0->unk_1C->unk_04, 1, param0->unk_24->unk_58.level, 2, 2, 1);
     StringTemplate_SetNumber(param0->unk_1C->unk_04, 2, param0->unk_20, 2, 2, 1);
     StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[7]);
     Text_AddPrinterWithParamsAndColor(param0->unk_08[2], FONT_SYSTEM, param0->unk_1C->unk_08, 16, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);

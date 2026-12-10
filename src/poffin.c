@@ -177,7 +177,7 @@ u8 Poffin_CalcLevel(Poffin *poffin)
     u8 v0 = 0;
     u8 level = 0;
 
-    v0 = poffin->type / 5;
+    v0 = poffin->type / FLAVOR_MAX;
 
     switch (v0) {
     case 0:

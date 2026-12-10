@@ -10,7 +10,7 @@
 typedef struct {
     u32 unk_00;
     u32 unk_04;
-    u32 unk_08;
+    u32 level;
     UnkStruct_ov83_0223FBA4 unk_0C;
     UnkStruct_ov83_0223F8AC unk_1C;
     UnkStruct_ov83_0223FAAC unk_30;
