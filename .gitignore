@@ -14,6 +14,7 @@
 /subprojects/packagecache
 /subprojects/metang/
 /subprojects/meson-*/
+/subprojects/rapidjson-*/
 /subprojects/yyjson-*/
 /subprojects/.wraplock
 
