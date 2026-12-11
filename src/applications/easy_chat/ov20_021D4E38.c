@@ -62,7 +62,7 @@ static void ov20_021D4ED8(SysTask *param0, void *param1)
 
     if (v0->unk_18) {
         v0->unk_0C += v0->unk_14;
-        Bg_SetOffset(v0->unk_00, v0->unk_04, v0->unk_08, (v0->unk_0C >> FX32_SHIFT));
+        Bg_SetOffset(v0->unk_00, v0->unk_04, v0->unk_08, v0->unk_0C >> FX32_SHIFT);
         v0->unk_18--;
     } else {
         Bg_SetOffset(v0->unk_00, v0->unk_04, v0->unk_08, v0->unk_10);

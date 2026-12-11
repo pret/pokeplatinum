@@ -894,7 +894,7 @@ static void ov70_0225D4CC(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA
     case 0:
         ov66_022347B0(param0->unk_04, 0);
         ov66_02234850(param0->unk_04, 0);
-        ov70_0225D220(&param0->unk_0C.val2.unk_00, (FX32_CONST(0)), (FX32_CONST(500)), 24);
+        ov70_0225D220(&param0->unk_0C.val2.unk_00, FX32_CONST(0), FX32_CONST(500), 24);
 
         param0->unk_0C.val2.unk_10 = 32;
         param0->unk_08++;
@@ -936,7 +936,7 @@ static void ov70_0225D57C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA
     case 0:
         ov66_022347B0(param0->unk_04, 0);
         ov66_02234850(param0->unk_04, 0);
-        ov70_0225D220(&param0->unk_0C.val2.unk_00, (FX32_CONST(500)), (FX32_CONST(0)), 24);
+        ov70_0225D220(&param0->unk_0C.val2.unk_00, FX32_CONST(500), FX32_CONST(0), 24);
 
         param0->unk_0C.val2.unk_10 = 0;
         param0->unk_08++;
@@ -1002,7 +1002,7 @@ static void ov70_0225D664(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA
         ov66_022347B0(param0->unk_04, 0);
         ov66_02234850(param0->unk_04, 0);
         ov66_02234888(param0->unk_04, 2);
-        ov70_0225D220(&param0->unk_0C.val3.unk_00, 0, (16 * FX32_ONE), 4);
+        ov70_0225D220(&param0->unk_0C.val3.unk_00, 0, 16 * FX32_ONE , 4);
 
         {
             VecFx32 v0;

@@ -1663,12 +1663,12 @@ static void NamingScreen_InitCursorsAndChars(NamingScreen *namingScreen, Applica
         namingScreen->charsPosition[namingScreen->freeCharsBgLayer].y);
     Bg_SetOffset(
         namingScreen->bgConfig,
-        ((namingScreen->freeCharsBgLayer) ^ 1),
+        (namingScreen->freeCharsBgLayer) ^ 1,
         BG_OFFSET_UPDATE_SET_X,
         namingScreen->charsPosition[((namingScreen->freeCharsBgLayer) ^ 1)].x);
     Bg_SetOffset(
         namingScreen->bgConfig,
-        ((namingScreen->freeCharsBgLayer) ^ 1),
+        (namingScreen->freeCharsBgLayer) ^ 1,
         BG_OFFSET_UPDATE_SET_Y,
         namingScreen->charsPosition[((namingScreen->freeCharsBgLayer) ^ 1)].y);
 

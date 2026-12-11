@@ -45,7 +45,7 @@ const BillboardAnim Unk_ov5_022005D8[];
 
 void *ov5_021F348C(FieldEffectManager *param0)
 {
-    UnkStruct_ov5_021F34D0 *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021F34D0)), 0, 0);
+    UnkStruct_ov5_021F34D0 *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021F34D0), 0, 0);
     v0->unk_04 = param0;
 
     ov5_021F34D0(v0);
@@ -144,22 +144,22 @@ void ov5_021F3678(MapObject *param0, int param1)
         {
             0,
             0,
-            (FX32_ONE * 8),
+            FX32_ONE * 8,
         },
         {
             (FX32_ONE * 11),
-            (FX32_ONE * 14),
-            (FX32_ONE * 17),
+            FX32_ONE * 14,
+            FX32_ONE * 17,
         },
         {
             (FX32_ONE * -11),
-            (FX32_ONE * 14),
-            (FX32_ONE * 17),
+            FX32_ONE * 14,
+            FX32_ONE * 17,
         },
         {
             0,
-            (FX32_ONE * 32),
-            (FX32_ONE * 8),
+            FX32_ONE * 32,
+            FX32_ONE * 8,
         },
     };
 

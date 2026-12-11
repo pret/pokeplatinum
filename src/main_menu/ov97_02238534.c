@@ -506,7 +506,7 @@ static int ov97_02238B34(UnkStruct_ov97_02238AB4 *param0)
     }
 
     if (param0->unk_02 == 0xffff) {
-        MI_CpuCopy32(&(param0->unk_08[0]), &((*Unk_ov97_022403F8).unk_1054[0]), (WM_SIZE_USER_GAMEINFO - 8));
+        MI_CpuCopy32(&(param0->unk_08[0]), &((*Unk_ov97_022403F8).unk_1054[0]), WM_SIZE_USER_GAMEINFO - 8);
         (*Unk_ov97_022403F8).unk_10BC = 1;
     } else {
         (*Unk_ov97_022403F8).unk_11DC = param0->unk_02;
@@ -525,7 +525,7 @@ static int ov97_02238B34(UnkStruct_ov97_02238AB4 *param0)
             if (param0->unk_02 == (*Unk_ov97_022403F8).unk_11D0 - 1) {
                 MI_CpuCopy32(&(param0->unk_08[0]), &((*Unk_ov97_022403F8).unk_11EC[param0->unk_02 * (WM_SIZE_USER_GAMEINFO - 8)]), (*Unk_ov97_022403F8).unk_11D4 - param0->unk_02 * (WM_SIZE_USER_GAMEINFO - 8));
             } else {
-                MI_CpuCopy32(&(param0->unk_08[0]), &((*Unk_ov97_022403F8).unk_11EC[param0->unk_02 * (WM_SIZE_USER_GAMEINFO - 8)]), (WM_SIZE_USER_GAMEINFO - 8));
+                MI_CpuCopy32(&(param0->unk_08[0]), &((*Unk_ov97_022403F8).unk_11EC[param0->unk_02 * (WM_SIZE_USER_GAMEINFO - 8)]), WM_SIZE_USER_GAMEINFO - 8);
             }
 
             (*Unk_ov97_022403F8).unk_11D2++;

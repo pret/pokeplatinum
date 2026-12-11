@@ -106,7 +106,7 @@ void BoxCursorGraphics_Load(BoxCursorGraphics *bcGraphics, NARC *narc)
     NNS_G2dInitImageProxy(&(bcGraphics->imageProxy));
 
     Graphics_LoadImageMappingFromOpenNARC(narc, 12, TRUE, IMAGE_MAPPING_LAYOUT_1D, 0, NNS_G2D_VRAM_TYPE_2DMAIN, 0, HEAP_ID_BOX_GRAPHICS, &bcGraphics->imageProxy);
-    SpriteResourcesHeader_InitFromProxies(&srHeader, &(bcGraphics->imageProxy), BoxGraphics_GetImagePaletteProxy(bcGraphics->boxGraphics), bcGraphics->cellBank, bcGraphics->animBank, ((bcGraphics->cursorLocation == CURSOR_IN_PARTY) ? 1 : 2));
+    SpriteResourcesHeader_InitFromProxies(&srHeader, &(bcGraphics->imageProxy), BoxGraphics_GetImagePaletteProxy(bcGraphics->boxGraphics), bcGraphics->cellBank, bcGraphics->animBank, (bcGraphics->cursorLocation == CURSOR_IN_PARTY) ? 1 : 2);
     BoxCursorGraphics_GetTargetPosition(&bcGraphics->posX, &bcGraphics->posY, &bcGraphics->cursorLocation, bcGraphics);
 
     bcGraphics->cursorSprite = BoxGraphics_CreateSprite(bcGraphics->spriteList, &srHeader, bcGraphics->posX, bcGraphics->posY, 1, NNS_G2D_VRAM_TYPE_2DMAIN);

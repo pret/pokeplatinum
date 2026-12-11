@@ -514,7 +514,7 @@ static UnkStruct_ov17_0224D69C *ov17_0224D668(UnkStruct_ov17_0224DF54 *param0, i
 
     v0->unk_04 = param0;
     v0->unk_11 = param1;
-    v0->unk_00 = SysTask_Start(ov17_0224D6CC, v0, (30000 + 100));
+    v0->unk_00 = SysTask_Start(ov17_0224D6CC, v0, 30000 + 100);
 
     return v0;
 }
@@ -1024,7 +1024,7 @@ static void ov17_0224DFF8(SysTask *param0, void *param1)
     switch (v0->unk_10) {
     case 0:
         ov17_0224CDB4(v0->unk_00, 0);
-        PaletteData_StartFade(v0->unk_00->unk_14.unk_90, 0x1, (0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2))), -2, 0, 6, 0x0);
+        PaletteData_StartFade(v0->unk_00->unk_14.unk_90, 0x1, 0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2)), -2, 0, 6, 0x0);
 
         for (v2 = 0; v2 < 4; v2++) {
             ov17_0224CEE4(v0->unk_00, v2, 0x7fff, 0x254a, 16, 4, &v0->unk_11[v2]);
@@ -1060,7 +1060,7 @@ static void ov17_0224DFF8(SysTask *param0, void *param1)
                 v0->unk_18[v1].unk_0D = v2 - 1;
             }
 
-            SysTask_Start(ov17_0224E1F4, &v0->unk_18[v1], ((30000 + 10000) + 100));
+            SysTask_Start(ov17_0224E1F4, &v0->unk_18[v1], (30000 + 10000) + 100);
         }
 
         {
@@ -1090,7 +1090,7 @@ static void ov17_0224DFF8(SysTask *param0, void *param1)
         }
         break;
     case 4:
-        PaletteData_StartFade(v0->unk_00->unk_14.unk_90, 0x1, (0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2))), -2, 6, 0, 0x0);
+        PaletteData_StartFade(v0->unk_00->unk_14.unk_90, 0x1, 0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2)), -2, 6, 0, 0x0);
         v0->unk_10++;
         break;
     case 5:

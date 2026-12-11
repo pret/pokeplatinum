@@ -150,7 +150,7 @@ void *LinkContestRecordDisplay_Show(void *fieldSystem)
     linkContestRecord->messageLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_LINK_CONTEST_RECORDS, HEAP_ID_FIELD2);
     linkContestRecord->stringTemplate = StringTemplate_Default(HEAP_ID_FIELD2);
 
-    Window_Add(bgConfig, &linkContestRecord->window, 3, 1, 3, 30, 17, 12, (1 + 10));
+    Window_Add(bgConfig, &linkContestRecord->window, 3, 1, 3, 30, 17, 12, 1 + 10);
     LoadStandardWindowGraphics(bgConfig, BG_LAYER_MAIN_3, 1, 11, STANDARD_WINDOW_SYSTEM, HEAP_ID_FIELD2);
     Window_DrawStandardFrame(&linkContestRecord->window, TRUE, 1, 11);
     Window_FillTilemap(&linkContestRecord->window, 15);

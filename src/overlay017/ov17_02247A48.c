@@ -891,8 +891,8 @@ static void ov17_02248860(SysTask *param0, void *param1)
 
     switch (v0->state) {
     case 0:
-        SysTask_Start(ov17_02248A24, &v0->unk_2C, (30000 + 10));
-        SysTask_Start(ov17_02248BE0, &v0->unk_48, (30000 + 10));
+        SysTask_Start(ov17_02248A24, &v0->unk_2C, 30000 + 10);
+        SysTask_Start(ov17_02248BE0, &v0->unk_48, 30000 + 10);
 
         {
             UnkStruct_ov22_0225AF8C v1;
@@ -913,8 +913,8 @@ static void ov17_02248860(SysTask *param0, void *param1)
         break;
     case 1:
         if (v0->unk_2C.unk_09 == 1) {
-            SysTask_Start(ov17_022489C8, &v0->unk_14, (30000 + 10));
-            SysTask_Start(ov17_02248AA4, &v0->unk_38, (30000 + 10));
+            SysTask_Start(ov17_022489C8, &v0->unk_14, 30000 + 10);
+            SysTask_Start(ov17_02248AA4, &v0->unk_38, 30000 + 10);
             v0->state++;
         }
         break;
@@ -1225,8 +1225,8 @@ static void ov17_02248EC4(SysTask *param0, void *param1)
         break;
     case 1:
         if (BrightnessController_IsTransitionComplete(BRIGHTNESS_MAIN_SCREEN) == TRUE) {
-            PaletteData_FillBufferRange(v0->unk_00->unk_0C.unk_44, PLTTBUF_MAIN_BG, PLTTSEL_FADED, 0x0, 0, (13 * 16));
-            PaletteData_FillBufferRange(v0->unk_00->unk_0C.unk_44, PLTTBUF_MAIN_OBJ, PLTTSEL_FADED, 0x0, 0, ((16 - 2) * 16));
+            PaletteData_FillBufferRange(v0->unk_00->unk_0C.unk_44, PLTTBUF_MAIN_BG, PLTTSEL_FADED, 0x0, 0, 13 * 16);
+            PaletteData_FillBufferRange(v0->unk_00->unk_0C.unk_44, PLTTBUF_MAIN_OBJ, PLTTSEL_FADED, 0x0, 0, (16 - 2) * 16);
             v0->unk_10++;
         }
         break;

@@ -14,7 +14,7 @@ typedef std::basic_string<char, std::char_traits<char>, PPW_Allocator<char> > PP
 template <bool>
 class PPW_StaticAssert;
 template <>
-class PPW_StaticAssert<true> {};
+class PPW_StaticAssert<true> { };
 #define PPW_STATIC_ASSERT(exp) PPW_StaticAssert<(exp)>()
 
 template <class T, class AllocatorT>

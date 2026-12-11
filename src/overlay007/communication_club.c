@@ -230,7 +230,7 @@ static void CommClubMan_Init(FieldSystem *fieldSystem)
     }
 
     for (v0 = 0; v0 < 8; v0++) {
-        sCommClubMan->stringBuffer[v0] = String_Init((70 * 2), HEAP_ID_FIELD1);
+        sCommClubMan->stringBuffer[v0] = String_Init(70 * 2, HEAP_ID_FIELD1);
     }
 }
 
@@ -351,7 +351,7 @@ static void ov7_02249C94(ListMenu *param0, u32 param1, u8 param2)
 static void CommClubMan_PrintChooseJoinMsg(CommClubManager *param0)
 {
     if (!Window_IsInUse(&sCommClubMan->unk_30)) {
-        Window_Add(sCommClubMan->fieldSystem->bgConfig, &sCommClubMan->unk_30, 3, 23, 2, 8, 4, 13, (1 + 20 * 5 * 2));
+        Window_Add(sCommClubMan->fieldSystem->bgConfig, &sCommClubMan->unk_30, 3, 23, 2, 8, 4, 13, 1 + 20 * 5 * 2);
     }
 
     Window_DrawStandardFrame(&sCommClubMan->unk_30, 1, 1024 - (18 + 12) - 9, 11);
@@ -682,7 +682,7 @@ static void ov7_0224A53C(CommClubManager *man)
     ov7_0224A5D0();
 
     if (!Window_IsInUse(&sCommClubMan->unk_30)) {
-        Window_Add(sCommClubMan->fieldSystem->bgConfig, &sCommClubMan->unk_30, 3, 22, 2, 9, 4, 13, (1 + 17 * 6 * 2));
+        Window_Add(sCommClubMan->fieldSystem->bgConfig, &sCommClubMan->unk_30, 3, 22, 2, 9, 4, 13, 1 + 17 * 6 * 2);
     }
 
     Window_DrawStandardFrame(&sCommClubMan->unk_30, 1, 1024 - (18 + 12) - 9, 11);

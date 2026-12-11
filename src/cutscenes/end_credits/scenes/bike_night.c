@@ -116,7 +116,7 @@ BOOL EndCreditsNightScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneManag
 
         EndCreditsNightScene_SetMagnezoneStartingPositions(endCreditsApp, data);
         EndCreditsNightScene_InitMeteors(endCreditsApp);
-        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
         sceneManager->state++;
         break;
     case END_CREDITS_NIGHT_SCENE_STATE_WAIT:
@@ -127,7 +127,7 @@ BOOL EndCreditsNightScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneManag
         break;
     case END_CREDITS_NIGHT_SCENE_STATE_RUNNING:
         if (endCreditsApp->framesElapsed >= 7980) {
-            BrightnessController_StartTransition(24, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+            BrightnessController_StartTransition(24, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
             sceneManager->state++;
         }
         break;
@@ -166,7 +166,7 @@ static void EndCreditsNightScene_SetMagnezoneStartingPositions(EndCreditsApp *en
 
     for (int i = 2; i <= 2; i++, j++) {
         ManagedSprite_SetAffineOverwriteMode(endCreditsApp->managedSprites[i], AFFINE_OVERWRITE_MODE_DOUBLE);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(endCreditsApp->managedSprites[i], sEndCreditsMagnezoneAnims[j].startXPos, sEndCreditsMagnezoneAnims[j].startYPos, ((192 + 80) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(endCreditsApp->managedSprites[i], sEndCreditsMagnezoneAnims[j].startXPos, sEndCreditsMagnezoneAnims[j].startYPos, (192 + 80) << FX32_SHIFT);
         data->magnezoneStates[j].xPos = sEndCreditsMagnezoneAnims[j].startXPos * FX32_ONE;
         data->magnezoneStates[j].yPos = sEndCreditsMagnezoneAnims[j].startYPos * FX32_ONE;
     }
@@ -205,7 +205,7 @@ static void EndCreditsNightScene_UpdateMagnezoneAnim(EndCreditsApp *endCreditsAp
     currentState->xPos += magnezoneAnim->xSpeed;
     currentState->yPos += magnezoneAnim->ySpeed;
 
-    ManagedSprite_SetPositionFxXYWithSubscreenOffset(managedSprite, currentState->xPos, currentState->yPos + yOffset, ((192 + 80) << FX32_SHIFT));
+    ManagedSprite_SetPositionFxXYWithSubscreenOffset(managedSprite, currentState->xPos, currentState->yPos + yOffset, (192 + 80) << FX32_SHIFT);
 
     if (currentState->rotateDirection == 0) {
         ManagedSprite_OffsetAffineZRotation(managedSprite, magnezoneAnim->rotateSpeed);
@@ -254,7 +254,7 @@ static void EndCreditsNightScene_SetMeteorStartingPosition(EndCreditsApp *endCre
     data->ev1 = 0;
     data->ev2 = 31;
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], sEndCreditsMeteorAnims[index].x, sEndCreditsMeteorAnims[index].y, ((192 + 80) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], sEndCreditsMeteorAnims[index].x, sEndCreditsMeteorAnims[index].y, (192 + 80) << FX32_SHIFT);
     ManagedSprite_SetDrawFlag(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], TRUE);
     ManagedSprite_SetDrawFlag(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], FALSE);
 
@@ -285,12 +285,12 @@ static void EndCreditsNightScene_UpdateMeteorAnim(EndCreditsApp *endCreditsApp, 
         G2S_ChangeBlendAlpha(data->ev1, data->ev2);
 
         ManagedSprite_OffsetPositionFxXY(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], -24576, 53248);
-        Sprite_GetPositionXYWithSubscreenOffset2(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], &xPos, &yPos, ((192 + 80) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], &xPos, &yPos, (192 + 80) << FX32_SHIFT);
 
         if (yPos > 192 + 32) {
             ManagedSprite_SetDrawFlag(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_2], FALSE);
             ManagedSprite_SetDrawFlag(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], TRUE);
-            ManagedSprite_SetPositionXYWithSubscreenOffset(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], xPos, -32, ((192 + 80) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], xPos, -32, (192 + 80) << FX32_SHIFT);
             data->meteorScreen = 1;
         }
     } else {
@@ -308,7 +308,7 @@ static void EndCreditsNightScene_UpdateMeteorAnim(EndCreditsApp *endCreditsApp, 
         G2_ChangeBlendAlpha(data->ev1, data->ev2);
 
         ManagedSprite_OffsetPositionFxXY(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], -24576, 53248);
-        Sprite_GetPositionXYWithSubscreenOffset2(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], &xPos, &yPos, ((192 + 80) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], &xPos, &yPos, (192 + 80) << FX32_SHIFT);
 
         if (yPos > 192 + 32) {
             ManagedSprite_SetDrawFlag(endCreditsApp->managedSprites[END_CREDITS_SPRITE_NIGHT_METEOR_1], FALSE);

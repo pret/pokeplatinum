@@ -42,7 +42,7 @@ const BillboardAnim Unk_ov5_02200BEC[];
 
 void *ov5_021F600C(FieldEffectManager *param0)
 {
-    UnkStruct_ov5_021F600C *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021F600C)), 0, 0);
+    UnkStruct_ov5_021F600C *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021F600C), 0, 0);
     v0->unk_00 = param0;
 
     ov5_021F6038(v0);

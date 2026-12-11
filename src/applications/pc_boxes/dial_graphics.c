@@ -532,7 +532,7 @@ static void DialSwitchAnim_OpenTask(SysTask *task, void *param)
     case DIAL_OPEN_STATE_SLIDE:
         if (switchAnim->slideFramesLeft) {
             switchAnim->bgXOffset += switchAnim->bgXStep;
-            Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, (switchAnim->bgXOffset >> FX32_SHIFT));
+            Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, switchAnim->bgXOffset >> FX32_SHIFT);
             switchAnim->slideFramesLeft--;
         } else {
             Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, switchAnim->targetBgXOffset);
@@ -581,7 +581,7 @@ static void DialSwitchAnim_SwitchTask(SysTask *task, void *param)
     case DIAL_SWITCH_STATE_SLIDE:
         if (switchAnim->slideFramesLeft) {
             switchAnim->bgXOffset += switchAnim->bgXStep;
-            Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, (switchAnim->bgXOffset >> FX32_SHIFT));
+            Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, switchAnim->bgXOffset >> FX32_SHIFT);
             switchAnim->slideFramesLeft--;
         } else {
             Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, switchAnim->targetBgXOffset);
@@ -626,7 +626,7 @@ static void DialSwitchAnim_CloseTask(SysTask *unused, void *param)
     case DIAL_CLOSE_STATE_SLIDE:
         if (switchAnim->slideFramesLeft) {
             switchAnim->bgXOffset += switchAnim->bgXStep;
-            Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, (switchAnim->bgXOffset >> FX32_SHIFT));
+            Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, switchAnim->bgXOffset >> FX32_SHIFT);
             switchAnim->slideFramesLeft--;
         } else {
             Bg_SetOffset(dialGraphics->bgConfig, BG_LAYER_SUB_1, 0, switchAnim->targetBgXOffset);

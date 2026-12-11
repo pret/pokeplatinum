@@ -164,7 +164,7 @@ u8 SpecialEncounter_IsRoamerActive(SpecialEncounter *speEnc, const u8 slot)
 
 void SpecialEncounter_ZeroRoamerData(Roamer **roamer)
 {
-    memset((*roamer), 0, sizeof(Roamer));
+    memset(*roamer, 0, sizeof(Roamer));
 }
 
 Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, const u8 slot)

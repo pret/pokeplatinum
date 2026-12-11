@@ -338,6 +338,6 @@ void SpearPillarCutscene_SwapDisplay(int screenIs3D)
 void SpearPillarCutscene_SetBrightness(SpearPillarCutsceneData *cutscene, int brightness)
 {
     cutscene->scene.tint.brightness = brightness;
-    G2_SetBlendBrightness((GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), cutscene->scene.tint.brightness);
-    G2S_SetBlendBrightness((GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), cutscene->scene.tint.brightness);
+    G2_SetBlendBrightness(GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, cutscene->scene.tint.brightness);
+    G2S_SetBlendBrightness(GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, cutscene->scene.tint.brightness);
 }

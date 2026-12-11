@@ -237,7 +237,7 @@ static void Trade3DScene_InitCamera(Trade3DScene *tradeScene, fx32 targetX, fx32
 
     Camera_SetUp(&upVector, tradeScene->camera);
     Camera_SetAsActive(tradeScene->camera);
-    Camera_SetClipping((0 << FX32_SHIFT), (1000 << FX32_SHIFT), tradeScene->camera);
+    Camera_SetClipping(0 << FX32_SHIFT, 1000 << FX32_SHIFT, tradeScene->camera);
 }
 
 static void Trade3DScene_DestroyCamera(Trade3DScene *tradeScene)

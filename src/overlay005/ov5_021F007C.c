@@ -68,7 +68,7 @@ static void ov5_021F007C(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSyste
     ov5_021F02B8(&v0->unk_28, 0, 8, 19);
 
     Bg_SetPriority(BG_LAYER_MAIN_2, 0);
-    GXLayers_EngineAToggleLayers((GX_PLANEMASK_BG2), 1);
+    GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
     Sound_PlayEffect(SEQ_SE_DP_FW230_sseq);
 }
 
@@ -105,7 +105,7 @@ static void ov5_021F00F0(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSyste
         v1->unk_3C = 1;
     }
 
-    BlendPalettes(v1->unk_04->pRawData, v1->unk_08, 0x1, v1->unk_28.unk_00, (GX_RGB(31, 10, 23)));
+    BlendPalettes(v1->unk_04->pRawData, v1->unk_08, 0x1, v1->unk_28.unk_00, GX_RGB(31, 10, 23));
     Bg_LoadPalette(BG_LAYER_MAIN_2, v1->unk_08, PALETTE_SIZE_BYTES, PLTT_OFFSET(6));
 }
 
@@ -118,10 +118,10 @@ static void ov5_021F013C(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSyste
 
     v0->unk_14 = 0;
 
-    G2_SetBlendAlpha((GX_PLANEMASK_BG2), GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, 0, 16 - 0);
+    G2_SetBlendAlpha(GX_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, 0, 16 - 0);
 
     Bg_SetPriority(BG_LAYER_MAIN_2, 0);
-    GXLayers_EngineAToggleLayers((GX_PLANEMASK_BG2), 1);
+    GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
     Sound_PlayEffect(SEQ_SE_DP_FW230_sseq);
 }
 
@@ -134,7 +134,7 @@ static void ov5_021F0188(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSyste
 
     v0->unk_14 = 0;
 
-    G2_SetBlendAlpha((GX_PLANEMASK_BG2), GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BD, 10, 16 - 10);
+    G2_SetBlendAlpha(GX_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BD, 10, 16 - 10);
 }
 
 static void ov5_021F01BC(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSystem, void *param2)
@@ -296,9 +296,9 @@ static void ov5_021F0310(FieldSystem *fieldSystem)
 
     G2_SetBG2Priority(3);
 
-    Bg_LoadPalette(BG_LAYER_MAIN_2, &v0, 2, ((6 * 32) + 4));
+    Bg_LoadPalette(BG_LAYER_MAIN_2, &v0, 2, (6 * 32) + 4);
     Bg_FillTilesRange(fieldSystem->bgConfig, 2, 2, 1, 2);
-    Bg_FillTilemap(fieldSystem->bgConfig, 2, ((6 << 12) | 2));
+    Bg_FillTilemap(fieldSystem->bgConfig, 2, (6 << 12) | 2);
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
 
     ov5_021F02F4(fieldSystem);
@@ -312,9 +312,9 @@ static void ov5_021F0374(FieldSystem *fieldSystem)
 
     G2_SetBG3Priority(3);
 
-    Bg_LoadPalette(BG_LAYER_MAIN_3, &v0, 2, ((6 * 32) + 4));
+    Bg_LoadPalette(BG_LAYER_MAIN_3, &v0, 2, (6 * 32) + 4);
     Bg_FillTilesRange(fieldSystem->bgConfig, 3, 2, 1, 2);
-    Bg_FillTilemap(fieldSystem->bgConfig, 3, ((6 << 12) | 2));
+    Bg_FillTilemap(fieldSystem->bgConfig, 3, (6 << 12) | 2);
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, 1);
 
     ov5_021F02F4(fieldSystem);
@@ -452,7 +452,7 @@ BOOL ov5_021F0488(FieldTask *param0)
         v1->unk_0C = 2;
 
         Bg_SetPriority(BG_LAYER_MAIN_2, 0);
-        GXLayers_EngineAToggleLayers((GX_PLANEMASK_BG2), 1);
+        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
         break;
     case 2:
         if (v1->unk_08 == 0) {
@@ -510,7 +510,7 @@ BOOL ov5_021F0488(FieldTask *param0)
 
         if (v2 == 1) {
             if (v1->unk_08 == 0) {
-                GXLayers_EngineAToggleLayers((GX_PLANEMASK_BG2), 0);
+                GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
                 G2_BlendNone();
                 Bg_SetPriority(BG_LAYER_MAIN_2, 3);
 

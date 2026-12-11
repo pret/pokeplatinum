@@ -367,7 +367,7 @@ static void ov5_021DF754(FieldEffectManager *param0, enum HeapID heapID, u32 par
     UnkStruct_ov5_021DF8FC *v0;
     BillboardListParams v1;
 
-    v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021DF8FC)), 0, 0);
+    v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021DF8FC), 0, 0);
     param0->unk_20 = v0;
 
     v0->heapID = heapID;

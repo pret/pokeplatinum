@@ -558,8 +558,8 @@ static UnkStruct_ov113_0225E6B8 *ov113_0225E6B8(UnkStruct_ov113_0225DBCC *param0
 
     Easy3DObject_Init(&v0->unk_1C, &v0->unk_0C);
     ov113_0225EB64(param0, param2->unk_09, param2->unk_0A, &v1, &v2);
-    Easy3DObject_SetPosition(&v0->unk_1C, v1, v2, (FX32_ONE * 16));
-    Easy3DObject_SetScale(&v0->unk_1C, (FX32_CONST(1.00f)), (FX32_CONST(1.00f)), (FX32_CONST(1.00f)));
+    Easy3DObject_SetPosition(&v0->unk_1C, v1, v2, FX32_ONE * 16);
+    Easy3DObject_SetScale(&v0->unk_1C, FX32_CONST(1.00f), FX32_CONST(1.00f), FX32_CONST(1.00f));
     Easy3DObject_SetVisible(&v0->unk_1C, 0);
 
     return v0;
@@ -681,7 +681,7 @@ static void ov113_0225E920(NNSG3dResTex *param0, NARC *param1, NARC *param2, con
         NNS_G2dGetUnpackedCharacterData(v2, &v3);
     }
 
-    MI_CpuClear16(v1, (16 * 16 / 4));
+    MI_CpuClear16(v1, 16 * 16 / 4);
 
     {
         int v5, v6, v7, v8, v9, v10;
@@ -775,10 +775,10 @@ static void ov113_0225EA60(NNSG3dResTex *param0, int param1)
     int v2, v3, v4, v5, v6;
 
     v0 = (u32 *)((u8 *)param0 + param0->texInfo.ofsTex);
-    v1 = Heap_Alloc(HEAP_ID_118, (16 * 16 / 4));
+    v1 = Heap_Alloc(HEAP_ID_118, 16 * 16 / 4);
 
-    MI_CpuCopy16(v0, v1, (16 * 16 / 4));
-    MI_CpuClear16(v0, (16 * 16 / 4));
+    MI_CpuCopy16(v0, v1, 16 * 16 / 4);
+    MI_CpuClear16(v0, 16 * 16 / 4);
 
     switch (param1) {
     case 3:
@@ -1810,7 +1810,7 @@ static BOOL ov113_0225FE30(UnkStruct_ov113_0225EB20 *param0, UnkStruct_ov113_022
         v0->unk_06++;
         Sound_PlayEffect(SEQ_SE_PL_TIMER03_sseq);
     case 1:
-        Camera_AdjustDistance(((-FX32_ONE * 50) / 30), camera);
+        Camera_AdjustDistance((-FX32_ONE * 50) / 30, camera);
         v0->unk_04++;
 
         if (v0->unk_04 >= 30) {
@@ -1827,7 +1827,7 @@ static BOOL ov113_0225FE30(UnkStruct_ov113_0225EB20 *param0, UnkStruct_ov113_022
         }
         break;
     case 3:
-        Camera_AdjustDistance((-(-FX32_ONE * 50) / 6), camera);
+        Camera_AdjustDistance(-(-FX32_ONE * 50) / 6, camera);
         v0->unk_04++;
 
         if ((v0->unk_04 >= 6) || (Camera_GetDistance(camera) >= v0->unk_00)) {
@@ -2068,7 +2068,7 @@ static BOOL ov113_022602E4(UnkStruct_ov113_0225EB20 *param0, UnkStruct_ov113_022
         v0->unk_06++;
         Sound_PlayEffect(SEQ_SE_PL_TIMER03_sseq);
     case 1:
-        Camera_AdjustDistance(((FX32_ONE * 50) / 30), camera);
+        Camera_AdjustDistance((FX32_ONE * 50) / 30, camera);
         v0->unk_04++;
 
         if (v0->unk_04 >= 30) {
@@ -2085,7 +2085,7 @@ static BOOL ov113_022602E4(UnkStruct_ov113_0225EB20 *param0, UnkStruct_ov113_022
         }
         break;
     case 3:
-        Camera_AdjustDistance((-(FX32_ONE * 50) / 6), camera);
+        Camera_AdjustDistance(-(FX32_ONE * 50) / 6, camera);
         v0->unk_04++;
 
         if ((v0->unk_04 >= 6) || (Camera_GetDistance(camera) <= v0->unk_00)) {

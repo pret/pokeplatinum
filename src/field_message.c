@@ -27,9 +27,9 @@ void FieldMessage_LoadTextPalettes(enum PaletteLoadLocation palLocation, u32 res
 void FieldMessage_AddWindow(BgConfig *bgConfig, Window *window, u32 bgLayer)
 {
     if (bgLayer == BG_LAYER_MAIN_3) {
-        Window_Add(bgConfig, window, BG_LAYER_MAIN_3, 2, 19, 27, 4, 12, (((1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24)) - (27 * 4)));
+        Window_Add(bgConfig, window, BG_LAYER_MAIN_3, 2, 19, 27, 4, 12, ((1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24)) - (27 * 4));
     } else {
-        Window_Add(bgConfig, window, BG_LAYER_SUB_3, 2, 19, 27, 4, 12, (512 - (27 * 4)));
+        Window_Add(bgConfig, window, BG_LAYER_SUB_3, 2, 19, 27, 4, 12, 512 - (27 * 4));
     }
 }
 
@@ -87,16 +87,16 @@ void FieldMessage_AddSignpostWindow(BgConfig *bgConfig, Window *window, u16 sign
     }
 
     if (bgLayer == BG_LAYER_MAIN_3) {
-        Window_Add(bgConfig, window, BG_LAYER_MAIN_3, tilemapLeft, 19, width, 4, 9, (((1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24)) - (27 * 4)));
+        Window_Add(bgConfig, window, BG_LAYER_MAIN_3, tilemapLeft, 19, width, 4, 9, ((1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24)) - (27 * 4));
     } else {
-        Window_Add(bgConfig, window, BG_LAYER_SUB_3, tilemapLeft, 19, width, 4, 9, (512 - (27 * 4)));
+        Window_Add(bgConfig, window, BG_LAYER_SUB_3, tilemapLeft, 19, width, 4, 9, 512 - (27 * 4));
     }
 }
 
 // used only in one instance, together with FieldMessage_AddSignpostWindow
 void FieldMessage_LoadAndDrawSignpost(Window *window, u16 signpostType, u16 signpostNARCMemberIdx)
 {
-    LoadSignpostContentGraphics(window->bgConfig, Window_GetBgLayer(window), ((1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24)), 9, signpostType, signpostNARCMemberIdx, HEAP_ID_FIELD1);
+    LoadSignpostContentGraphics(window->bgConfig, Window_GetBgLayer(window), (1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24), 9, signpostType, signpostNARCMemberIdx, HEAP_ID_FIELD1);
     Window_FillTilemap(window, 15);
-    Window_DrawSignpost(window, FALSE, ((1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24)), 9, signpostType);
+    Window_DrawSignpost(window, FALSE, (1024 - (18 + 12) - 9 - (32 * 8)) - (18 + 12 + 24), 9, signpostType);
 }

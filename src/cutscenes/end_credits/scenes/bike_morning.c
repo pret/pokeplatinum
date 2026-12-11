@@ -77,12 +77,12 @@ BOOL EndCreditsMorningScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneMan
     switch (sceneManager->state) {
     case END_CREDITS_MORNING_SCENE_STATE_INIT:
         EndCreditsMorningScene_SetDrifloonStartingPositions(endCreditsApp, data);
-        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
         sceneManager->state++;
         break;
     case END_CREDITS_MORNING_SCENE_STATE_RUNNING:
         if (endCreditsApp->framesElapsed >= 1830) {
-            BrightnessController_StartTransition(24, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+            BrightnessController_StartTransition(24, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
             sceneManager->state++;
         }
         break;
@@ -108,7 +108,7 @@ static void EndCreditsMorningScene_SetDrifloonStartingPositions(EndCreditsApp *e
     GF_ASSERT(NELEMS(sEndCreditsDrifloonAnims) == 4 - 2 + 1);
 
     for (int i = 2; i <= 4; i++, j++) {
-        ManagedSprite_SetPositionFxXYWithSubscreenOffset(endCreditsApp->managedSprites[i], sEndCreditsDrifloonAnims[j].startXPos, sEndCreditsDrifloonAnims[j].startYPos, ((192 + 80) << FX32_SHIFT));
+        ManagedSprite_SetPositionFxXYWithSubscreenOffset(endCreditsApp->managedSprites[i], sEndCreditsDrifloonAnims[j].startXPos, sEndCreditsDrifloonAnims[j].startYPos, (192 + 80) << FX32_SHIFT);
         data->drifloonStates[j].xPos = sEndCreditsDrifloonAnims[j].startXPos;
         data->drifloonStates[j].yPos = sEndCreditsDrifloonAnims[j].startYPos;
     }
@@ -144,7 +144,7 @@ static void EndCreditsMorningScene_UpdateDrifloonAnim(EndCreditsApp *endCreditsA
     currentState->xPos += drifloonAnim->speedX;
     currentState->yPos += drifloonAnim->speedY;
 
-    ManagedSprite_SetPositionFxXYWithSubscreenOffset(managedSprite, currentState->xPos, currentState->yPos + yOffset, ((192 + 80) << FX32_SHIFT));
+    ManagedSprite_SetPositionFxXYWithSubscreenOffset(managedSprite, currentState->xPos, currentState->yPos + yOffset, (192 + 80) << FX32_SHIFT);
 
     if (currentState->scaleDirection == 0) {
         ManagedSprite_OffsetAffineScale(managedSprite, drifloonAnim->scaleSpeed, drifloonAnim->scaleSpeed);

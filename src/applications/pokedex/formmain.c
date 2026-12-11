@@ -599,9 +599,9 @@ static void InitBlendTransition(FormDisplayBox *formDisplayBox, FormMainGraphics
 
     if (ov21_021E2A54(formMainData->mainScreen)) {
         if (isEntering) {
-            PokedexGraphics_InitBlendTransition(&formMainGraphics->graphicData->blendMain, 1, -16, 0, 0, 16, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), GX_BLEND_PLANEMASK_BG3, 0);
+            PokedexGraphics_InitBlendTransition(&formMainGraphics->graphicData->blendMain, 1, -16, 0, 0, 16, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG3, 0);
         } else {
-            PokedexGraphics_InitBlendTransition(&formMainGraphics->graphicData->blendMain, 1, 0, -16, 16, 0, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), GX_BLEND_PLANEMASK_BG3, 0);
+            PokedexGraphics_InitBlendTransition(&formMainGraphics->graphicData->blendMain, 1, 0, -16, 16, 0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG3, 0);
         }
     }
 

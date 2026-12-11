@@ -380,12 +380,12 @@ static void EndCreditsScenes_LoadPlayerAnim(EndCreditsApp *endCreditsApp, Manage
         entryId = dawn_bike_eye_tiles_NCGR;
     }
 
-    endCreditsApp->eyeCharData = Heap_Alloc(HEAP_ID_END_CREDITS, (32 * 8));
+    endCreditsApp->eyeCharData = Heap_Alloc(HEAP_ID_END_CREDITS, 32 * 8);
     void *ncgrBuffer = Graphics_GetCharDataFromOpenNARC(endCreditsApp->narc, entryId, 0, &charData, HEAP_ID_END_CREDITS);
 
-    MI_CpuCopy32(charData->pRawData, endCreditsApp->eyeCharData, (32 * 8));
+    MI_CpuCopy32(charData->pRawData, endCreditsApp->eyeCharData, 32 * 8);
     Heap_Free(ncgrBuffer);
-    DC_FlushRange(endCreditsApp->eyeCharData, (32 * 8));
+    DC_FlushRange(endCreditsApp->eyeCharData, 32 * 8);
 }
 
 static void EndCreditsScenes_UnloadPlayerAnim(EndCreditsApp *endCreditsApp, ManagedSprite *playerSprite, ManagedSprite *scarfSprite)
@@ -1049,7 +1049,7 @@ static void EndCreditsScenes_LoadFin(EndCreditsApp *endCreditsApp)
 
     SetScreenMasterBrightness(DS_SCREEN_MAIN, BRIGHTNESS_BLACK);
     SetScreenMasterBrightness(DS_SCREEN_SUB, BRIGHTNESS_BLACK);
-    BrightnessController_SetScreenBrightness(BRIGHTNESS_NORMAL, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+    BrightnessController_SetScreenBrightness(BRIGHTNESS_NORMAL, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
     Bg_ScheduleTilemapTransfer(endCreditsApp->bgConfig, BG_LAYER_SUB_3);
 }
 

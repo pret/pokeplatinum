@@ -10,7 +10,7 @@
 #define GET_FLAG_BIT(flagID) (1 << (flagID % 8))
 
 // TODO: where are these flags used, if ever?
-static u8 sUnknownFlags[NUM_UNKNOWN_FLAGS / 8] = {};
+static u8 sUnknownFlags[NUM_UNKNOWN_FLAGS / 8] = { };
 
 int VarsFlags_SaveSize(void)
 {

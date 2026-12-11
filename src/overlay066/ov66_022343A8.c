@@ -367,7 +367,7 @@ UnkStruct_ov66_02234798 *ov66_0223461C(UnkStruct_ov66_02234548 *param0, const Un
 
         Billboard_SetCallback(v0->unk_08, ov66_02234D78, v0);
         ov66_02234970(&param0->unk_18, &v0->unk_0C);
-        Easy3DObject_SetPosition(&v0->unk_0C, v13.x + 0, ((FX32_CONST(0)) + FX32_CONST(2)), v13.z + (FX32_CONST(-8)));
+        Easy3DObject_SetPosition(&v0->unk_0C, v13.x + 0, (FX32_CONST(0)) + FX32_CONST(2), v13.z + (FX32_CONST(-8)));
     }
 
     v0->unk_00_0 = 1;
@@ -411,7 +411,7 @@ void ov66_022347D4(UnkStruct_ov66_02234798 *param0, const UnkStruct_ov63_0222CC3
 void ov66_022347F8(UnkStruct_ov66_02234798 *param0, const VecFx32 *param1)
 {
     Billboard_SetPos(param0->unk_08, param1);
-    Easy3DObject_SetPosition(&param0->unk_0C, param1->x + 0, ((FX32_CONST(0)) + FX32_CONST(2)), param1->z + (FX32_CONST(-8)));
+    Easy3DObject_SetPosition(&param0->unk_0C, param1->x + 0, (FX32_CONST(0)) + FX32_CONST(2), param1->z + (FX32_CONST(-8)));
 }
 
 void ov66_0223481C(const UnkStruct_ov66_02234798 *param0, VecFx32 *param1)

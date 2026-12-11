@@ -369,7 +369,7 @@ BOOL ScrCmd_BufferBerryName(ScriptContext *ctx)
     u16 unused = ScriptContext_GetVar(ctx);
     String *berryName = BerryData_AllocAndGetName(item - FIRST_BERRY_IDX, HEAP_ID_FIELD3);
 
-    StringTemplate_SetString(*strTemplate, templateArg, berryName, 0, (unused < 2 ? 1 : 0), GAME_LANGUAGE);
+    StringTemplate_SetString(*strTemplate, templateArg, berryName, 0, unused < 2 ? 1 : 0, GAME_LANGUAGE);
     String_Free(berryName);
 
     return FALSE;

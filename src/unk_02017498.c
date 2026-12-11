@@ -48,7 +48,7 @@ int sub_02017498(ApplicationManager *appMan, int *param1)
     G2_BlendNone();
     G2S_BlendNone();
 
-    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_116, (0x20000 + 0x8000));
+    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_116, 0x20000 + 0x8000);
 
     v0 = ApplicationManager_NewData(appMan, sizeof(UnkStruct_02017498), HEAP_ID_116);
     MI_CpuClear8(v0, sizeof(UnkStruct_02017498));

@@ -594,8 +594,8 @@ static void RankingsMachine_InitStrings(RankingsMachineManager *machineMan)
     int i;
 
     machineMan->text.msgLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_RANKINGS_MACHINE, machineMan->heapID);
-    machineMan->text.strTemplate = StringTemplate_New(2, (38 * 2), machineMan->heapID);
-    machineMan->text.strBuffer = String_Init((38 * 2), machineMan->heapID);
+    machineMan->text.strTemplate = StringTemplate_New(2, 38 * 2, machineMan->heapID);
+    machineMan->text.strBuffer = String_Init(38 * 2, machineMan->heapID);
     machineMan->text.exit = MessageLoader_GetNewString(machineMan->text.msgLoader, RankingsMachine_Text_Exit);
     machineMan->text.whichRecord = MessageLoader_GetNewString(machineMan->text.msgLoader, RankingsMachine_Text_WhichRecordWouldYouLikeToSee);
     machineMan->text.deleteRecord = MessageLoader_GetNewString(machineMan->text.msgLoader, RankingsMachine_Text_DeleteRecord);

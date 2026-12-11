@@ -1,6 +1,0 @@
-#ifndef POKEPLATINUM_CONST_OV101_021D9538_H
-#define POKEPLATINUM_CONST_OV101_021D9538_H
-
-extern const u32 sSlotsMinigame_ClappingRound_LowBallBonusChance[6];
-
-#endif // POKEPLATINUM_CONST_OV101_021D9538_H

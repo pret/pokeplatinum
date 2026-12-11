@@ -165,7 +165,7 @@ void ov20_021D42E4(UnkStruct_ov20_021D4210 *param0)
     GX_SetVisibleWnd(GX_WNDMASK_W1);
 
     param0->unk_80 = 0;
-    ov20_021D4F1C(&param0->unk_40, GX_BLEND_PLANEMASK_BG2, GX_BLEND_ALL, 0, 124, (6 * 2));
+    ov20_021D4F1C(&param0->unk_40, GX_BLEND_PLANEMASK_BG2, GX_BLEND_ALL, 0, 124, 6 * 2);
 }
 
 BOOL ov20_021D4390(UnkStruct_ov20_021D4210 *param0)
@@ -186,7 +186,7 @@ BOOL ov20_021D4390(UnkStruct_ov20_021D4210 *param0)
 void ov20_021D43B4(UnkStruct_ov20_021D4210 *param0)
 {
     param0->unk_80 = 0;
-    ov20_021D4F1C(&param0->unk_40, GX_BLEND_PLANEMASK_BG2, GX_BLEND_ALL, 124, 0, (6 * 2));
+    ov20_021D4F1C(&param0->unk_40, GX_BLEND_PLANEMASK_BG2, GX_BLEND_ALL, 124, 0, 6 * 2);
 }
 
 BOOL ov20_021D43D8(UnkStruct_ov20_021D4210 *param0)
@@ -299,7 +299,7 @@ static void ov20_021D45AC(UnkStruct_ov20_021D4210 *param0, int param1)
     }
 
     if (v0 < v1) {
-        Window_FillRectWithColor(&param0->unk_10, 0, 0, v0, 26 * 8, (v1 - v0));
+        Window_FillRectWithColor(&param0->unk_10, 0, 0, v0, 26 * 8, v1 - v0);
     } else {
         Window_FillRectWithColor(&param0->unk_10, 0, 0, v0, 26 * 8, 256 - v0);
         Window_FillRectWithColor(&param0->unk_10, 0, 0, 0, 26 * 8, v1);

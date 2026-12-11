@@ -575,7 +575,7 @@ static void ov104_0223F174(UnkStruct_ov104_0223F174 *param0)
     const void *v0 = BufferManager_GetReadBuffer(param0->bufferManager);
 
     BufferManager_StopDMA();
-    BufferManager_StartDMA(v0, (void *)param0->unk_3020, (sizeof(UnkStruct_ov104_0223F1B4)), 1);
+    BufferManager_StartDMA(v0, (void *)param0->unk_3020, sizeof(UnkStruct_ov104_0223F1B4), 1);
 }
 
 static void ov104_0223F198(void *param0)

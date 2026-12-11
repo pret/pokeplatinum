@@ -1395,7 +1395,7 @@ FieldBattleDTO *BattleHall_SetupBattle(BattleHall *battleHall, FieldFrontierDTO 
     mon = Pokemon_New(HEAP_ID_FIELD2);
 
     for (i = 0; i < opponentPartySize; i++) {
-        while (BattleHall_SetMonsPersonality(battleHall, offset) != 0) {}
+        while (BattleHall_SetMonsPersonality(battleHall, offset) != 0) { }
 
         FrontierPokemon_InitPokemon(&battleHall->opponentMons[offset], mon, BattleHall_GetOpponentLevel(battleHall, rank));
 
@@ -1419,7 +1419,7 @@ FieldBattleDTO *BattleHall_SetupBattle(BattleHall *battleHall, FieldFrontierDTO 
 
         mon = Pokemon_New(HEAP_ID_FIELD2);
 
-        while (BattleHall_SetMonsPersonality(battleHall, offset) != 0) {}
+        while (BattleHall_SetMonsPersonality(battleHall, offset) != 0) { }
 
         FrontierPokemon_InitPokemon(&battleHall->opponentMons[offset], mon, BattleHall_GetOpponentLevel(battleHall, rank));
 

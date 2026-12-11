@@ -113,7 +113,7 @@ static void sub_0209BEF0(int param0, int param1, void *param2, void *param3)
 
     v1->unk_46 |= 1 << param0;
     v0 = sub_0209C188(v1, param0);
-    memcpy(v0, param2, (236 * 6 + 4 * 2));
+    memcpy(v0, param2, 236 * 6 + 4 * 2);
 }
 
 static void sub_0209BF18(int param0, int param1, void *param2, void *param3)

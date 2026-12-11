@@ -73,7 +73,7 @@ static u32 PerformBoxTest(const GXBoxTestParam *boxTestParam)
     NNS_G3dGeBoxTest(boxTestParam);
     NNS_G3dGeFlushBuffer();
 
-    while (G3X_GetBoxTestResult(&boxTestResult) != BOX_TEST_RESULT_READY) {}
+    while (G3X_GetBoxTestResult(&boxTestResult) != BOX_TEST_RESULT_READY) { }
 
     return boxTestResult;
 }

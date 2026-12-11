@@ -802,7 +802,7 @@ static BOOL ov70_02262B2C(UnkStruct_ov70_022629FC *param0, UnkStruct_ov70_02260B
         {
             fx32 v3;
 
-            v3 = FX_Mul(param0->unk_06 << FX32_SHIFT, (FX32_CONST(0.180f)));
+            v3 = FX_Mul(param0->unk_06 << FX32_SHIFT, FX32_CONST(0.180f));
             v3 = FX_Div(v3, 10 << FX32_SHIFT);
             v3 = FX32_ONE + v3;
 

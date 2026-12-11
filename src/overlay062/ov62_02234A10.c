@@ -294,7 +294,7 @@ BOOL ov62_02235008(UnkStruct_0208C06C *param0)
                 v0->unk_00[v1].unk_04 = 90;
                 v0->unk_00[v1].unk_08 = (25 + (36 * (v1)) + (16 * (5 - (param0->unk_534.unk_1AC))));
 
-                ov62_02230E68(param0->unk_534.unk_C8[v1].unk_00, 42, (25 + (36 * (5 - 1)) + (16 * (5 - (param0->unk_534.unk_1AC)))));
+                ov62_02230E68(param0->unk_534.unk_C8[v1].unk_00, 42, 25 + (36 * (5 - 1)) + (16 * (5 - (param0->unk_534.unk_1AC))));
                 ManagedSprite_GetPositionFxXY(param0->unk_534.unk_C8[v1].unk_00, &v0->unk_00[v1].unk_0C, &v2);
                 ManagedSprite_SetPositionFxXY(param0->unk_534.unk_C8[v1].unk_00, v0->unk_00[v1].unk_0C, (25 + (36 * (5 - 1)) + (16 * (5 - (param0->unk_534.unk_1AC)))) * FX32_ONE);
                 FontOAM_SetXY(param0->unk_534.unk_C8[v1].unk_14, 36, -8);

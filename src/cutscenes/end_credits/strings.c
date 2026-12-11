@@ -340,7 +340,7 @@ BOOL EndCreditsStrings_ScrollCredits(EndCreditsStringsManager *manager, int scro
                     Text_AddPrinterWithParamsAndColor(manager->window2, FONT_SYSTEM, manager->string, xOffset, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 2, 0), NULL);
 
                     yOffset = 16 - (yOffset - (256 - 16));
-                    Window_BlitBitmapRect(manager->window, manager->window2->pixels, 0, yOffset, manager->window2->width * 8, manager->window2->height * 8, 0, 0, TILE_SIZE_4BPP * 8, (16 - yOffset));
+                    Window_BlitBitmapRect(manager->window, manager->window2->pixels, 0, yOffset, manager->window2->width * 8, manager->window2->height * 8, 0, 0, TILE_SIZE_4BPP * 8, 16 - yOffset);
                 }
 
                 manager->reloadWindow = TRUE;

@@ -191,7 +191,7 @@ u16 ov83_0223F900(UnkStruct_ov83_0223F8AC *param0, const UnkStruct_ov83_0223FE50
     }
 
     v5 = param0->unk_08;
-    param0->unk_08 += CalcRadialAngle(68, ((param0->unk_0C) / 160));
+    param0->unk_08 += CalcRadialAngle(68, (param0->unk_0C) / 160);
 
     if (((param3 == 0) && (param0->unk_0C >= 0)) || ((param3 == 1) && (param0->unk_0C < 0))) {
         if (param3 == 0) {
@@ -306,7 +306,7 @@ fx32 ov83_0223FB68(u16 param0, int param1)
         v2 = 0;
     }
 
-    v0 = FX_Mul((FX32_CONST(0.25f)), v2 * FX32_ONE);
+    v0 = FX_Mul(FX32_CONST(0.25f), v2 * FX32_ONE);
     v1 = FX_Div(v0, (3640 - 910) * FX32_ONE);
 
     return v1 + FX32_ONE;

@@ -540,15 +540,15 @@ static void ov22_0225ADC0(UnkStruct_ov22_0225AB54 *param0, UnkStruct_ov22_0225AE
     v5 = 10 - param0->unk_1C;
 
     if (v5 > 0) {
-        v1 = (FX32_CONST(1.0f)) + FX_Mul(v5 << FX32_SHIFT, (FX32_CONST(0.150f)));
+        v1 = (FX32_CONST(1.0f)) + FX_Mul(v5 << FX32_SHIFT, FX32_CONST(0.150f));
     } else {
         v1 = (FX32_CONST(1.0f));
     }
 
-    ov22_0225AD68(&param1->unk_24, v1, (FX32_CONST(1.0f)), 16);
+    ov22_0225AD68(&param1->unk_24, v1, FX32_CONST(1.0f), 16);
 
-    v2 = FX_Mul((FX32_CONST(24)), v1);
-    v3 = FX_Mul((FX32_CONST(24)), v1);
+    v2 = FX_Mul(FX32_CONST(24), v1);
+    v3 = FX_Mul(FX32_CONST(24), v1);
     v2 = v2 - (FX32_CONST(24));
     v3 = v3 - (FX32_CONST(24));
 

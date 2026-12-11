@@ -181,7 +181,7 @@ Billboard *ov5_021EB1A0(MapObject *mapObj)
 
 void ov5_021EB2EC(MapObject *mapObj)
 {
-    UnkStruct_ov5_021EB2EC *v0 = sub_02062ACC(mapObj, (sizeof(UnkStruct_ov5_021EB2EC)));
+    UnkStruct_ov5_021EB2EC *v0 = sub_02062ACC(mapObj, sizeof(UnkStruct_ov5_021EB2EC));
     v0->unk_02 = -1;
 
     ov5_021ECF04(mapObj, &v0->unk_04);
@@ -300,7 +300,7 @@ void ov5_021EB438(MapObject *mapObj)
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(v3, (FX32_ONE));
+        Billboard_AdvanceAnim(v3, FX32_ONE );
     }
 
     ov5_021EDEB4(mapObj, v3);
@@ -331,7 +331,7 @@ static void ov5_021EB4AC(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) / 2));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) / 2);
     }
 }
 
@@ -345,7 +345,7 @@ static void ov5_021EB4E8(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, (FX32_ONE));
+        Billboard_AdvanceAnim(param1, FX32_ONE );
     }
 }
 
@@ -359,7 +359,7 @@ static void ov5_021EB524(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) * 2));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) * 2);
     }
 }
 
@@ -373,7 +373,7 @@ static void ov5_021EB560(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) * 4));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) * 4);
     }
 }
 
@@ -395,12 +395,9 @@ static void ov5_021EB59C(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     if (ov5_021ECD38(mapObj) == 0) {
         fx32 v1[] = {
             (FX32_ONE),
-            (FX32_ONE),
-            ((FX32_ONE) * 2),
-            (FX32_ONE),
-            (FX32_ONE),
-            ((FX32_ONE) * 2),
-            0
+            FX32_ONE , (FX32_ONE) * 2,
+            FX32_ONE ,
+            FX32_ONE , (FX32_ONE) * 2, 0
         };
 
         Billboard_AdvanceAnim(param1, v1[param2->unk_00]);
@@ -430,8 +427,8 @@ static void ov5_021EB620(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     if (ov5_021ECD38(mapObj) == 0) {
         fx32 v1[] = {
             ((FX32_ONE) * 3),
-            ((FX32_ONE) * 2),
-            ((FX32_ONE) * 3),
+            (FX32_ONE) * 2,
+            (FX32_ONE) * 3,
             0
         };
 
@@ -462,13 +459,12 @@ static void ov5_021EB69C(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     if (ov5_021ECD38(mapObj) == 0) {
         fx32 v1[] = {
             ((FX32_ONE) * 2),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            0
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE , 0
         };
 
         Billboard_AdvanceAnim(param1, v1[param2->unk_00]);
@@ -545,7 +541,7 @@ static void ov5_021EB7D0(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
         Billboard_SetAnimFrameNum(param1, 0);
     }
 
-    Billboard_AdvanceAnim(param1, (FX32_ONE));
+    Billboard_AdvanceAnim(param1, FX32_ONE );
 }
 
 static void (*const Unk_ov5_021FF420[])(MapObject *, Billboard *, UnkStruct_ov5_021EB2EC *, int) = {
@@ -563,7 +559,7 @@ static void (*const Unk_ov5_021FF420[])(MapObject *, Billboard *, UnkStruct_ov5_
 
 void ov5_021EB7F8(MapObject *mapObj)
 {
-    UnkStruct_ov5_021EB7F8 *v0 = sub_02062ACC(mapObj, (sizeof(UnkStruct_ov5_021EB7F8)));
+    UnkStruct_ov5_021EB7F8 *v0 = sub_02062ACC(mapObj, sizeof(UnkStruct_ov5_021EB7F8));
 
     v0->unk_00 = -1;
     v0->unk_02 = LCRNG_Next() % 16;
@@ -636,7 +632,7 @@ void ov5_021EB8B8(MapObject *mapObj)
         v2->unk_02--;
         Billboard_AdvanceAnim(v3, 0);
     } else {
-        Billboard_AdvanceAnim(v3, (FX32_ONE));
+        Billboard_AdvanceAnim(v3, FX32_ONE );
         v2->unk_01++;
 
         if (v2->unk_01 >= 32) {
@@ -717,7 +713,7 @@ void ov5_021EB944(MapObject *mapObj)
 
 void ov5_021EBA0C(MapObject *mapObj)
 {
-    UnkStruct_ov5_021EBA0C *v0 = sub_02062ACC(mapObj, (sizeof(UnkStruct_ov5_021EBA0C)));
+    UnkStruct_ov5_021EBA0C *v0 = sub_02062ACC(mapObj, sizeof(UnkStruct_ov5_021EBA0C));
     v0->unk_00 = -1;
 
     ov5_021ECF04(mapObj, &v0->unk_04);
@@ -834,7 +830,7 @@ static void ov5_021EBBB4(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) / 2));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) / 2);
     }
 }
 
@@ -851,7 +847,7 @@ static void ov5_021EBC28(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, (FX32_ONE));
+        Billboard_AdvanceAnim(param1, FX32_ONE );
     }
 }
 
@@ -867,7 +863,7 @@ static void ov5_021EBC7C(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) * 2));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) * 2);
     }
 }
 
@@ -883,7 +879,7 @@ static void ov5_021EBCD0(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) * 4));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) * 4);
     }
 }
 
@@ -906,12 +902,9 @@ static void ov5_021EBD24(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     if (ov5_021ECD38(mapObj) == 0) {
         fx32 v1[] = {
             (FX32_ONE),
-            (FX32_ONE),
-            ((FX32_ONE) * 2),
-            (FX32_ONE),
-            (FX32_ONE),
-            ((FX32_ONE) * 2),
-            0
+            FX32_ONE , (FX32_ONE) * 2,
+            FX32_ONE ,
+            FX32_ONE , (FX32_ONE) * 2, 0
         };
 
         Billboard_AdvanceAnim(param1, v1[param2->unk_01]);
@@ -942,8 +935,8 @@ static void ov5_021EBDC4(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     if (ov5_021ECD38(mapObj) == 0) {
         fx32 v1[] = {
             ((FX32_ONE) * 3),
-            ((FX32_ONE) * 2),
-            ((FX32_ONE) * 3),
+            (FX32_ONE) * 2,
+            (FX32_ONE) * 3,
             0
         };
 
@@ -975,13 +968,12 @@ static void ov5_021EBE5C(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     if (ov5_021ECD38(mapObj) == 0) {
         fx32 v1[] = {
             ((FX32_ONE) * 2),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            (FX32_ONE),
-            0
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE ,
+            FX32_ONE , 0
         };
 
         Billboard_AdvanceAnim(param1, v1[param2->unk_01]);
@@ -1007,7 +999,7 @@ static void ov5_021EBEFC(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, (FX32_ONE));
+        Billboard_AdvanceAnim(param1, FX32_ONE );
     }
 }
 
@@ -1076,7 +1068,7 @@ static void ov5_021EBFDC(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
         Billboard_SetAnimFrameNum(param1, 0);
         param2->unk_03_0 = 0;
     } else {
-        Billboard_AdvanceAnim(param1, (FX32_ONE));
+        Billboard_AdvanceAnim(param1, FX32_ONE );
     }
 }
 
@@ -1096,7 +1088,7 @@ static void ov5_021EC068(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, ((FX32_ONE) / 2));
+        Billboard_AdvanceAnim(param1, (FX32_ONE) / 2);
     }
 }
 
@@ -1116,7 +1108,7 @@ static void ov5_021EC0E4(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(param1, (FX32_ONE));
+        Billboard_AdvanceAnim(param1, FX32_ONE );
     }
 }
 
@@ -1178,7 +1170,7 @@ static void ov5_021EC1D8(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
 
     if ((param3 != param2->unk_00) || (param2->unk_02 != 0x0)) {
         Billboard_SetAnimNum(param1, Unk_ov5_021FF34C[param3]);
-        Billboard_SetAnimFrameNum(param1, (FX32_ONE * 15));
+        Billboard_SetAnimFrameNum(param1, FX32_ONE * 15);
     }
 
     v0 = Billboard_GetAnimFrameNum(param1);
@@ -1201,7 +1193,7 @@ static void ov5_021EC228(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
         Billboard_SetAnimFrameNum(param1, 0);
     }
 
-    Billboard_AdvanceAnim(param1, (FX32_ONE));
+    Billboard_AdvanceAnim(param1, FX32_ONE );
 }
 
 static void ov5_021EC260(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021EBA0C *param2, int param3)
@@ -1210,7 +1202,7 @@ static void ov5_021EC260(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
 
     if ((param3 != param2->unk_00) || (param2->unk_02 != 0x2)) {
         Billboard_SetAnimNum(param1, Unk_ov5_021FF34C[param3]);
-        Billboard_SetAnimFrameNum(param1, (FX32_ONE * 15));
+        Billboard_SetAnimFrameNum(param1, FX32_ONE * 15);
         param2->unk_03_1 = 0;
     }
 
@@ -1251,7 +1243,7 @@ static void ov5_021EC324(MapObject *mapObj, Billboard *param1, UnkStruct_ov5_021
 
     if ((param3 != param2->unk_00) || (param2->unk_02 != 0x3)) {
         Billboard_SetAnimNum(param1, Unk_ov5_021FF34C[param3]);
-        Billboard_SetAnimFrameNum(param1, (FX32_ONE * 15));
+        Billboard_SetAnimFrameNum(param1, FX32_ONE * 15);
     }
 
     v0 = Billboard_GetAnimFrameNum(param1) - (FX32_ONE);
@@ -1362,7 +1354,7 @@ void ov5_021EC454(MapObject *mapObj)
         Billboard_SetAnimFrameNum(v2, 0);
     }
 
-    Billboard_AdvanceAnim(v2, (FX32_ONE));
+    Billboard_AdvanceAnim(v2, FX32_ONE );
 
     ov5_021EDEB4(mapObj, v2);
     ov5_021EC6C0(mapObj, v2);
@@ -1394,7 +1386,7 @@ void ov5_021EC4BC(MapObject *mapObj)
             Billboard_SetAnimFrameNum(v3, 0);
         }
 
-        Billboard_AdvanceAnim(v3, (FX32_ONE));
+        Billboard_AdvanceAnim(v3, FX32_ONE );
         break;
     default:
         if (Billboard_GetAnimNum(v3) != 0) {
@@ -1402,7 +1394,7 @@ void ov5_021EC4BC(MapObject *mapObj)
             Billboard_SetAnimFrameNum(v3, 0);
         }
 
-        Billboard_AdvanceAnim(v3, (FX32_ONE));
+        Billboard_AdvanceAnim(v3, FX32_ONE );
     }
 
     v2->unk_00 = v0;
@@ -1436,7 +1428,7 @@ void ov5_021EC554(MapObject *mapObj)
         Billboard_SetAnimFrameNum(v3, 0);
     }
 
-    Billboard_AdvanceAnim(v3, (FX32_ONE));
+    Billboard_AdvanceAnim(v3, FX32_ONE );
     ov5_021EDEB4(mapObj, v3);
     ov5_021EC6C0(mapObj, v3);
 
@@ -1473,7 +1465,7 @@ void ov5_021EC5C0(MapObject *mapObj)
         Billboard_SetAnimFrameNum(v3, 0);
     }
 
-    Billboard_AdvanceAnim(v3, (FX32_ONE));
+    Billboard_AdvanceAnim(v3, FX32_ONE );
 
     v2->unk_00 = v0;
     v2->unk_02 = v1;
@@ -1559,7 +1551,7 @@ static void ov5_021EC700(u32 param0, VecFx32 *param1)
 void ov5_021EC734(MapObject *mapObj)
 {
     VecFx32 v0;
-    UnkStruct_ov5_021EC760 *v1 = sub_02062ACC(mapObj, (sizeof(UnkStruct_ov5_021EC760)));
+    UnkStruct_ov5_021EC760 *v1 = sub_02062ACC(mapObj, sizeof(UnkStruct_ov5_021EC760));
     ov5_021EC700(MapObject_GetEffectiveGraphicsID(mapObj), &v0);
     v1->unk_00 = ov5_021F121C(mapObj, &v0);
 }
@@ -1599,7 +1591,7 @@ void ov5_021EC790(MapObject *mapObj)
 
 void ov5_021EC7B8(MapObject *mapObj)
 {
-    UnkStruct_ov5_021EC760 *v0 = sub_02062ACC(mapObj, (sizeof(UnkStruct_ov5_021EC760)));
+    UnkStruct_ov5_021EC760 *v0 = sub_02062ACC(mapObj, sizeof(UnkStruct_ov5_021EC760));
     v0->unk_00 = ov5_021F2438(mapObj);
 }
 
@@ -1701,7 +1693,7 @@ void ov5_021EC8EC(MapObject *mapObj)
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(v3, (FX32_ONE));
+        Billboard_AdvanceAnim(v3, FX32_ONE );
     }
 
     ov5_021EDEB4(mapObj, v3);
@@ -1710,7 +1702,7 @@ void ov5_021EC8EC(MapObject *mapObj)
 
 void ov5_021EC938(MapObject *mapObj)
 {
-    UnkStruct_ov5_021EC938 *v0 = sub_02062ACC(mapObj, (sizeof(UnkStruct_ov5_021EC938)));
+    UnkStruct_ov5_021EC938 *v0 = sub_02062ACC(mapObj, sizeof(UnkStruct_ov5_021EC938));
     ov5_021ECF04(mapObj, &v0->unk_08);
 
     if (v0->unk_08 != NULL) {
@@ -1775,7 +1767,7 @@ void ov5_021EC9E8(MapObject *mapObj)
     }
 
     if (ov5_021ECD38(mapObj) == 0) {
-        Billboard_AdvanceAnim(v3, (FX32_ONE));
+        Billboard_AdvanceAnim(v3, FX32_ONE );
     }
 
     {

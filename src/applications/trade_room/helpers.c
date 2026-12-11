@@ -56,25 +56,25 @@ void TradeRoom_InitWindows(BgConfig *bgConfig, Window *windows, Options *options
     Window_Add(bgConfig, &windows[0], 1, 2, 1, 10, 2, 8, 1);
     Window_FillTilemap(&windows[0], 0);
 
-    Window_Add(bgConfig, &windows[1], 1, 20, 1, 10, 2, 8, (1 + (10 * 2)));
+    Window_Add(bgConfig, &windows[1], 1, 20, 1, 10, 2, 8, 1 + (10 * 2));
     Window_FillTilemap(&windows[1], 0);
 
-    Window_Add(bgConfig, &windows[6], 1, 26, 21, 5, 2, 8, ((1 + (10 * 2)) + (10 * 2)));
+    Window_Add(bgConfig, &windows[6], 1, 26, 21, 5, 2, 8, (1 + (10 * 2)) + (10 * 2));
     Window_FillTilemap(&windows[6], 0);
 
-    LoadMessageBoxGraphics(bgConfig, BG_LAYER_MAIN_0, (512 - (9 + (18 + 12))), 10, Options_Frame(options), HEAP_ID_TRADE_ROOM);
-    LoadStandardWindowGraphics(bgConfig, BG_LAYER_MAIN_0, (512 - 9), 11, 0, HEAP_ID_TRADE_ROOM);
+    LoadMessageBoxGraphics(bgConfig, BG_LAYER_MAIN_0, 512 - (9 + (18 + 12)), 10, Options_Frame(options), HEAP_ID_TRADE_ROOM);
+    LoadStandardWindowGraphics(bgConfig, BG_LAYER_MAIN_0, 512 - 9, 11, 0, HEAP_ID_TRADE_ROOM);
 
     Window_Add(bgConfig, &windows[21], 0, 2, 21, 20, 2, 13, 1);
     Window_FillTilemap(&windows[21], 0);
-    Window_Add(bgConfig, &windows[22], 0, 2, 19, 14, 4, 13, (20 * 2));
+    Window_Add(bgConfig, &windows[22], 0, 2, 19, 14, 4, 13, 20 * 2);
     Window_FillTilemap(&windows[22], 0);
-    Window_Add(bgConfig, &windows[23], 0, 2, 19, 27, 4, 13, (14 * 4));
+    Window_Add(bgConfig, &windows[23], 0, 2, 19, 27, 4, 13, 14 * 4);
     Window_FillTilemap(&windows[23], 0);
 
-    Window_Add(bgConfig, &windows[24], 0, 20, 17, 11, 6, 13, ((14 * 4) + (27 * 4)));
+    Window_Add(bgConfig, &windows[24], 0, 20, 17, 11, 6, 13, (14 * 4) + (27 * 4));
     Window_FillTilemap(&windows[24], 0);
-    Window_Add(bgConfig, &windows[25], 0, 20, 19, 11, 4, 13, (((14 * 4) + (27 * 4)) + (11 * 6)));
+    Window_Add(bgConfig, &windows[25], 0, 20, 19, 11, 4, 13, ((14 * 4) + (27 * 4)) + (11 * 6));
     Window_FillTilemap(&windows[25], 0);
 
     for (int i = 0; i < 14; i++) {
@@ -128,9 +128,9 @@ int TradeRoom_PrintMessage(Window *window, int entryId, int fontId, MessageLoade
     String *str = MessageUtil_ExpandedString(strTemplate, msgLoader, entryId, HEAP_ID_TRADE_ROOM);
 
     if (fontId == FONT_MESSAGE) {
-        Window_DrawMessageBoxWithScrollCursor(window, 0, (512 - (9 + (18 + 12))), 10);
+        Window_DrawMessageBoxWithScrollCursor(window, 0, 512 - (9 + (18 + 12)), 10);
     } else {
-        Window_DrawStandardFrame(window, 0, (512 - 9), 11);
+        Window_DrawStandardFrame(window, 0, 512 - 9, 11);
     }
 
     Window_FillTilemap(window, 15);
@@ -156,7 +156,7 @@ u32 TradeRoom_ProcessYesNoChoice(BgConfig *bgConfig, Menu **menu, int *step)
 
     switch (*step) {
     case YES_NO_STEP_CREATE_MENU:
-        *menu = Menu_MakeYesNoChoice(bgConfig, &yesNoWindowTemplate, (512 - 9), 11, HEAP_ID_TRADE_ROOM);
+        *menu = Menu_MakeYesNoChoice(bgConfig, &yesNoWindowTemplate, 512 - 9, 11, HEAP_ID_TRADE_ROOM);
         (*step)++;
         break;
     case YES_NO_STEP_POLL_INPUT:
@@ -172,7 +172,7 @@ u32 TradeRoom_ProcessYesNoChoice(BgConfig *bgConfig, Menu **menu, int *step)
 
 void TradeRoom_DrawActionMenuFrame(Window *window)
 {
-    Window_DrawStandardFrame(window, 0, (512 - 9), 11);
+    Window_DrawStandardFrame(window, 0, 512 - 9, 11);
 }
 
 static const ListMenuTemplate friendListMenuTemplate = {
@@ -202,7 +202,7 @@ ListMenu *TradeRoom_NewFriendListMenu(StringList *strList, int friendCount, Wind
     int maxDisplayHeight = 5;
 
     Window_Add(bgConfig, window, 0, 19, 1, 12, maxDisplayHeight * 2, 13, (512 - (9 + (18 + 12))) - (10 * (maxDisplayHeight + 2) * 2));
-    Window_DrawStandardFrame(window, 0, (512 - 9), 11);
+    Window_DrawStandardFrame(window, 0, 512 - 9, 11);
 
     ListMenuTemplate lmTemplate = friendListMenuTemplate;
     lmTemplate.count = friendCount + 1;

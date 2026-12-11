@@ -338,7 +338,7 @@ u32 PCBoxes_GetBoxMonData(const PCBoxes *pcBoxes, u32 boxID, u32 slot, enum Poke
         boxID = pcBoxes->currentBoxID;
     }
 
-    return BoxPokemon_GetValue((&pcBoxes->boxMons[boxID][slot]), pokemonData, dest);
+    return BoxPokemon_GetValue(&pcBoxes->boxMons[boxID][slot], pokemonData, dest);
 }
 
 void PCBoxes_SetBoxMonData(PCBoxes *pcBoxes, u32 boxID, u32 slot, enum PokemonDataParam pokemonData, void *value)
@@ -350,7 +350,7 @@ void PCBoxes_SetBoxMonData(PCBoxes *pcBoxes, u32 boxID, u32 slot, enum PokemonDa
         boxID = pcBoxes->currentBoxID;
     }
 
-    BoxPokemon_SetValue((&pcBoxes->boxMons[boxID][slot]), pokemonData, value);
+    BoxPokemon_SetValue(&pcBoxes->boxMons[boxID][slot], pokemonData, value);
     SaveData_SetFullSaveRequired();
 }
 

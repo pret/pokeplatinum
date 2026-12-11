@@ -308,11 +308,11 @@ UnkStruct_ov63_0222AE60 *ov63_0222AE60(SpriteList *param0, PaletteData *param1, 
     v0->unk_2294[1] = NARC_ctor(NARC_INDEX_GRAPHIC__WIFI_UNIONOBJ, heapID);
 
     for (v1 = 0; v1 < 2; v1++) {
-        v0->unk_2280[v1] = SpriteResourceCollection_New((151 + 1), v1, heapID);
+        v0->unk_2280[v1] = SpriteResourceCollection_New(151 + 1, v1, heapID);
     }
 
     for (v1 = 0; v1 < 2; v1++) {
-        v0->unk_2280[v1 + 2] = SpriteResourceCollection_New(((3 * 2) + 16 + 1), v1 + 2, heapID);
+        v0->unk_2280[v1 + 2] = SpriteResourceCollection_New((3 * 2) + 16 + 1, v1 + 2, heapID);
     }
 
     for (v1 = 0; v1 < 3; v1++) {
@@ -735,8 +735,8 @@ static void ov63_0222B510(UnkStruct_ov63_0222AE60 *param0, u32 param1, u32 param
     BOOL v2;
     u32 v3, v4;
 
-    param0->unk_10[param1].unk_04[0] = SpriteResourceCollection_AddTilesFrom(param0->unk_2280[0], param0->unk_2294[0], ((((param1) * 2) + 13) + 1), 0, 0x200 + param1, param2, heapID);
-    param0->unk_10[param1].unk_04[1] = SpriteResourceCollection_AddPaletteFrom(param0->unk_2280[1], param0->unk_2294[0], (((param1) * 2) + 13), 0, 0x200 + param1, param2, 1, heapID);
+    param0->unk_10[param1].unk_04[0] = SpriteResourceCollection_AddTilesFrom(param0->unk_2280[0], param0->unk_2294[0], (((param1) * 2) + 13) + 1, 0, 0x200 + param1, param2, heapID);
+    param0->unk_10[param1].unk_04[1] = SpriteResourceCollection_AddPaletteFrom(param0->unk_2280[1], param0->unk_2294[0], ((param1) * 2) + 13, 0, 0x200 + param1, param2, 1, heapID);
 
     v0 = SpriteResource_GetTileData(param0->unk_10[param1].unk_04[0]);
 
@@ -789,7 +789,7 @@ static void ov63_0222B664(UnkStruct_ov63_0222AE60 *param0, u32 param1, u32 param
     BOOL v1;
     u32 v2 = param1 - 2;
 
-    param0->unk_10[param1].unk_04[0] = SpriteResourceCollection_AddTilesFrom(param0->unk_2280[0], param0->unk_2294[1], (1 + ((param1)-2)), 0, 0x200 + param1, param2, heapID);
+    param0->unk_10[param1].unk_04[0] = SpriteResourceCollection_AddTilesFrom(param0->unk_2280[0], param0->unk_2294[1], 1 + ((param1)-2), 0, 0x200 + param1, param2, heapID);
 
     if (param3 == 2) {
         v0 = SpriteResource_GetTileData(param0->unk_10[param1].unk_04[0]);
@@ -953,8 +953,8 @@ static void ov63_0222BA20(UnkStruct_ov63_0222AE60 *param0, enum HeapID heapID)
     GF_ASSERT(param0->unk_2148[0].unk_00[0] == NULL);
 
     for (v0 = 0; v0 < 16; v0++) {
-        param0->unk_2148[v0].unk_00[0] = SpriteResourceCollection_AddFrom(param0->unk_2280[2], param0->unk_2294[1], (17 + ((v0) * 2)), 0, 0x180 + v0, 2, heapID);
-        param0->unk_2148[v0].unk_00[1] = SpriteResourceCollection_AddFrom(param0->unk_2280[3], param0->unk_2294[1], ((17 + ((v0) * 2)) + 1), 0, 0x180 + v0, 3, heapID);
+        param0->unk_2148[v0].unk_00[0] = SpriteResourceCollection_AddFrom(param0->unk_2280[2], param0->unk_2294[1], 17 + ((v0) * 2), 0, 0x180 + v0, 2, heapID);
+        param0->unk_2148[v0].unk_00[1] = SpriteResourceCollection_AddFrom(param0->unk_2280[3], param0->unk_2294[1], (17 + ((v0) * 2)) + 1, 0, 0x180 + v0, 3, heapID);
     }
 }
 
@@ -1063,12 +1063,12 @@ static void ov63_0222BBD0(UnkStruct_ov63_0222BB38 *param0, int param1)
 
 static void ov63_0222BBE0(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (2 * FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, 2 * FX32_ONE );
 }
 
 static void ov63_0222BBF0(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (2 * FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, 2 * FX32_ONE );
 }
 
 static void ov63_0222BC00(UnkStruct_ov63_0222BB38 *param0)
@@ -1082,27 +1082,27 @@ static void ov63_0222BC00(UnkStruct_ov63_0222BB38 *param0)
 
 static void ov63_0222BC20(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (2 * FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, 2 * FX32_ONE );
 }
 
 static void ov63_0222BC30(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, FX32_ONE );
 }
 
 static void ov63_0222BC40(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, FX32_ONE );
 }
 
 static void ov63_0222BC50(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (8 * FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, 8 * FX32_ONE );
 }
 
 static void ov63_0222BC60(UnkStruct_ov63_0222BB38 *param0)
 {
-    Sprite_UpdateAnim(param0->unk_04, (6 * FX32_ONE));
+    Sprite_UpdateAnim(param0->unk_04, 6 * FX32_ONE );
 }
 
 static BOOL ov63_0222BC70(const UnkStruct_ov63_0222BB38 *param0)

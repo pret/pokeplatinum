@@ -236,14 +236,14 @@ static void CommSys_ClearData(void)
         CommRing_Init(&sCommunicationSystem->unk_4B0[netId], &sCommunicationSystem->unk_488[netId * size], size);
     }
 
-    MI_CpuClear8(sCommunicationSystem->sendBufferCommRingServer, (192 * 2));
-    CommRing_Init(&sCommunicationSystem->sendRingServer, sCommunicationSystem->sendBufferCommRingServer, (192 * 2));
+    MI_CpuClear8(sCommunicationSystem->sendBufferCommRingServer, 192 * 2);
+    CommRing_Init(&sCommunicationSystem->sendRingServer, sCommunicationSystem->sendBufferCommRingServer, 192 * 2);
 
-    MI_CpuFill8(sCommunicationSystem->sendBufferServer[0], 0xee, (192 * 2));
-    MI_CpuFill8(sCommunicationSystem->sendBufferServer[1], 0xee, (192 * 2));
-    MI_CpuClear8(sCommunicationSystem->sendBufferCommRing, (12 * 22));
+    MI_CpuFill8(sCommunicationSystem->sendBufferServer[0], 0xee, 192 * 2);
+    MI_CpuFill8(sCommunicationSystem->sendBufferServer[1], 0xee, 192 * 2);
+    MI_CpuClear8(sCommunicationSystem->sendBufferCommRing, 12 * 22);
 
-    CommRing_Init(&sCommunicationSystem->sendRing, sCommunicationSystem->sendBufferCommRing, (12 * 22));
+    CommRing_Init(&sCommunicationSystem->sendRing, sCommunicationSystem->sendBufferCommRing, 12 * 22);
 
     MI_CpuFill8(sCommunicationSystem->sendBuffer[0], 0xee, 38);
     MI_CpuFill8(sCommunicationSystem->sendBuffer[1], 0xee, 38);
@@ -956,7 +956,7 @@ static void sub_02035200(u16 param0, u16 *_buffer, u16 param2)
         }
 
         buffer++;
-        CommRring_Write(&sCommunicationSystem->sendRingClient[param0], buffer, (12 - 1), 1458);
+        CommRring_Write(&sCommunicationSystem->sendRingClient[param0], buffer, 12 - 1, 1458);
     }
 }
 

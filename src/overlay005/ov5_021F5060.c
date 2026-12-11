@@ -20,7 +20,7 @@ static void ov5_021F50B0(UnkStruct_021F508C *param0);
 
 void *ov5_021F5060(FieldEffectManager *param0)
 {
-    UnkStruct_021F508C *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_021F508C)), 0, 0);
+    UnkStruct_021F508C *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_021F508C), 0, 0);
     v0->unk_00 = param0;
 
     ov5_021F508C(v0);

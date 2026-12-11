@@ -205,7 +205,7 @@ void BoxMenuGraphics_ShowMenu(BoxMenuGraphics *menuGraphics, const BoxMenu *menu
 
 static void BoxMenuGraphics_DrawMarking(BoxMenuGraphics *menuGraphics, Window *window, u8 markings, u32 markingID)
 {
-    Window_BlitBitmapRectWithTransparency(window, menuGraphics->markingsCharData->pRawData, markingID * 8, ((markings & (1 << markingID)) ? 0 : 8), MAX_POKEMON_MARKINGS * 8, 16, 44, markingID * MENU_ITEM_HEIGHT + 4, 8, 8, 0xff);
+    Window_BlitBitmapRectWithTransparency(window, menuGraphics->markingsCharData->pRawData, markingID * 8, (markings & (1 << markingID)) ? 0 : 8, MAX_POKEMON_MARKINGS * 8, 16, 44, markingID * MENU_ITEM_HEIGHT + 4, 8, 8, 0xff);
 }
 
 static void BoxMenuGraphics_PutMenuToTilemap(BoxMenuGraphics *menuGraphics, u32 totalMenuItems)

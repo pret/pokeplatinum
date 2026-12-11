@@ -151,7 +151,7 @@ const static int Unk_ov21_021E9D14[] = {
     (180 * FX32_ONE) + 1 * FX32_ONE,
     (180 * FX32_ONE) - 3 * FX32_ONE,
     (180 * FX32_ONE) - 5 * FX32_ONE,
-    (170 * FX32_ONE),
+    170 * FX32_ONE ,
     (180 * FX32_ONE) - 5 * FX32_ONE,
     (180 * FX32_ONE) - 3 * FX32_ONE,
     (180 * FX32_ONE) + 1 * FX32_ONE,
@@ -254,11 +254,11 @@ static void ov21_021D5C08(PokedexGraphicData **param0)
 static UnkStruct_ov21_021D4660 *ov21_021D5C1C(enum HeapID heapID, PokedexScreenManager *param1, PokedexApp *param2)
 {
     UnkStruct_ov21_021D4660 *v0 = Heap_Alloc(heapID, sizeof(UnkStruct_ov21_021D4660) * ov21_021D5CB4());
-    ov21_021D467C(heapID, &v0[0], param2, (1 << 0));
-    ov21_021D475C(heapID, &v0[1], param2, (1 << 1));
-    ov21_021D4704(heapID, &v0[2], param2, (1 << 2));
-    ov21_021D4878(&v0[3], param2, heapID, (1 << 3));
-    ov21_021D47F0(heapID, &v0[4], param2, (1 << 4));
+    ov21_021D467C(heapID, &v0[0], param2, 1 << 0);
+    ov21_021D475C(heapID, &v0[1], param2, 1 << 1);
+    ov21_021D4704(heapID, &v0[2], param2, 1 << 2);
+    ov21_021D4878(&v0[3], param2, heapID, 1 << 3);
+    ov21_021D47F0(heapID, &v0[4], param2, 1 << 4);
 
     return v0;
 }
@@ -978,8 +978,8 @@ static void ov21_021D69A0(UnkStruct_ov21_021D71A8 *param0, const UnkStruct_ov21_
             v4 = v2 + 1;
         }
 
-        v1.x = ov21_021D6BF8(Unk_ov21_021E9D14[v3], Unk_ov21_021E9D14[v4], (64 * 10), (64 * 10) - param1->unk_0C);
-        v1.y = ov21_021D6BF8(Unk_ov21_021E9D40[v3], Unk_ov21_021E9D40[v4], (64 * 10), (64 * 10) - param1->unk_0C);
+        v1.x = ov21_021D6BF8(Unk_ov21_021E9D14[v3], Unk_ov21_021E9D14[v4], 64 * 10, (64 * 10) - param1->unk_0C);
+        v1.y = ov21_021D6BF8(Unk_ov21_021E9D40[v3], Unk_ov21_021E9D40[v4], 64 * 10, (64 * 10) - param1->unk_0C);
 
         Sprite_SetPosition(param0->unk_00[v0], &v1);
 
@@ -1117,7 +1117,7 @@ static void ov21_021D6AE4(UnkStruct_ov21_021D71A8 *param0, const UnkStruct_ov21_
 static void ov21_021D6B94(UnkStruct_ov21_021D71A8 *param0, const UnkStruct_ov21_021D5B68 *param1)
 {
     int v0 = PokedexSort_NumDisplayed(param1->unk_04);
-    param0->unk_78 = FX_Div((54 * FX32_ONE), v0 << FX32_SHIFT);
+    param0->unk_78 = FX_Div(54 * FX32_ONE , v0 << FX32_SHIFT);
 }
 
 static void ov21_021D6BB0(UnkStruct_ov21_021D71A8 *param0, const UnkStruct_ov21_021D5B68 *param1)
@@ -1491,9 +1491,9 @@ static void ov21_021D71A8(UnkStruct_ov21_021D71A8 *param0, PokedexGraphicData **
 
     if (param2->unk_10 != 1) {
         if (param3) {
-            BrightnessController_StartTransition(4, 0, -16, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_MAIN_SCREEN);
+            BrightnessController_StartTransition(4, 0, -16, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_MAIN_SCREEN);
         } else {
-            BrightnessController_StartTransition(4, -16, 0, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_MAIN_SCREEN);
+            BrightnessController_StartTransition(4, -16, 0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_MAIN_SCREEN);
         }
     }
 }
@@ -1513,7 +1513,7 @@ static BOOL ov21_021D71E4(UnkStruct_ov21_021D71A8 *param0, PokedexGraphicData **
     if ((v0[0] == 1) && (v0[1] == 1)) {
         if (param2->unk_10 != 1) {
             if (param3 == 0) {
-                BrightnessController_SetScreenBrightness(-16, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_MAIN_SCREEN);
+                BrightnessController_SetScreenBrightness(-16, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_MAIN_SCREEN);
                 Window_FillTilemap(&(*param1)->window, 0);
                 Bg_ClearTilemap((*param1)->bgConfig, 1);
             }
@@ -1539,9 +1539,9 @@ static void ov21_021D7248(UnkStruct_ov21_021D71A8 *param0, PokedexGraphicData **
 
     if (param2->unk_10 != 1) {
         if (param3) {
-            PokedexGraphics_InitBlendTransition(&(*param1)->blendMain, 4, -16, 0, 0, 16, (GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), GX_BLEND_PLANEMASK_BG3, 0);
+            PokedexGraphics_InitBlendTransition(&(*param1)->blendMain, 4, -16, 0, 0, 16, GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG3, 0);
         } else {
-            PokedexGraphics_InitBlendTransition(&(*param1)->blendMain, 4, 0, -16, 16, 0, (GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), GX_BLEND_PLANEMASK_BG3, 0);
+            PokedexGraphics_InitBlendTransition(&(*param1)->blendMain, 4, 0, -16, 16, 0, GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG3, 0);
         }
     }
 }
@@ -1574,7 +1574,7 @@ static BOOL ov21_021D72D4(UnkStruct_ov21_021D71A8 *param0, PokedexGraphicData **
     if (v1 == 4) {
         if (param3 == 0) {
             if (param2->unk_10 != 1) {
-                G2_SetBlendBrightnessExt((GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), GX_BLEND_PLANEMASK_BG3, 0, 0, -16);
+                G2_SetBlendBrightnessExt(GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG3, 0, 0, -16);
                 Window_FillTilemap(&(*param1)->window, 0);
                 Bg_ClearTilemap((*param1)->bgConfig, 1);
             }

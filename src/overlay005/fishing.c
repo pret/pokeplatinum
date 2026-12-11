@@ -202,7 +202,7 @@ static void GoFish(SysTask *task, void *fishingTaskParam)
     PlayerAvatar *playerAvatar = fishingTask->fieldSystem->playerAvatar;
     MapObject *playerMapObject = PlayerAvatar_GetMapObject(playerAvatar);
 
-    while (sFishingActions[fishingTask->fishingTask](fishingTask, playerAvatar, playerMapObject)) {}
+    while (sFishingActions[fishingTask->fishingTask](fishingTask, playerAvatar, playerMapObject)) { }
 }
 
 static BOOL FishingTask_Start(FishingTask *fishingTask, PlayerAvatar *playerAvatar, MapObject *playerMapObject)

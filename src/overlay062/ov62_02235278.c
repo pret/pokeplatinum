@@ -322,9 +322,9 @@ static BOOL ov62_02235580(UnkStruct_0208C06C *param0)
 
             for (v4 = 0; v4 < param0->unk_534.unk_1A4; v4++) {
                 if (v4 == param0->unk_534.unk_1A4) {
-                    ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v4].unk_00, (2 - 1));
+                    ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v4].unk_00, 2 - 1);
                 } else {
-                    ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v4].unk_00, (3 - 1));
+                    ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v4].unk_00, 3 - 1);
                 }
             }
         }
@@ -430,9 +430,9 @@ static BOOL ov62_02235854(UnkStruct_0208C06C *param0)
 
                 for (v3 = 0; v3 < param0->unk_534.unk_1A4; v3++) {
                     if (v3 == param0->unk_534.unk_1A4 - 1) {
-                        ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v3].unk_00, (2 - 1));
+                        ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v3].unk_00, 2 - 1);
                     } else {
-                        ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v3].unk_00, (3 - 1));
+                        ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v3].unk_00, 3 - 1);
                     }
                 }
             }

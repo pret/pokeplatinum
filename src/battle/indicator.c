@@ -97,7 +97,7 @@ void Indicator_Show(Indicator *indicator, int x, int y, fx32 subscreenOffset)
 
 void Indicator_ShowOnSubscreen(Indicator *indicator, int x, int y)
 {
-    Indicator_Show(indicator, x, y, (192 << FX32_SHIFT));
+    Indicator_Show(indicator, x, y, 192 << FX32_SHIFT);
 }
 
 void Indicator_Hide(Indicator *indicator)

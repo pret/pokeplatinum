@@ -178,7 +178,7 @@ static void BoxView_LoadWallpaperPltt(BoxView *boxView, const BoxCustomization *
         }
 
         for (i = 0, blendAmount = 0; i < 8; i++) {
-            BoxGraphics_BlendPltt(plttData->pRawData, boxView->unk_5860[i], 16, 0x7fff, (blendAmount >> FX32_SHIFT));
+            BoxGraphics_BlendPltt(plttData->pRawData, boxView->unk_5860[i], 16, 0x7fff, blendAmount >> FX32_SHIFT);
             blendAmount += ((16 << FX32_SHIFT) / 8);
         }
 

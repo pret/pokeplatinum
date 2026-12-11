@@ -231,16 +231,16 @@ void ov116_02262AE4(UnkStruct_ov116_02262A8C *param0)
     for (v0 = 0; v0 < 8; v0++) {
         ov116_02266FEC(&param0->unk_B38[v0].unk_190);
         ov116_02266FEC(&param0->unk_B38[v0].unk_1A0);
-        ov116_0226432C(&param0->unk_B38[v0], 0, 0, +5, +5, (0.80), 0);
-        ov116_0226432C(&param0->unk_B38[v0], 0, 0, -5, -5, (0.80), 0);
+        ov116_0226432C(&param0->unk_B38[v0], 0, 0, +5, +5, 0.80, 0);
+        ov116_0226432C(&param0->unk_B38[v0], 0, 0, -5, -5, 0.80, 0);
     }
 
-    ov116_0226432C(&param0->unk_FC, 0, 0, +5, +5, (2.35 * 0.80), 0);
-    ov116_0226432C(&param0->unk_FC, 0, 0, -5, -5, (2.35 * 0.80), 0);
-    ov116_0226432C(&param0->unk_308[0], 0, 0, +5, +5, (0.80), 0);
-    ov116_0226432C(&param0->unk_308[0], 0, 0, -5, -5, (0.80), 0);
-    ov116_0226432C(&param0->unk_92C, 0, 0, +5, +5, (2.35 * 0.80), 0);
-    ov116_0226432C(&param0->unk_92C, 0, 0, -5, -5, (0.80), 0);
+    ov116_0226432C(&param0->unk_FC, 0, 0, +5, +5, 2.35 * 0.80, 0);
+    ov116_0226432C(&param0->unk_FC, 0, 0, -5, -5, 2.35 * 0.80, 0);
+    ov116_0226432C(&param0->unk_308[0], 0, 0, +5, +5, 0.80, 0);
+    ov116_0226432C(&param0->unk_308[0], 0, 0, -5, -5, 0.80, 0);
+    ov116_0226432C(&param0->unk_92C, 0, 0, +5, +5, 2.35 * 0.80, 0);
+    ov116_0226432C(&param0->unk_92C, 0, 0, -5, -5, 0.80, 0);
 }
 
 void ov116_02262C64(UnkStruct_ov116_02262A8C *param0)
@@ -432,8 +432,8 @@ void ov116_02262E50(SysTask *param0, void *param1)
                 *v0->unk_0C = 1;
                 ov116_02266FEC(&v0->unk_10->unk_190);
                 ov116_02266FEC(&v0->unk_10->unk_1A0);
-                ov116_0226432C(v0->unk_10, 0, 0, +5, +5, (0.80), 0);
-                ov116_0226432C(v0->unk_10, 0, 0, -5, -5, (0.80), 0);
+                ov116_0226432C(v0->unk_10, 0, 0, +5, +5, 0.80, 0);
+                ov116_0226432C(v0->unk_10, 0, 0, -5, -5, 0.80, 0);
                 ov116_02264764(&v0->unk_44, v0->unk_10->unk_1E0.y, v0->unk_10->unk_1E0.y - v8, 8);
 
                 if (v5 > 0) {
@@ -704,8 +704,8 @@ static void ov116_02263434(SysTask *param0, void *param1)
 
         ov116_02266FEC(&v2->unk_190);
         ov116_02266FEC(&v2->unk_1A0);
-        ov116_0226432C(v2, 0, 0, +5, +5, (0.80), 0);
-        ov116_0226432C(v2, 0, 0, -5, -5, (0.80), 0);
+        ov116_0226432C(v2, 0, 0, +5, +5, 0.80, 0);
+        ov116_0226432C(v2, 0, 0, -5, -5, 0.80, 0);
 
         v1->unk_00++;
         break;
@@ -728,12 +728,12 @@ static void ov116_02263434(SysTask *param0, void *param1)
 
         ov116_02266FEC(&v3->unk_190);
         ov116_02266FEC(&v3->unk_1A0);
-        ov116_0226432C(v3, 0, 0, +5, +5, (0.80), 0);
-        ov116_0226432C(v3, 0, 0, -5, -5, (0.80), 0);
+        ov116_0226432C(v3, 0, 0, +5, +5, 0.80, 0);
+        ov116_0226432C(v3, 0, 0, -5, -5, 0.80, 0);
 
         if (v1->unk_40) {
-            Easy3DObject_SetPosition(&v2->unk_00, 0, (-8 * FX32_ONE), 0);
-            Easy3DObject_SetPosition(&v3->unk_00, 0, (-8 * FX32_ONE), 0);
+            Easy3DObject_SetPosition(&v2->unk_00, 0, -8 * FX32_ONE , 0);
+            Easy3DObject_SetPosition(&v3->unk_00, 0, -8 * FX32_ONE , 0);
             v2->unk_1E0.y = (-8 * FX32_ONE);
             v3->unk_1E0.y = (-8 * FX32_ONE);
         }
@@ -1010,7 +1010,7 @@ void ov116_02263BA0(UnkStruct_ov116_02262A8C *param0)
                 v4 = ov116_0226452C(&param0->unk_308[0], 0.5f);
 
                 if (v4 = 1) {
-                    VecFx32 v8 = { 0, (FX32_CONST(100)), 0 };
+                    VecFx32 v8 = { 0, FX32_CONST(100), 0 };
                     VecFx32 v9;
 
                     MTX_MultVec43(&v8, &param0->unk_308[0].unk_1B0, &param0->unk_1FB0);
@@ -1019,8 +1019,8 @@ void ov116_02263BA0(UnkStruct_ov116_02262A8C *param0)
             } else {
                 param0->unk_FC.unk_1FC = 0.0f;
                 param0->unk_FC.unk_200 = 0.0f;
-                ov116_0226432C(&param0->unk_FC, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, (2.35 * 0.80), 0);
-                ov116_0226432C(&param0->unk_308[0], param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, (0.22), 0);
+                ov116_0226432C(&param0->unk_FC, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, 2.35 * 0.80, 0);
+                ov116_0226432C(&param0->unk_308[0], param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, 0.22, 0);
             }
         } else {
             f32 v10 = ((100 - (param0->unk_1FB0.y >> FX32_SHIFT)) / 40);
@@ -1040,11 +1040,11 @@ void ov116_02263BA0(UnkStruct_ov116_02262A8C *param0)
                 param0->unk_1FBC.unk_04 = v1;
             }
 
-            ov116_0226432C(&param0->unk_FC, v0, v1, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, (2.50 * 0.80), 1);
+            ov116_0226432C(&param0->unk_FC, v0, v1, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, 2.50 * 0.80, 1);
             v4 = ov116_0226432C(&param0->unk_308[0], v0, v1, param0->unk_1FBC.unk_00, param0->unk_1FBC.unk_04, v10, 1);
 
             if (v4 = 1) {
-                VecFx32 v11 = { 0, (FX32_CONST(100)), 0 };
+                VecFx32 v11 = { 0, FX32_CONST(100), 0 };
                 VecFx32 v12;
 
                 MTX_MultVec43(&v11, &param0->unk_308[0].unk_1B0, &param0->unk_1FB0);
@@ -1162,7 +1162,7 @@ void ov116_02263E20(UnkStruct_ov116_02262A8C *param0)
     fx32 v5;
     s16 v6 = 0;
     s16 v7 = 0;
-    s16 v8[] = { (30 * 4), (30 * 3), (30 * 2), (30 * 1.5) };
+    s16 v8[] = { (30 * 4), 30 * 3, 30 * 2, (30 * 1.5) };
 
     param0->unk_279C.unk_00++;
 
@@ -1201,11 +1201,11 @@ void ov116_02263E20(UnkStruct_ov116_02262A8C *param0)
             }
         }
 
-        v0 = ov116_0226432C(&param0->unk_FC, 0, 0, v6, v7, (2.35 * 0.80), 0);
-        v1 = ov116_0226432C(&param0->unk_308[0], 0, 0, v6, v7, (0.80), 0);
+        v0 = ov116_0226432C(&param0->unk_FC, 0, 0, v6, v7, 2.35 * 0.80, 0);
+        v1 = ov116_0226432C(&param0->unk_308[0], 0, 0, v6, v7, 0.80, 0);
 
         if (v1) {
-            VecFx32 v9 = { 0, (FX32_CONST(100)), 0 };
+            VecFx32 v9 = { 0, FX32_CONST(100), 0 };
             VecFx32 v10;
             MTX_MultVec43(&v9, &param0->unk_308[0].unk_1B0, &param0->unk_1FB0);
         }
@@ -1221,11 +1221,11 @@ void ov116_02263E20(UnkStruct_ov116_02262A8C *param0)
         if ((param0->unk_279C.unk_A4 == 0) && (param0->unk_279C.unk_A8 == 1)) {
             v6 = param0->unk_279C.unk_44.unk_00 >> FX32_SHIFT;
             v7 = param0->unk_279C.unk_5C.unk_00 >> FX32_SHIFT;
-            v0 = ov116_0226432C(&param0->unk_FC, 0, 0, v6, v7, (2.35 * 0.80), 0);
-            v1 = ov116_0226432C(&param0->unk_308[0], 0, 0, v6, v7, (0.80), 0);
+            v0 = ov116_0226432C(&param0->unk_FC, 0, 0, v6, v7, 2.35 * 0.80, 0);
+            v1 = ov116_0226432C(&param0->unk_308[0], 0, 0, v6, v7, 0.80, 0);
 
             if (v1) {
-                VecFx32 v11 = { 0, (FX32_CONST(100)), 0 };
+                VecFx32 v11 = { 0, FX32_CONST(100), 0 };
                 VecFx32 v12;
 
                 MTX_MultVec43(&v11, &param0->unk_308[0].unk_1B0, &param0->unk_1FB0);
@@ -1233,11 +1233,11 @@ void ov116_02263E20(UnkStruct_ov116_02262A8C *param0)
         } else if ((param0->unk_279C.unk_A4 == 1) && (param0->unk_279C.unk_A8 == 1)) {
             v6 = param0->unk_279C.unk_44.unk_00 >> FX32_SHIFT;
             v7 = param0->unk_279C.unk_5C.unk_00 >> FX32_SHIFT;
-            v0 = ov116_0226432C(&param0->unk_FC, 0, 0, v6, v7, (2.35 * 0.80), 0);
-            v1 = ov116_0226432C(&param0->unk_308[0], 0, 0, v6, v7, (0.80), 0);
+            v0 = ov116_0226432C(&param0->unk_FC, 0, 0, v6, v7, 2.35 * 0.80, 0);
+            v1 = ov116_0226432C(&param0->unk_308[0], 0, 0, v6, v7, 0.80, 0);
 
             if (v1) {
-                VecFx32 v13 = { 0, (FX32_CONST(100)), 0 };
+                VecFx32 v13 = { 0, FX32_CONST(100), 0 };
                 VecFx32 v14;
                 MTX_MultVec43(&v13, &param0->unk_308[0].unk_1B0, &param0->unk_1FB0);
             }

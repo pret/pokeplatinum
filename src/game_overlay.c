@@ -35,7 +35,7 @@ static UnkStruct_021BF370 Unk_021BF370;
 
 /* Added to support GDB overlay debugging. */
 unsigned long _novlys = MAX_OVERLAYS;
-struct_overlayTable _ovly_table[MAX_OVERLAYS] = {};
+struct_overlayTable _ovly_table[MAX_OVERLAYS] = { };
 // this does nothing, but needs to be defined for GDB to refresh overlay state automatically.
 static void _ovly_debug_event(void)
 {

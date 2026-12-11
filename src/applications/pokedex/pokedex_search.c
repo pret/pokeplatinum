@@ -282,7 +282,7 @@ static UnkStruct_ov21_021D4660 *ov21_021D874C(enum HeapID heapID, PokedexApp *pa
     GF_ASSERT(v0);
     memset(v0, 0, sizeof(UnkStruct_ov21_021D4660) * v1);
 
-    ov21_021D47F0(heapID, &v0[0], param1, (1 << 1));
+    ov21_021D47F0(heapID, &v0[0], param1, 1 << 1);
 
     return v0;
 }
@@ -445,7 +445,7 @@ static int EnterPokedexSearch(void *graphics, PokedexGraphicsManager *graphicsMa
         break;
     case 1:
         DefaultDisplay(searchDisplay, v2, searchSettings, v1, graphicsMan->heapID);
-        BrightnessController_StartTransition(1, 0, -16, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_MAIN_SCREEN);
+        BrightnessController_StartTransition(1, 0, -16, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_MAIN_SCREEN);
         graphicsMan->state++;
         break;
     case 2:
@@ -486,7 +486,7 @@ static int ExitPokedexSearch(void *graphics, PokedexGraphicsManager *graphicsMan
     switch (graphicsMan->state) {
     case 0:
         if (searchSettings->applyFilter == FALSE) {
-            BrightnessController_StartTransition(6, -16, 0, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_MAIN_SCREEN);
+            BrightnessController_StartTransition(6, -16, 0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_MAIN_SCREEN);
             graphicsMan->state++;
         } else {
             graphicsMan->state = 2;

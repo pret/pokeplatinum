@@ -245,7 +245,7 @@ static BOOL (*const sMovementAnimationFuncs[])(MoveAnimData *) = {
 static void MapObject_DoAnimation(SysTask *task, void *data)
 {
     MoveAnimData *animData = data;
-    while (sMovementAnimationFuncs[animData->state](animData) == TRUE) {}
+    while (sMovementAnimationFuncs[animData->state](animData) == TRUE) { }
 }
 
 static BOOL MovementAnimation_Init(MoveAnimData *data)

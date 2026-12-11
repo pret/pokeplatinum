@@ -342,11 +342,11 @@ void ov62_022307C0(UnkStruct_0208C06C *param0)
         if (param0->unk_534.unk_1A4 - 1 == v0) {
             v2 = v2;
             v3 = (25 + (36 * (5 - 1)));
-            ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v0].unk_00, (2 - 1));
+            ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v0].unk_00, 2 - 1);
         } else {
             v2 = v2 - (4 * (param0->unk_534.unk_1A4 - v0));
             v3 = (16 * (param0->unk_534.unk_1A4 - v0 - 1)) + (25 + (36 * (5 - (param0->unk_534.unk_1A4 - v0))));
-            ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v0].unk_00, (3 - 1));
+            ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v0].unk_00, 3 - 1);
         }
 
         ov62_02230E68(param0->unk_534.unk_00[v0].unk_00, v2, v3);
@@ -429,7 +429,7 @@ void ov62_0223088C(UnkStruct_0208C06C *param0)
         } else {
             v6 = v6 - (4 * (param0->unk_534.unk_1A4 - v0));
             v7 = (16 * (param0->unk_534.unk_1A4 - v0 - 1)) + (25 + (36 * (5 - (param0->unk_534.unk_1A4 - v0))));
-            ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v0].unk_00, (3 - 1));
+            ManagedSprite_SetExplicitPaletteOffset(param0->unk_534.unk_00[v0].unk_00, 3 - 1);
         }
 
         ov62_02230E68(param0->unk_534.unk_00[v0].unk_00, v6, v7);
@@ -630,12 +630,12 @@ void ov62_02230C28(SysTask *param0, void *param1)
 
 void ov62_02230E68(ManagedSprite *param0, s16 param1, s16 param2)
 {
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param0, param1, param2, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param0, param1, param2, 256 * FX32_ONE );
 }
 
 void ov62_02230E74(ManagedSprite *param0, s16 *param1, s16 *param2)
 {
-    Sprite_GetPositionXYWithSubscreenOffset2(param0, param1, param2, (256 * FX32_ONE));
+    Sprite_GetPositionXYWithSubscreenOffset2(param0, param1, param2, 256 * FX32_ONE );
 }
 
 void ov62_02230E80(UnkStruct_0208C06C *param0)
@@ -679,7 +679,7 @@ void ov62_02230E80(UnkStruct_0208C06C *param0)
             v2.heapID = HEAP_ID_102;
             v7[v11]->unk_14 = sub_02012B60(&v2, v7[v11]->unk_18);
 
-            sub_02012AC0(v7[v11]->unk_14, (2 - 1));
+            sub_02012AC0(v7[v11]->unk_14, 2 - 1);
             Window_Remove(&v6);
             sub_020129D0(v7[v11]->unk_14, 0);
         }
@@ -796,7 +796,7 @@ void ov62_0223118C(UnkStruct_ov62_022312B0 *param0, UnkStruct_ov62_0223118C *par
 
     param0->unk_0C = sub_02012B60(&v2, param0->unk_10);
 
-    sub_02012AC0(param0->unk_0C, (2 - 1));
+    sub_02012AC0(param0->unk_0C, 2 - 1);
     Window_Remove(&v6);
     sub_020129D0(param0->unk_0C, 0);
 }
@@ -981,7 +981,7 @@ void ov62_02231560(int *param0, int *param1, int param2, int param3, int param4,
 
 void ov62_022315C8(int *param0, int *param1, int param2)
 {
-    ov62_022314F0(param0, param1, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), param2);
+    ov62_022314F0(param0, param1, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, param2);
 }
 
 BOOL ov62_022315E0(int *param0, int *param1, int param2, int param3)

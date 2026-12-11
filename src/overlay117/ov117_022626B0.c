@@ -373,7 +373,7 @@ static void ov117_02262A70(UnkStruct_ov117_022626B0 *param0)
         fx16 v3 = FX_CosIdx(param0->unk_08);
 
         NNS_G3dGeTranslate(0, (9 + 10) * FX32_ONE, -5 * FX32_ONE);
-        NNS_G3dGeScale(param0->unk_260 + param0->unk_260 * (param0->unk_268 + param0->unk_26C) / 100, param0->unk_264 + param0->unk_264 * param0->unk_26A / 100, (FX32_ONE));
+        NNS_G3dGeScale(param0->unk_260 + param0->unk_260 * (param0->unk_268 + param0->unk_26C) / 100, param0->unk_264 + param0->unk_264 * param0->unk_26A / 100, FX32_ONE );
     }
 
     {
@@ -949,7 +949,7 @@ static void ov117_02263A6C(UnkStruct_ov117_022626B0 *param0, ManagedSprite *para
         v0 = ov117_022637AC(param0, 0) + 1;
     }
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param1, param0->unk_21C, (param0->unk_230 >> FX32_SHIFT) + Unk_ov117_02266B05[param0->unk_270].unk_02, ((192 + 160) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param1, param0->unk_21C, (param0->unk_230 >> FX32_SHIFT) + Unk_ov117_02266B05[param0->unk_270].unk_02, (192 + 160) << FX32_SHIFT);
     ManagedSprite_SetAnim(param1, v0);
     Sprite_TickFrame(param1->sprite);
 }

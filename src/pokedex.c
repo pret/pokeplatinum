@@ -25,7 +25,7 @@ static const u16 sExcludedMonsNational[] = {
     SPECIES_SHAYMIN,
     SPECIES_ARCEUS
 };
-static const u16 sExcludedMonsLocal[] = {};
+static const u16 sExcludedMonsLocal[] = { };
 
 int Pokedex_SaveSize(void)
 {

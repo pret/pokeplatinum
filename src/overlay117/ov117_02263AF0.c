@@ -476,7 +476,7 @@ static void ov117_02263C8C(int param0, int param1, int param2, fx32 *param3, fx3
     *param4 = v0;
 
     if (v0 > (FX32_ONE)) {
-        *param3 += FX_Mul((v0 - (FX32_ONE)), (FX32_CONST(1.1)));
+        *param3 += FX_Mul(v0 - (FX32_ONE), FX32_CONST(1.1));
     }
 }
 
@@ -594,7 +594,7 @@ static int ov117_02263E1C(UnkStruct_ov117_02261280 *param0, const UnkStruct_ov11
         s16 v3, v4;
         s32 v5 = 0;
 
-        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_10, &v3, &v4, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_10, &v3, &v4, (192 + 160) << FX32_SHIFT);
 
         switch (v1->unk_07) {
         case 0:
@@ -651,14 +651,14 @@ static BOOL ov117_02263F80(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
     f32 v7;
     fx32 v8;
 
-    Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v2, &v3, ((192 + 160) << FX32_SHIFT));
+    Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v2, &v3, (192 + 160) << FX32_SHIFT);
 
     switch (param1->unk_14->unk_07) {
     case 0:
         v6 = Unk_ov117_02266BB4[1].unk_02 - v3;
 
-        ManagedSprite_OffsetPositionFxXY(param1->unk_10, 0, (FX32_CONST(5.0)));
-        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_OffsetPositionFxXY(param1->unk_10, 0, FX32_CONST(5.0));
+        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, (192 + 160) << FX32_SHIFT);
 
         v5 = Unk_ov117_02266BB4[1].unk_02 - v1;
 
@@ -670,7 +670,7 @@ static BOOL ov117_02263F80(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
         v6 = v2 - Unk_ov117_02266BB4[3].unk_00;
 
         ManagedSprite_OffsetPositionFxXY(param1->unk_10, -(FX32_CONST(5.0)), 0);
-        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, (192 + 160) << FX32_SHIFT);
 
         v5 = v0 - Unk_ov117_02266BB4[3].unk_00;
 
@@ -682,7 +682,7 @@ static BOOL ov117_02263F80(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
         v6 = v3 - Unk_ov117_02266BB4[0].unk_02;
 
         ManagedSprite_OffsetPositionFxXY(param1->unk_10, 0, -(FX32_CONST(5.0)));
-        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, (192 + 160) << FX32_SHIFT);
 
         v5 = v1 - Unk_ov117_02266BB4[0].unk_02;
 
@@ -693,8 +693,8 @@ static BOOL ov117_02263F80(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
     case 3:
         v6 = Unk_ov117_02266BB4[2].unk_00 - v2;
 
-        ManagedSprite_OffsetPositionFxXY(param1->unk_10, (FX32_CONST(5.0)), 0);
-        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_OffsetPositionFxXY(param1->unk_10, FX32_CONST(5.0), 0);
+        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_10, &v0, &v1, (192 + 160) << FX32_SHIFT);
 
         v5 = Unk_ov117_02266BB4[2].unk_00 - v0;
 
@@ -780,7 +780,7 @@ static ManagedSprite *ov117_0226417C(UnkStruct_ov117_02261280 *param0, const Unk
     v1.plttIdx = param1->unk_06;
     v0 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &v1);
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, param1->unk_00, param1->unk_02, ((192 + 160) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, param1->unk_00, param1->unk_02, (192 + 160) << FX32_SHIFT);
     ManagedSprite_SetAnim(v0, param1->unk_04);
     ManagedSprite_SetAffineOverwriteMode(v0, AFFINE_OVERWRITE_MODE_DOUBLE);
     Sprite_TickFrame(v0->sprite);
@@ -827,7 +827,7 @@ static void ov117_02264214(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
                 break;
             }
 
-            ManagedSprite_SetPositionXYWithSubscreenOffset(v1, 128, 96, ((192 + 160) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(v1, 128, 96, (192 + 160) << FX32_SHIFT);
             ManagedSprite_SetAnim(v1, v6);
             Sprite_TickFrame(v1->sprite);
 
@@ -855,7 +855,7 @@ static void ov117_02264214(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
             break;
         }
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(v1, 128, 96, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(v1, 128, 96, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(v1, 28 + LCRNG_Next() % 3);
         Sprite_TickFrame(v1->sprite);
 
@@ -880,7 +880,7 @@ static void ov117_02264214(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
             break;
         }
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(v1, 128, 96, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(v1, 128, 96, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(v1, 11);
         Sprite_TickFrame(v1->sprite);
 
@@ -956,7 +956,7 @@ BOOL ov117_02264560(UnkStruct_ov117_02261280 *param0)
             v4 = 128 + (FX_Mul(CalcSineDegrees_FX32(v1->unk_0C), v1->unk_04)) / FX32_ONE;
             v5 = 96 + (-FX_Mul(CalcCosineDegrees_FX32(v1->unk_0C), v1->unk_04)) / FX32_ONE;
 
-            ManagedSprite_SetPositionXYWithSubscreenOffset(v1->unk_00, v4, v5, ((192 + 160) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(v1->unk_00, v4, v5, (192 + 160) << FX32_SHIFT);
 
             v1->unk_14--;
             v6++;
@@ -983,7 +983,7 @@ BOOL ov117_02264560(UnkStruct_ov117_02261280 *param0)
             v4 = 128 + (FX_Mul(CalcSineDegrees_FX32(v2->unk_0C), v2->unk_04)) / FX32_ONE;
             v5 = 96 + (-FX_Mul(CalcCosineDegrees_FX32(v2->unk_0C), v2->unk_04)) / FX32_ONE;
 
-            ManagedSprite_SetPositionXYWithSubscreenOffset(v2->unk_00, v4, v5, ((192 + 160) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(v2->unk_00, v4, v5, (192 + 160) << FX32_SHIFT);
 
             v2->unk_14--;
             v6++;
@@ -1010,7 +1010,7 @@ BOOL ov117_02264560(UnkStruct_ov117_02261280 *param0)
             v4 = 128 + (FX_Mul(CalcSineDegrees_FX32(v3->unk_0C), v3->unk_04)) / FX32_ONE;
             v5 = 96 + (-FX_Mul(CalcCosineDegrees_FX32(v3->unk_0C), v3->unk_04)) / FX32_ONE;
 
-            ManagedSprite_SetPositionXYWithSubscreenOffset(v3->unk_00, v4, v5, ((192 + 160) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(v3->unk_00, v4, v5, (192 + 160) << FX32_SHIFT);
 
             v3->unk_14--;
             v6++;
@@ -1060,7 +1060,7 @@ static ManagedSprite *ov117_02264884(UnkStruct_ov117_02261280 *param0, int param
     v1 = Unk_ov117_02266D34;
     v0 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &v1);
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, (9 * 8) - param2 * 16, (4 * 8), ((192 + 160) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, (9 * 8) - param2 * 16, 4 * 8, (192 + 160) << FX32_SHIFT);
     ManagedSprite_SetAnim(v0, 0 + param1);
     Sprite_TickFrame(v0->sprite);
     ManagedSprite_SetAnimateFlag(v0, 1);
@@ -1124,7 +1124,7 @@ static void ov117_0226498C(UnkStruct_ov117_02264930 *param0)
 
     v0 = (9 * 8) - param0->unk_06 * 16;
 
-    Sprite_GetPositionXYWithSubscreenOffset2(param0->unk_00, &v1, &v2, ((192 + 160) << FX32_SHIFT));
+    Sprite_GetPositionXYWithSubscreenOffset2(param0->unk_00, &v1, &v2, (192 + 160) << FX32_SHIFT);
 
     if (v0 > v1) {
         v1 += 2;
@@ -1132,7 +1132,7 @@ static void ov117_0226498C(UnkStruct_ov117_02264930 *param0)
             v1 = v0;
         }
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_00, v1, v2, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_00, v1, v2, (192 + 160) << FX32_SHIFT);
     }
 }
 
@@ -1153,7 +1153,7 @@ static void ov117_022649D8(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
             param1->unk_05 = 1;
 
             ManagedSprite_SetAnim(param1->unk_00, 0 + param1->unk_04);
-            ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00, (9 * 8) - 5 * 16, (4 * 8), ((192 + 160) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00, (9 * 8) - 5 * 16, 4 * 8, (192 + 160) << FX32_SHIFT);
 
             for (v1 = 0; v1 < 5; v1++) {
                 v2 = &param0->unk_3D10[v1];
@@ -1445,7 +1445,7 @@ void ov117_02264FB0(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226504C *
 
     for (v2 = 0; v2 < 4; v2++) {
         param1->unk_00[v2] = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &v1);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v2], Unk_ov117_02266BB4[v2].unk_00, Unk_ov117_02266BB4[v2].unk_02, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v2], Unk_ov117_02266BB4[v2].unk_00, Unk_ov117_02266BB4[v2].unk_02, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param1->unk_00[v2], 31 + v2 / 2);
         Sprite_TickFrame(param1->unk_00[v2]->sprite);
     }
@@ -1480,22 +1480,22 @@ void ov117_02265064(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022653F4 *
 
     for (v1 = 0; v1 < 3; v1++) {
         v3 = 256 / 2 + FX_Mul(CalcSineDegrees_FX32(param1->unk_E4 + param1->unk_00[v1].unk_0C), 76);
-        v4 = 196 / 2 + (-FX_Mul(CalcCosineDegrees_FX32(param1->unk_E4 + param1->unk_00[v1].unk_0C), (64 + 4)));
+        v4 = 196 / 2 + (-FX_Mul(CalcCosineDegrees_FX32(param1->unk_E4 + param1->unk_00[v1].unk_0C), 64 + 4));
 
         param1->unk_00[v1].unk_00 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &v0);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_00, v3, v4 + -24, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_00, v3, v4 + -24, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param1->unk_00[v1].unk_00, Unk_ov117_02266B7A[v1 + 1]);
         Sprite_TickFrame(param1->unk_00[v1].unk_00->sprite);
         ManagedSprite_SetDrawFlag(param1->unk_00[v1].unk_00, 0);
 
         param1->unk_00[v1].unk_04 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &Unk_ov117_02266DD0);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_04, 0, 0, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_04, 0, 0, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param1->unk_00[v1].unk_04, 33);
         Sprite_TickFrame(param1->unk_00[v1].unk_04->sprite);
         ManagedSprite_SetDrawFlag(param1->unk_00[v1].unk_04, 0);
 
         param1->unk_00[v1].unk_08 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &Unk_ov117_02266E04);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_08, v3, v4 + -24 + 24, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_08, v3, v4 + -24 + 24, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetExplicitOamMode(param1->unk_00[v1].unk_08, GX_OAM_MODE_XLU);
         ManagedSprite_SetAffineOverwriteMode(param1->unk_00[v1].unk_08, AFFINE_OVERWRITE_MODE_NORMAL);
         ManagedSprite_SetAffineScale(param1->unk_00[v1].unk_08, 1.0f, 1.0f);
@@ -1651,7 +1651,7 @@ static int ov117_02265454(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
     case 0:
         ManagedSprite_SetDrawFlag(param2->unk_00, 1);
         ManagedSprite_SetDrawFlag(param2->unk_08, 1);
-        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_00, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_00, &v0, &v1, (192 + 160) << FX32_SHIFT);
         param2->unk_1C = v0;
         param2->unk_1E = v1;
         param2->unk_11++;
@@ -1683,8 +1683,8 @@ static int ov117_02265454(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
             break;
         }
         if (param2->unk_12 >= 15) {
-            ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, param2->unk_1C, param2->unk_1E, ((192 + 160) << FX32_SHIFT));
-            ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, param2->unk_1C, param2->unk_1E + 24, ((192 + 160) << FX32_SHIFT));
+            ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, param2->unk_1C, param2->unk_1E, (192 + 160) << FX32_SHIFT);
+            ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, param2->unk_1C, param2->unk_1E + 24, (192 + 160) << FX32_SHIFT);
             ov117_02265428(param2, 2);
             ov117_0226639C(param0, param2, &param2->unk_30);
 
@@ -1692,10 +1692,10 @@ static int ov117_02265454(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
         }
 
         v6 = ((180 * param2->unk_12) << FX32_SHIFT) / 15;
-        v7 = -(FX_Mul(CalcSineDegrees_FX32(v6), (24 << FX32_SHIFT))) / FX32_ONE;
+        v7 = -(FX_Mul(CalcSineDegrees_FX32(v6), 24 << FX32_SHIFT)) / FX32_ONE;
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, v0, v1 + v7, ((192 + 160) << FX32_SHIFT));
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, v0, v1 + 24, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, v0, v1 + v7, (192 + 160) << FX32_SHIFT);
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, v0, v1 + 24, (192 + 160) << FX32_SHIFT);
 
         v8 = FX32_ONE - (FX32_ONE * (-v7 / 3) / ((24 << FX32_SHIFT) >> FX32_SHIFT));
         v9 = FX_FX32_TO_F32(v8);
@@ -1723,12 +1723,12 @@ static int ov117_02265644(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
     }
 
     v2 = ((180 * param1->unk_F3) << FX32_SHIFT) / Unk_ov117_02266BC4[param1->unk_F4].unk_00;
-    v3 = -(FX_Mul(CalcSineDegrees_FX32(v2), (12 << FX32_SHIFT))) / FX32_ONE;
+    v3 = -(FX_Mul(CalcSineDegrees_FX32(v2), 12 << FX32_SHIFT)) / FX32_ONE;
     v0 = 256 / 2 + FX_Mul(CalcSineDegrees_FX32(param1->unk_E4 + param2->unk_0C), 76);
-    v1 = 196 / 2 + (-FX_Mul(CalcCosineDegrees_FX32(param1->unk_E4 + param2->unk_0C), (64 + 4)));
+    v1 = 196 / 2 + (-FX_Mul(CalcCosineDegrees_FX32(param1->unk_E4 + param2->unk_0C), 64 + 4));
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, v0, v1 + -24 + v3, ((192 + 160) << FX32_SHIFT));
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, v0, v1 + -24 + 24, ((192 + 160) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, v0, v1 + -24 + v3, (192 + 160) << FX32_SHIFT);
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, v0, v1 + -24 + 24, (192 + 160) << FX32_SHIFT);
 
     v4 = FX32_ONE - (FX32_ONE * (-v3 / 3) / ((12 << FX32_SHIFT) >> FX32_SHIFT));
     v5 = FX_FX32_TO_F32(v4);
@@ -1759,8 +1759,8 @@ static int ov117_022657C4(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
     switch (param2->unk_11) {
     case 0:
         Sound_PlayEffect(SEQ_SE_PL_BALLOON05_sseq);
-        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_00, &v0, &v1, ((192 + 160) << FX32_SHIFT));
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_04, v0, v1 + -32, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_00, &v0, &v1, (192 + 160) << FX32_SHIFT);
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_04, v0, v1 + -32, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param2->unk_04, 33);
         ManagedSprite_SetDrawFlag(param2->unk_04, 1);
         ManagedSprite_SetAnim(param2->unk_00, Unk_ov117_02266B7A[param2->unk_14] + 2);
@@ -1773,7 +1773,7 @@ static int ov117_022657C4(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
         if (param2->unk_12 == param2->unk_13) {
             ManagedSprite_SetAnim(param2->unk_00, Unk_ov117_02266B7A[param2->unk_14] + 1);
             ManagedSprite_SetDrawFlag(param2->unk_04, 0);
-            ManagedSprite_TickNFrames(param2->unk_04, (4 * FX32_ONE));
+            ManagedSprite_TickNFrames(param2->unk_04, 4 * FX32_ONE );
         }
 
         if (param2->unk_12 == 0) {
@@ -1811,9 +1811,9 @@ static int ov117_022657C4(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
         v3 += param2->unk_0C / ((360 / 12) << FX32_SHIFT);
         v3 %= 12;
         v4 = 256 / 2 + FX_Mul(CalcSineDegrees_FX32((360 << FX32_SHIFT) / 12 * v3), 76);
-        v5 = 196 / 2 + (-FX_Mul(CalcCosineDegrees_FX32((360 << FX32_SHIFT) / 12 * v3), (64 + 4)));
+        v5 = 196 / 2 + (-FX_Mul(CalcCosineDegrees_FX32((360 << FX32_SHIFT) / 12 * v3), 64 + 4));
 
-        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_00, &v6, &v7, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param2->unk_00, &v6, &v7, (192 + 160) << FX32_SHIFT);
 
         v7 -= -24;
 
@@ -1830,11 +1830,11 @@ static int ov117_022657C4(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_0226
         param2->unk_2C += param2->unk_24;
 
         v8 = ((180 * param2->unk_12) << FX32_SHIFT) / param2->unk_18;
-        v9 = -(FX_Mul(CalcSineDegrees_FX32(v8), (12 << FX32_SHIFT))) / FX32_ONE;
+        v9 = -(FX_Mul(CalcSineDegrees_FX32(v8), 12 << FX32_SHIFT)) / FX32_ONE;
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, param2->unk_28 / FX32_ONE, param2->unk_2C / FX32_ONE + -24 + v9, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00, param2->unk_28 / FX32_ONE, param2->unk_2C / FX32_ONE + -24 + v9, (192 + 160) << FX32_SHIFT);
         ManagedSprite_TickNFrames(param2->unk_00, ((8 + 8 + 12 + 8 + 8) << FX32_SHIFT) / param2->unk_18);
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, param2->unk_28 / FX32_ONE, param2->unk_2C / FX32_ONE + -24 + 24, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_08, param2->unk_28 / FX32_ONE, param2->unk_2C / FX32_ONE + -24 + 24, (192 + 160) << FX32_SHIFT);
 
         param2->unk_12--;
 
@@ -1861,12 +1861,12 @@ void ov117_02265ABC(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_02265C3C *
     for (v1 = 0; v1 < 3; v1++) {
         param1->unk_00[v1].unk_00 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &v0);
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_00, 0, 0, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_00, 0, 0, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetDrawFlag(param1->unk_00[v1].unk_00, 0);
 
         param1->unk_00[v1].unk_04 = SpriteSystem_NewSprite(param0->unk_24, param0->unk_28, &Unk_ov117_02266DD0);
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_04, 0, 0, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00[v1].unk_04, 0, 0, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param1->unk_00[v1].unk_04, 33);
         Sprite_TickFrame(param1->unk_00[v1].unk_04->sprite);
         ManagedSprite_SetDrawFlag(param1->unk_00[v1].unk_04, 0);
@@ -1912,7 +1912,7 @@ void ov117_02265B58(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_02265C3C *
     v3 = Unk_ov117_02266BD8[param0->unk_00->unk_30][v2];
     v4->unk_10 = Unk_ov117_02266BB4[v3].unk_02 + -24;
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v4->unk_00, Unk_ov117_02266BB4[v3].unk_00, v4->unk_10 + -96, ((192 + 160) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v4->unk_00, Unk_ov117_02266BB4[v3].unk_00, v4->unk_10 + -96, (192 + 160) << FX32_SHIFT);
     Sprite_TickFrame(v4->unk_00->sprite);
 
     v4->unk_12 = param2;
@@ -1940,7 +1940,7 @@ static BOOL ov117_02265C3C(UnkStruct_ov117_02265C3C *param0, UnkStruct_ov117_022
 
     switch (param1->unk_13) {
     case 0:
-        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_00, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_00, &v0, &v1, (192 + 160) << FX32_SHIFT);
         param1->unk_08 = v0 * FX32_ONE;
         param1->unk_0C = v1 * FX32_ONE;
         param1->unk_13++;
@@ -1959,8 +1959,8 @@ static BOOL ov117_02265C3C(UnkStruct_ov117_02265C3C *param0, UnkStruct_ov117_022
         }
         break;
     case 2:
-        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_00, &v0, &v1, ((192 + 160) << FX32_SHIFT));
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_04, v0, v1 + -32, ((192 + 160) << FX32_SHIFT));
+        Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_00, &v0, &v1, (192 + 160) << FX32_SHIFT);
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_04, v0, v1 + -32, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param1->unk_04, 33);
         ManagedSprite_SetDrawFlag(param1->unk_04, 1);
         Sound_PlayEffect(SEQ_SE_PL_BALLOON05_sseq);
@@ -1973,7 +1973,7 @@ static BOOL ov117_02265C3C(UnkStruct_ov117_02265C3C *param0, UnkStruct_ov117_022
         param1->unk_14--;
 
         if (param1->unk_14 == 3) {
-            ManagedSprite_TickNFrames(param1->unk_04, (4 * FX32_ONE));
+            ManagedSprite_TickNFrames(param1->unk_04, 4 * FX32_ONE );
         }
 
         if (param1->unk_14 == 0) {
@@ -1994,7 +1994,7 @@ static BOOL ov117_02265C3C(UnkStruct_ov117_02265C3C *param0, UnkStruct_ov117_022
         break;
     }
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00, param1->unk_08 / FX32_ONE, param1->unk_0C / FX32_ONE, ((192 + 160) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00, param1->unk_08 / FX32_ONE, param1->unk_0C / FX32_ONE, (192 + 160) << FX32_SHIFT);
     return 1;
 }
 
@@ -2274,7 +2274,7 @@ BOOL ov117_02266274(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_02266274 *
     switch (param1->unk_04) {
     case 0:
     case 5:
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00, 128, 16, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param1->unk_00, 128, 16, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetDrawFlag(param1->unk_00, 1);
         param1->unk_04++;
         break;
@@ -2358,10 +2358,10 @@ static void ov117_0226639C(UnkStruct_ov117_02261280 *param0, UnkStruct_ov117_022
     s16 v0, v1;
     int v2;
 
-    Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_00, &v0, &v1, ((192 + 160) << FX32_SHIFT));
+    Sprite_GetPositionXYWithSubscreenOffset2(param1->unk_00, &v0, &v1, (192 + 160) << FX32_SHIFT);
 
     for (v2 = 0; v2 < 2; v2++) {
-        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00[v2], v0, v1 + 28, ((192 + 160) << FX32_SHIFT));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(param2->unk_00[v2], v0, v1 + 28, (192 + 160) << FX32_SHIFT);
         ManagedSprite_SetAnim(param2->unk_00[v2], 27);
         ManagedSprite_SetExplicitOamMode(param2->unk_00[v2], GX_OAM_MODE_XLU);
         ManagedSprite_SetDrawFlag(param2->unk_00[v2], 1);

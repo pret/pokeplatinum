@@ -104,7 +104,7 @@ static void ov77_021D54B0()
     PlttTransfer_Init(11, heapID);
     CharTransfer_ClearBuffers();
     PlttTransfer_Clear();
-    VramTransfer_New((3 * 2), heapID);
+    VramTransfer_New(3 * 2, heapID);
 }
 
 static void ov77_021D54E8(const int param0, UnkStruct_ov77_021D5564 *param1, const int param2, AffineSpriteListTemplate *param3, SpriteResourcesHeader *param4, int param5, int param6)
@@ -144,7 +144,7 @@ void ov77_021D5564(UnkStruct_ov77_021D5564 *param0)
     NNS_G2dInitOamManagerModule();
     RenderOam_Init(0, 128, 0, 32, 0, 128, 0, 32, heapID);
 
-    param0->unk_00 = SpriteList_InitRendering(((3 + 1 + 1 + 2 + 4) + 6 + 16), &param0->unk_04, heapID);
+    param0->unk_00 = SpriteList_InitRendering((3 + 1 + 1 + 2 + 4) + 6 + 16, &param0->unk_04, heapID);
     param0->unk_300 = CellTransfer_New(3, heapID);
 
     for (i = 0; i < 4; i++) {
@@ -249,18 +249,18 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
     };
     const int v4[6] = {
         (256 + 8),
-        (256 + 32),
-        (256 + 32),
-        (256 + 32),
-        (256 + 32),
+        256 + 32,
+        256 + 32,
+        256 + 32,
+        256 + 32,
         (256 + 32)
     };
     const int v5[6] = {
         (16 * 8),
-        (14 * 8),
-        (18 * 8),
-        (20 * 8),
-        (18 * 8),
+        14 * 8,
+        18 * 8,
+        20 * 8,
+        18 * 8,
         (22 * 8)
     };
 

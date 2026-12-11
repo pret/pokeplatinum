@@ -15,8 +15,8 @@ UnkStruct_0207E060 *sub_0207E060(const TrainerInfo *info, enum HeapID heapID)
     UnkStruct_0207E060 *v0;
     BOOL v1;
 
-    v0 = Heap_Alloc(heapID, (sizeof(UnkStruct_0207E060)));
-    memset(v0, 0, (sizeof(UnkStruct_0207E060)));
+    v0 = Heap_Alloc(heapID, sizeof(UnkStruct_0207E060));
+    memset(v0, 0, sizeof(UnkStruct_0207E060));
 
     v0->unk_1B = 28;
     v0->unk_1E = TrainerInfo_Gender(info);
@@ -24,7 +24,7 @@ UnkStruct_0207E060 *sub_0207E060(const TrainerInfo *info, enum HeapID heapID)
     v0->unk_18 = TrainerInfo_GameCode(info);
     v0->language = TrainerInfo_Language(info);
 
-    v1 = NintendoWFC_SetStatusData(v0, (sizeof(UnkStruct_0207E060)));
+    v1 = NintendoWFC_SetStatusData(v0, sizeof(UnkStruct_0207E060));
     GF_ASSERT(v1 == 1);
 
     return v0;

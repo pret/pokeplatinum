@@ -890,7 +890,7 @@ BOOL sub_0200FC58(ScreenFade *param0)
     if (param0->state == 0) {
         static const UnkStruct_0200FC2C v0 = {
             0,
-            ((0xffff * 90) / 360),
+            (0xffff * 90) / 360,
             0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
@@ -990,7 +990,7 @@ BOOL sub_0200FD34(ScreenFade *param0)
     if (param0->state == 0) {
         static const UnkStruct_0200FD34 v0 = {
             ((0xffff * 90) / 360),
-            ((0xffff * 0) / 360),
+            (0xffff * 0) / 360,
             0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
@@ -1013,7 +1013,7 @@ BOOL sub_0200FD60(ScreenFade *param0)
     if (param0->state == 0) {
         static const UnkStruct_0200FD34 v0 = {
             ((0xffff * 0) / 360),
-            ((0xffff * 90) / 360),
+            (0xffff * 90) / 360,
             0,
             GX_BLEND_ALL,
             GX_BLEND_PLANEMASK_BD,
@@ -1152,7 +1152,7 @@ BOOL sub_0200FEA4(ScreenFade *param0)
 {
     if (param0->state == 0) {
         UnkStruct_0200FEA4 v0 = {
-            ((0 * 0xffff) / 360), ((179 * 0xffff) / 360), GX_BLEND_PLANEMASK_BD, GX_BLEND_ALL, 1
+            ((0 * 0xffff) / 360), (179 * 0xffff) / 360, GX_BLEND_PLANEMASK_BD, GX_BLEND_ALL, 1
         };
 
         SetScreenBackgroundColor(param0->color);
@@ -1170,7 +1170,7 @@ BOOL sub_0200FEEC(ScreenFade *param0)
 {
     if (param0->state == 0) {
         UnkStruct_0200FEA4 v0 = {
-            ((0 * 0xffff) / 360), ((179 * 0xffff) / 360), GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 0
+            ((0 * 0xffff) / 360), (179 * 0xffff) / 360, GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 0
         };
 
         SetScreenBackgroundColor(param0->color);
@@ -1188,7 +1188,7 @@ BOOL sub_0200FF30(ScreenFade *param0)
 {
     if (param0->state == 0) {
         UnkStruct_0200FF30 v0 = {
-            ((0 * 0xffff) / 360), ((45 * 0xffff) / 360), GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 1
+            ((0 * 0xffff) / 360), (45 * 0xffff) / 360, GX_BLEND_ALL, GX_BLEND_PLANEMASK_BD, 1
         };
 
         SetScreenBackgroundColor(param0->color);
@@ -1206,7 +1206,7 @@ BOOL sub_0200FF78(ScreenFade *param0)
 {
     if (param0->state == 0) {
         UnkStruct_0200FF30 v0 = {
-            ((0 * 0xffff) / 360), ((45 * 0xffff) / 360), GX_BLEND_PLANEMASK_BD, GX_BLEND_ALL, 0
+            ((0 * 0xffff) / 360), (45 * 0xffff) / 360, GX_BLEND_PLANEMASK_BD, GX_BLEND_ALL, 0
         };
 
         SetScreenBackgroundColor(param0->color);
@@ -2456,7 +2456,7 @@ static void sub_02011738(UnkStruct_0201184C *param0, const UnkStruct_02011738 *p
     param0->unk_10 = param1->unk_08;
 
     for (v0 = 0; v0 < param1->unk_08; v0++) {
-        sub_020101D4(&param0->unk_0C[v0].unk_00, &param0->unk_0C[v0].unk_20, &param0->unk_0C[v0].unk_10, (param1->unk_00 + v0), (param1->unk_04 + v0), param2);
+        sub_020101D4(&param0->unk_0C[v0].unk_00, &param0->unk_0C[v0].unk_20, &param0->unk_0C[v0].unk_10, param1->unk_00 + v0, param1->unk_04 + v0, param2);
     }
 
     sub_02010588(&param0->unk_00, param1->unk_0A, screen, heapID);
@@ -2674,7 +2674,7 @@ static void sub_02011B58(UnkStruct_02011AFC *param0)
     for (v5 = 0; v5 < 96; v5++) {
         if (param0->unk_0C.unk_00 < ((90 * 0xffff) / 360)) {
             v3 = 128;
-            v4 = sub_020100FC(v2, (96 - v5));
+            v4 = sub_020100FC(v2, 96 - v5);
 
             if (v4 > 127) {
                 v4 = 127;
@@ -2702,7 +2702,7 @@ static void sub_02011B58(UnkStruct_02011AFC *param0)
             v1->unk_300[0][v5] = 128;
             v1->unk_300[1][v5] = 128;
         } else {
-            v3 = sub_020100FC(((90 * 0xffff) / 360) - v2, (v5 - 96));
+            v3 = sub_020100FC(((90 * 0xffff) / 360) - v2, v5 - 96);
 
             if (v3 > 127) {
                 v3 = 127;
@@ -2846,8 +2846,8 @@ static void sub_02011E60(UnkStruct_02011E04 *param0)
     v1 = sub_02010604(&param0->unk_00, 1);
 
     for (v5 = 0; v5 < 96; v5++) {
-        v3 = sub_020100FC(v2, (96 - v5));
-        v4 = sub_020100FC(((90 * 0xffff) / 360) - v2, (96 - v5));
+        v3 = sub_020100FC(v2, 96 - v5);
+        v4 = sub_020100FC(((90 * 0xffff) / 360) - v2, 96 - v5);
 
         if (v3 > 127) {
             v3 = 127;

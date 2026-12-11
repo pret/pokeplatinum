@@ -572,7 +572,7 @@ static fx32 ov70_02263290(UnkStruct_ov70_02263270 *param0)
         param0->unk_04++;
 
         v0 = (param0->unk_04 * 0x7fff) / 4;
-        param0->unk_00 = FX_Mul(FX_SinIdx(v0), (FX32_CONST(6)));
+        param0->unk_00 = FX_Mul(FX_SinIdx(v0), FX32_CONST(6));
 
         if (param0->unk_04 >= 4) {
             if (param0->unk_07 == 1) {
@@ -2579,10 +2579,10 @@ static BOOL ov70_02265144(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E
     ov70_0225C700(&v4, &v0);
 
     v5.x = 0;
-    v5.y = FX_Div(FX_Mul(FX32_CONST(param0->unk_08), (v1.y - v0.y)), FX32_CONST(24));
+    v5.y = FX_Div(FX_Mul(FX32_CONST(param0->unk_08), v1.y - v0.y), FX32_CONST(24));
 
     if (param0->unk_08 >= 4) {
-        v5.z = FX_Div(FX_Mul(FX32_CONST(param0->unk_08 - 4), (v1.z - v0.z)), FX32_CONST(20));
+        v5.z = FX_Div(FX_Mul(FX32_CONST(param0->unk_08 - 4), v1.z - v0.z), FX32_CONST(20));
     } else {
         v5.z = 0;
     }
@@ -2591,7 +2591,7 @@ static BOOL ov70_02265144(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E
     ov70_02260B18(param2, v5.x, v5.y, v5.z);
 
     v6 = (param0->unk_08 * 0x7fff) / 24;
-    v5.y += FX_Mul(FX_SinIdx(v6), (FX32_CONST(16)));
+    v5.y += FX_Mul(FX_SinIdx(v6), FX32_CONST(16));
 
     ov70_0225D048(param0->unk_0C, &v5);
 
@@ -2617,7 +2617,7 @@ static BOOL ov70_022652BC(UnkStruct_ov70_02265104 *param0, UnkStruct_ov70_02261E
 
     v0 = param0->unk_08 % 8;
     v2 = (v0 * 0x7fff) / 8;
-    v3 = FX_Mul(FX_SinIdx(v2), (FX32_CONST(3)));
+    v3 = FX_Mul(FX_SinIdx(v2), FX32_CONST(3));
 
     ov70_0225D054(param0->unk_0C, &v4);
     v4.y += v3;
@@ -2964,7 +2964,7 @@ static BOOL ov70_02265840(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DE
 
         v7.z = v6.z;
         v7.x = v0->unk_10;
-        v7.y = FX_Div(FX_Mul(FX32_CONST(v0->unk_14), (v6.y - v0->unk_0C)), FX32_CONST(24));
+        v7.y = FX_Div(FX_Mul(FX32_CONST(v0->unk_14), v6.y - v0->unk_0C), FX32_CONST(24));
         v7.y += v0->unk_0C;
 
         ov70_0225D048(v0->unk_00, &v7);

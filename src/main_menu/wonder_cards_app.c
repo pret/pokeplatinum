@@ -1190,8 +1190,8 @@ static void LoadPokemonSpritesForSelectedWc(WonderCardsAppData *appData)
         appData->selectedWcSprites[i] = MainMenuUtil_InitSprite(DS_SCREEN_MAIN, appData->selectedWcSprites[i], spriteX, 16, 10 + i);
         u8 *ncgrBuffer = Graphics_GetCharData(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON, PokeIconSpriteIndex(species, FALSE, HEAP_ID_SYSTEM), FALSE, &charData, appData->heapID);
 
-        DC_FlushRange(charData->pRawData, (4 * 4 * TILE_SIZE_4BPP));
-        GX_LoadOBJ(charData->pRawData, (0x64 + i * 4 * 4) * TILE_SIZE_4BPP, (4 * 4 * TILE_SIZE_4BPP));
+        DC_FlushRange(charData->pRawData, 4 * 4 * TILE_SIZE_4BPP);
+        GX_LoadOBJ(charData->pRawData, (0x64 + i * 4 * 4) * TILE_SIZE_4BPP, 4 * 4 * TILE_SIZE_4BPP);
 
         Sprite_SetExplicitPalette(appData->selectedWcSprites[i], PokeIconPaletteIndex(species, 0, 0) + 3);
         Heap_Free(ncgrBuffer);

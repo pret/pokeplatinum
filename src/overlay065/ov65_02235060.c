@@ -573,7 +573,7 @@ static void ov65_0223587C(UnkStruct_ov65_022358CC *param0, enum HeapID heapID, N
     int i;
 
     param0->unk_00 = SpriteList_InitRendering(96, &param0->unk_04, heapID);
-    SetSubScreenViewRect(&param0->unk_04, 0, (800 * FX32_ONE));
+    SetSubScreenViewRect(&param0->unk_04, 0, 800 * FX32_ONE );
 
     for (i = 0; i < 4; i++) {
         param0->unk_190[i] = SpriteResourceCollection_New(16, i, heapID);

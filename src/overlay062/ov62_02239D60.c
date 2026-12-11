@@ -393,7 +393,7 @@ static void ov62_02239F98(u32 param0, enum TouchScreenButtonState param1, void *
         ov62_02234540(v0, 0);
         ov62_0223ADC0(v0, v1->unk_1B0);
 
-        if ((v1->unk_04.unk_28[v1->unk_1B0] != 0) && (ov62_0223ADB0(v1->unk_04.unk_154, (1 << v1->unk_1B0)) != 1)) {
+        if ((v1->unk_04.unk_28[v1->unk_1B0] != 0) && (ov62_0223ADB0(v1->unk_04.unk_154, 1 << v1->unk_1B0) != 1)) {
             Sound_PlayPokemonCry(v1->unk_04.unk_28[v1->unk_1B0], v1->unk_04.unk_158[v1->unk_1B0]);
         }
         break;
@@ -520,7 +520,7 @@ static BOOL ov62_0223A394(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         ov62_02234540(param0, 1);
         ov62_0223B140(param0);
         ov62_0223AFEC(param0);
@@ -642,7 +642,7 @@ static BOOL ov62_0223A64C(UnkStruct_0208C06C *param0)
         GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 0);
         param0->unk_08++;
     case 1:
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         ov62_0223B140(param0);
         ov62_02234540(param0, 1);
         ov62_0223AFEC(param0);
@@ -747,7 +747,7 @@ static BOOL ov62_0223A93C(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         ov62_02234540(param0, 1);
         ov62_0223B140(param0);
         ov62_0223AFEC(param0);
@@ -781,7 +781,7 @@ static BOOL ov62_0223A9F4(UnkStruct_0208C06C *param0)
     switch (param0->unk_08) {
     case 0:
         ov62_0223ABBC(param0);
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
         param0->unk_08++;
     case 1:
@@ -1041,7 +1041,7 @@ static void ov62_0223ADC0(UnkStruct_0208C06C *param0, int param1)
 
     v2 = String_Init(255, HEAP_ID_102);
 
-    if (ov62_0223ADB0(v0->unk_04.unk_154, (1 << v0->unk_1B0)) == 1) {
+    if (ov62_0223ADB0(v0->unk_04.unk_154, 1 << v0->unk_1B0) == 1) {
         v4 = SPECIES_EGG;
     }
 
@@ -1081,7 +1081,7 @@ static void ov62_0223AE60(UnkStruct_0208C06C *param0)
         for (v5 = 0; v5 < 30; v5++) {
             v7 = v0->unk_04.unk_28[v5];
             v6 = v0->unk_04.unk_158[v5];
-            v9 = ov62_0223ADB0(v0->unk_04.unk_154, (1 << v5));
+            v9 = ov62_0223ADB0(v0->unk_04.unk_154, 1 << v5);
 
             if (v7 == 0) {
                 continue;
@@ -1178,7 +1178,7 @@ static void ov62_0223B050(UnkStruct_0208C06C *param0)
         return;
     }
 
-    if (ov62_0223ADB0(v0->unk_04.unk_154, (1 << v0->unk_1B0)) == 1) {
+    if (ov62_0223ADB0(v0->unk_04.unk_154, 1 << v0->unk_1B0) == 1) {
         if (species == SPECIES_MANAPHY) {
             form = EGG_FORM_MANAPHY;
         } else {
@@ -1238,9 +1238,9 @@ static void ov62_0223B158(UnkStruct_0208C06C *param0)
         v0->unk_04.unk_176 = 0;
     }
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(param0->unk_14.unk_00, (138 + (v0->unk_04.unk_176 * 3)), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, (140 + (v0->unk_04.unk_176 * 3)), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
-    PaletteData_LoadBufferFromFile(param0->unk_14.unk_14, NARC_INDEX_RESOURCE__ENG__BATT_REC__BATT_REC_GRA, (139 + (v0->unk_04.unk_176 * 3)), HEAP_ID_102, 0, PALETTE_SIZE_BYTES * 2, PLTT_DEST(12), PLTT_DEST(12));
+    Graphics_LoadTilesToBgLayerFromOpenNARC(param0->unk_14.unk_00, 138 + (v0->unk_04.unk_176 * 3), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, 140 + (v0->unk_04.unk_176 * 3), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
+    PaletteData_LoadBufferFromFile(param0->unk_14.unk_14, NARC_INDEX_RESOURCE__ENG__BATT_REC__BATT_REC_GRA, 139 + (v0->unk_04.unk_176 * 3), HEAP_ID_102, 0, PALETTE_SIZE_BYTES * 2, PLTT_DEST(12), PLTT_DEST(12));
 
     ov62_0223B050(param0);
     ov62_0223AE60(param0);
@@ -1267,9 +1267,9 @@ static void ov62_0223B230(UnkStruct_0208C06C *param0)
         }
     }
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(param0->unk_14.unk_00, (138 + (v0->unk_04.unk_176 * 3)), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, (140 + (v0->unk_04.unk_176 * 3)), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
-    PaletteData_LoadBufferFromFile(param0->unk_14.unk_14, NARC_INDEX_RESOURCE__ENG__BATT_REC__BATT_REC_GRA, (139 + (v0->unk_04.unk_176 * 3)), HEAP_ID_102, 0, PALETTE_SIZE_BYTES * 2, PLTT_DEST(12), PLTT_DEST(12));
+    Graphics_LoadTilesToBgLayerFromOpenNARC(param0->unk_14.unk_00, 138 + (v0->unk_04.unk_176 * 3), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, 140 + (v0->unk_04.unk_176 * 3), param0->unk_14.unk_10, 3, 0, 0, 0, HEAP_ID_102);
+    PaletteData_LoadBufferFromFile(param0->unk_14.unk_14, NARC_INDEX_RESOURCE__ENG__BATT_REC__BATT_REC_GRA, 139 + (v0->unk_04.unk_176 * 3), HEAP_ID_102, 0, PALETTE_SIZE_BYTES * 2, PLTT_DEST(12), PLTT_DEST(12));
 
     ov62_0223B050(param0);
     ov62_0223AE60(param0);
@@ -1622,7 +1622,7 @@ static BOOL ov62_0223B980(UnkStruct_0208C06C *param0)
         ov62_0223ABE4(param0);
         ov62_0223ABBC(param0);
         Bg_ClearTilemap(param0->unk_14.unk_10, 2);
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
         param0->unk_08++;
 
@@ -1964,7 +1964,7 @@ static BOOL ov62_0223C138(UnkStruct_0208C06C *param0)
             sub_0208B9E0(param0->unk_6F0, 1);
             sub_0208BA08(param0->unk_6F0, 12, 12);
 
-            if ((v0->unk_04.unk_28[v0->unk_1B0] != 0) && (ov62_0223ADB0(v0->unk_04.unk_154, (1 << v0->unk_1B0)) != 1)) {
+            if ((v0->unk_04.unk_28[v0->unk_1B0] != 0) && (ov62_0223ADB0(v0->unk_04.unk_154, 1 << v0->unk_1B0) != 1)) {
                 Sound_PlayPokemonCry(v0->unk_04.unk_28[v0->unk_1B0], v0->unk_04.unk_158[v0->unk_1B0]);
             }
 
@@ -1992,7 +1992,7 @@ static BOOL ov62_0223C424(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         ov62_0223B140(param0);
         ov62_0223AFEC(param0);
         ov62_0223AD7C(param0);
@@ -2075,7 +2075,7 @@ static BOOL ov62_0223C63C(UnkStruct_0208C06C *param0)
         v0->unk_2F64 = 1;
 
         Bg_ClearTilemap(param0->unk_14.unk_10, 2);
-        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), (GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ), 1);
+        ov62_02231560(&v0->unk_1A4, &v0->unk_1A8, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 1);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
 
         param0->unk_08++;

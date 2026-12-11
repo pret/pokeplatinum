@@ -77,7 +77,7 @@ int (*const Unk_020EF8DC[])(MapObject *, UnkStruct_0206A0BC *);
 
 void sub_02069BE0(MapObject *mapObj)
 {
-    UnkStruct_02069CA8 *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_02069CA8)));
+    UnkStruct_02069CA8 *v0 = sub_02062A54(mapObj, sizeof(UnkStruct_02069CA8));
 
     sub_02069CA8(mapObj, v0);
     sub_02062A0C(mapObj, 0);
@@ -242,7 +242,7 @@ static int sub_02069D8C(MapObject *mapObj)
 
 void sub_02069DF4(MapObject *mapObj)
 {
-    UnkStruct_02069F48 *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_02069F48)));
+    UnkStruct_02069F48 *v0 = sub_02062A54(mapObj, sizeof(UnkStruct_02069F48));
 
     sub_02069F48(mapObj, v0);
     sub_02062A0C(mapObj, 0x0);
@@ -325,7 +325,7 @@ MapObject *sub_02069EB8(MapObject *mapObj)
     case 0x6:
     case 0x7:
     case 0x8:
-        while (MapObjectMan_FindObjectWithStatus(mapObjMan, &v5, &v0, (1 << 0)) == 1) {
+        while (MapObjectMan_FindObjectWithStatus(mapObjMan, &v5, &v0, 1 << 0) == 1) {
             if ((mapObj != v5) && (MapObject_GetMapHeaderID(v5) == mapHeaderID)) {
                 if (MapObject_GetTrainerID(v5) == v3) {
                     return v5;
@@ -349,7 +349,7 @@ static int sub_02069F48(MapObject *mapObj, UnkStruct_02069F48 *param1)
     v1 = MapObject_GetMapHeaderID(mapObj);
     v2 = MapObject_GetTrainerID(mapObj);
 
-    while (MapObjectMan_FindObjectWithStatus(mapObjMan, &v3, &v0, (1 << 0)) == 1) {
+    while (MapObjectMan_FindObjectWithStatus(mapObjMan, &v3, &v0, 1 << 0) == 1) {
         if ((mapObj != v3) && (MapObject_GetMapHeaderID(v3) == v1) && (MapObject_GetTrainerID(v3) == v2)) {
             if (param1->unk_01 == 0) {
                 sub_02069FC4(mapObj, param1, v3);
@@ -380,7 +380,7 @@ static int sub_02069FE8(MapObject *mapObj, UnkStruct_02069F48 *param1)
     int v3 = MapObject_GetXPrev(v0);
     int v4 = MapObject_GetZPrev(v0);
 
-    if (((v1 != v3) || (v2 != v4)) && ((MapObject_IsMoving(v0) == 1) || (!MapObject_CheckStatus(v0, (MAP_OBJ_STATUS_11 | MAP_OBJ_STATUS_12 | MAP_OBJ_STATUS_PAUSE_MOVEMENT))))) {
+    if (((v1 != v3) || (v2 != v4)) && ((MapObject_IsMoving(v0) == 1) || (!MapObject_CheckStatus(v0, MAP_OBJ_STATUS_11 | MAP_OBJ_STATUS_12 | MAP_OBJ_STATUS_PAUSE_MOVEMENT)))) {
         return 1;
     }
 
@@ -418,7 +418,7 @@ static int sub_0206A034(MapObject *mapObj, UnkStruct_02069F48 *param1)
 
 static void sub_0206A0BC(MapObject *mapObj, int param1)
 {
-    UnkStruct_0206A0BC *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_0206A0BC)));
+    UnkStruct_0206A0BC *v0 = sub_02062A54(mapObj, sizeof(UnkStruct_0206A0BC));
 
     v0->unk_01 = param1;
 
@@ -477,7 +477,7 @@ void sub_0206A168(MapObject *mapObj)
     sub_0206A218(mapObj, NULL);
 
     if (v0->unk_02 == 0) {
-        VecFx32 v1 = { 0, (FX32_ONE * -32), 0 };
+        VecFx32 v1 = { 0, FX32_ONE * -32, 0 };
 
         MapObject_SetSpriteJumpOffset(mapObj, &v1);
         MapObject_SetStatusFlagOn(mapObj, MAP_OBJ_STATUS_HIDE_SHADOW);
@@ -544,7 +544,7 @@ static int (*const Unk_020EF918[5])(MapObject *, UnkStruct_0206A23C *);
 
 static void sub_0206A23C(MapObject *mapObj, int param1, u32 param2)
 {
-    UnkStruct_0206A23C *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_0206A23C)));
+    UnkStruct_0206A23C *v0 = sub_02062A54(mapObj, sizeof(UnkStruct_0206A23C));
 
     v0->unk_01 = -1;
     v0->unk_02 = param2;
@@ -731,7 +731,7 @@ static int (*const Unk_020EF90C[3])(MapObject *, UnkStruct_0206A47C *);
 
 static void sub_0206A47C(MapObject *mapObj, int param1, int param2)
 {
-    UnkStruct_0206A47C *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_0206A47C)));
+    UnkStruct_0206A47C *v0 = sub_02062A54(mapObj, sizeof(UnkStruct_0206A47C));
 
     v0->unk_04 = param1;
     v0->unk_08 = param2;

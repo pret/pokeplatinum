@@ -264,17 +264,17 @@ static const UnkStruct_ov63_0222CC3C Unk_ov70_0226E340[3] = {
 };
 
 static const VecFx32 Unk_ov70_0226E370[4] = {
-    { (8 * FX32_ONE), (FX32_CONST(16)), (-8 * FX32_ONE) + (10 * FX32_ONE) },
-    { (8 * FX32_ONE) + (10 * FX32_ONE), (FX32_CONST(16)), (-8 * FX32_ONE) },
-    { (8 * FX32_ONE), (FX32_CONST(16)), (-8 * FX32_ONE) - (10 * FX32_ONE) },
-    { (8 * FX32_ONE) - (10 * FX32_ONE), (FX32_CONST(16)), (-8 * FX32_ONE) }
+    { (8 * FX32_ONE), FX32_CONST(16), (-8 * FX32_ONE) + (10 * FX32_ONE) },
+    { (8 * FX32_ONE) + (10 * FX32_ONE), FX32_CONST(16), (-8 * FX32_ONE) },
+    { (8 * FX32_ONE), FX32_CONST(16), (-8 * FX32_ONE) - (10 * FX32_ONE) },
+    { (8 * FX32_ONE) - (10 * FX32_ONE), FX32_CONST(16), (-8 * FX32_ONE) }
 };
 
 static const VecFx32 Unk_ov70_0226E3A0[4] = {
-    { 0x0, (-FX32_CONST(8)), (FX32_CONST(8)) },
-    { (FX32_CONST(8)), (-FX32_CONST(8)), 0x0 },
-    { 0x0, (-FX32_CONST(8)), -(FX32_CONST(8)) },
-    { -(FX32_CONST(8)), (-FX32_CONST(8)), 0x0 }
+    { 0x0, -FX32_CONST(8), (FX32_CONST(8)) },
+    { (FX32_CONST(8)), -FX32_CONST(8), 0x0 },
+    { 0x0, -FX32_CONST(8), -(FX32_CONST(8)) },
+    { -(FX32_CONST(8)), -FX32_CONST(8), 0x0 }
 };
 
 static const UnkStruct_ov70_0226E514 Unk_ov70_0226E514[3][12] = {
@@ -1083,12 +1083,12 @@ static void ov70_02269878(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
 
 static void ov70_022699BC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1, u32 param2, u32 param3)
 {
-    ov70_022699E4(param0, param1, param2, param3, (FX32_ONE * 2));
+    ov70_022699E4(param0, param1, param2, param3, FX32_ONE * 2);
 }
 
 static BOOL ov70_022699D0(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1, u32 param2, u32 param3)
 {
-    return ov70_02269A3C(param0, param1, param2, param3, (FX32_ONE * 2));
+    return ov70_02269A3C(param0, param1, param2, param3, FX32_ONE * 2);
 }
 
 static void ov70_022699E4(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_02269800 *param1, u32 param2, u32 param3, fx32 param4)
@@ -1183,7 +1183,7 @@ static void ov70_02269B58(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
 
         v1.x += (FX32_CONST(0));
         v1.z += (FX32_CONST(0));
-        v1.y += (FX32_CONST(8)) + (FX_Mul(FX32_ONE * v0, (FX32_CONST(0))));
+        v1.y += (FX32_CONST(8)) + (FX_Mul(FX32_ONE * v0, FX32_CONST(0)));
 
         Easy3DObject_SetPosition(&param1->unk_0C[v0], v1.x, v1.y, v1.z);
         Easy3DObject_SetVisible(&param1->unk_0C[v0], 0);
@@ -1215,24 +1215,24 @@ static void ov70_02269BB8(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
     case 0:
         v0.z -= (FX32_CONST(28));
         v1.z -= (FX32_CONST(14));
-        Easy3DObject_SetRotation(&param1->unk_0C[1], ((270 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], (270 * 0xffff) / 360, 1);
         break;
     case 1:
         v0.z += (FX32_CONST(24));
         v1.z += (FX32_CONST(11));
-        Easy3DObject_SetRotation(&param1->unk_0C[1], ((90 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], (90 * 0xffff) / 360, 1);
         break;
     case 2:
         v0.x -= (FX32_CONST(23));
         v1.x -= (FX32_CONST(7));
         v1.z += (FX32_CONST(8));
-        Easy3DObject_SetRotation(&param1->unk_0C[1], ((0 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], (0 * 0xffff) / 360, 1);
         break;
     case 3:
         v0.x += (FX32_CONST(23));
         v1.x += (FX32_CONST(7));
         v1.z += (FX32_CONST(8));
-        Easy3DObject_SetRotation(&param1->unk_0C[1], ((180 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], (180 * 0xffff) / 360, 1);
         break;
     default:
         break;
@@ -1267,8 +1267,8 @@ static void ov70_02269CFC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
     case 0:
         v0.z -= (FX32_CONST(28));
         v1.z -= (FX32_CONST(14));
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((270 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((270 + 40) * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((270 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((270 + 40) * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x + (FX32_CONST(8)), v0.y, v0.z);
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x - (FX32_CONST(8)), v0.y, v0.z);
         break;
@@ -1276,8 +1276,8 @@ static void ov70_02269CFC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v0.z += (FX32_CONST(24));
         v1.z += (FX32_CONST(11));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((90 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((90 + 40) * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((90 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((90 + 40) * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x - (FX32_CONST(8)), v0.y, v0.z);
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x + (FX32_CONST(8)), v0.y, v0.z);
         break;
@@ -1286,8 +1286,8 @@ static void ov70_02269CFC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v1.x -= (FX32_CONST(7));
         v1.z += (FX32_CONST(8));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((0 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((0 + 40) * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((0 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((0 + 40) * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x, v0.y, v0.z - (FX32_CONST(8)));
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x, v0.y, v0.z + (FX32_CONST(8)));
         break;
@@ -1296,8 +1296,8 @@ static void ov70_02269CFC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v1.x += (FX32_CONST(7));
         v1.z += (FX32_CONST(8));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((180 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((180 + 40) * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((180 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((180 + 40) * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x, v0.y, v0.z + (FX32_CONST(8)));
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x, v0.y, v0.z - (FX32_CONST(8)));
         break;
@@ -1337,9 +1337,9 @@ static void ov70_02269F30(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v0.z -= (FX32_CONST(28));
         v1.z -= (FX32_CONST(14));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((270 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((270 + 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[3], ((270 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((270 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((270 + 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[3], (270 * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x + (FX32_CONST(8)), v0.y, v0.z);
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x - (FX32_CONST(8)), v0.y, v0.z);
         Easy3DObject_SetPosition(&param1->unk_0C[3], v0.x, v0.y, v0.z);
@@ -1348,9 +1348,9 @@ static void ov70_02269F30(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v0.z += (FX32_CONST(24));
         v1.z += (FX32_CONST(11));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((90 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((90 + 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[3], ((90 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((90 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((90 + 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[3], (90 * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x - (FX32_CONST(8)), v0.y, v0.z);
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x + (FX32_CONST(8)), v0.y, v0.z);
         Easy3DObject_SetPosition(&param1->unk_0C[3], v0.x, v0.y, v0.z);
@@ -1360,9 +1360,9 @@ static void ov70_02269F30(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v1.x -= (FX32_CONST(7));
         v1.z += (FX32_CONST(8));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((0 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((0 + 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[3], ((0 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((0 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((0 + 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[3], (0 * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x, v0.y, v0.z - (FX32_CONST(8)));
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x, v0.y, v0.z + (FX32_CONST(8)));
         Easy3DObject_SetPosition(&param1->unk_0C[3], v0.x, v0.y, v0.z);
@@ -1372,9 +1372,9 @@ static void ov70_02269F30(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         v1.x += (FX32_CONST(7));
         v1.z += (FX32_CONST(8));
 
-        Easy3DObject_SetRotation(&param1->unk_0C[1], (((180 - 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[2], (((180 + 40) * 0xffff) / 360), 1);
-        Easy3DObject_SetRotation(&param1->unk_0C[3], ((180 * 0xffff) / 360), 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[1], ((180 - 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[2], ((180 + 40) * 0xffff) / 360, 1);
+        Easy3DObject_SetRotation(&param1->unk_0C[3], (180 * 0xffff) / 360, 1);
         Easy3DObject_SetPosition(&param1->unk_0C[1], v0.x, v0.y, v0.z + (FX32_CONST(8)));
         Easy3DObject_SetPosition(&param1->unk_0C[2], v0.x, v0.y, v0.z - (FX32_CONST(8)));
         Easy3DObject_SetPosition(&param1->unk_0C[3], v0.x, v0.y, v0.z);
@@ -1861,7 +1861,7 @@ static void ov70_0226AB14(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
 
     ov70_0225D054(param1->unk_08, &v0);
     ov70_022692B4(&param1->unk_954.val1.unk_B0, v0.x, v0.x, v0.y, v0.y + FX32_CONST(Unk_ov70_0226E2E8[param1->unk_954.val1.unk_01 - 1]), v0.z, v0.z, 108);
-    ov70_0226949C(&param1->unk_954.val1.unk_D8, 0, (10 * 182), FX32_CONST(8));
+    ov70_0226949C(&param1->unk_954.val1.unk_D8, 0, 10 * 182, FX32_CONST(8));
     ov70_0226B324(param1);
 
     param1->unk_954.val1.unk_02 = 0;
@@ -1873,7 +1873,7 @@ static void ov70_0226ABAC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
 
     ov70_0225D054(param1->unk_08, &v0);
     ov70_022692B4(&param1->unk_954.val1.unk_B0, v0.x, v0.x, v0.y, v0.y + FX32_CONST(2), v0.z, v0.z, 2);
-    ov70_0226949C(&param1->unk_954.val1.unk_D8, 0, (10 * 182), FX32_CONST(0));
+    ov70_0226949C(&param1->unk_954.val1.unk_D8, 0, 10 * 182, FX32_CONST(0));
     ov70_0226B51C(param1);
 
     param1->unk_954.val1.unk_02 = 0;
@@ -2012,8 +2012,8 @@ static void ov70_0226ADBC(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
             break;
         }
 
-        ov70_022692B4(&param1->unk_954.val1.unk_38[v2], v0.x, v1.x, v0.y, v1.y, v0.z, v1.z, (10 + 16));
-        ov70_0226949C(&param1->unk_954.val1.unk_14[v2], 0, (15 * 182), (FX32_CONST(6)));
+        ov70_022692B4(&param1->unk_954.val1.unk_38[v2], v0.x, v1.x, v0.y, v1.y, v0.z, v1.z, 10 + 16);
+        ov70_0226949C(&param1->unk_954.val1.unk_14[v2], 0, 15 * 182, FX32_CONST(6));
         ov70_0226B714(param0, param1, v2, 3);
     }
 
@@ -2103,7 +2103,7 @@ static BOOL ov70_0226AF7C(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
         VecFx32 v6;
 
         v4 = (0x7fff * param1->unk_954.val1.unk_02) / 10;
-        v5 = FX_Mul(FX_SinIdx(v4), (FX32_CONST(8)));
+        v5 = FX_Mul(FX_SinIdx(v4), FX32_CONST(8));
 
         ov70_0225D054(param1->unk_08, &v6);
         v6.y = param1->unk_954.val1.unk_04 + v5;
@@ -2282,7 +2282,7 @@ static BOOL ov70_0226B714(UnkStruct_ov70_02269204 *param0, UnkStruct_ov70_022698
     if (param1->unk_954.val1.unk_0C[param2] != param3) {
         param1->unk_954.val1.unk_0C[param2] = param3;
         param1->unk_954.val1.unk_08[param2] = 0;
-        ov70_02269A90(param0, param1, param2, 0, (param3 * (FX32_ONE * 2)));
+        ov70_02269A90(param0, param1, param2, 0, param3 * (FX32_ONE * 2));
         return 1;
     }
 
@@ -2645,7 +2645,7 @@ static void ov70_0226BE3C(UnkStruct_ov70_0226BD64 *param0, const UnkStruct_ov70_
         }
 
         ov70_022692B4(&param0->unk_08[v0], v1.x, v2.x, v1.y, v2.y, v1.z, v2.z, 18);
-        ov70_0226949C(&param0->unk_A8[v0], v3, ((18 * 0xffff) / 360), (FX32_CONST(6)));
+        ov70_0226949C(&param0->unk_A8[v0], v3, (18 * 0xffff) / 360, FX32_CONST(6));
         Easy3DObject_SetPosition(param0->unk_D8[v0], v1.x, v1.y, v1.z);
     }
 }
@@ -2716,7 +2716,7 @@ static void ov70_0226BFE4(UnkStruct_ov70_0226BD64 *param0, const UnkStruct_ov70_
         }
 
         ov70_022692B4(&param0->unk_08[v0], v1.x, v2.x, v1.y, v2.y, v1.z, v2.z, 19);
-        ov70_0226949C(&param0->unk_A8[v0], ((30 * 0xffff) / 360), ((10 * 0xffff) / 360), (FX32_CONST(32)));
+        ov70_0226949C(&param0->unk_A8[v0], (30 * 0xffff) / 360, (10 * 0xffff) / 360, FX32_CONST(32));
     }
 
     ov70_0226C0D8(param0);
@@ -2731,7 +2731,7 @@ static BOOL ov70_0226C0D8(UnkStruct_ov70_0226BD64 *param0)
 
     for (v0 = 0; v0 < param0->unk_04; v0++) {
         if (param0->unk_00 == 14) {
-            ov70_0226949C(&param0->unk_A8[v0], ((0 * 0xffff) / 360), ((20 * 0xffff) / 360), (FX32_CONST(12)));
+            ov70_0226949C(&param0->unk_A8[v0], (0 * 0xffff) / 360, (20 * 0xffff) / 360, FX32_CONST(12));
         } else {
             ov70_022694D0(&param0->unk_A8[v0]);
         }
@@ -2765,7 +2765,7 @@ static void ov70_0226C17C(UnkStruct_ov70_0226BD64 *param0, const UnkStruct_ov70_
     v1.z += (-FX32_CONST(8));
 
     for (v0 = 0; v0 < param0->unk_04; v0++) {
-        ov70_0226C2A4(param0, v0, &v1, (FX32_CONST(13)), (FX32_CONST(5)), (FX32_CONST(7)), (FX32_CONST(14)), 8);
+        ov70_0226C2A4(param0, v0, &v1, FX32_CONST(13), FX32_CONST(5), FX32_CONST(7), FX32_CONST(14), 8);
     }
 }
 
@@ -2783,9 +2783,9 @@ static BOOL ov70_0226C1DC(UnkStruct_ov70_0226BD64 *param0)
 
         if (v1 == 1) {
             if (param0->unk_07 == 0) {
-                ov70_0226C2A4(param0, v0, &v2, (-FX32_CONST(3)), (FX32_CONST(4)), (-FX32_CONST(3)), (FX32_CONST(3)), 3);
+                ov70_0226C2A4(param0, v0, &v2, -FX32_CONST(3), FX32_CONST(4), -FX32_CONST(3), FX32_CONST(3), 3);
             } else {
-                ov70_0226C2A4(param0, v0, &v2, (FX32_CONST(10)), (FX32_CONST(5)), (FX32_CONST(6)), (FX32_CONST(10)), 4);
+                ov70_0226C2A4(param0, v0, &v2, FX32_CONST(10), FX32_CONST(5), FX32_CONST(6), FX32_CONST(10), 4);
             }
         }
     }

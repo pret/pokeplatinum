@@ -122,7 +122,7 @@ void ov17_022477B8(UnkStruct_ov17_02247A48 *param0, int param1, int param2, fx32
     MI_CpuClear8(v0, sizeof(UnkStruct_ov17_022477B8));
 
     v0->unk_04 = SpriteSystem_NewSprite(param0->unk_0C.unk_1C, param0->unk_0C.unk_20, &Unk_ov17_022543F8);
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, param1, param2, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, param1, param2, 256 * FX32_ONE );
 
     if (param4 == 1) {
         ManagedSprite_SetAnim(v0->unk_04, 1);
@@ -150,7 +150,7 @@ static void ov17_02247840(SysTask *param0, void *param1)
         v0->unk_10 += (6 << FX32_SHIFT);
         v0->unk_0C -= 0x100;
 
-        ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, v0->unk_08 / 0x100 + v1, v0->unk_0C / 0x100, (256 * FX32_ONE));
+        ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, v0->unk_08 / 0x100 + v1, v0->unk_0C / 0x100, 256 * FX32_ONE );
 
         v0->unk_16++;
 
@@ -174,7 +174,7 @@ void ov17_022478D0(UnkStruct_ov17_02247A48 *param0, int param1)
     GF_ASSERT(param0->unk_0C.unk_18 == NULL);
 
     SpriteSystem_SetTrainerFrontSpriteTemplate(&v0, param0->unk_00->unk_00.unk_10[param1].unk_0A);
-    param0->unk_0C.unk_18 = PokemonSpriteManager_CreateSprite(param0->unk_0C.unk_04, &v0, 320, 32, (-0x200 - 0x40), 3, NULL, NULL);
+    param0->unk_0C.unk_18 = PokemonSpriteManager_CreateSprite(param0->unk_0C.unk_04, &v0, 320, 32, -0x200 - 0x40, 3, NULL, NULL);
 }
 
 void ov17_02247918(UnkStruct_ov17_02247A48 *param0)

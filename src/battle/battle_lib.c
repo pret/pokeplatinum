@@ -6211,7 +6211,7 @@ enum PokemonCryMod Battler_CryModulation(BattleContext *battleCtx, int battler, 
         cryMod = POKECRY_NORMAL;
     }
 
-    int hpColor = HealthBar_Color(battleCtx->battleMons[battler].curHP, battleCtx->battleMons[battler].maxHP, (8 * 6));
+    int hpColor = HealthBar_Color(battleCtx->battleMons[battler].curHP, battleCtx->battleMons[battler].maxHP, 8 * 6);
 
     if ((battleCtx->battleMons[battler].status & MON_CONDITION_ANY)
         || (hpColor != BARCOLOR_MAX && hpColor != BARCOLOR_GREEN)) {

@@ -334,7 +334,7 @@ BOOL ov20_021D3FF8(EasyChatCategoriesContext *ctx)
 
 void ov20_021D4004(EasyChatCategoriesContext *ctx)
 {
-    ov20_021D4F1C(&ctx->unk_1C, GX_BLEND_PLANEMASK_BG1, GX_BLEND_ALL, 124, 0, (6 * 2));
+    ov20_021D4F1C(&ctx->unk_1C, GX_BLEND_PLANEMASK_BG1, GX_BLEND_ALL, 124, 0, 6 * 2);
 }
 
 BOOL ov20_021D4020(EasyChatCategoriesContext *ctx)
@@ -351,7 +351,7 @@ void ov20_021D403C(EasyChatCategoriesContext *ctx)
 {
     G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_ALL, 0, 16);
     Bg_ToggleLayer(BG_LAYER_MAIN_1, TRUE);
-    ov20_021D4F1C(&ctx->unk_1C, GX_BLEND_PLANEMASK_BG1, GX_BLEND_ALL, 0, 124, (6 * 2));
+    ov20_021D4F1C(&ctx->unk_1C, GX_BLEND_PLANEMASK_BG1, GX_BLEND_ALL, 0, 124, 6 * 2);
 }
 
 BOOL ov20_021D4078(EasyChatCategoriesContext *ctx)

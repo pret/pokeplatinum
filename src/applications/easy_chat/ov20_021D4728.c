@@ -271,7 +271,7 @@ static Sprite *ov20_021D4B40(UnkStruct_ov20_021D4AD4 *param0, NNSG2dImageProxy *
 
     if (v2) {
         Sprite_SetAnimateFlag(v2, 1);
-        Sprite_SetAnimSpeed(v2, ((FX32_ONE * 2) / 2));
+        Sprite_SetAnimSpeed(v2, (FX32_ONE * 2) / 2);
     }
 
     return v2;

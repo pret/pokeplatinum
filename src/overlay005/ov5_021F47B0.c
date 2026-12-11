@@ -66,7 +66,7 @@ static const VecFx32 Unk_ov5_022008E0[4][6];
 
 void *ov5_021F47B0(FieldEffectManager *param0)
 {
-    UnkStruct_021F47DC *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_021F47DC)), 0, 0);
+    UnkStruct_021F47DC *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_021F47DC), 0, 0);
     v0->unk_00 = param0;
 
     ov5_021F47DC(v0);
@@ -477,35 +477,35 @@ static const VecFx32 Unk_ov5_022007C0[4][6] = {
 
 static const VecFx32 Unk_ov5_022008E0[4][6] = {
     {
-        { (FX32_ONE * 0), (FX32_ONE * -15), (FX32_ONE * -15) },
-        { (FX32_ONE * 0), (FX32_ONE * -15), (FX32_ONE * -31) },
-        { (FX32_ONE * 0), (FX32_ONE * -15), (FX32_ONE * -47) },
-        { (FX32_ONE * 0), (FX32_ONE * -15), (FX32_ONE * -63) },
-        { (FX32_ONE * 0), (FX32_ONE * -15), (FX32_ONE * -79) },
-        { (FX32_ONE * 0), (FX32_ONE * -15), (FX32_ONE * -95) },
+        { (FX32_ONE * 0), FX32_ONE * -15, (FX32_ONE * -15) },
+        { (FX32_ONE * 0), FX32_ONE * -15, (FX32_ONE * -31) },
+        { (FX32_ONE * 0), FX32_ONE * -15, (FX32_ONE * -47) },
+        { (FX32_ONE * 0), FX32_ONE * -15, (FX32_ONE * -63) },
+        { (FX32_ONE * 0), FX32_ONE * -15, (FX32_ONE * -79) },
+        { (FX32_ONE * 0), FX32_ONE * -15, (FX32_ONE * -95) },
     },
     {
-        { (FX32_ONE * 0), (FX32_ONE * 0), (FX32_ONE * 13) },
-        { (FX32_ONE * 0), (FX32_ONE * 0), (FX32_ONE * 27) },
-        { (FX32_ONE * 0), (FX32_ONE * 0), (FX32_ONE * 44) },
-        { (FX32_ONE * 0), (FX32_ONE * 0), (FX32_ONE * 60) },
-        { (FX32_ONE * 0), (FX32_ONE * 0), (FX32_ONE * 78) },
-        { (FX32_ONE * 0), (FX32_ONE * 0), (FX32_ONE * 93) },
+        { (FX32_ONE * 0), FX32_ONE * 0, (FX32_ONE * 13) },
+        { (FX32_ONE * 0), FX32_ONE * 0, (FX32_ONE * 27) },
+        { (FX32_ONE * 0), FX32_ONE * 0, (FX32_ONE * 44) },
+        { (FX32_ONE * 0), FX32_ONE * 0, (FX32_ONE * 60) },
+        { (FX32_ONE * 0), FX32_ONE * 0, (FX32_ONE * 78) },
+        { (FX32_ONE * 0), FX32_ONE * 0, (FX32_ONE * 93) },
     },
     {
-        { (FX32_ONE * -13), (FX32_ONE * 0), (FX32_ONE * 6) },
-        { (FX32_ONE * -29), (FX32_ONE * 0), (FX32_ONE * 9) },
-        { (FX32_ONE * -45), (FX32_ONE * 0), (FX32_ONE * 10) },
-        { (FX32_ONE * -61), (FX32_ONE * 0), (FX32_ONE * 10) },
-        { (FX32_ONE * -78), (FX32_ONE * 0), (FX32_ONE * 10) },
-        { (FX32_ONE * -85), (FX32_ONE * 0), (FX32_ONE * 10) },
+        { (FX32_ONE * -13), FX32_ONE * 0, (FX32_ONE * 6) },
+        { (FX32_ONE * -29), FX32_ONE * 0, (FX32_ONE * 9) },
+        { (FX32_ONE * -45), FX32_ONE * 0, (FX32_ONE * 10) },
+        { (FX32_ONE * -61), FX32_ONE * 0, (FX32_ONE * 10) },
+        { (FX32_ONE * -78), FX32_ONE * 0, (FX32_ONE * 10) },
+        { (FX32_ONE * -85), FX32_ONE * 0, (FX32_ONE * 10) },
     },
     {
-        { (FX32_ONE * 13), (FX32_ONE * 0), (FX32_ONE * 6) },
-        { (FX32_ONE * 29), (FX32_ONE * 0), (FX32_ONE * 9) },
-        { (FX32_ONE * 45), (FX32_ONE * 0), (FX32_ONE * 10) },
-        { (FX32_ONE * 61), (FX32_ONE * 0), (FX32_ONE * 10) },
-        { (FX32_ONE * 78), (FX32_ONE * 0), (FX32_ONE * 10) },
-        { (FX32_ONE * 85), (FX32_ONE * 0), (FX32_ONE * 10) },
+        { (FX32_ONE * 13), FX32_ONE * 0, (FX32_ONE * 6) },
+        { (FX32_ONE * 29), FX32_ONE * 0, (FX32_ONE * 9) },
+        { (FX32_ONE * 45), FX32_ONE * 0, (FX32_ONE * 10) },
+        { (FX32_ONE * 61), FX32_ONE * 0, (FX32_ONE * 10) },
+        { (FX32_ONE * 78), FX32_ONE * 0, (FX32_ONE * 10) },
+        { (FX32_ONE * 85), FX32_ONE * 0, (FX32_ONE * 10) },
     },
 };

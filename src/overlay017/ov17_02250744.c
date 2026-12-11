@@ -199,7 +199,7 @@ void ov17_02250744(UnkStruct_ov17_0224FCA0 *param0)
 
         GF_ASSERT(param0->unk_10.pokemonSpriteDataArray[v1].tiles == NULL);
 
-        param0->unk_10.pokemonSpriteDataArray[v1].tiles = Heap_Alloc(HEAP_ID_24, (32 * 10 * 10));
+        param0->unk_10.pokemonSpriteDataArray[v1].tiles = Heap_Alloc(HEAP_ID_24, 32 * 10 * 10);
         param0->unk_10.unk_08[v1] = sub_02095484(param0->unk_10.unk_04, v0, param0->unk_10.unk_00->contestMons[v1], 2, &param0->unk_10.pokemonSpriteDataArray[v1], HEAP_ID_24, Unk_ov17_02254BF4[v0][0], Unk_ov17_02254BF4[v0][1], Unk_ov17_02254BF4[v0][2]);
     }
 }
@@ -427,7 +427,7 @@ void ov17_02250DB0(UnkStruct_ov17_0224FCA0 *param0)
         ManagedSprite_SetPositionXY(param0->unk_10.unk_128[v1], Unk_ov17_02254BD4[v2].unk_00, Unk_ov17_02254BD4[v2].unk_02);
     }
 
-    param0->unk_10.unk_124 = SysTask_Start(ov17_02250F4C, param0, (50000 + 1000));
+    param0->unk_10.unk_124 = SysTask_Start(ov17_02250F4C, param0, 50000 + 1000);
 
     NARC_dtor(v3);
 }
@@ -486,7 +486,7 @@ void ov17_02250FE4(UnkStruct_ov17_0224FCA0 *param0)
         ov17_02251070(param0);
     }
 
-    SysTask_Start(ov17_0225102C, v0, (50000 + 10));
+    SysTask_Start(ov17_0225102C, v0, 50000 + 10);
 }
 
 void ov17_02251020(UnkStruct_ov17_0224FCA0 *param0)
@@ -540,7 +540,7 @@ static void ov17_02251070(UnkStruct_ov17_0224FCA0 *param0)
 
     ManagedSprite_SetAnim(v1->unk_04, Contest_GetRNGNext(param0->unk_00) % 0x9);
     ManagedSprite_TickFrame(v1->unk_04);
-    SysTask_Start(ov17_02251140, v1, ((50000 + 10) + 1));
+    SysTask_Start(ov17_02251140, v1, (50000 + 10) + 1);
 
     param0->unk_127A++;
 }
@@ -728,11 +728,11 @@ void ov17_02251598(UnkStruct_ov17_0224FCA0 *param0, int param1, u8 *param2)
     if (param1 == 0) {
         v0->unk_08 = (192 / 2) << 8;
         v0->unk_0C = (192 / 2) << 8;
-        SysTask_Start(ov17_022515F4, v0, ((30000 + 10000) + 1000));
+        SysTask_Start(ov17_022515F4, v0, (30000 + 10000) + 1000);
     } else {
         v0->unk_08 = ((192 / 2) - (12 * 8) / 2) << 8;
         v0->unk_0C = ((192 / 2) + (12 * 8) / 2) << 8;
-        SysTask_Start(ov17_02251688, v0, ((30000 + 10000) + 1000));
+        SysTask_Start(ov17_02251688, v0, (30000 + 10000) + 1000);
     }
 }
 

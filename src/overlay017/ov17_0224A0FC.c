@@ -568,7 +568,7 @@ static int ov17_0224A46C(UnkStruct_ov17_0224A1EC *param0, SpriteSystem *param1, 
 
     ManagedSprite_SetAnim(v0, param3);
     Sprite_TickFrame(v0->sprite);
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, param5, param6, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, param5, param6, 256 * FX32_ONE );
     ManagedSprite_SetAnimateFlag(v0, 1);
 
     for (v1 = 0; v1 < (((16 * 2) / 2) * 4 + 4); v1++) {
@@ -686,7 +686,7 @@ void ov17_0224A7E0(UnkStruct_ov17_0224A1EC *param0, SpriteSystem *param1, Sprite
     v5->unk_00 = param0->unk_960[v4];
 
     ManagedSprite_SetAnim(v5->unk_00, param3);
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v5->unk_00, v2, v3, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v5->unk_00, v2, v3, 256 * FX32_ONE );
     Sprite_TickFrame(v5->unk_00->sprite);
     ManagedSprite_SetDrawFlag(v5->unk_00, 1);
 
@@ -699,7 +699,7 @@ void ov17_0224A7E0(UnkStruct_ov17_0224A1EC *param0, SpriteSystem *param1, Sprite
     ov17_0223F2F8(v5->unk_04, v2, v3, 1);
     sub_020129D0(v5->unk_04->unk_00, 1);
 
-    v5->unk_08 = SysTask_Start(ov17_0224A8D4, v5, ((30000 + 10000) + 200));
+    v5->unk_08 = SysTask_Start(ov17_0224A8D4, v5, (30000 + 10000) + 200);
 }
 
 static void ov17_0224A8D4(SysTask *param0, void *param1)
@@ -784,7 +784,7 @@ void ov17_0224AA1C(UnkStruct_ov17_0224A1EC *param0)
 
 void ov17_0224AA38(UnkStruct_ov17_0224DF54 *param0)
 {
-    param0->unk_14.unk_1EC = SysTask_Start(ov17_0224AA68, param0, (((30000 + 10000) + 100) + 10));
+    param0->unk_14.unk_1EC = SysTask_Start(ov17_0224AA68, param0, ((30000 + 10000) + 100) + 10);
 }
 
 void ov17_0224AA58(UnkStruct_ov17_0224DF54 *param0)
@@ -801,7 +801,7 @@ static void ov17_0224AA68(SysTask *param0, void *param1)
     v1 = v0->unk_14.unk_04[v3].unk_04;
     v2 = v0->unk_14.unk_04[v3].unk_08;
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_14.unk_1E8, v1, v2 - 8 * 5, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_14.unk_1E8, v1, v2 - 8 * 5, 256 * FX32_ONE );
 }
 
 void ov17_0224AA94(SpriteSystem *param0, SpriteManager *param1, NARC *param2)
@@ -828,7 +828,7 @@ void ov17_0224AB08(UnkStruct_ov17_0224A1EC *param0, SpriteSystem *param1, Sprite
         param0->unk_200[i].unk_0C = &param0->unk_04[i];
         param0->unk_200[i].unk_14 = Pokemon_DPSpriteYOffset(param0->unk_00->contestMons[i], 2);
         ov17_0224AC78(&param0->unk_200[i], 1, 1);
-        param0->unk_200[i].unk_00 = SysTask_Start(ov17_0224ABFC, &param0->unk_200[i], (((30000 + 10000) + 100) + 1000));
+        param0->unk_200[i].unk_00 = SysTask_Start(ov17_0224ABFC, &param0->unk_200[i], ((30000 + 10000) + 100) + 1000);
     }
 
     ov17_0224ABDC(param0, 0);
@@ -877,11 +877,11 @@ static void ov17_0224ABFC(SysTask *param0, void *param1)
     if (v0->unk_12 == 0) {
         s16 v7, v8;
 
-        Sprite_GetPositionXYWithSubscreenOffset2(v0->unk_04, &v7, &v8, (256 * FX32_ONE));
+        Sprite_GetPositionXYWithSubscreenOffset2(v0->unk_04, &v7, &v8, 256 * FX32_ONE );
         v2 = v8;
     }
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, v1, v2, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, v1, v2, 256 * FX32_ONE );
     ManagedSprite_SetAffineScale(v0->unk_04, v5, v5);
 }
 
@@ -960,7 +960,7 @@ BOOL ov17_0224AD70(UnkStruct_ov17_0224DF54 *param0, int param1, int param2)
     v6 = param0->unk_14.unk_04[param1].unk_08;
 
     ManagedSprite_SetAnim(v0, param2);
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, v5, v6, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, v5, v6, 256 * FX32_ONE );
     Sprite_SetAnimateFlag(v0->sprite, 1);
     Sprite_TickFrame(v0->sprite);
 
@@ -985,7 +985,7 @@ BOOL ov17_0224AD70(UnkStruct_ov17_0224DF54 *param0, int param1, int param2)
     CP_SetDivImm32_32(v1, v2);
 
     v3->unk_14 = -(0x400 + CP_GetDivRemainder32());
-    v3->unk_00 = SysTask_Start(ov17_0224AE84, v3, (30000 + 10000));
+    v3->unk_00 = SysTask_Start(ov17_0224AE84, v3, 30000 + 10000);
 
     return 1;
 }
@@ -1014,7 +1014,7 @@ static void ov17_0224AE84(SysTask *param0, void *param1)
     CP_SetDivImm32_32(v0->unk_0C, 0x100);
     v2 = CP_GetDivResult32();
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, v1, v2, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0->unk_04, v1, v2, 256 * FX32_ONE );
 }
 
 static void ov17_0224AF3C(UnkStruct_ov17_0224DF54 *param0, int param1, int param2, int param3)
@@ -1068,7 +1068,7 @@ BOOL ov17_0224B01C(UnkStruct_ov17_0224DF54 *param0)
     UnkStruct_ov17_0224B058 *v1 = &param0->unk_14.unk_910;
     ManagedSprite *v0 = SpriteSystem_NewSprite(param0->unk_14.unk_58, param0->unk_14.unk_5C, &Unk_ov17_0225472C);
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, -1, (0x16 * 8), (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, -1, 0x16 * 8, 256 * FX32_ONE );
     Sprite_TickFrame(v0->sprite);
     ManagedSprite_SetDrawFlag(v0, 0);
 
@@ -1149,7 +1149,7 @@ static BOOL ov17_0224B0E8(UnkStruct_ov17_0224DF54 *param0, int param1, const Unk
 
         for (v8 = 0; v8 < (((16 * 2) / 2) * 4 + 4); v8++) {
             if (param0->unk_14.unk_D8[v8] != NULL) {
-                Sprite_GetPositionXYWithSubscreenOffset2(param0->unk_14.unk_D8[v8], &v6, &v7, (256 * FX32_ONE));
+                Sprite_GetPositionXYWithSubscreenOffset2(param0->unk_14.unk_D8[v8], &v6, &v7, 256 * FX32_ONE );
 
                 if ((v6 == v1) && (v7 == v2) && (ManagedSprite_GetActiveAnim(param0->unk_14.unk_D8[v8]) != 2)) {
                     return 0;
@@ -1342,7 +1342,7 @@ static void ov17_0224B528(UnkStruct_ov17_0224DF54 *param0, int param1, int param
 
 void ov17_0224B59C(UnkStruct_ov17_0224DF54 *param0)
 {
-    param0->unk_08 = SysTask_Start(ov17_0224B5F0, param0, ((30000 + 9000) + 10));
+    param0->unk_08 = SysTask_Start(ov17_0224B5F0, param0, (30000 + 9000) + 10);
 }
 
 void ov17_0224B5B8(UnkStruct_ov17_0224DF54 *param0)
@@ -1675,7 +1675,7 @@ void ov17_0224BC68(UnkStruct_ov17_0224DF54 *param0, int param1, int param2)
     param0->unk_FC8[param1].unk_0C = &param0->unk_14.unk_04[param1];
     param0->unk_FC8[param1].unk_24_2 = 1;
     param0->unk_FC8[param1].unk_24_3 = 1;
-    param0->unk_FC8[param1].unk_04 = SysTask_Start(ov17_0224BE50, &param0->unk_FC8[param1], (30000 + 9000));
+    param0->unk_FC8[param1].unk_04 = SysTask_Start(ov17_0224BE50, &param0->unk_FC8[param1], 30000 + 9000);
 }
 
 void ov17_0224BD00(UnkStruct_ov17_0224DF54 *param0)
@@ -1974,7 +1974,7 @@ void ov17_0224C384(UnkStruct_ov17_0224DF54 *param0, SpriteSystem *param1, Sprite
     Sprite_TickFrame(v0->unk_04->sprite);
     ManagedSprite_SetDrawFlag(v0->unk_04, 0);
 
-    v0->unk_00 = SysTask_Start(ov17_0224C414, v0, ((30000 + 10000) + 15));
+    v0->unk_00 = SysTask_Start(ov17_0224C414, v0, (30000 + 10000) + 15);
 }
 
 void ov17_0224C3E4(UnkStruct_ov17_0224DF54 *param0)
@@ -2010,13 +2010,13 @@ void ov17_0224C434(UnkStruct_ov17_0224B058 *param0, u32 param1, u32 param2, int 
     int v2 = (256 - v1) / 2;
     v0 = param1 * v1 / param2;
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, v0 - 1 + v2, (0x16 * 8), (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, v0 - 1 + v2, 0x16 * 8, 256 * FX32_ONE );
     ManagedSprite_SetDrawFlag(param0->unk_04, 1);
 }
 
 void ov17_0224C47C(UnkStruct_ov17_0224B058 *param0, int param1)
 {
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, -1, (0x16 * 8), (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, -1, 0x16 * 8, 256 * FX32_ONE );
     ManagedSprite_SetDrawFlag(param0->unk_04, param1);
 }
 
@@ -2042,7 +2042,7 @@ void ov17_0224C49C(UnkStruct_ov17_0224C384 *param0, u32 param1, u32 param2, int 
     v4 = (0x12 * 8);
     v4 -= CalcSineDegrees(v5) * 10 / FX32_ONE;
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, v3, v4, (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, v3, v4, 256 * FX32_ONE );
     ManagedSprite_SetDrawFlag(param0->unk_04, 1);
 }
 
@@ -2057,7 +2057,7 @@ void ov17_0224C54C(UnkStruct_ov17_0224C384 *param0, int param1)
     int v1 = (256 - v0) / 2;
 
     ManagedSprite_SetDrawFlag(param0->unk_04, 1);
-    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, v1, (0x12 * 8), (256 * FX32_ONE));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(param0->unk_04, v1, 0x12 * 8, 256 * FX32_ONE );
 }
 
 int ov17_0224C57C(enum PokemonContestRank contestRank)
@@ -2135,9 +2135,9 @@ void ov17_0224C6B0(UnkStruct_ov17_0224DF54 *param0, int param1, u8 *param2)
     v0->unk_0C = param2;
 
     if (param0->unk_14.unk_A14[param1] == 1) {
-        SysTask_Start(ov17_0224C718, v0, (30000 + 10000));
+        SysTask_Start(ov17_0224C718, v0, 30000 + 10000);
     } else {
-        SysTask_Start(ov17_0224C7B8, v0, (30000 + 10000));
+        SysTask_Start(ov17_0224C7B8, v0, 30000 + 10000);
     }
 }
 
@@ -2229,7 +2229,7 @@ void ov17_0224C84C(void)
 void ov17_0224C864(UnkStruct_ov17_0224DF54 *param0, int param1)
 {
     u16 *v0 = PaletteData_GetUnfadedBuffer(param0->unk_14.unk_90, 0);
-    BlendPalettes(v0, param0->unk_1050.unk_00, (0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2))), Unk_ov17_022546DC[param1].unk_02, Unk_ov17_022546DC[param1].unk_00);
+    BlendPalettes(v0, param0->unk_1050.unk_00, 0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2)), Unk_ov17_022546DC[param1].unk_02, Unk_ov17_022546DC[param1].unk_00);
 }
 
 void ov17_0224C89C(UnkStruct_ov17_0224DF54 *param0, const UnkStruct_ov17_0224EDE0 *param1)
@@ -2295,7 +2295,7 @@ void ov17_0224C9A4(UnkStruct_ov17_0224DF54 *param0)
 
     v0 = &param0->unk_14.unk_1F0;
     v0->unk_00 = param0;
-    v0->unk_04 = SysTask_Start(ov17_0224CA28, v0, (30000 + 10000));
+    v0->unk_04 = SysTask_Start(ov17_0224CA28, v0, 30000 + 10000);
 }
 
 void ov17_0224C9D4(UnkStruct_ov17_0224DF54 *param0)
@@ -2393,24 +2393,24 @@ static void ov17_0224CB80(UnkStruct_ov17_0224DF54 *param0, int param1)
         ov17_0224CA90(param0, 6, -13000, -6300, -5248, v0);
         ov17_0224CA90(param0, 7, -13000, -6300, -5248, v0);
 
-        ov17_0224CA90(param0, 5, (13000 + 7500), -6300, -5248, v0);
-        ov17_0224CA90(param0, 6, (13000 + 7500), -6300, -5248, v0);
-        ov17_0224CA90(param0, 7, (13000 + 7500), -6300, -5248, v0);
+        ov17_0224CA90(param0, 5, 13000 + 7500, -6300, -5248, v0);
+        ov17_0224CA90(param0, 6, 13000 + 7500, -6300, -5248, v0);
+        ov17_0224CA90(param0, 7, 13000 + 7500, -6300, -5248, v0);
     } else {
-        ov17_0224CA90(param0, 8, (-13000 - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 9, (-13000 - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 10, (-13000 - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 11, (-13000 - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 12, (-13000 - 4000), -6300, -5248, v0);
+        ov17_0224CA90(param0, 8, -13000 - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 9, -13000 - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 10, -13000 - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 11, -13000 - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 12, -13000 - 4000, -6300, -5248, v0);
 
-        ov17_0224CA90(param0, 8, ((13000 + 7500) - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 9, ((13000 + 7500) - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 10, ((13000 + 7500) - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 11, ((13000 + 7500) - 4000), -6300, -5248, v0);
-        ov17_0224CA90(param0, 12, ((13000 + 7500) - 4000), -6300, -5248, v0);
+        ov17_0224CA90(param0, 8, (13000 + 7500) - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 9, (13000 + 7500) - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 10, (13000 + 7500) - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 11, (13000 + 7500) - 4000, -6300, -5248, v0);
+        ov17_0224CA90(param0, 12, (13000 + 7500) - 4000, -6300, -5248, v0);
     }
 
-    ov17_0224CD84(param0, (0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2))), 8, 16, 0, 0x7fff);
+    ov17_0224CD84(param0, 0x1fff ^ ((1 << 4) | (1 << 3) | (1 << 2)), 8, 16, 0, 0x7fff);
     PaletteData_StartFade(param0->unk_14.unk_90, 0x4, 0x3fff, -1, 16, 0, 0x7fff);
 
     G2_SetBlendBrightness(GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, 16);
@@ -2532,7 +2532,7 @@ void ov17_0224CEE4(UnkStruct_ov17_0224DF54 *param0, int param1, GXRgb param2, GX
     }
 
     ov22_0225B198(v0->unk_00, param2);
-    SysTask_Start(ov17_0224CF4C, v0, (30000 + 10000));
+    SysTask_Start(ov17_0224CF4C, v0, 30000 + 10000);
 }
 
 static void ov17_0224CF4C(SysTask *param0, void *param1)

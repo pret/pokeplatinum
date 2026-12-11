@@ -25,7 +25,7 @@ static const UnkStruct_ov66_022589B4 Unk_ov113_02261548[] = {
 
 void ov113_022607D8(UnkStruct_ov113_0225DBCC *param0)
 {
-    ov66_02232D60(Unk_ov113_02261548, (NELEMS(Unk_ov113_02261548)), param0);
+    ov66_02232D60(Unk_ov113_02261548, NELEMS(Unk_ov113_02261548), param0);
 }
 
 static BOOL ov113_022607EC(s32 param0, UnkStruct_ov113_022607EC *param1)

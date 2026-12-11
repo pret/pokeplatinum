@@ -25,7 +25,7 @@ void Email_Init(UnkStruct_02030CEC *param0)
 {
     MI_CpuClear8(param0, sizeof(UnkStruct_02030CEC));
 
-    memset(param0->unk_00, '\0', (50 + 1));
+    memset(param0->unk_00, '\0', 50 + 1);
     param0->unk_34 = 1;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_EMAIL);

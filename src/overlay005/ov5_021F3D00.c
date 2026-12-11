@@ -47,7 +47,7 @@ static const u32 Unk_ov5_02200678[4];
 
 void *ov5_021F3D00(FieldEffectManager *param0)
 {
-    UnkStruct_ov5_021F3D2C *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021F3D2C)), 0, 0);
+    UnkStruct_ov5_021F3D2C *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021F3D2C), 0, 0);
     v0->unk_00 = param0;
 
     ov5_021F3D2C(v0);

@@ -321,15 +321,15 @@ static void InitializeNatureRelatedString(PokemonInfoDisplayStruct *param0)
         return;
     }
 
-    param0->unk_14.unk_04 = String_Init(((2 * 18) * 2), param0->heapID);
-    MessageLoader_GetString(param0->unk_04, (24 + v0), param0->unk_14.unk_04);
+    param0->unk_14.unk_04 = String_Init((2 * 18) * 2, param0->heapID);
+    MessageLoader_GetString(param0->unk_04, 24 + v0, param0->unk_14.unk_04);
 }
 
 static void InitializePokemonMetInfoString(PokemonInfoDisplayStruct *param0, int param1)
 {
-    String *v0 = String_Init((((2 * 18) * 2) * 8), param0->heapID);
+    String *v0 = String_Init(((2 * 18) * 2) * 8, param0->heapID);
 
-    param0->unk_1C.unk_04 = String_Init((((2 * 18) * 2) * 8), param0->heapID);
+    param0->unk_1C.unk_04 = String_Init(((2 * 18) * 2) * 8, param0->heapID);
 
     MessageLoader_GetString(param0->unk_04, param1, v0);
     StringTemplate_SetNumber(param0->unk_08, 0, Pokemon_GetValue(param0->unk_0C, MON_DATA_MET_YEAR, NULL), 2, 2, 1);
@@ -347,9 +347,9 @@ static void InitializePokemonMetInfoString(PokemonInfoDisplayStruct *param0, int
 
 static void InitializeAlternateMetInfoString(PokemonInfoDisplayStruct *param0, int param1)
 {
-    String *v0 = String_Init((((2 * 18) * 2) * 4), param0->heapID);
+    String *v0 = String_Init(((2 * 18) * 2) * 4, param0->heapID);
 
-    param0->unk_1C.unk_04 = String_Init((((2 * 18) * 2) * 4), param0->heapID);
+    param0->unk_1C.unk_04 = String_Init(((2 * 18) * 2) * 4, param0->heapID);
 
     MessageLoader_GetString(param0->unk_04, param1, v0);
     StringTemplate_SetNumber(param0->unk_08, 0, Pokemon_GetValue(param0->unk_0C, MON_DATA_MET_YEAR, NULL), 2, 2, 1);
@@ -359,28 +359,28 @@ static void InitializeAlternateMetInfoString(PokemonInfoDisplayStruct *param0, i
 
     switch (Pokemon_GetValue(param0->unk_0C, MON_DATA_MET_GAME, NULL)) {
     default:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 7)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, SpecialMetLoc_GetId(1, 7));
         break;
     case VERSION_FIRERED:
     case VERSION_LEAFGREEN:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 3)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, SpecialMetLoc_GetId(1, 3));
         break;
     case VERSION_HEARTGOLD:
     case VERSION_SOULSILVER:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 4)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, SpecialMetLoc_GetId(1, 4));
         break;
     case VERSION_RUBY:
     case VERSION_SAPPHIRE:
     case VERSION_EMERALD:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 5)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, SpecialMetLoc_GetId(1, 5));
         break;
     case VERSION_GAMECUBE:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 8)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, SpecialMetLoc_GetId(1, 8));
         break;
     case VERSION_DIAMOND:
     case VERSION_PEARL:
     case VERSION_PLATINUM:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 7)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, SpecialMetLoc_GetId(1, 7));
         break;
     }
 
@@ -390,9 +390,9 @@ static void InitializeAlternateMetInfoString(PokemonInfoDisplayStruct *param0, i
 
 static void InitializeSpecialMetInfoString(PokemonInfoDisplayStruct *param0, int param1, int param2)
 {
-    String *v0 = String_Init((((2 * 18) * 2) * 5), param0->heapID);
+    String *v0 = String_Init(((2 * 18) * 2) * 5, param0->heapID);
 
-    param0->unk_1C.unk_04 = String_Init((((2 * 18) * 2) * 5), param0->heapID);
+    param0->unk_1C.unk_04 = String_Init(((2 * 18) * 2) * 5, param0->heapID);
 
     MessageLoader_GetString(param0->unk_04, param1, v0);
 
@@ -426,7 +426,7 @@ static void InitializeIVsString(PokemonInfoDisplayStruct *param0)
     int v0[6], v1, v2;
     int v3, v4;
 
-    param0->unk_24.unk_04 = String_Init(((2 * 18) * 2), param0->heapID);
+    param0->unk_24.unk_04 = String_Init((2 * 18) * 2, param0->heapID);
 
     v0[0] = (Pokemon_GetValue(param0->unk_0C, MON_DATA_HP_IV, NULL));
     v0[1] = (Pokemon_GetValue(param0->unk_0C, MON_DATA_ATK_IV, NULL));
@@ -630,7 +630,7 @@ static void InitializeFlavorAffinityString(PokemonInfoDisplayStruct *param0)
 {
     int v0, v1, v2;
 
-    param0->unk_2C.unk_04 = String_Init(((2 * 18) * 2), param0->heapID);
+    param0->unk_2C.unk_04 = String_Init((2 * 18) * 2, param0->heapID);
     v1 = 0;
 
     for (v0 = 0; v0 < 5; v0++) {
@@ -648,7 +648,7 @@ static void InitializeFriendshipLevelString(PokemonInfoDisplayStruct *param0)
     int v0 = Pokemon_GetValue(param0->unk_0C, MON_DATA_FRIENDSHIP, NULL);
     int v1;
 
-    param0->unk_34.unk_04 = String_Init((((2 * 18) * 2) * 4), param0->heapID);
+    param0->unk_34.unk_04 = String_Init(((2 * 18) * 2) * 4, param0->heapID);
 
     if (v0 <= 5) {
         v1 = 105;
@@ -773,16 +773,16 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
     case 1:
         if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == FALSE) {
             BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
-            BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(1, 1)), TRUE);
+            BoxPokemon_SetMetLocationAndDate(boxMon, SpecialMetLoc_GetId(1, 1), TRUE);
             BoxPokemon_SetMetLevelToCurrentLevel(boxMon);
         } else {
             BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
-            BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(1, 1)), TRUE);
+            BoxPokemon_SetMetLocationAndDate(boxMon, SpecialMetLoc_GetId(1, 1), TRUE);
         }
         break;
     case 2:
         BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
-        BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(0, 55)), TRUE);
+        BoxPokemon_SetMetLocationAndDate(boxMon, SpecialMetLoc_GetId(0, 55), TRUE);
         BoxPokemon_SetMetLevelToCurrentLevel(boxMon);
         break;
     case 3:
@@ -817,7 +817,7 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
         if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == 0) {
             (void)0;
         } else {
-            BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(1, 2)), TRUE);
+            BoxPokemon_SetMetLocationAndDate(boxMon, SpecialMetLoc_GetId(1, 2), TRUE);
         }
         break;
     case 6:

@@ -2418,7 +2418,7 @@ static void ov66_0222FB64(UnkStruct_ov66_0222FB64 *param0)
 static void ov66_0222FBAC(const UnkStruct_ov66_0222FB64 *param0)
 {
     if (param0->unk_0D == 1) {
-        Sound_SetPlayerVolume(7, (127 / 3));
+        Sound_SetPlayerVolume(7, 127 / 3);
     } else {
         Sound_SetPlayerVolume(7, 127);
     }
@@ -3602,12 +3602,12 @@ static s32 ov66_02230BA4(UnkStruct_ov66_02230A6C *param0, u32 param1)
 
 static void ov66_02230BCC(UnkStruct_ov66_02230A6C *param0)
 {
-    param0->unk_48 = SaveData_CalculateChecksum(param0->saveData, param0, (sizeof(UnkStruct_ov66_02230A6C) - 8));
+    param0->unk_48 = SaveData_CalculateChecksum(param0->saveData, param0, sizeof(UnkStruct_ov66_02230A6C) - 8);
 }
 
 static void ov66_02230BE0(UnkStruct_ov66_02230A6C *param0)
 {
-    u32 v0 = SaveData_CalculateChecksum(param0->saveData, param0, (sizeof(UnkStruct_ov66_02230A6C) - 8));
+    u32 v0 = SaveData_CalculateChecksum(param0->saveData, param0, sizeof(UnkStruct_ov66_02230A6C) - 8);
 
     if (v0 != param0->unk_48) {
         GF_ASSERT(FALSE);

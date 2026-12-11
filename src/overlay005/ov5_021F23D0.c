@@ -42,7 +42,7 @@ static const OverworldAnimManagerFuncs Unk_ov5_02200464;
 
 void *ov5_021F23D0(FieldEffectManager *param0)
 {
-    UnkStruct_ov5_021F23FC *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021F23FC)), 0, 0);
+    UnkStruct_ov5_021F23FC *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021F23FC), 0, 0);
     v0->unk_00 = param0;
 
     ov5_021F23FC(v0);

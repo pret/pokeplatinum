@@ -43,7 +43,7 @@ static const OverworldAnimManagerFuncs Unk_ov5_02200A0C;
 
 void *ov5_021F4E08(FieldEffectManager *param0)
 {
-    UnkStruct_ov5_021F4E38 *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021F4E38)), 0, 0);
+    UnkStruct_ov5_021F4E38 *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021F4E38), 0, 0);
     v0->unk_00 = param0;
 
     ov5_LoadFloorTextures(v0);

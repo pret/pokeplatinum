@@ -55,7 +55,7 @@ void ov17_02241270(SpriteSystem *param0, SpriteManager *param1, NARC *param2)
 ManagedSprite *ov17_022412C0(SpriteSystem *param0, SpriteManager *param1, int param2)
 {
     ManagedSprite *v0 = SpriteSystem_NewSprite(param0, param1, &Unk_ov17_0225364C);
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, (5 * 8) + (11 * 8) * param2, (0xc * 8) + 0 * param2, ((192 + 80) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, (5 * 8) + (11 * 8) * param2, (0xc * 8) + 0 * param2, (192 + 80) << FX32_SHIFT);
     Sprite_TickFrame(v0->sprite);
 
     return v0;
@@ -90,7 +90,7 @@ ManagedSprite *ov17_0224136C(SpriteSystem *param0, SpriteManager *param1, int pa
         v0 = SpriteSystem_NewSprite(param0, param1, &Unk_ov17_02253680);
     }
 
-    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, param2, param3, ((192 + 80) << FX32_SHIFT));
+    ManagedSprite_SetPositionXYWithSubscreenOffset(v0, param2, param3, (192 + 80) << FX32_SHIFT);
     Sprite_TickFrame(v0->sprite);
 
     return v0;

@@ -744,10 +744,10 @@ static UnkStruct_ov5_021D69B8 Unk_ov5_02201D78[31] = {
     { 0xffff, 0x6, sizeof(UnkStruct_ov5_021D879C), NULL, NULL, 0x0, 0x0, NULL, ov5_021DAEC0 },
     { 0xffff, 0x6, sizeof(UnkStruct_ov5_021D879C), NULL, NULL, 0x0, 0x0, NULL, ov5_021DAD38 },
     { 0xffff, 0x7, sizeof(UnkStruct_ov5_021DB04C), NULL, NULL, 0x0, 0x0, NULL, ov5_021DB04C },
-    { 0xffff, 0x4, (sizeof(int) * 10), NULL, NULL, 0x0, 0x0, NULL, ov5_021DA748 },
+    { 0xffff, 0x4, sizeof(int) * 10, NULL, NULL, 0x0, 0x0, NULL, ov5_021DA748 },
     { 0xffff, 0xffff, sizeof(UnkStruct_ov5_021D84D4), NULL, NULL, 0x0, 0x0, NULL, ov5_021D84D4 },
     { 0xffff, 0xffff, sizeof(UnkStruct_ov5_021D84D4), NULL, NULL, 0x0, 0x0, NULL, ov5_021D8638 },
-    { 0xffff, 0x2, (sizeof(int) * 10), NULL, NULL, 0x0, 0x0, NULL, ov5_021D97E8 },
+    { 0xffff, 0x2, sizeof(int) * 10, NULL, NULL, 0x0, 0x0, NULL, ov5_021D97E8 },
     { 0x1, 0x0, sizeof(UnkStruct_ov5_021D9984), NULL, NULL, 0x0, 0x0, NULL, ov5_021D823C },
     { 0x2, 0xffff, sizeof(UnkStruct_ov5_021D9984), NULL, NULL, 0x0, 0x0, NULL, ov5_021D8948 },
     { 0xffff, 0x9, sizeof(UnkStruct_ov5_021DB144), NULL, NULL, 0x0, 0x0, NULL, ov5_021DB144 },
@@ -1542,7 +1542,7 @@ static void ov5_021D6EC8(UnkStruct_ov5_021D6FA8 *param0, int param1)
 static void ov5_021D6EF0(UnkStruct_ov5_021D6FA8 *param0)
 {
     param0->unk_08 = NULL;
-    memset(param0->unk_0C, 0, (sizeof(s32) * 10));
+    memset(param0->unk_0C, 0, sizeof(s32) * 10);
 }
 
 static UnkStruct_ov5_021D6FA8 *ov5_021D6F00(UnkStruct_ov5_021DB4B8 *param0, int param1)
@@ -1886,9 +1886,9 @@ static void ov5_021D73B0(UnkStruct_ov5_021D7308 *param0, FogManager *param1, int
     param0->unk_00 = param1;
 
     ov5_021D64FC(&param0->unk_04, v1, param3, param5);
-    ov5_021D64FC(&param0->unk_18, (((v2) >> GX_RGB_R_SHIFT) & 0x1f), (((param4) >> GX_RGB_R_SHIFT) & 0x1f), param5);
-    ov5_021D64FC(&param0->unk_2C, (((v2) >> GX_RGB_G_SHIFT) & 0x1f), (((param4) >> GX_RGB_G_SHIFT) & 0x1f), param5);
-    ov5_021D64FC(&param0->unk_40, (((v2) >> GX_RGB_B_SHIFT) & 0x1f), (((param4) >> GX_RGB_B_SHIFT) & 0x1f), param5);
+    ov5_021D64FC(&param0->unk_18, ((v2) >> GX_RGB_R_SHIFT) & 0x1f, ((param4) >> GX_RGB_R_SHIFT) & 0x1f, param5);
+    ov5_021D64FC(&param0->unk_2C, ((v2) >> GX_RGB_G_SHIFT) & 0x1f, ((param4) >> GX_RGB_G_SHIFT) & 0x1f, param5);
+    ov5_021D64FC(&param0->unk_40, ((v2) >> GX_RGB_B_SHIFT) & 0x1f, ((param4) >> GX_RGB_B_SHIFT) & 0x1f, param5);
     ov5_021D64FC(&param0->unk_54, v0, param2, param5);
 }
 
@@ -3995,7 +3995,7 @@ static void ov5_021D9C20(SysTask *param0, void *param1, u32 param2, u32 param3, 
     switch (v0->unk_BA2) {
     case 0:
         if (v0->unk_BA4 != 0) {
-            ov5_021D7384(v0->unk_00->fieldSystem->fogMan, 5, 28591, (GX_RGB(0, 0, 0)));
+            ov5_021D7384(v0->unk_00->fieldSystem->fogMan, 5, 28591, GX_RGB(0, 0, 0));
             FogManager_ApplyDensityTable(v0->unk_00->fieldSystem->fogMan, Unk_ov5_021F8E14);
             ov5_021D64E4(param2, 16 - param2);
 
@@ -4012,7 +4012,7 @@ static void ov5_021D9C20(SysTask *param0, void *param1, u32 param2, u32 param3, 
         break;
     case 2:
         if (v0->unk_BA4 != 0) {
-            ov5_021D7384(v0->unk_00->fieldSystem->fogMan, 5, 28591, (GX_RGB(0, 0, 0)));
+            ov5_021D7384(v0->unk_00->fieldSystem->fogMan, 5, 28591, GX_RGB(0, 0, 0));
             FogManager_ApplyDensityTable(v0->unk_00->fieldSystem->fogMan, Unk_ov5_021F8E14);
             ov5_021D64E4(param2, 16 - param2);
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
@@ -4043,7 +4043,7 @@ static void ov5_021D9C20(SysTask *param0, void *param1, u32 param2, u32 param3, 
             }
         }
 
-        ov5_021D64E4((param2 + ((v2->unk_98[0]) / 128)), 16 - (param2 + ((v2->unk_98[0]) / 128)));
+        ov5_021D64E4(param2 + ((v2->unk_98[0]) / 128), 16 - (param2 + ((v2->unk_98[0]) / 128)));
 
         if (v0->unk_BA6 == 5) {
             v0->unk_BA2 = 4;
@@ -4921,7 +4921,7 @@ static void ov5_021DAD38(SysTask *param0, void *param1)
 
     switch (v0->unk_BA2) {
     case 0:
-        ov5_021D7308(&v1->unk_44, &v1->unk_14, v0->unk_00->fieldSystem->fogMan, 7, 30287, (GX_RGB(0, 0, 0)), 1, v0->unk_BA4);
+        ov5_021D7308(&v1->unk_44, &v1->unk_14, v0->unk_00->fieldSystem->fogMan, 7, 30287, GX_RGB(0, 0, 0), 1, v0->unk_BA4);
         ov5_021D64FC(&v1->unk_00, 0, 9, 30);
         ov5_021D64E4(0, 16);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
@@ -4940,7 +4940,7 @@ static void ov5_021DAD38(SysTask *param0, void *param1)
     case 2:
         if (v0->unk_BA4 != 0) {
             v1->unk_14.unk_00 = v0->unk_00->fieldSystem->fogMan;
-            ov5_021D7384(v1->unk_14.unk_00, 7, 30287, (GX_RGB(0, 0, 0)));
+            ov5_021D7384(v1->unk_14.unk_00, 7, 30287, GX_RGB(0, 0, 0));
             ov5_021D74D4(&v1->unk_14);
         }
 
@@ -4999,7 +4999,7 @@ static void ov5_021DAEC0(SysTask *param0, void *param1)
 
     switch (v0->unk_BA2) {
     case 0:
-        ov5_021D7308(&v1->unk_44, &v1->unk_14, v0->unk_00->fieldSystem->fogMan, 6, 30037, (GX_RGB(31, 31, 31)), 1, v0->unk_BA4);
+        ov5_021D7308(&v1->unk_44, &v1->unk_14, v0->unk_00->fieldSystem->fogMan, 6, 30037, GX_RGB(31, 31, 31), 1, v0->unk_BA4);
         ov5_021D64FC(&v1->unk_00, 0, 9, 30);
         ov5_021D64E4(0, 16);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
@@ -5018,7 +5018,7 @@ static void ov5_021DAEC0(SysTask *param0, void *param1)
     case 2:
         if (v0->unk_BA4 != 0) {
             v1->unk_14.unk_00 = v0->unk_00->fieldSystem->fogMan;
-            ov5_021D7384(v1->unk_14.unk_00, 6, 30037, (GX_RGB(31, 31, 31)));
+            ov5_021D7384(v1->unk_14.unk_00, 6, 30037, GX_RGB(31, 31, 31));
             ov5_021D74D4(&v1->unk_14);
         }
 
@@ -5077,7 +5077,7 @@ static void ov5_021DB04C(SysTask *param0, void *param1)
     switch (v0->unk_BA2) {
     case 0:
         ov5_021DB614(&v1->unk_00, fieldSystem->unk_04->hBlankSystem);
-        ov5_021DB6E0(&v1->unk_00, (FX32_CONST(256)), (FX32_CONST(32)), 128, 84, 30);
+        ov5_021DB6E0(&v1->unk_00, FX32_CONST(256), FX32_CONST(32), 128, 84, 30);
         v0->unk_BA2 = 1;
         break;
     case 1:
@@ -5094,7 +5094,7 @@ static void ov5_021DB04C(SysTask *param0, void *param1)
     case 3:
         if (v0->unk_BA6 == 5) {
             ov5_021DB614(&v1->unk_00, fieldSystem->unk_04->hBlankSystem);
-            ov5_021DB6E0(&v1->unk_00, (FX32_CONST(32)), (FX32_CONST(256)), 128, 84, 30);
+            ov5_021DB6E0(&v1->unk_00, FX32_CONST(32), FX32_CONST(256), 128, 84, 30);
             v0->unk_BA2 = 4;
         }
         break;
@@ -5131,7 +5131,7 @@ static void ov5_021DB144(SysTask *param0, void *param1)
         ov5_021D64FC(&v1->unk_00, 0, 7, 8);
         ov5_021D64E4(0, 16);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
-        ov5_021D7308(&v1->unk_44, &v1->unk_14, v0->unk_00->fieldSystem->fogMan, 3, 0x6F6F + -1600, (GX_RGB(31, 31, 31)), 1, v0->unk_BA4);
+        ov5_021D7308(&v1->unk_44, &v1->unk_14, v0->unk_00->fieldSystem->fogMan, 3, 0x6F6F + -1600, GX_RGB(31, 31, 31), 1, v0->unk_BA4);
 
         v1->unk_AC = 0;
         v1->unk_B0 = 0;
@@ -5153,7 +5153,7 @@ static void ov5_021DB144(SysTask *param0, void *param1)
 
         if (v0->unk_BA4 != 0) {
             v1->unk_14.unk_00 = v0->unk_00->fieldSystem->fogMan;
-            ov5_021D7384(v1->unk_14.unk_00, 3, 0x6F6F + -1600, (GX_RGB(31, 31, 31)));
+            ov5_021D7384(v1->unk_14.unk_00, 3, 0x6F6F + -1600, GX_RGB(31, 31, 31));
             ov5_021D74D4(&v1->unk_14);
         }
 
@@ -5222,18 +5222,18 @@ static void ov5_021DB144(SysTask *param0, void *param1)
         v5 = Unk_ov5_02201D38[v1->unk_B4 / 8];
 
         Bg_ScheduleScroll(v0->unk_00->fieldSystem->bgConfig, 2, 0, (v1->unk_AC >> FX32_SHIFT) + v5);
-        Bg_ScheduleScroll(v0->unk_00->fieldSystem->bgConfig, 2, 3, (v1->unk_B0 >> FX32_SHIFT));
+        Bg_ScheduleScroll(v0->unk_00->fieldSystem->bgConfig, 2, 3, v1->unk_B0 >> FX32_SHIFT);
     }
 }
 
 static void ov5_021DB3A8(SysTask *param0, void *param1)
 {
-    ov5_021D9C20(param0, param1, 4, 4, (10 * 128), (2 * 128));
+    ov5_021D9C20(param0, param1, 4, 4, 10 * 128, 2 * 128);
 }
 
 static void ov5_021DB3C4(SysTask *param0, void *param1)
 {
-    ov5_021D9C20(param0, param1, 6, 1, (8 * 128), (2 * 128));
+    ov5_021D9C20(param0, param1, 6, 1, 8 * 128, 2 * 128);
 }
 
 static void ov5_021DB3E0(SysTask *param0, void *param1)
@@ -5241,7 +5241,7 @@ static void ov5_021DB3E0(SysTask *param0, void *param1)
     UnkStruct_ov5_021DB4B8 *v0 = (UnkStruct_ov5_021DB4B8 *)param1;
     UnkStruct_ov5_021D84D4 *v1 = (UnkStruct_ov5_021D84D4 *)v0->unk_B98;
 
-    ov5_021D9DFC(v0, v1, 3, 26095, (GX_RGB(2, 2, 6)), 0, 0);
+    ov5_021D9DFC(v0, v1, 3, 26095, GX_RGB(2, 2, 6), 0, 0);
 }
 
 static void ov5_021DB40C(SysTask *param0, void *param1)
@@ -5249,7 +5249,7 @@ static void ov5_021DB40C(SysTask *param0, void *param1)
     UnkStruct_ov5_021DB4B8 *v0 = (UnkStruct_ov5_021DB4B8 *)param1;
     UnkStruct_ov5_021D84D4 *v1 = (UnkStruct_ov5_021D84D4 *)v0->unk_B98;
 
-    ov5_021D9DFC(v0, v1, 2, 26415, (GX_RGB(13, 25, 30)), 0, 0);
+    ov5_021D9DFC(v0, v1, 2, 26415, GX_RGB(13, 25, 30), 0, 0);
 }
 
 static void ov5_021DB438(SysTask *param0, void *param1)
@@ -5257,7 +5257,7 @@ static void ov5_021DB438(SysTask *param0, void *param1)
     UnkStruct_ov5_021DB4B8 *v0 = (UnkStruct_ov5_021DB4B8 *)param1;
     UnkStruct_ov5_021D84D4 *v1 = (UnkStruct_ov5_021D84D4 *)v0->unk_B98;
 
-    ov5_021D9DFC(v0, v1, 2, 26415, (GX_RGB(20, 0, 0)), 0, 0);
+    ov5_021D9DFC(v0, v1, 2, 26415, GX_RGB(20, 0, 0), 0, 0);
 }
 
 static void ov5_021DB460(SysTask *param0, void *param1)
@@ -5265,7 +5265,7 @@ static void ov5_021DB460(SysTask *param0, void *param1)
     UnkStruct_ov5_021DB4B8 *v0 = (UnkStruct_ov5_021DB4B8 *)param1;
     UnkStruct_ov5_021D84D4 *v1 = (UnkStruct_ov5_021D84D4 *)v0->unk_B98;
 
-    ov5_021D9DFC(v0, v1, 2, 26415, (GX_RGB(0, 0, 20)), 0, 0);
+    ov5_021D9DFC(v0, v1, 2, 26415, GX_RGB(0, 0, 20), 0, 0);
 }
 
 static void ov5_021DB48C(SysTask *param0, void *param1)
@@ -5273,7 +5273,7 @@ static void ov5_021DB48C(SysTask *param0, void *param1)
     UnkStruct_ov5_021DB4B8 *v0 = (UnkStruct_ov5_021DB4B8 *)param1;
     UnkStruct_ov5_021D84D4 *v1 = (UnkStruct_ov5_021D84D4 *)v0->unk_B98;
 
-    ov5_021D9DFC(v0, v1, 1, 19311, (GX_RGB(1, 1, 1)), 0, 0);
+    ov5_021D9DFC(v0, v1, 1, 19311, GX_RGB(1, 1, 1), 0, 0);
 }
 
 static void ov5_021DB4B8(UnkStruct_ov5_021DB4B8 *param0, int param1)
@@ -5483,8 +5483,8 @@ static void ov5_021DB7F8(SysTask *param0, void *param1)
     GXWndPlane v1 = G2_GetWndOutsidePlane();
     int v2 = GX_GetVisibleWnd();
 
-    G2_SetWnd1InsidePlane((GX_BLEND_ALL), 1);
-    G2_SetWndOutsidePlane((GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), v1.effect);
+    G2_SetWnd1InsidePlane(GX_BLEND_ALL, 1);
+    G2_SetWndOutsidePlane(GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, v1.effect);
     G2_SetWnd1Position(0, 0, 255, 192);
     GX_SetVisibleWnd(v2 | GX_WNDMASK_W1);
 

@@ -48,7 +48,7 @@ const BillboardAnim Unk_ov5_02200634[];
 
 void *ov5_021F37A8(FieldEffectManager *param0)
 {
-    UnkStruct_ov5_021F37D4 *v0 = FieldEffectManager_HeapAllocInit(param0, (sizeof(UnkStruct_ov5_021F37D4)), 0, 0);
+    UnkStruct_ov5_021F37D4 *v0 = FieldEffectManager_HeapAllocInit(param0, sizeof(UnkStruct_ov5_021F37D4), 0, 0);
     v0->unk_00 = param0;
 
     ov5_021F37D4(v0);
@@ -181,7 +181,7 @@ static void ov5_021F394C(OverworldAnimManager *param0, void *param1)
         }
         break;
     case 1:
-        Billboard_SetFrameNum(v1->unk_34, (FX32_ONE * 12));
+        Billboard_SetFrameNum(v1->unk_34, FX32_ONE * 12);
         Billboard_AdvanceAnim(v1->unk_34, 0);
         v1->unk_00 = 2;
     case 2: {

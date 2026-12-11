@@ -426,7 +426,7 @@ UnkStruct_ov17_0224145C *ov17_0224145C(UnkStruct_ov17_02246F24 *param0, int para
 
     v0->unk_00 = param0->unk_0C.unk_50;
     v0->unk_0A = param1;
-    v0->unk_04 = SysTask_Start(ov17_022414C0, v0, (40000 + 100));
+    v0->unk_04 = SysTask_Start(ov17_022414C0, v0, 40000 + 100);
 
     return v0;
 }
@@ -477,7 +477,7 @@ void ov17_02241524(UnkStruct_ov17_0223F88C *param0, int contestantID)
     PokemonSprite_Delete(param0->unk_08[contestantID]);
 
     GF_ASSERT(param0->pokemonSpriteDataArray[contestantID].tiles != NULL);
-    MI_CpuClear8(param0->pokemonSpriteDataArray[contestantID].tiles, (32 * 10 * 10));
+    MI_CpuClear8(param0->pokemonSpriteDataArray[contestantID].tiles, 32 * 10 * 10);
 
     param0->unk_08[contestantID] = sub_02095484(param0->unk_04, contestantID, param0->unk_00->contestMons[contestantID], 0, &param0->pokemonSpriteDataArray[contestantID], HEAP_ID_21, (256 - 40) - 32 * contestantID, (104 + 8) - 32 * contestantID, -0x200);
 
@@ -497,7 +497,7 @@ void ov17_022415E4(UnkStruct_ov17_0223F88C *param0)
     for (int i = 0; i < CONTEST_NUM_PARTICIPANTS; i++) {
         GF_ASSERT(param0->pokemonSpriteDataArray[i].tiles == NULL);
 
-        param0->pokemonSpriteDataArray[i].tiles = Heap_Alloc(HEAP_ID_21, (32 * 10 * 10));
+        param0->pokemonSpriteDataArray[i].tiles = Heap_Alloc(HEAP_ID_21, 32 * 10 * 10);
         param0->unk_08[i] = sub_02095484(param0->unk_04, i, param0->unk_00->contestMons[i], 0, &param0->pokemonSpriteDataArray[i], HEAP_ID_21, (256 - 40) - 32 * i, (104 + 8) - 32 * i, -0x200);
 
         PokemonSprite_SetAttribute(param0->unk_08[i], MON_SPRITE_HIDE, 1);
@@ -513,11 +513,11 @@ void ov17_022415E4(UnkStruct_ov17_0223F88C *param0)
 
     GF_ASSERT(param0->pokemonSpriteData.tiles == NULL);
 
-    param0->pokemonSpriteData.tiles = Heap_Alloc(HEAP_ID_21, (32 * 10 * 10));
+    param0->pokemonSpriteData.tiles = Heap_Alloc(HEAP_ID_21, 32 * 10 * 10);
     param0->pokemonSpriteData.palette = param0->pokemonSpriteDataArray[0].palette;
     param0->pokemonSpriteData.narcID = param0->pokemonSpriteDataArray[0].narcID;
 
-    MI_CpuClear32(param0->pokemonSpriteData.tiles, (32 * 10 * 10));
+    MI_CpuClear32(param0->pokemonSpriteData.tiles, 32 * 10 * 10);
 }
 
 void ov17_022416E4(UnkStruct_ov17_0223F88C *param0)
@@ -860,7 +860,7 @@ void ov17_02241D94(UnkStruct_ov17_0223F88C *param0, int param1, NARC *param2)
     param0->unk_C0 = SpriteSystem_NewSprite(param0->unk_18, param0->unk_1C, &Unk_ov17_02253854);
 
     Sprite_TickFrame(param0->unk_C0->sprite);
-    ManagedSprite_SetPositionXY(param0->unk_C0, (8 * 12) + (4 * 8) * param1, (7 * 8));
+    ManagedSprite_SetPositionXY(param0->unk_C0, (8 * 12) + (4 * 8) * param1, 7 * 8);
 }
 
 void ov17_02241E24(UnkStruct_ov17_0223F88C *param0)
@@ -995,7 +995,7 @@ static void ov17_0224207C(SysTask *param0, void *param1)
         ManagedSprite_OffsetAffineZRotation(v0->unk_00, 0);
 
         if (v0->unk_04 <= (1.0f)) {
-            ManagedSprite_SetAffineScale(v0->unk_00, (1.0f), (1.0f));
+            ManagedSprite_SetAffineScale(v0->unk_00, 1.0f, 1.0f);
             ManagedSprite_SetAffineZRotation(v0->unk_00, 0);
             v0->unk_0C++;
         }
@@ -1618,7 +1618,7 @@ void ov17_022430AC(UnkStruct_ov17_0223F88C *param0, int param1, int param2)
     }
 
     ManagedSprite_SetAnim(param0->unk_160[param1], param2);
-    ManagedSprite_SetPositionXY(param0->unk_160[param1], (8 * 8), (5 * 8 + 2) + param1 * (6 * 8));
+    ManagedSprite_SetPositionXY(param0->unk_160[param1], 8 * 8, (5 * 8 + 2) + param1 * (6 * 8));
     Sprite_TickFrame(param0->unk_160[param1]->sprite);
 }
 
@@ -1761,7 +1761,7 @@ static void ov17_022431E8(SysTask *param0, void *param1)
                     v0->unk_0F = v2;
                 }
 
-                PaletteData_Blend(v0->unk_00->unk_0C.unk_50, PLTTBUF_MAIN_BG, (0 * 16 + 1), 2, v0->unk_0F, 0x237e);
+                PaletteData_Blend(v0->unk_00->unk_0C.unk_50, PLTTBUF_MAIN_BG, 0 * 16 + 1, 2, v0->unk_0F, 0x237e);
             }
         }
         break;
@@ -1774,7 +1774,7 @@ static void ov17_022431E8(SysTask *param0, void *param1)
                     v0->unk_0F = 0;
                 }
 
-                PaletteData_Blend(v0->unk_00->unk_0C.unk_50, PLTTBUF_MAIN_BG, (0 * 16 + 1), 2, v0->unk_0F, 0x237e);
+                PaletteData_Blend(v0->unk_00->unk_0C.unk_50, PLTTBUF_MAIN_BG, 0 * 16 + 1, 2, v0->unk_0F, 0x237e);
                 break;
             }
         }
@@ -1993,8 +1993,8 @@ static void ov17_02243750(SysTask *param0, void *param1)
             v0->unk_0C -= 360 * 100;
         }
 
-        v3 = FX_Mul(CalcSineDegrees(v0->unk_0C / 100), (12 << FX32_SHIFT)) / FX32_ONE;
-        v4 = FX_Mul(CalcCosineDegrees(v0->unk_0C / 100), (6 << FX32_SHIFT)) / FX32_ONE;
+        v3 = FX_Mul(CalcSineDegrees(v0->unk_0C / 100), 12 << FX32_SHIFT) / FX32_ONE;
+        v4 = FX_Mul(CalcCosineDegrees(v0->unk_0C / 100), 6 << FX32_SHIFT) / FX32_ONE;
 
         v0->unk_20 += 0x80;
         ManagedSprite_SetPositionXY(v0->unk_04, (v0->unk_1C >> 8) + v3, (v0->unk_20 >> 8) + v4);

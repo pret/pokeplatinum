@@ -113,12 +113,12 @@ BOOL EndCreditsDayScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneManager
     switch (sceneManager->state) {
     case END_CREDITS_DAY_SCENE_STATE_INIT:
         EndCreditsDayScene_SetWingullStartingPositions(endCreditsApp, data);
-        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
         sceneManager->state++;
         break;
     case END_CREDITS_DAY_SCENE_STATE_RUNNING:
         if (endCreditsApp->framesElapsed >= 6000) {
-            BrightnessController_StartTransition(24, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+            BrightnessController_StartTransition(24, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
             sceneManager->state++;
         }
         break;
@@ -153,7 +153,7 @@ static void EndCreditsDayScene_SetWingullStartingPositions(EndCreditsApp *endCre
         data->wingullStates[j].yOffset = FX_Mul(CalcCosineDegrees_FX32(sEndCreditsWingullAnims[j].startDegrees), sEndCreditsWingullAnims[j].flyInYAmplitude);
         data->wingullStates[j].startTimer = sEndCreditsWingullAnims[j].animStartFrame;
 
-        ManagedSprite_SetPositionFxXYWithSubscreenOffset(endCreditsApp->managedSprites[i], data->wingullStates[j].xPos + data->wingullStates[j].xOffset, data->wingullStates[j].yPos + data->wingullStates[j].yOffset, ((192 + 80) << FX32_SHIFT));
+        ManagedSprite_SetPositionFxXYWithSubscreenOffset(endCreditsApp->managedSprites[i], data->wingullStates[j].xPos + data->wingullStates[j].xOffset, data->wingullStates[j].yPos + data->wingullStates[j].yOffset, (192 + 80) << FX32_SHIFT);
         ManagedSprite_SetAffineOverwriteMode(endCreditsApp->managedSprites[i], AFFINE_OVERWRITE_MODE_DOUBLE);
     }
 }
@@ -270,7 +270,7 @@ static void EndCreditsDayScene_AnimateWingull(EndCreditsApp *endCreditsApp, EndC
     }
 
     currentState->yPos -= wingullAnim->moveUpSpeed;
-    ManagedSprite_SetPositionFxXYWithSubscreenOffset(managedSprite, currentState->xPos + currentState->xOffset, currentState->yPos + currentState->yOffset, ((192 + 80) << FX32_SHIFT));
+    ManagedSprite_SetPositionFxXYWithSubscreenOffset(managedSprite, currentState->xPos + currentState->xOffset, currentState->yPos + currentState->yOffset, (192 + 80) << FX32_SHIFT);
 }
 
 static void EndCreditsDayScene_AnimateBackground(EndCreditsApp *endCreditsApp, EndCreditsDaySceneData *data)

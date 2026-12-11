@@ -1548,7 +1548,7 @@ void PokemonSummaryScreen_PrintPoffinFeedMsg(PokemonSummaryScreen *summaryScreen
 
     Window *window = &summaryScreen->extraWindows[SUMMARY_WINDOW_POFFIN_FEED_MSG];
 
-    Window_DrawMessageBoxWithScrollCursor(window, TRUE, (1024 - (18 + 12)), 13);
+    Window_DrawMessageBoxWithScrollCursor(window, TRUE, 1024 - (18 + 12), 13);
     Window_FillTilemap(window, 15);
     MessageLoader_GetString(summaryScreen->msgLoader, entryID, summaryScreen->string);
     Text_AddPrinterWithParamsAndColor(window, FONT_MESSAGE, summaryScreen->string, 0, 0, TEXT_SPEED_NO_TRANSFER, SUMMARY_TEXT_BLACK_DARK_SHADOW, NULL);

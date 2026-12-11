@@ -527,9 +527,9 @@ static void InitBlendTransition(PokedexCrySubGraphics *pokedexCrySubGraphics, Po
 
     if (ov21_021E33A4(pokedexCrySubData->screenMan)) {
         if (isEntering) {
-            PokedexGraphics_InitBlendTransition(&(*graphicData)->blendSub, 3, -16, 0, 0, 16, (GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), TRUE);
+            PokedexGraphics_InitBlendTransition(&(*graphicData)->blendSub, 3, -16, 0, 0, 16, GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, TRUE);
         } else {
-            PokedexGraphics_InitBlendTransition(&(*graphicData)->blendSub, 3, 0, -16, 16, 0, (GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), TRUE);
+            PokedexGraphics_InitBlendTransition(&(*graphicData)->blendSub, 3, 0, -16, 16, 0, GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, TRUE);
         }
     }
 }
@@ -916,7 +916,7 @@ static void AnimateSprites(PokedexCrySubGraphics *pokedexCrySubGraphics, Pokedex
 
     Sprite_SetAnim(pokedexCrySubGraphics->switchSprite, SWITCH_ANIM_CHORUS);
     Sprite_SetAnimateFlag(pokedexCrySubGraphics->switchSprite, TRUE);
-    Sprite_SetAnimSpeed(pokedexCrySubGraphics->switchSprite, (FX32_ONE * 2));
+    Sprite_SetAnimSpeed(pokedexCrySubGraphics->switchSprite, FX32_ONE * 2);
     Sprite_SetAnimFrame(pokedexCrySubGraphics->switchSprite, SWITCH_MAX_FRAME);
 
     spriteListTemplate.position.x = DIAL_X << FX32_SHIFT;
@@ -936,7 +936,7 @@ static void AnimateSprites(PokedexCrySubGraphics *pokedexCrySubGraphics, Pokedex
 
     Sprite_SetAnim(pokedexCrySubGraphics->playButtonSprite, PLAY_ANIM_UNPRESSED);
     Sprite_SetAnimateFlag(pokedexCrySubGraphics->playButtonSprite, TRUE);
-    Sprite_SetAnimSpeed(pokedexCrySubGraphics->playButtonSprite, (FX32_ONE * 2));
+    Sprite_SetAnimSpeed(pokedexCrySubGraphics->playButtonSprite, FX32_ONE * 2);
     Sprite_SetAnimFrame(pokedexCrySubGraphics->playButtonSprite, PLAY_MAX_FRAME);
 
     pokedexCrySubGraphics->playButtonData.unpressedAnim = PLAY_ANIM_UNPRESSED;
@@ -953,7 +953,7 @@ static void AnimateSprites(PokedexCrySubGraphics *pokedexCrySubGraphics, Pokedex
 
     Sprite_SetAnim(pokedexCrySubGraphics->loopButtonSprite, LOOP_ANIM_UNPRESSED);
     Sprite_SetAnimateFlag(pokedexCrySubGraphics->loopButtonSprite, TRUE);
-    Sprite_SetAnimSpeed(pokedexCrySubGraphics->loopButtonSprite, (FX32_ONE * 2));
+    Sprite_SetAnimSpeed(pokedexCrySubGraphics->loopButtonSprite, FX32_ONE * 2);
     Sprite_SetAnimFrame(pokedexCrySubGraphics->loopButtonSprite, LOOP_MAX_FRAME);
 
     pokedexCrySubGraphics->loopButtonData.unpressedAnim = LOOP_ANIM_UNPRESSED;
@@ -1221,7 +1221,7 @@ static void UpdateButtonStateGraphic(Sprite *buttonSprite, CrySubButtonData *but
     case TOUCH_BUTTON_RELEASED:
     case BUTTON_RESET:
         UpdateButtonGraphic(buttonSprite, buttonData, buttonActive);
-        Sprite_SetAnimSpeed(buttonSprite, (FX32_ONE * 2));
+        Sprite_SetAnimSpeed(buttonSprite, FX32_ONE * 2);
         break;
     default:
         break;
@@ -1258,7 +1258,7 @@ static void UpdateButtonStateGraphicOOB(Sprite *buttonSprite, CrySubButtonData *
     case TOUCH_BUTTON_HELD_OUT_OF_BOUNDS:
     case BUTTON_RESET:
         UpdateButtonGraphic(buttonSprite, buttonData, buttonActive);
-        Sprite_SetAnimSpeed(buttonSprite, (FX32_ONE * 2));
+        Sprite_SetAnimSpeed(buttonSprite, FX32_ONE * 2);
         break;
     default:
         break;
@@ -1437,7 +1437,7 @@ static void UpdateCursor(PokedexGraphicData **graphics, const PokedexCrySubData 
     PokedexGraphicData *graphicData = *graphics;
 
     if (ov21_021E33BC(pokedexCrySubData->screenMan) == 1) {
-        PokedexGraphics_TransformCursor(graphicData, PLAY_X, PLAY_Y, (PLAY_WIDTH / 2), (PLAY_HEIGHT / 2));
+        PokedexGraphics_TransformCursor(graphicData, PLAY_X, PLAY_Y, PLAY_WIDTH / 2, PLAY_HEIGHT / 2);
     }
 }
 

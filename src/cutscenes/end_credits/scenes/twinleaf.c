@@ -25,7 +25,7 @@ BOOL EndCreditsTwinleafScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneMa
 
     switch (sceneManager->state) {
     case END_CREDITS_TWINLEAF_SCENE_STATE_INIT:
-        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+        BrightnessController_StartTransition(24, BRIGHTNESS_NORMAL, BRIGHTNESS_BLACK, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
         sceneManager->state++;
         break;
     case END_CREDITS_TWINLEAF_SCENE_STATE_SHOW_IMAGE:
@@ -38,15 +38,15 @@ BOOL EndCreditsTwinleafScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneMa
         break;
     case END_CREDITS_TWINLEAF_SCENE_STATE_FADE_OUT:
         if (data->currentImage >= 4 - 1) {
-            BrightnessController_StartTransition(32, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, (GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), BRIGHTNESS_BOTH_SCREENS);
+            BrightnessController_StartTransition(32, BRIGHTNESS_BLACK, BRIGHTNESS_NORMAL, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
             sceneManager->state = END_CREDITS_TWINLEAF_SCENE_STATE_END;
         } else {
             if (data->currentImage & 1) {
                 EndCreditsCommon_LoadMemoryImage(endCreditsApp, endCreditsApp->currentMemory, BG_LAYER_MAIN_2, TRUE);
-                EndCreditsTwinleafScene_InitBGsTransition(data, (GX_BLEND_PLANEMASK_BG3));
+                EndCreditsTwinleafScene_InitBGsTransition(data, GX_BLEND_PLANEMASK_BG3);
             } else {
                 EndCreditsCommon_LoadMemoryImage(endCreditsApp, endCreditsApp->currentMemory, BG_LAYER_MAIN_3, TRUE);
-                EndCreditsTwinleafScene_InitBGsTransition(data, (GX_BLEND_PLANEMASK_BG2));
+                EndCreditsTwinleafScene_InitBGsTransition(data, GX_BLEND_PLANEMASK_BG2);
             }
 
             endCreditsApp->currentMemory++;
@@ -76,10 +76,10 @@ static void EndCreditsTwinleafScene_InitBGsTransition(EndCreditsTwinleafSceneDat
     data->ev2 = 0;
 
     if (plane1 == (GX_BLEND_PLANEMASK_BG2)) {
-        G2_SetBlendAlpha((GX_BLEND_PLANEMASK_BG2), (GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD), data->ev1, data->ev2);
+        G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BD, data->ev1, data->ev2);
         Bg_ToggleLayer(BG_LAYER_MAIN_3, TRUE);
     } else {
-        G2_SetBlendAlpha((GX_BLEND_PLANEMASK_BG3), (GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BD), data->ev1, data->ev2);
+        G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG3, GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BD, data->ev1, data->ev2);
         Bg_ToggleLayer(BG_LAYER_MAIN_2, TRUE);
     }
 }

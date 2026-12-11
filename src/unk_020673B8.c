@@ -146,7 +146,7 @@ static int sub_020674A8(MapObject *param0)
 
 static void sub_020674AC(MapObject *param0)
 {
-    UnkStruct_020674AC *v0 = sub_02062A7C(param0, (sizeof(UnkStruct_020674AC)));
+    UnkStruct_020674AC *v0 = sub_02062A7C(param0, sizeof(UnkStruct_020674AC));
     v0->unk_03 = MapObject_GetDataAt(param0, 1);
 }
 
@@ -249,7 +249,7 @@ static int sub_02067540(MapObject *param0)
 static void sub_0206762C(MapObject *param0)
 {
     int v0;
-    UnkStruct_0206762C *v1 = sub_02062A7C(param0, (sizeof(UnkStruct_0206762C)));
+    UnkStruct_0206762C *v1 = sub_02062A7C(param0, sizeof(UnkStruct_0206762C));
     v1->unk_03 = MapObject_GetDataAt(param0, 1);
 
     v0 = MapObject_GetTrainerType(param0);

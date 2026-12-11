@@ -135,7 +135,7 @@ Billboard *ov5_021ECB8C(UnkStruct_ov5_021ECB8C *param0)
 
 static void ov5_021ECB90(MapObject *param0)
 {
-    UnkStruct_ov5_021ECB8C *v0 = sub_02062ACC(param0, (sizeof(UnkStruct_ov5_021ECB8C)));
+    UnkStruct_ov5_021ECB8C *v0 = sub_02062ACC(param0, sizeof(UnkStruct_ov5_021ECB8C));
 
     ov5_021ECF04(param0, &v0->unk_00);
 }
@@ -146,7 +146,7 @@ static void ov5_021ECBA4(MapObject *param0)
     Billboard *v1 = v0->unk_00;
 
     ov5_021EDEB4(param0, v1);
-    Billboard_AdvanceAnim(v1, (FX32_ONE));
+    Billboard_AdvanceAnim(v1, FX32_ONE );
     ov5_021ECBCC(param0, v1);
 }
 

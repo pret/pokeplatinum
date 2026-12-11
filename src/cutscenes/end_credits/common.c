@@ -103,7 +103,7 @@ void EndCreditsCommon_Set3DModelStartingPositions(EndCreditsApp *endCreditsApp)
         }
 
         for (; j < SNELEMS(endCreditsApp->bg3DObjects[i]); j++) {
-            Easy3DObject_SetPosition(&endCreditsApp->bg3DObjects[i][j], 0, (-64 * FX32_ONE), (-50 * FX32_ONE));
+            Easy3DObject_SetPosition(&endCreditsApp->bg3DObjects[i][j], 0, -64 * FX32_ONE , -50 * FX32_ONE );
             Easy3DObject_SetScale(&endCreditsApp->bg3DObjects[i][j], FX32_ONE, FX32_ONE, FX32_ONE);
             Easy3DObject_SetVisible(&endCreditsApp->bg3DObjects[i][j], FALSE);
         }

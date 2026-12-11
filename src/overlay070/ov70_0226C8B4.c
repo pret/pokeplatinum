@@ -252,7 +252,7 @@ static void ov70_0226C9B4(UnkStruct_ov70_0226C914 *param0, u32 param1)
             if (v3 == 1) {
                 if (v1 < NELEMS(Unk_ov70_0226E74C)) {
                     v4 = Unk_ov70_0226E74C[v1];
-                    v0 = ov70_02262754(param0->unk_04, v4, v2, (FX32_ONE));
+                    v0 = ov70_02262754(param0->unk_04, v4, v2, FX32_ONE );
                     GF_ASSERT(v0 == 1);
                 } else {
                     v0 = 0;
@@ -282,14 +282,14 @@ static void ov70_0226CA38(UnkStruct_ov70_0226C914 *param0, u32 param1)
         ov70_0226CBB4(v1, &v3);
 
         for (v0 = 0; v0 < v3.unk_04; v0++) {
-            v4 = ov70_02262754(param0->unk_04, v3.unk_00[v0], 0, (FX32_ONE));
+            v4 = ov70_02262754(param0->unk_04, v3.unk_00[v0], 0, FX32_ONE );
             GF_ASSERT(v4 == 1);
         }
 
         ov70_0226CBB4(v2, &v3);
 
         for (v0 = 0; v0 < v3.unk_04; v0++) {
-            v4 = ov70_02262754(param0->unk_04, v3.unk_00[v0], 1, (FX32_ONE));
+            v4 = ov70_02262754(param0->unk_04, v3.unk_00[v0], 1, FX32_ONE );
             GF_ASSERT(v4 == 1);
         }
 

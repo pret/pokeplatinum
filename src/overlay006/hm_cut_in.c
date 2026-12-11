@@ -378,13 +378,13 @@ static void FlyLanding_InitResourceData(FlyResources *flyResources, int maxSprit
     flyResources->cellSourceWrapper = FlyLanding_AllocFromHeapAtEnd(HEAP_ID_FIELD1, (sizeof(SpriteResourceWithLocation)) * resource3Count);
     flyResources->animSourceWrapper = FlyLanding_AllocFromHeapAtEnd(HEAP_ID_FIELD1, (sizeof(SpriteResourceWithLocation)) * resource4Count);
 
-    for (i = 0; i < resource1Count; flyResources->charSourceWrapper[i].resourceId = resource1ID, i++) {}
+    for (i = 0; i < resource1Count; flyResources->charSourceWrapper[i].resourceId = resource1ID, i++) { }
 
-    for (i = 0; i < resource2Count; flyResources->paletteSourceWrapper[i].resourceId = resource2ID, i++) {}
+    for (i = 0; i < resource2Count; flyResources->paletteSourceWrapper[i].resourceId = resource2ID, i++) { }
 
-    for (i = 0; i < resource3Count; flyResources->cellSourceWrapper[i].resourceId = resource3ID, i++) {}
+    for (i = 0; i < resource3Count; flyResources->cellSourceWrapper[i].resourceId = resource3ID, i++) { }
 
-    for (i = 0; i < resource4Count; flyResources->animSourceWrapper[i].resourceId = resource4ID, i++) {}
+    for (i = 0; i < resource4Count; flyResources->animSourceWrapper[i].resourceId = resource4ID, i++) { }
 }
 
 static void FlyLanding_ReleaseResources(FlyResources *flyResources)
@@ -676,7 +676,7 @@ static void FlyLandingAnimWrapper_RunFlyLandingAnim(OverworldAnimManager *param0
 
     funcs = FlyLandingAnimFuncCollections[env->stage];
 
-    while (funcs[env->state](env) == 1) {}
+    while (funcs[env->state](env) == 1) { }
 }
 
 static const OverworldAnimManagerFuncs sFlyLandingAnimWrapperFuncs = {
@@ -2373,7 +2373,7 @@ static void FlyAway_Main(OverworldAnimManager *param0, void *taskEnv)
     const FlyAwayTaskFunc *taskFuncs;
     taskFuncs = sFlyAwayAnimFuncsComplex[flyTaskEnv->stage];
 
-    while (taskFuncs[flyTaskEnv->state](flyTaskEnv) == 1) {}
+    while (taskFuncs[flyTaskEnv->state](flyTaskEnv) == 1) { }
 }
 
 static void FlyAway_DoNothing(OverworldAnimManager *param0, void *taskEnv)
@@ -2922,7 +2922,7 @@ static void SysTask_FlyLanding(SysTask *task, void *taskEnv)
 {
     FlyLandingEnv *flyLandingTaskEnv = taskEnv;
 
-    while (sFlyLandingFuncs[flyLandingTaskEnv->state](flyLandingTaskEnv) == TRUE) {}
+    while (sFlyLandingFuncs[flyLandingTaskEnv->state](flyLandingTaskEnv) == TRUE) { }
 
     if (flyLandingTaskEnv->animationInProgress) {
         if (flyLandingTaskEnv->unk_1D4 != NULL) {

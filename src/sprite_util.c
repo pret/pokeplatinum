@@ -208,5 +208,5 @@ void ReserveVramForWirelessIconChars(NNS_G2D_VRAM_TYPE vramType, GXOBJVRamModeCh
 
 void ReserveSlotsForWirelessIconPalette(NNS_G2D_VRAM_TYPE vramType)
 {
-    PlttTransfer_MarkReservedSlots((1 << 14 | 1 << 15), vramType);
+    PlttTransfer_MarkReservedSlots(1 << 14 | 1 << 15, vramType);
 }

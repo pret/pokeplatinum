@@ -591,7 +591,7 @@ static void ov62_022417C0(UnkStruct_0208C06C *param0, int param1)
     UnkStruct_ov62_02241204 *v0 = param0->unk_860;
     int v1;
     int v2;
-    const int(*v3)[4];
+    const int (*v3)[4];
     const int *v4;
     const int v5[][4] = {
         { 4, 3, 15, 2 },
@@ -736,7 +736,7 @@ static void ov62_02241AA4(UnkStruct_0208C06C *param0, int param1)
     UnkStruct_ov62_02241204 *v0 = param0->unk_860;
     int v1;
     int v2;
-    const int(*v3)[4];
+    const int (*v3)[4];
     const int *v4;
     const int v5[][4] = {
         { 7, 3, 20, 2 },
