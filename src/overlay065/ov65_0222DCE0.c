@@ -1645,10 +1645,10 @@ static int ov65_0222F1A8(UnkStruct_ov65_0222EBE0 *param0, int param1)
     int v0;
     int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             param0->unk_04 = CommManager_LoginWifiBattleServer(param0->saveData, sizeof(UnkStruct_0207DFAC));
             ov65_02232B58(param0, 23, 1);
             GF_ASSERT(param0->unk_188 == NULL);
@@ -1683,13 +1683,13 @@ static int ov65_0222F288(UnkStruct_ov65_0222EBE0 *param0, int param1)
     int v0;
     int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
         Window_EraseMessageBox(&param0->unk_360, 0);
         Window_Remove(&param0->unk_360);
 
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             ov65_02232CA8(param0, 22);
             param0->unk_184 = Menu_MakeYesNoChoiceWithCursorAt(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, 1, HEAP_ID_54);
             param0->unk_3A8 = 5;
@@ -1706,7 +1706,7 @@ static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
     int v0;
     int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
         Bg_SetPriority(BG_LAYER_MAIN_3, 0);
@@ -1716,7 +1716,7 @@ static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
         Window_EraseMessageBox(&param0->unk_360, 0);
         Window_Remove(&param0->unk_360);
 
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             WiFiList_Init(param0->unk_00);
             Email_Init(SaveData_SaveTable(param0->saveData, SAVE_TABLE_ENTRY_EMAIL));
             BattleFrontierSave_ClearAllWFCStats(SaveData_GetBattleFrontier(param0->saveData));
@@ -1739,7 +1739,7 @@ static int ov65_0222F3DC(UnkStruct_ov65_0222EBE0 *param0, int param1)
     int v0;
     int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
         Bg_SetPriority(BG_LAYER_MAIN_0, 3);
@@ -1749,7 +1749,7 @@ static int ov65_0222F3DC(UnkStruct_ov65_0222EBE0 *param0, int param1)
         Window_EraseMessageBox(&param0->unk_360, 0);
         Window_Remove(&param0->unk_360);
 
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             param0->unk_3A8 = 14;
             param0->unk_04 = CommManager_LoginWifiBattleServer(param0->saveData, sizeof(UnkStruct_0207DFAC));
             ov65_02232B58(param0, 23, 1);
@@ -1995,9 +1995,9 @@ static int ov65_0222F8AC(UnkStruct_ov65_0222EBE0 *param0, int param1)
     int v0;
     int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         CommManager_LogoutWifi();
         ov65_02232E58(param0, 16);
         param0->unk_3A8 = 13;
@@ -2834,7 +2834,7 @@ static int ov65_02230A30(UnkStruct_ov65_0222EBE0 *param0, int param1)
     int v0;
     int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         if ((CommManager_GetMatchmakingState() >= 4) || CommManager_GetDisconnectedWifi() || !CommSys_IsPlayerConnected(0)) {
             ov65_02232DFC(param0);
 
@@ -2848,7 +2848,7 @@ static int ov65_02230A30(UnkStruct_ov65_0222EBE0 *param0, int param1)
         }
 
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         if (!CommManager_CheckWifiError()) {
             ov65_02232E58(param0, 16);
             CommManager_EndBattleWifiMatch();
@@ -3026,16 +3026,16 @@ static int ov65_02230D6C(UnkStruct_ov65_0222EBE0 *param0, int param1)
     if ((param0->unk_3D0 == -1) && (NintendoWFC_GetLatestNewClientFriendIdx() != WFC_NOT_A_FRIEND)) {
         NintendoWFC_SetVoiceChatEnabled(param0->unk_04->unk_00.unk_21);
 
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         }
 
-        v1 = 1;
+        v1 = MENU_NO;
     }
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         ov65_02232E58(param0, 16);
         CommManager_SetState_LoginWifi();
         ov65_0223503C(param0);
@@ -3252,13 +3252,13 @@ static int ov65_02230FBC(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v0 = ListMenu_ProcessInput(param0->unk_158);
 
     if (0 != ov65_02230140(param0)) {
-        v0 = 0xfffffffe;
+        v0 = MENU_CANCEL;
     }
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return param1;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         param0->unk_3A8 = 19;
         ov65_02232DFC(param0);
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
@@ -3441,9 +3441,9 @@ static int ov65_02231440(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v0 = ListMenu_ProcessInput(param0->unk_158);
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return param1;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
         param0->unk_3A8 = 36;
         break;
@@ -3781,7 +3781,7 @@ static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v6 = ov65_02230140(param0);
 
     if (0 != v6) {
-        v0 = 0xfffffffe;
+        v0 = MENU_CANCEL;
     }
 
     v2 = ov65_02235254(&param0->unk_3EC);
@@ -3802,7 +3802,7 @@ static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         if (v7 == NULL) {
             ListMenu_Free(param0->unk_158, NULL, NULL);
             ov65_02232DC0(param0, v2 - 1);
@@ -3826,7 +3826,7 @@ static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
         return param1;
 
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
         param0->unk_3A8 = 19;
         break;
@@ -4383,16 +4383,16 @@ static int ov65_02232608(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     if (0 != ov65_02230140(param0)) {
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         }
 
-        v1 = 0xfffffffe;
+        v1 = MENU_CANCEL;
     }
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         ov65_02232B58(param0, 26, 1);
         param0->unk_3A8 = 59;
         param0->unk_3BC = 1;
@@ -4479,9 +4479,9 @@ static int ov65_0223278C(UnkStruct_ov65_0222EBE0 *param0, int param1)
     } else {
         v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             return param1;
-        } else if (v1 == 0) {
+        } else if (v1 == MENU_YES) {
             ov65_02232B58(param0, 138, 0);
             GF_ASSERT(param0->unk_188 == NULL);
             param0->unk_188 = Window_AddWaitDial(&param0->unk_330, 512 - (18 + 12));
@@ -4586,9 +4586,9 @@ static int ov65_0223294C(UnkStruct_ov65_0222EBE0 *param0, int param1)
     } else {
         v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             return param1;
-        } else if (v1 == 0) {
+        } else if (v1 == MENU_YES) {
             v2 = ov65_0222DED4(param0->unk_3DE);
 
             if (29 == v2) {

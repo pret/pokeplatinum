@@ -870,8 +870,8 @@ static int ov109_021D4980(UnkStruct_ov109_021D5140 *param0, int param1)
 
     v1 = Menu_ProcessInputAndHandleExit(param0->unk_394, HEAP_ID_95);
 
-    if (v1 != 0xffffffff) {
-        if (v1 == 0xfffffffe) {
+    if (v1 != MENU_NOTHING_CHOSEN) {
+        if (v1 == MENU_CANCEL) {
             if (CommSys_CurNetId() == 0) {
                 int v2 = 0;
 
@@ -979,8 +979,8 @@ static int ov109_021D4B94(UnkStruct_ov109_021D5140 *param0, int param1)
 
     v1 = Menu_ProcessInputAndHandleExit(param0->unk_394, HEAP_ID_95);
 
-    if (v1 != 0xffffffff) {
-        if (v1 == 0xfffffffe) {
+    if (v1 != MENU_NOTHING_CHOSEN) {
+        if (v1 == MENU_CANCEL) {
             int v2 = 0;
 
             sub_0209BEBC(param0->unk_10, 7, &v2, 1);
@@ -1133,8 +1133,8 @@ static int ov109_021D4E28(UnkStruct_ov109_021D5140 *param0, int param1)
 
     v0 = Menu_ProcessInputAndHandleExit(param0->unk_394, HEAP_ID_95);
 
-    if (v0 != 0xffffffff) {
-        if (v0 == 0xfffffffe) {
+    if (v0 != MENU_NOTHING_CHOSEN) {
+        if (v0 == MENU_CANCEL) {
             int v1 = 0;
 
             param0->unk_3B8 = 0;

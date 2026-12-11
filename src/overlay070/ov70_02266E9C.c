@@ -870,8 +870,8 @@ BOOL ov70_02266E9C(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         v23 = ov70_0225E0D4(param1);
 
         switch (v23) {
-        case 0xffffffff:
-        case 0xfffffffe:
+        case MENU_NOTHING_CHOSEN:
+        case MENU_CANCEL:
             ov70_02268DCC(v0, param1);
             break;
         default:
@@ -1655,7 +1655,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             ov70_02262E88(param0, 16);
             v4 = 1;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 7:
             ov70_02262E88(param0, 22);
@@ -1700,7 +1700,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             ov70_02262E88(param0, 12);
             v6 = 1;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 3:
             ov70_02262E88(param0, 4);
@@ -1778,7 +1778,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             ov70_02262E88(param0, 20);
             v8 = 1;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
         case 3:
             ov70_02262E88(param0, 4);

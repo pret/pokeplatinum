@@ -1152,7 +1152,7 @@ static u8 Shop_ShowConfirmPurchase(ShopMenu *shopMenu)
 static u8 Shop_SelectConfirmPurchase(ShopMenu *shopMenu)
 {
     switch (Menu_ProcessInputAndHandleExit(shopMenu->choiceMenu, HEAP_ID_FIELD2)) {
-    case 0: {
+    case MENU_YES: {
         String *string;
 
         if (shopMenu->martType == MART_TYPE_NORMAL) {
