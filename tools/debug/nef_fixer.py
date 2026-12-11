@@ -3,6 +3,9 @@
 ### This tool is responsible for using `debugedit` to fix Wine paths in the debuginfo file to real filesystem paths.
 ### VSC requires the debuginfo paths to map to real filesystem paths in order for VSC to correctly open sources during a debugging session.
 ### (This works fine on my Linux system, but may or may not work on WSL, and will certainly not work on other systems)
+
+### I don't know who wrote this script initially but I can confirm this script often fails due to it assuming an extraneous dependency `debugedit` is installed on the system. This program isn't a part of the regular tool chain used by the rest of this project so it shouldn't be assumed to be present and there should be a check, and possibly a work around, for it. In the meantime, if you just want logging and don't care about gdb and VS code integration, I added a `make logging` recipe to the `Makefile` for precisely that. --Anadian
+
 import subprocess
 import os
 import shutil
