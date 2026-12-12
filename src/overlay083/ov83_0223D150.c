@@ -19,58 +19,58 @@
 #include "communication_system.h"
 #include "trainer_info.h"
 
-void ov83_0223D150(UnkStruct_ov83_0223B784 *param0, TrainerInfo *trainerInfo)
+void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *trainerInfo)
 {
     int v0;
     int i;
 
-    if (param0->isInGroup == TRUE) {
-        param0->playerCount = CommSys_ConnectedCount();
+    if (cooking->isInGroup == TRUE) {
+        cooking->playerCount = CommSys_ConnectedCount();
     } else {
-        param0->playerCount = 1;
+        cooking->playerCount = 1;
     }
 
-    param0->unk_148C = ov83_0223D4CC(ov83_0223D144(), ov83_0223D14C(), param0, param0->isInGroup, param0->heapID);
-    memset(param0->unk_1494.netIDs, 4, sizeof(u8) * 4);
+    cooking->unk_148C = ov83_0223D4CC(ov83_0223D144(), ov83_0223D14C(), cooking, cooking->isInGroup, cooking->heapID);
+    memset(cooking->unk_1494.netIDs, 4, sizeof(u8) * 4);
 
-    if (param0->isInGroup == TRUE) {
+    if (cooking->isInGroup == TRUE) {
         v0 = 0;
 
         for (i = 0; i < MAX_POFFIN_COOKING_PLAYERS; i++) {
-            param0->unk_1494.unk_134[i] = CommInfo_TrainerInfo(i);
+            cooking->unk_1494.unk_134[i] = CommInfo_TrainerInfo(i);
 
-            if (param0->unk_1494.unk_134[i] != NULL) {
-                param0->unk_1494.netIDs[v0] = i;
+            if (cooking->unk_1494.unk_134[i] != NULL) {
+                cooking->unk_1494.netIDs[v0] = i;
                 v0++;
             }
         }
     } else {
-        param0->unk_1494.netIDs[0] = 0;
-        param0->unk_1494.unk_134[0] = trainerInfo;
+        cooking->unk_1494.netIDs[0] = 0;
+        cooking->unk_1494.unk_134[0] = trainerInfo;
     }
 }
 
-void ov83_0223D1EC(UnkStruct_ov83_0223B784 *param0)
+void ov83_0223D1EC(PoffinCooking *cooking)
 {
-    ov83_0223D558(param0->unk_148C);
-    param0->unk_148C = NULL;
+    ov83_0223D558(cooking->unk_148C);
+    cooking->unk_148C = NULL;
 }
 
 void ov83_0223D204(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     ov83_0223B774(v0, 3);
 }
 
 void ov83_0223D210(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     ov83_0223B77C(v0, 8);
 }
 
 void ov83_0223D21C(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
 
     memcpy(&v0->unk_1494.unk_6C, param2, param1);
     v0->unk_1494.unk_90[0].unk_08 = v0->unk_1494.unk_6C.unk_10;
@@ -79,7 +79,7 @@ void ov83_0223D21C(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D258(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     int v1;
     int v2;
 
@@ -104,7 +104,7 @@ void ov83_0223D258(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D2E8(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     UnkStruct_ov83_0223D2E8 *v1;
     UnkStruct_ov83_0223FCE8 *v2;
     BOOL v3;
@@ -132,7 +132,7 @@ void ov83_0223D2E8(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D354(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     UnkStruct_ov83_0223FCE8 *v1;
     BOOL v2;
     u8 v3;
@@ -156,7 +156,7 @@ void ov83_0223D354(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D3A8(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
 
     memcpy(&v0->unk_1494.unk_90[param0].unk_00, param2, param1);
     v0->unk_165C[param0]++;
@@ -164,7 +164,7 @@ void ov83_0223D3A8(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D3D8(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
 
     memcpy(&v0->unk_1494.unk_58, param2, param1);
     ov83_0223B774(v0, 10);
@@ -172,13 +172,13 @@ void ov83_0223D3D8(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D3F8(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     memcpy(v0->unk_1494.resultPoffin, param2, param1);
 }
 
 void ov83_0223D410(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
 
     memcpy(&v0->unk_1494.unk_145, param2, param1);
     ov83_0223B774(v0, 12);
@@ -186,7 +186,7 @@ void ov83_0223D410(int param0, int param1, void *param2, void *param3)
 
 void ov83_0223D430(int param0, int param1, void *param2, void *param3)
 {
-    UnkStruct_ov83_0223B784 *v0 = param3;
+    PoffinCooking *v0 = param3;
     int v1;
     int v2;
     u8 v3;

@@ -76,6 +76,6 @@ typedef struct {
     u32 unk_1658;
     u16 unk_165C[5];
     u16 unk_1666;
-} UnkStruct_ov83_0223B784;
+} PoffinCooking;
 
 #endif // POKEPLATINUM_STRUCT_OV83_0223B784_H
