@@ -54,7 +54,7 @@
       "en_US": "Overflowed"
     },
     {
-      "id": "PoffinCooking_Text_OverflowedTotal",
+      "id": "PoffinCooking_Text_TotalSingle",
       "en_US": "{STRVAR_1 53, 0, 0} time"
     },
     {
@@ -62,7 +62,7 @@
       "en_US": "Burned"
     },
     {
-      "id": "PoffinCooking_Text_BurnedTotal",
+      "id": "PoffinCooking_Text_TotalMultiple",
       "en_US": "{STRVAR_1 53, 0, 0} times"
     },
     {

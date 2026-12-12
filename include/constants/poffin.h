@@ -1,17 +1,7 @@
 #ifndef POKEPLATINUM_CONSTANTS_POFFIN_H
 #define POKEPLATINUM_CONSTANTS_POFFIN_H
 
-#define POFFIN_COOKING_MAX_PLAYERS        4
-#define POFFIN_COOKING_STIR_MESSAGE_COUNT 5
-
-#define POFFIN_COOKING_RESULTS_MESSAGE_TIME               0 // PoffinCooking_Text_Time
-#define POFFIN_COOKING_RESULTS_MESSAGE_TIME_TOTAL         1 // PoffinCooking_Text_TimeTotal
-#define POFFIN_COOKING_RESULTS_MESSAGE_OVERFLOWED         2 // PoffinCooking_Text_Overflowed
-#define POFFIN_COOKING_RESULTS_MESSAGE_OVERFLOWED_TOTAL   3 // PoffinCooking_Text_OverflowedTotal
-#define POFFIN_COOKING_RESULTS_MESSAGE_BURNED_TOTAL       5 // PoffinCooking_Text_BurnedTotal
-#define POFFIN_COOKING_RESULTS_MESSAGE_POFFINS_MADE       6 // PoffinCooking_Text_PoffinsMade
-#define POFFIN_COOKING_RESULTS_MESSAGE_POFFINS_MADE_TOTAL 7 // PoffinCooking_Text_PoffinsMadeTotal
-#define POFFIN_COOKING_RESULTS_MESSAGE_COUNT              10
+#define POFFIN_COOKING_MAX_PLAYERS 4
 
 enum PoffinType {
     POFFIN_TYPE_SPICY = 0,

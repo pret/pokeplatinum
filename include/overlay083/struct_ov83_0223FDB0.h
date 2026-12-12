@@ -10,7 +10,7 @@
 #include "overlay083/struct_ov83_0223FDB0_sub1.h"
 
 typedef struct {
-    u32 unk_00;
+    u32 timeCooking;
     enum PoffinType type;
     u32 level;
     UnkStruct_ov83_0223FBA4 unk_0C;

@@ -2,8 +2,8 @@
 #define POKEPLATINUM_STRUCT_OV83_0223FAAC_H
 
 typedef struct {
-    u32 unk_00;
-    u32 unk_04;
+    u32 burnedCount;
+    u32 overflowCount;
     u32 unk_08;
     u32 unk_0C;
     u32 unk_10;

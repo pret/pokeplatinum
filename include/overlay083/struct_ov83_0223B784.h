@@ -36,7 +36,7 @@ typedef struct {
     u8 unk_19;
     u8 unk_1A;
     u8 unk_1B;
-    int unk_1C;
+    int timer;
     BgConfig *unk_20;
     enum OptionsFrame optionsFrame;
     int textDelay; // set but never used

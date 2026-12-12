@@ -2,7 +2,7 @@
 #define POKEPLATINUM_STRUCT_OV83_0223FDB0_SUB1_H
 
 typedef struct {
-    int unk_00;
+    int sparkleCount;
     int unk_04;
     BOOL unk_08;
     BOOL unk_0C;

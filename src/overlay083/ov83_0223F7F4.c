@@ -241,8 +241,8 @@ void ov83_0223FAAC(UnkStruct_ov83_0223FAAC *param0, s32 param1, int param2)
         param0->unk_0C++;
 
         if (param0->unk_0C >= 30) {
-            if (param0->unk_04 < 9999) {
-                param0->unk_04++;
+            if (param0->overflowCount < 9999) {
+                param0->overflowCount++;
             }
 
             param0->unk_18 = 1;
@@ -262,8 +262,8 @@ void ov83_0223FAAC(UnkStruct_ov83_0223FAAC *param0, s32 param1, int param2)
             } else {
                 param0->unk_10 = 1;
 
-                if (param0->unk_00 < 9999) {
-                    param0->unk_00++;
+                if (param0->burnedCount < 9999) {
+                    param0->burnedCount++;
                 }
             }
         }
@@ -482,11 +482,11 @@ void ov83_0223FCE8(UnkStruct_ov83_0223FDB0_sub1 *param0, const UnkStruct_ov83_02
     if (param0->unk_04 < 4) {
         param0->unk_04++;
     } else {
-        if ((param0->unk_00 % 1) == 0) {
+        if ((param0->sparkleCount % 1) == 0) {
             param0->unk_0C = 1;
         }
 
-        param0->unk_00++;
+        param0->sparkleCount++;
         param0->unk_08 = 1;
     }
 }
@@ -637,25 +637,25 @@ void ov83_0223FF44(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FCE8 *par
 
 void ov83_0223FFA0(UnkStruct_ov83_0223FDB0 *param0)
 {
-    param0->unk_00++;
+    param0->timeCooking++;
 }
 
-static const u8 Unk_ov83_02240598[4] = {
+static const u8 sSparkleMultipliers[POFFIN_COOKING_MAX_PLAYERS] = {
     0,
     1,
     5,
-    10
+    10,
 };
 
-static int ov83_0223FFA8(u32 param0, u32 playerCount)
+static int GetSparkleBonus(u32 sparkleCount, u32 playerCount)
 {
-    int v0 = ((param0 / 6) * Unk_ov83_02240598[playerCount - 1]) / 10;
+    int reduction = ((sparkleCount / 6) * sSparkleMultipliers[playerCount - 1]) / 10;
 
-    if (v0 > 9999) {
-        v0 = 9999;
+    if (reduction > 9999) {
+        reduction = 9999;
     }
 
-    return v0;
+    return reduction;
 }
 
 void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStruct_ov83_0223FE50 *param2, u32 playerCount, u32 heapID)
@@ -671,10 +671,10 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStr
     int maxBerryCopies;
     BOOL isFoul;
     int weakener;
-    int v12;
+    int sparkleBonus;
     int negativeCount;
-    int v14;
-    int v15;
+    int tmp1;
+    int tmp2;
     u8 finalFlavors[FLAVOR_MAX];
     int v17, v18;
 
@@ -735,23 +735,22 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStr
         isFoul = TRUE;
     }
 
-    v14 = (((20 * 30) * 3) * 1000) / param0->unk_00;
-
-    if ((v14 % 10) >= 5) {
-        v14 += 10;
+    // Round up
+    tmp1 = (((20 * 30) * 3) * 1000) / param0->timeCooking;
+    if ((tmp1 % 10) >= 5) {
+        tmp1 += 10;
     }
-
-    v14 /= 10;
+    tmp1 /= 10;
 
     for (i = 0; i < FLAVOR_MAX; i++) {
-        v15 = flavorCalc[i] * v14;
+        tmp2 = flavorCalc[i] * tmp1;
 
-        if ((v15 % 100) >= 50) {
-            v15 += 100;
+        if ((tmp2 % 100) >= 50) {
+            tmp2 += 100;
         }
 
-        v15 = v15 / 100;
-        flavorCalc[i] = v15 - (param0->unk_30.unk_00 + param0->unk_30.unk_04);
+        tmp2 = tmp2 / 100;
+        flavorCalc[i] = tmp2 - (param0->unk_30.burnedCount + param0->unk_30.overflowCount);
 
         if (flavorCalc[i] < 0) {
             flavorCalc[i] = 0;
@@ -759,13 +758,13 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStr
     }
 
     if (playerCount > 1) {
-        v12 = ov83_0223FFA8(param0->unk_58.unk_00, playerCount);
+        sparkleBonus = GetSparkleBonus(param0->unk_58.sparkleCount, playerCount);
 
-        if (v12 > 10) {
-            v12 = 10;
+        if (sparkleBonus > 10) {
+            sparkleBonus = 10;
         }
 
-        finalSmoothness -= v12;
+        finalSmoothness -= sparkleBonus;
     }
 
     if (finalSmoothness < 15) {
@@ -783,18 +782,18 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStr
 void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int playerCount)
 {
     UnkStruct_ov83_022401AC *v0 = &param1->unk_20;
-    int v1;
+    int timeCooking;
 
-    v0->unk_00 = param0->unk_30.unk_04;
-    v0->unk_04 = param0->unk_30.unk_00;
-    v0->unk_08 = ov83_0223FFA8(param0->unk_58.unk_00, playerCount);
+    v0->overflowCount = param0->unk_30.overflowCount;
+    v0->burnedCount = param0->unk_30.burnedCount;
+    v0->sparkleBonus = GetSparkleBonus(param0->unk_58.sparkleCount, playerCount);
     v0->type = param0->type;
     v0->level = param0->level;
 
-    v1 = param0->unk_00;
-    v0->unk_0E = v1 / (60 * 30);
-    v1 -= v0->unk_0E * (60 * 30);
-    v0->unk_0F = v1 / 30;
-    v1 -= v0->unk_0F * 30;
-    v0->unk_10 = (100 * v1) / 30;
+    timeCooking = param0->timeCooking;
+    v0->minutes = timeCooking / (60 * 30);
+    timeCooking -= v0->minutes * (60 * 30);
+    v0->seconds = timeCooking / 30;
+    timeCooking -= v0->seconds * 30;
+    v0->subseconds = (100 * timeCooking) / 30;
 }

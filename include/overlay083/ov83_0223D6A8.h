@@ -31,6 +31,12 @@
 #include "sprite.h"
 #include "sprite_resource.h"
 
+enum PoffinCookingPrintResultsCase {
+    POFFIN_COOKING_PRINT_RESULTS_CASE_TITLE,
+    POFFIN_COOKING_PRINT_RESULTS_CASE_GENERAL,
+    POFFIN_COOKING_PRINT_RESULTS_CASE_POFFINS_MADE,
+};
+
 void ov83_0223D754(UnkStruct_ov83_0223D784 *param0, int param1, int param2, enum HeapID heapID);
 void ov83_0223D784(UnkStruct_ov83_0223D784 *param0);
 void ov83_0223D7A8(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, NARC *param2, u32 param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, u32 heapID);
@@ -88,7 +94,7 @@ BOOL ov83_0223E984(const UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E994(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E9BC(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E9D0(UnkStruct_ov83_0223E824 *param0);
-void ov83_0223EC4C(UnkStruct_ov83_0223E824 *param0, u32 param1);
+void PoffinCooking_PrintResults(UnkStruct_ov83_0223E824 *param0, u32 caseID);
 void ov83_0223EC70(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223EC8C(UnkStruct_ov83_0223E824 *param0, u32 param1);
 void ov83_0223ED3C(UnkStruct_ov83_0223ED3C *param0);

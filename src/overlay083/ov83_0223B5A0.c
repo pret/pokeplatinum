@@ -50,6 +50,21 @@ typedef struct {
     int unk_04;
 } UnkStruct_ov83_0224024C;
 
+enum PoffinCookingResultsState {
+    POFFIN_COOKING_RESULTS_STATE_0,
+    POFFIN_COOKING_RESULTS_STATE_1,
+    POFFIN_COOKING_RESULTS_STATE_2,
+    POFFIN_COOKING_RESULTS_STATE_3,
+    POFFIN_COOKING_RESULTS_STATE_4,
+    POFFIN_COOKING_RESULTS_STATE_5,
+    POFFIN_COOKING_RESULTS_STATE_6,
+    POFFIN_COOKING_RESULTS_STATE_7,
+    POFFIN_COOKING_RESULTS_STATE_8,
+    POFFIN_COOKING_RESULTS_STATE_9,
+    POFFIN_COOKING_RESULTS_STATE_10,
+    POFFIN_COOKING_RESULTS_STATE_11,
+};
+
 static int ov83_0223C344(PoffinBerrySelectionData *berrySelect, PoffinCooking *cooking, int *param2);
 static int ov83_0223B78C(PoffinBerrySelectionData *berrySelect, PoffinCooking *cooking, int *param2);
 static int ov83_0223B920(PoffinBerrySelectionData *berrySelectUnused, PoffinCooking *cooking, int *param2);
@@ -377,15 +392,15 @@ static int ov83_0223B9EC(PoffinBerrySelectionData *berrySelectUnused, PoffinCook
         if (v0 == 1) {
             (*param2)++;
             ov83_0223DF70(&cooking->unk_5B0);
-            cooking->unk_1C = 24;
+            cooking->timer = 24;
         } else if (v0 != 0) {
             v1 = cooking->unk_1494.netIDs[v0 - 2];
             ov83_0223DF30(&cooking->unk_5B0, cooking->unk_1494.unk_6C.unk_00[v1].item);
         }
         break;
     case 3:
-        if (cooking->unk_1C > 0) {
-            cooking->unk_1C--;
+        if (cooking->timer > 0) {
+            cooking->timer--;
             break;
         }
 
@@ -624,15 +639,15 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
     return cooking->unk_0C;
 }
 
-static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCooking *cooking, int *param2)
+static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCooking *cooking, int *state)
 {
     u32 v0;
     BOOL v1;
     u8 v2;
 
-    switch (*param2) {
-    case 0:
-        ov83_0223EC4C(&cooking->unk_6A0, 0);
+    switch (*state) {
+    case POFFIN_COOKING_RESULTS_STATE_0:
+        PoffinCooking_PrintResults(&cooking->unk_6A0, POFFIN_COOKING_PRINT_RESULTS_CASE_TITLE);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, 0);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, 0);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
@@ -641,87 +656,87 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
 
         PoffinCookingResultSprite_New(&cooking->resultSprite, 128, 144, cooking->unk_1494.unk_58.type, cooking->heapID);
         StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, cooking->heapID);
-        (*param2)++;
+        (*state)++;
         break;
-    case 1:
+    case POFFIN_COOKING_RESULTS_STATE_1:
         if (IsScreenFadeDone()) {
-            (*param2)++;
-            cooking->unk_1C = (30 * 1);
+            (*state)++;
+            cooking->timer = (30 * 1);
         }
         break;
-    case 2:
-        cooking->unk_1C--;
+    case POFFIN_COOKING_RESULTS_STATE_2:
+        cooking->timer--;
 
-        if (cooking->unk_1C < 0) {
-            ov83_0223EC4C(&cooking->unk_6A0, 1);
+        if (cooking->timer < 0) {
+            PoffinCooking_PrintResults(&cooking->unk_6A0, POFFIN_COOKING_PRINT_RESULTS_CASE_GENERAL);
             Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
-            (*param2)++;
-            cooking->unk_1C = (30 * 1);
+            (*state)++;
+            cooking->timer = (30 * 1); // 1 second
         }
         break;
-    case 3:
-        cooking->unk_1C--;
+    case POFFIN_COOKING_RESULTS_STATE_3:
+        cooking->timer--;
 
-        if (cooking->unk_1C < 0) {
-            ov83_0223EC4C(&cooking->unk_6A0, 2);
+        if (cooking->timer < 0) {
+            PoffinCooking_PrintResults(&cooking->unk_6A0, POFFIN_COOKING_PRINT_RESULTS_CASE_POFFINS_MADE);
             PoffinCookingResultSprite_Draw(&cooking->resultSprite);
             Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
-            (*param2)++;
-            cooking->unk_1C = (30 * 20);
+            (*state)++;
+            cooking->timer = (30 * 20);
         }
         break;
-    case 4:
-        cooking->unk_1C--;
+    case POFFIN_COOKING_RESULTS_STATE_4:
+        cooking->timer--;
 
-        if ((cooking->unk_1C < 0) || (gSystem.touchPressed) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            (*param2)++;
+        if ((cooking->timer < 0) || (gSystem.touchPressed) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+            (*state)++;
             break;
         }
 
         PoffinCookingResultSprite_Draw(&cooking->resultSprite);
         break;
-    case 5:
+    case POFFIN_COOKING_RESULTS_STATE_5:
         PoffinCookingResultSprite_Free(&cooking->resultSprite);
         ov83_0223EC70(&cooking->unk_6A0);
         PoffinCooking_AddPoffinsToCase(berrySelect, cooking->unk_1494.resultPoffin, cooking->playerCount);
         ov83_0223EC8C(&cooking->unk_6A0, 0);
-        cooking->unk_1C = (30 * 5);
-        (*param2)++;
+        cooking->timer = (30 * 5);
+        (*state)++;
         break;
-    case 6:
-        cooking->unk_1C--;
+    case POFFIN_COOKING_RESULTS_STATE_6:
+        cooking->timer--;
 
-        if ((gSystem.touchPressed) || (cooking->unk_1C < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
-            (*param2)++;
+        if ((gSystem.touchPressed) || (cooking->timer < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+            (*state)++;
         }
         break;
-    case 7:
+    case POFFIN_COOKING_RESULTS_STATE_7:
         ov83_0223EC8C(&cooking->unk_6A0, 1);
         ov83_0223F7B0(&cooking->unk_1480);
-        (*param2)++;
+        (*state)++;
         break;
-    case 8:
+    case POFFIN_COOKING_RESULTS_STATE_8:
         v0 = ov83_0223F7DC(&cooking->unk_1480);
 
         if (v0 == YES_NO_TOUCH_MENU_YES || v0 == YES_NO_TOUCH_MENU_NO) {
             if (v0 == YES_NO_TOUCH_MENU_YES) {
                 if (PoffinCase_CountFilledSlots(berrySelect->ctx->poffinCase) >= MAX_POFFINS) {
                     ov83_0223EC8C(&cooking->unk_6A0, 2);
-                    (*param2) = 10;
-                    cooking->unk_1C = (30 * 5);
+                    (*state) = 10;
+                    cooking->timer = (30 * 5);
                     break;
                 }
 
                 if (Bag_HasItemsInPocket(berrySelect->ctx->bag, POCKET_BERRIES) == FALSE) {
                     ov83_0223EC8C(&cooking->unk_6A0, 5);
-                    (*param2) = 10;
-                    cooking->unk_1C = (30 * 5);
+                    (*state) = 10;
+                    cooking->timer = (30 * 5);
                     break;
                 }
 
-                (*param2) = 9;
+                (*state) = 9;
             } else {
-                (*param2) = 11;
+                (*state) = 11;
             }
 
             if (cooking->playerCount > 1) {
@@ -730,7 +745,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
             }
         }
         break;
-    case 9:
+    case POFFIN_COOKING_RESULTS_STATE_9:
         cooking->unk_3B4 = 1;
         v1 = ov83_0223D508(30, &cooking->unk_3B4, ov83_0223D4B0(), cooking->unk_148C);
 
@@ -738,18 +753,18 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
             return cooking->unk_0C + 1;
         }
         break;
-    case 10:
-        cooking->unk_1C--;
+    case POFFIN_COOKING_RESULTS_STATE_10:
+        cooking->timer--;
 
-        if ((gSystem.touchPressed) || (cooking->unk_1C < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if ((gSystem.touchPressed) || (cooking->timer < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
             if (cooking->playerCount > 1) {
                 ov83_0223EC8C(&cooking->unk_6A0, 6);
                 ov83_0223E9BC(&cooking->unk_6A0);
             }
-            (*param2) = 11;
+            (*state) = 11;
         }
         break;
-    case 11:
+    case POFFIN_COOKING_RESULTS_STATE_11:
         cooking->unk_3B4 = 0;
         v1 = ov83_0223D508(30, &cooking->unk_3B4, ov83_0223D4B0(), cooking->unk_148C);
 
@@ -795,13 +810,13 @@ static int ov83_0223C258(PoffinBerrySelectionData *param0, PoffinCooking *cookin
             }
         }
 
-        cooking->unk_1C = (30 * 2);
+        cooking->timer = (30 * 2);
         (*param2)++;
         break;
     case 1:
-        cooking->unk_1C--;
+        cooking->timer--;
 
-        if (cooking->unk_1C < 0) {
+        if (cooking->timer < 0) {
             (*param2)++;
         }
         break;
@@ -937,14 +952,14 @@ static void ov83_0223C600(PoffinCooking *cooking)
 {
     UnkStruct_ov83_0223FCE8 *v0 = &cooking->unk_1494.unk_90[0].unk_08;
     static const u8 sTooFastMsgIdxs[3] = {
-        1, // PoffinCooking_Text_TooFastOverflow
-        3, // PoffinCooking_Text_SlowDownALittle
-        0, // PoffinCooking_Text_ItllBurnStirIt
+        POFFIN_COOKING_STIR_MESSAGE_TOO_FAST_OVERFLOW,
+        POFFIN_COOKING_STIR_MESSAGE_SLOW_DOWN_A_LITTLE,
+        POFFIN_COOKING_STIR_MESSAGE_ITLL_BURN_STIR_IT,
     };
     static const u8 sTooSlowMsgIdxs[3] = {
-        0, // PoffinCooking_Text_ItllBurnStirIt
-        2, // PoffinCooking_Text_ItllBurnHurry
-        4, // PoffinCooking_Text_QuickQuick
+        POFFIN_COOKING_STIR_MESSAGE_ITLL_BURN_STIR_IT,
+        POFFIN_COOKING_STIR_MESSAGE_ITLL_BURN_HURRY,
+        POFFIN_COOKING_STIR_MESSAGE_QUICK_QUICK,
     };
 
     if ((cooking->unk_328 != 0) || (cooking->unk_324 != 0)) {
