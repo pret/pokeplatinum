@@ -1367,8 +1367,8 @@ void BattleSubscreen_UpdateSlideWindow(BattleSubscreen *btlSubscreen)
 {
 
     GXS_SetVisibleWnd(GX_WNDMASK_W0);
-    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG2, TRUE);
 
     int windowXPos = 255 - btlSubscreen->panelScrollPos / 0x100;
 
@@ -1419,9 +1419,9 @@ static void BattleSubscreen_SlideInPanel(BattleSubscreen *btlSubscreen, int dire
 {
     btlSubscreen->isPanelSliding = 1;
 
-    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3, 1);
-    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3, 1);
-    G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3, 1);
+    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BGALL, TRUE);
+    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3, TRUE);
+    G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3, TRUE);
     G2S_SetWnd0Position(0, 0, 255, 18 * 8);
     G2S_SetWnd1Position(0, 18 * 8, 255, 192);
     GXS_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);

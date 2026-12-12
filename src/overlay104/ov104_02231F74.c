@@ -1007,8 +1007,8 @@ void ov104_022331E8(SysTask *param0, void *param1)
 
     if (v0->unk_08 <= 0) {
         if (v0->unk_0A == 1) {
-            G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3, 1);
-            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+            G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BGALL, TRUE);
+            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
             G2_SetWnd0Position(v0->unk_04, v0->unk_05, v0->unk_06, v0->unk_07);
             GX_SetVisibleWnd(GX_WNDMASK_W0);
         } else {

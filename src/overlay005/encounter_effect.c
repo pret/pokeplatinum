@@ -399,7 +399,7 @@ ScreenSliceEffect *ScreenSliceEffect_New(void)
     ScreenSliceEffect *efx = Heap_Alloc(HEAP_ID_FIELD1, sizeof(ScreenSliceEffect));
     memset(efx, 0, sizeof(ScreenSliceEffect));
 
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
 
     return efx;
@@ -486,7 +486,7 @@ static void ScreenSliceSystem_VBlankCallback(SysTask *task, void *param)
 
 static void ScreenSliceEffect_Finish(ScreenSliceEffect *screenSliceEfx)
 {
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
     G2_SetWnd0Position(0, 0, 0, 0);
     GX_SetVisibleWnd(GX_WNDMASK_W0);
@@ -523,7 +523,7 @@ static void ScreenSliceEffect_HBlankCallback(HBlankTask *task, void *param)
         G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
     } else {
         GX_SetVisibleWnd(GX_WNDMASK_W1);
-        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
+        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     }
 }
 
@@ -532,8 +532,8 @@ ScreenSplitEffect *ScreenSplitEffect_New(void)
     ScreenSplitEffect *screenSplitEfx = Heap_Alloc(HEAP_ID_FIELD1, sizeof(ScreenSplitEffect));
     memset(screenSplitEfx, 0, sizeof(ScreenSplitEffect));
 
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
-    G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
 
     return screenSplitEfx;
@@ -619,7 +619,7 @@ static void ScreenSplitEffect_HBlankCallback(HBlankTask *task, void *param)
 
 static void ScreenSplitEffect_Finish(ScreenSplitEffect *screenSplitEfx)
 {
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, TRUE);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_NONE, FALSE);
     G2_SetWnd0Position(0, 0, 0, 0);
     GX_SetVisibleWnd(GX_WNDMASK_W0);
@@ -1214,8 +1214,8 @@ void ov5_021DED20(EncounterEffect *param0, UnkStruct_ov5_021DED04 *param1, u32 p
         }
     }
 
-    G2_SetWnd0InsidePlane(param5, 1);
-    G2_SetWndOutsidePlane(param6, 0);
+    G2_SetWnd0InsidePlane(param5, TRUE);
+    G2_SetWndOutsidePlane(param6, FALSE);
     G2_SetWnd0Position(0, 0, 0, 192);
     GX_SetVisibleWnd(GX_WNDMASK_W0);
 
