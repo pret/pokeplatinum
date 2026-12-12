@@ -54,7 +54,7 @@ typedef struct TVBroadcast {
     TVWifiEpisode unk_8AC[8];
     TVSegment_ContestHall_ShowcasedPokemon showcasedPokemon;
     UnkStruct_0202E7E4 unk_ADE;
-    UnkStruct_0202E7F0 unk_B02;
+    TVSegment_PoffinCooking_PoffinData poffinData;
     UnkStruct_0202E7FC unk_B04;
     UnkStruct_0202E808 safariGame;
     UnkStruct_0202E810 unk_B10;

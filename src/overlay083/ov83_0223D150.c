@@ -19,7 +19,7 @@
 #include "communication_system.h"
 #include "trainer_info.h"
 
-void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *trainerInfo)
+void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *playerTrainerInfo)
 {
     int v0;
     int i;
@@ -37,16 +37,16 @@ void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *trainerInfo)
         v0 = 0;
 
         for (i = 0; i < MAX_POFFIN_COOKING_PLAYERS; i++) {
-            cooking->unk_1494.unk_134[i] = CommInfo_TrainerInfo(i);
+            cooking->unk_1494.trainerInfo[i] = CommInfo_TrainerInfo(i);
 
-            if (cooking->unk_1494.unk_134[i] != NULL) {
+            if (cooking->unk_1494.trainerInfo[i] != NULL) {
                 cooking->unk_1494.netIDs[v0] = i;
                 v0++;
             }
         }
     } else {
         cooking->unk_1494.netIDs[0] = 0;
-        cooking->unk_1494.unk_134[0] = trainerInfo;
+        cooking->unk_1494.trainerInfo[0] = playerTrainerInfo;
     }
 }
 

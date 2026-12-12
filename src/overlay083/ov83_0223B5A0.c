@@ -99,7 +99,7 @@ static void ov83_0223B5A0(void *param0)
     VramTransfer_Process();
 }
 
-int PoffinCooking_Init(ApplicationManager *appMan, int *state)
+BOOL PoffinCooking_Init(ApplicationManager *appMan, int *stateUnused)
 {
     PoffinBerrySelectionData *berrySelect = ApplicationManager_Args(appMan);
     PoffinCooking *cooking;
@@ -129,10 +129,10 @@ int PoffinCooking_Init(ApplicationManager *appMan, int *state)
     DisableHBlank();
     Sound_SetSceneAndPlayBGM(SOUND_SCENE_12, SEQ_KINOMI1_sseq, 1);
 
-    return 1;
+    return TRUE;
 }
 
-int PoffinCooking_Main(ApplicationManager *appMan, int *param1)
+BOOL PoffinCooking_Main(ApplicationManager *appMan, int *state)
 {
     int v0, v1;
     PoffinBerrySelectionData *berrySelect = ApplicationManager_Args(appMan);
@@ -142,7 +142,7 @@ int PoffinCooking_Main(ApplicationManager *appMan, int *param1)
     v0 = cooking->unk_0C;
     v4 = &(Unk_ov83_0224024C[v0]);
 
-    switch (*param1) {
+    switch (*state) {
     case 0:
         if (v4->unk_00 == NULL) {
             break;
@@ -171,18 +171,18 @@ int PoffinCooking_Main(ApplicationManager *appMan, int *param1)
         }
 
         cooking->unk_08 = v1;
-        *param1 = 1;
+        *state = 1;
         break;
     case 1:
         CommTiming_StartSync(cooking->unk_08);
-        *param1 = 2;
+        *state = 2;
         break;
     case 2:
         if (!CommTiming_IsSyncState(cooking->unk_08)) {
             break;
         }
 
-        *param1 = 0;
+        *state = 0;
         cooking->unk_08 = 0;
         break;
     }
@@ -191,13 +191,13 @@ int PoffinCooking_Main(ApplicationManager *appMan, int *param1)
     CommManager_Dummy_02038A1C(cooking->heapID, cooking->unk_20);
 
     if (cooking->unk_04) {
-        return 1;
+        return TRUE;
     } else {
-        return 0;
+        return FALSE;
     }
 }
 
-int PoffinCooking_Exit(ApplicationManager *appMan, int *param1)
+BOOL PoffinCooking_Exit(ApplicationManager *appMan, int *stateUnused)
 {
     enum HeapID heapID;
     PoffinBerrySelectionData *berrySelect = ApplicationManager_Args(appMan);
@@ -222,7 +222,7 @@ int PoffinCooking_Exit(ApplicationManager *appMan, int *param1)
     berrySelect->buffer = NULL;
 
     Heap_Destroy(heapID);
-    return 1;
+    return TRUE;
 }
 
 void ov83_0223B774(PoffinCooking *cooking, int param1)
@@ -1099,7 +1099,7 @@ static BOOL PoffinCooking_AddPoffinsToCase(PoffinBerrySelectionData *berrySelect
 
     if (berrySelect->isOnline == FALSE) {
         type = Poffin_GetAttribute(poffin, POFFIN_ATTRIBUTEID_TYPE);
-        sub_0206CFCC(broadcast, type);
+        TVBroadcast_SetPoffinCookingInfo(broadcast, type);
     }
 
     return success;

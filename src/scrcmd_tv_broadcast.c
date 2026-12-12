@@ -325,10 +325,10 @@ static BOOL sub_02049378(FieldSystem *fieldSystem)
     return ImageClips_DressUpPhotoHasData(imageClips, 0);
 }
 
-static BOOL sub_02049388(FieldSystem *fieldSystem)
+static BOOL TVSegment_IsEligible_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem)
 {
-    UnkStruct_0202E7F0 *v0 = sub_0202E7F0(SaveData_GetTVBroadcast(fieldSystem->saveData));
-    return v0->unk_00;
+    TVSegment_PoffinCooking_PoffinData *poffinData = TVBroadcast_GetPoffinData(SaveData_GetTVBroadcast(fieldSystem->saveData));
+    return poffinData->hasCooked;
 }
 
 static BOOL sub_02049398(FieldSystem *fieldSystem)
@@ -413,7 +413,7 @@ static const TVInterview sInterviews[TV_PROGRAM_TYPE_INTERVIEWS_NUM_SEGMENTS] = 
     [TV_PROGRAM_SEGMENT_THREE_CHEERS_FOR_POFFIN_CORNER - 1] = {
         .saveResponseFn = TVSegment_Save_ThreeCheersForPoffinCorner,
         .loadMessageFn = NULL,
-        .isEligibleFn = sub_02049388,
+        .isEligibleFn = TVSegment_IsEligible_ThreeCheersForPoffinCorner,
         .messageID = TVReporterInterviews_Text_ThreeCheersForPoffinCorner,
     },
     [TV_PROGRAM_SEGMENT_INTERVIEW_UNUSED_12 - 1] = {

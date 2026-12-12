@@ -597,7 +597,7 @@ void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0)
         Bg_ChangeTilemapRectPalette(param0->unk_04, 5, 5 + v3, 13 + v4, 10, 4, 2);
 
         netID = param0->unk_1C->netIDs[i];
-        StringTemplate_SetPlayerName(param0->unk_18->unk_04, 0, param0->unk_1C->unk_134[netID]);
+        StringTemplate_SetPlayerName(param0->unk_18->unk_04, 0, param0->unk_1C->trainerInfo[netID]);
         StringTemplate_Format(param0->unk_18->unk_04, param0->unk_18->unk_08, param0->unk_18->unk_14);
 
         v6 = ov83_0223D6A8((v3 * 8) + 32, param0->unk_18->unk_08, 1);
@@ -1241,7 +1241,7 @@ void ov83_0223EC8C(UnkStruct_ov83_0223E824 *param0, u32 param1)
 
     switch (param1) {
     case 0:
-        StringTemplate_SetPlayerName(param0->unk_1C->unk_04, 0, param0->unk_24->unk_134[param0->unk_24->unk_144]);
+        StringTemplate_SetPlayerName(param0->unk_1C->unk_04, 0, param0->unk_24->trainerInfo[param0->unk_24->unk_144]);
         StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_18);
         v0 = param0->unk_1C->unk_08;
         break;

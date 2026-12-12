@@ -266,7 +266,7 @@ typedef struct TVSegment_StreetCornerPersonalityCheckup {
 } TVSegment_StreetCornerPersonalityCheckup;
 
 typedef struct TVSegment_ThreeCheersForPoffinCorner {
-    UnkStruct_0202E7F0 unk_00;
+    TVSegment_PoffinCooking_PoffinData poffinData;
     u16 customMessageWord;
 } TVSegment_ThreeCheersForPoffinCorner;
 
@@ -575,12 +575,12 @@ void sub_0206CFB4(TVBroadcast *broadcast, int param1)
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
 
-void sub_0206CFCC(TVBroadcast *broadcast, enum PoffinType type)
+void TVBroadcast_SetPoffinCookingInfo(TVBroadcast *broadcast, enum PoffinType type)
 {
-    UnkStruct_0202E7F0 *v0 = sub_0202E7F0(broadcast);
+    TVSegment_PoffinCooking_PoffinData *poffinData = TVBroadcast_GetPoffinData(broadcast);
 
-    v0->unk_00 = 1;
-    v0->poffinType = type;
+    poffinData->hasCooked = TRUE;
+    poffinData->poffinType = type;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
@@ -1809,11 +1809,11 @@ void TVSegment_Save_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem, u16 cus
 {
     TVSegmentData segments;
     TVSegment_ThreeCheersForPoffinCorner *threeCheersForPoffinCorner = &segments.threeCheersForPoffinCorner;
-    UnkStruct_0202E7F0 *v2 = sub_0202E7F0(SaveData_GetTVBroadcast(fieldSystem->saveData));
+    TVSegment_PoffinCooking_PoffinData *poffinData = TVBroadcast_GetPoffinData(SaveData_GetTVBroadcast(fieldSystem->saveData));
 
-    threeCheersForPoffinCorner->unk_00 = *v2;
+    threeCheersForPoffinCorner->poffinData = *poffinData;
     threeCheersForPoffinCorner->customMessageWord = customMessageWord;
-    v2->unk_00 = 0;
+    poffinData->hasCooked = 0;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
     FieldSystem_SaveTVSegment(fieldSystem, TV_PROGRAM_TYPE_INTERVIEWS, TV_PROGRAM_SEGMENT_THREE_CHEERS_FOR_POFFIN_CORNER, threeCheersForPoffinCorner);
@@ -1822,7 +1822,7 @@ void TVSegment_Save_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem, u16 cus
 static int TVSegment_LoadMessage_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem, StringTemplate *template, TVEpisode *episode)
 {
     TVSegment_ThreeCheersForPoffinCorner *threeCheersForPoffinCorner = TVEpisode_GetSegment(episode);
-    enum PoffinType poffin = threeCheersForPoffinCorner->unk_00.poffinType;
+    enum PoffinType poffin = threeCheersForPoffinCorner->poffinData.poffinType;
 
     TVSegment_SetTemplateTrainerName(template, 0, episode);
     StringTemplate_SetPoffinName(template, 1, poffin);

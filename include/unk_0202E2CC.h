@@ -40,7 +40,7 @@ BOOL sub_0202E7C0(int param0);
 int sub_0202E7D0(int param0);
 TVSegment_ContestHall_ShowcasedPokemon *TVBroadcast_GetShowcasedPokemon(TVBroadcast *broadcast);
 UnkStruct_0202E7E4 *sub_0202E7E4(TVBroadcast *broadcast);
-UnkStruct_0202E7F0 *sub_0202E7F0(TVBroadcast *broadcast);
+TVSegment_PoffinCooking_PoffinData *TVBroadcast_GetPoffinData(TVBroadcast *broadcast);
 UnkStruct_0202E7FC *sub_0202E7FC(TVBroadcast *broadcast);
 UnkStruct_0202E808 *TVBroadcast_GetSafariGameData(TVBroadcast *broadcast);
 UnkStruct_0202E810 *sub_0202E810(TVBroadcast *broadcast);

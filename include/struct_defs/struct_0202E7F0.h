@@ -2,8 +2,8 @@
 #define POKEPLATINUM_STRUCT_0202E7F0_H
 
 typedef struct {
-    u8 unk_00;
+    u8 hasCooked;
     u8 poffinType;
-} UnkStruct_0202E7F0;
+} TVSegment_PoffinCooking_PoffinData;
 
 #endif // POKEPLATINUM_STRUCT_0202E7F0_H
