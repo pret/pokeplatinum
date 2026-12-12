@@ -320,7 +320,7 @@ static void Evolution_Main(EvolutionData *evolutionData)
             PokemonSprite_LoadAnim(evolutionData->narc, evolutionData->monAnimMan, evolutionData->monSprites[0], evolutionData->currentSpecies, 2, 0, 0);
             PokemonSprite_LoadAnimFrames(evolutionData->narc, &animFrames[0], evolutionData->currentSpecies, 1);
             PokemonSprite_SetAnimFrames(evolutionData->monSprites[0], &animFrames[0]);
-            PokemonSprite_InitAnim(evolutionData->monSprites[0], NULL);
+            PokemonSprite_InitAnim(evolutionData->monSprites[0], 0);
 
             Sound_PlayDelayedPokemonCry(evolutionData->currentSpecies, evolutionData->currentSpeciesCryDelay, evolutionData->form);
             StringTemplate_SetNickname(evolutionData->strTemplate, 0, Pokemon_GetBoxPokemon(evolutionData->mon));
@@ -424,7 +424,7 @@ static void Evolution_Main(EvolutionData *evolutionData)
             PokemonSprite_LoadAnim(evolutionData->narc, evolutionData->monAnimMan, evolutionData->monSprites[1], evolutionData->targetSpecies, FACE_FRONT, 0, 0);
             PokemonSprite_LoadAnimFrames(evolutionData->narc, &animFrames[0], evolutionData->targetSpecies, 1);
             PokemonSprite_SetAnimFrames(evolutionData->monSprites[1], &animFrames[0]);
-            PokemonSprite_InitAnim(evolutionData->monSprites[1], NULL);
+            PokemonSprite_InitAnim(evolutionData->monSprites[1], 0);
 
             Sound_PlayDelayedPokemonCry(evolutionData->targetSpecies, evolutionData->targetSpeciesCryDelay, evolutionData->form);
             evolutionData->state++;
@@ -684,7 +684,7 @@ static void Evolution_Main(EvolutionData *evolutionData)
             PokemonSprite_LoadAnim(evolutionData->narc, evolutionData->monAnimMan, evolutionData->monSprites[0], evolutionData->currentSpecies, FACE_FRONT, 0, 0);
             PokemonSprite_LoadAnimFrames(evolutionData->narc, &animFrames[0], evolutionData->currentSpecies, 1);
             PokemonSprite_SetAnimFrames(evolutionData->monSprites[0], &animFrames[0]);
-            PokemonSprite_InitAnim(evolutionData->monSprites[0], NULL);
+            PokemonSprite_InitAnim(evolutionData->monSprites[0], 0);
 
             Sound_PlayDelayedPokemonCry(evolutionData->currentSpecies, evolutionData->currentSpeciesCryDelay, evolutionData->form);
             evolutionData->state++;
