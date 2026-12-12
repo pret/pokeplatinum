@@ -30,7 +30,7 @@ int Options_BattleStyle(const Options *options);
 void Options_SetBattleStyle(Options *options, enum OptionsBattleStyle style);
 int Options_ButtonMode(const Options *options);
 void Options_SetButtonMode(Options *options, enum OptionsButtonMode mode);
-int Options_Frame(const Options *options);
+enum OptionsFrame Options_Frame(const Options *options);
 void Options_SetFrame(Options *options, enum OptionsFrame frame);
 
 #endif // POKEPLATINUM_GAME_OPTIONS_H
