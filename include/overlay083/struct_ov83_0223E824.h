@@ -14,7 +14,7 @@ typedef struct {
     BgConfig *unk_04;
     Window *unk_08[4];
     enum OptionsFrame optionsFrame;
-    UnkStruct_ov83_0223DEA0 *unk_1C;
+    PoffinCookingMessages *messages;
     int playerCount;
     UnkStruct_ov83_0223FE50 *unk_24;
     BOOL unk_28;

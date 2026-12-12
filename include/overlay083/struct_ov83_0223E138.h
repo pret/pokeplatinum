@@ -17,7 +17,7 @@ typedef struct {
     Window *unk_0C;
     enum OptionsFrame optionsFrame;
     int playerCount;
-    UnkStruct_ov83_0223DEA0 *unk_18;
+    PoffinCookingMessages *messages;
     UnkStruct_ov83_0223FE50 *unk_1C;
     void *unk_20;
     NNSG2dScreenData *unk_24;

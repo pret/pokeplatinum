@@ -36,7 +36,7 @@ void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *playerTrainerInfo)
     if (cooking->isInGroup == TRUE) {
         v0 = 0;
 
-        for (i = 0; i < MAX_POFFIN_COOKING_PLAYERS; i++) {
+        for (i = 0; i < POFFIN_COOKING_MAX_PLAYERS; i++) {
             cooking->unk_1494.trainerInfo[i] = CommInfo_TrainerInfo(i);
 
             if (cooking->unk_1494.trainerInfo[i] != NULL) {

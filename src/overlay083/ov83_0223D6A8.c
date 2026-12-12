@@ -511,10 +511,10 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
     return v3;
 }
 
-void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5)
+void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E138));
-    param0->unk_18 = param2;
+    param0->messages = messages;
     param0->playerCount = playerCount;
     param0->unk_00 = param5;
     param0->unk_1C = param3;
@@ -549,12 +549,12 @@ void ov83_0223DF10(UnkStruct_ov83_0223E138 *param0)
     param0->unk_30 = 0;
 }
 
-void ov83_0223DF30(UnkStruct_ov83_0223E138 *param0, int param1)
+void ov83_0223DF30(UnkStruct_ov83_0223E138 *param0, enum Item item)
 {
-    StringTemplate_SetItemName(param0->unk_18->unk_04, 0, param1);
-    StringTemplate_Format(param0->unk_18->unk_04, param0->unk_18->unk_08, param0->unk_18->unk_10);
+    StringTemplate_SetItemName(param0->messages->template, 0, item);
+    StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->itemWentInStr);
     Window_FillTilemap(param0->unk_08, 15);
-    ov83_0223E21C(param0->unk_08, param0->unk_18->unk_08, 0, 0);
+    ov83_0223E21C(param0->unk_08, param0->messages->buffer, 0, 0);
     Window_DrawMessageBoxWithScrollCursor(param0->unk_08, 0, 1, 0);
 }
 
@@ -567,7 +567,7 @@ void ov83_0223DF70(UnkStruct_ov83_0223E138 *param0)
 void ov83_0223DF84(UnkStruct_ov83_0223E138 *param0)
 {
     Window_FillTilemap(param0->unk_08, 15);
-    ov83_0223E21C(param0->unk_08, param0->unk_18->unk_0C, 0, 0);
+    ov83_0223E21C(param0->unk_08, param0->messages->communicatingStr, 0, 0);
     Window_DrawMessageBoxWithScrollCursor(param0->unk_08, 0, 1, 0);
 }
 
@@ -597,12 +597,12 @@ void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0)
         Bg_ChangeTilemapRectPalette(param0->unk_04, 5, 5 + v3, 13 + v4, 10, 4, 2);
 
         netID = param0->unk_1C->netIDs[i];
-        StringTemplate_SetPlayerName(param0->unk_18->unk_04, 0, param0->unk_1C->trainerInfo[netID]);
-        StringTemplate_Format(param0->unk_18->unk_04, param0->unk_18->unk_08, param0->unk_18->unk_14);
+        StringTemplate_SetPlayerName(param0->messages->template, 0, param0->unk_1C->trainerInfo[netID]);
+        StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->playerNameStr);
 
-        v6 = ov83_0223D6A8((v3 * 8) + 32, param0->unk_18->unk_08, 1);
+        v6 = ov83_0223D6A8((v3 * 8) + 32, param0->messages->buffer, 1);
         v7 = (v4 * 8) + 8;
-        ov83_0223E21C(param0->unk_0C, param0->unk_18->unk_08, v6, v7);
+        ov83_0223E21C(param0->unk_0C, param0->messages->buffer, v6, v7);
     }
 
     Window_ScheduleCopyToVRAM(param0->unk_0C);
@@ -849,34 +849,30 @@ void ov83_0223E438(UnkStruct_ov83_0223E340 *param0)
     param0->unk_74 = 0;
 }
 
-void ov83_0223E484(UnkStruct_ov83_0223E340 *param0, u32 param1, BOOL param2)
+void ov83_0223E484(UnkStruct_ov83_0223E340 *param0, u32 param1, BOOL visible)
 {
     GF_ASSERT(param1 < 8);
-    SoftwareSprite_SetVisible(param0->unk_38[param1], param2);
+    SoftwareSprite_SetVisible(param0->unk_38[param1], visible);
 }
 
-void ov83_0223E4A4(UnkStruct_ov83_0223E340 *param0, u16 param1)
+void ov83_0223E4A4(UnkStruct_ov83_0223E340 *param0, u16 rotation)
 {
-    int v0;
-
-    for (v0 = 5; v0 <= 7; v0++) {
-        SoftwareSprite_SetRotation(param0->unk_38[v0], param1);
+    for (int i = 5; i <= 7; i++) {
+        SoftwareSprite_SetRotation(param0->unk_38[i], rotation);
     }
 }
 
-void ov83_0223E4C0(UnkStruct_ov83_0223E340 *param0, fx32 param1)
+void ov83_0223E4C0(UnkStruct_ov83_0223E340 *param0, fx32 scale)
 {
-    int v0;
-
-    for (v0 = 5; v0 <= 7; v0++) {
-        SoftwareSprite_SetScalingFactors(param0->unk_38[v0], param1, param1);
+    for (int i = 5; i <= 7; i++) {
+        SoftwareSprite_SetScalingFactors(param0->unk_38[i], scale, scale);
     }
 }
 
-void ov83_0223E4E0(UnkStruct_ov83_0223E340 *param0, u32 param1, u32 param2)
+void ov83_0223E4E0(UnkStruct_ov83_0223E340 *param0, u32 param1, u32 alpha)
 {
     GF_ASSERT(param1 < 8);
-    SoftwareSprite_SetAlpha(param0->unk_38[param1], param2);
+    SoftwareSprite_SetAlpha(param0->unk_38[param1], alpha);
 }
 
 void ov83_0223E500(UnkStruct_ov83_0223E340 *param0)
@@ -991,10 +987,10 @@ void ov83_0223E69C(UnkStruct_ov83_0223E5C0 *param0, BOOL param1)
     }
 }
 
-void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5)
+void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E824));
-    param0->unk_1C = param2;
+    param0->messages = messages;
     param0->playerCount = playerCount;
     param0->unk_00 = param5;
     param0->unk_24 = param3;
@@ -1097,7 +1093,7 @@ static void ov83_0223E8DC(SysTask *param0, void *param1)
     }
 }
 
-void ov83_0223E908(UnkStruct_ov83_0223E824 *param0, u32 param1)
+void PoffinCooking_PrintTooFastTooSlowMessage(UnkStruct_ov83_0223E824 *param0, u32 stirMsgIdx)
 {
     GF_ASSERT(param0->unk_2C == NULL);
 
@@ -1106,10 +1102,14 @@ void ov83_0223E908(UnkStruct_ov83_0223E824 *param0, u32 param1)
 
     Window_FillTilemap(param0->unk_08[0], 0);
 
-    {
-        u32 v0 = Font_CalcCenterAlignment(FONT_MESSAGE, param0->unk_1C->unk_38[param1], 0, 128);
-        Text_AddPrinterWithParamsAndColor(param0->unk_08[0], FONT_MESSAGE, param0->unk_1C->unk_38[param1], v0, 0, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
-    }
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[0],
+        FONT_MESSAGE,
+        param0->messages->stirringStrs[stirMsgIdx],
+        Font_CalcCenterAlignment(FONT_MESSAGE, param0->messages->stirringStrs[stirMsgIdx], 0, 128),
+        0,
+        TEXT_SPEED_INSTANT,
+        TEXT_COLOR(1, 2, 15),
+        NULL);
 
     Window_CopyToVRAM(param0->unk_08[0]);
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, 1);
@@ -1158,13 +1158,13 @@ static void ov83_0223E9E4(UnkStruct_ov83_0223E824 *param0)
     Window_FillTilemap(param0->unk_08[1], 15);
 
     {
-        u32 v0 = Font_CalcCenterAlignment(FONT_SYSTEM, param0->unk_1C->unk_34, 0, 224);
-        Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_34, v0, 0, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+        u32 v0 = Font_CalcCenterAlignment(FONT_SYSTEM, param0->messages->resultsTitleStr, 0, 224);
+        Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->resultsTitleStr, v0, 0, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     }
 
     Window_DrawStandardFrame(param0->unk_08[1], 0, 1 + (18 + 12), 1);
     Window_FillTilemap(param0->unk_08[2], 15);
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[2], FONT_SYSTEM, param0->unk_1C->unk_4C[6], 0, 0, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[2], FONT_SYSTEM, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_POFFINS_MADE], 0, 0, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     Window_DrawStandardFrame(param0->unk_08[2], 0, 1 + (18 + 12), 1);
     Window_ScheduleCopyToVRAM(param0->unk_08[1]);
     Window_ScheduleCopyToVRAM(param0->unk_08[2]);
@@ -1172,40 +1172,40 @@ static void ov83_0223E9E4(UnkStruct_ov83_0223E824 *param0)
 
 static void ov83_0223EA6C(UnkStruct_ov83_0223E824 *param0)
 {
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_4C[0], 0, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 0, param0->unk_24->unk_58.unk_0E, 2, 2, 1);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 1, param0->unk_24->unk_58.unk_0F, 2, 2, 1);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 2, param0->unk_24->unk_58.unk_10, 2, 2, 1);
-    StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[1]);
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_08, 160, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_4C[2], 0, 48, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 0, param0->unk_24->unk_58.unk_00, 4, 0, 1);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_TIME], 0, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    StringTemplate_SetNumber(param0->messages->template, 0, param0->unk_24->unk_58.unk_0E, 2, 2, 1);
+    StringTemplate_SetNumber(param0->messages->template, 1, param0->unk_24->unk_58.unk_0F, 2, 2, 1);
+    StringTemplate_SetNumber(param0->messages->template, 2, param0->unk_24->unk_58.unk_10, 2, 2, 1);
+    StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_TIME_TOTAL]);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->buffer, 160, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_OVERFLOWED], 0, 48, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    StringTemplate_SetNumber(param0->messages->template, 0, param0->unk_24->unk_58.unk_00, 4, 0, 1);
 
     {
-        int v0 = (param0->unk_24->unk_58.unk_00 == 1) ? 3 : 5;
-        StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[v0]);
+        int v0 = (param0->unk_24->unk_58.unk_00 == 1) ? POFFIN_COOKING_RESULTS_MESSAGE_OVERFLOWED_TOTAL : POFFIN_COOKING_RESULTS_MESSAGE_BURNED_TOTAL;
+        StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->resultStrs[v0]);
     }
 
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_08, 160, 48, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_4C[4], 0, 68, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 0, param0->unk_24->unk_58.unk_04, 4, 0, 1);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->buffer, 160, 48, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->resultStrs[4], 0, 68, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    StringTemplate_SetNumber(param0->messages->template, 0, param0->unk_24->unk_58.unk_04, 4, 0, 1);
 
     {
-        int v1 = (param0->unk_24->unk_58.unk_04 == 1) ? 3 : 5;
-        StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[v1]);
+        int v1 = (param0->unk_24->unk_58.unk_04 == 1) ? POFFIN_COOKING_RESULTS_MESSAGE_OVERFLOWED_TOTAL : POFFIN_COOKING_RESULTS_MESSAGE_BURNED_TOTAL;
+        StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->resultStrs[v1]);
     }
 
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->unk_1C->unk_08, 160, 68, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->buffer, 160, 68, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     Window_ScheduleCopyToVRAM(param0->unk_08[1]);
 }
 
 static void ov83_0223EBD8(UnkStruct_ov83_0223E824 *param0)
 {
-    StringTemplate_SetPoffinName(param0->unk_1C->unk_04, 3, param0->unk_24->unk_58.type);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 1, param0->unk_24->unk_58.level, 2, 2, 1);
-    StringTemplate_SetNumber(param0->unk_1C->unk_04, 2, param0->playerCount, 2, 2, 1);
-    StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_4C[7]);
-    Text_AddPrinterWithParamsAndColor(param0->unk_08[2], FONT_SYSTEM, param0->unk_1C->unk_08, 16, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    StringTemplate_SetPoffinName(param0->messages->template, 3, param0->unk_24->unk_58.type);
+    StringTemplate_SetNumber(param0->messages->template, 1, param0->unk_24->unk_58.level, 2, 2, 1);
+    StringTemplate_SetNumber(param0->messages->template, 2, param0->playerCount, 2, 2, 1);
+    StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_POFFINS_MADE_TOTAL]);
+    Text_AddPrinterWithParamsAndColor(param0->unk_08[2], FONT_SYSTEM, param0->messages->buffer, 16, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     Window_ScheduleCopyToVRAM(param0->unk_08[2]);
 }
 
@@ -1241,27 +1241,27 @@ void ov83_0223EC8C(UnkStruct_ov83_0223E824 *param0, u32 param1)
 
     switch (param1) {
     case 0:
-        StringTemplate_SetPlayerName(param0->unk_1C->unk_04, 0, param0->unk_24->trainerInfo[param0->unk_24->unk_144]);
-        StringTemplate_Format(param0->unk_1C->unk_04, param0->unk_1C->unk_08, param0->unk_1C->unk_18);
-        v0 = param0->unk_1C->unk_08;
+        StringTemplate_SetPlayerName(param0->messages->template, 0, param0->unk_24->trainerInfo[param0->unk_24->unk_144]);
+        StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->putAwayStr);
+        v0 = param0->messages->buffer;
         break;
     case 1:
-        v0 = param0->unk_1C->unk_1C;
+        v0 = param0->messages->keepCookingStr;
         break;
     case 2:
-        v0 = param0->unk_1C->unk_28;
+        v0 = param0->messages->fullCaseStr;
         break;
     case 3:
-        v0 = param0->unk_1C->unk_24;
+        v0 = param0->messages->chooseBerryStr;
         break;
     case 4:
-        v0 = param0->unk_1C->unk_20;
+        v0 = param0->messages->droppedOutStr;
         break;
     case 5:
-        v0 = param0->unk_1C->unk_2C;
+        v0 = param0->messages->noBerryStr;
         break;
     case 6:
-        v0 = param0->unk_1C->unk_0C;
+        v0 = param0->messages->communicatingStr;
         break;
     }
 

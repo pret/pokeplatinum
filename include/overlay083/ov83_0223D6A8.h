@@ -3,6 +3,8 @@
 
 #include <nitro/fx/fx.h>
 
+#include "constants/items.h"
+
 #include "overlay083/struct_ov83_0223D4CC_decl.h"
 #include "overlay083/struct_ov83_0223D784.h"
 #include "overlay083/struct_ov83_0223D95C.h"
@@ -46,11 +48,11 @@ void ov83_0223DB4C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223DB4C *par
 void ov83_0223DC1C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223D784 *param1);
 void ov83_0223DC68(UnkStruct_ov83_0223DB30 *param0);
 u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0);
-void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5);
+void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5);
 void ov83_0223DEC4(UnkStruct_ov83_0223E138 *param0);
 void ov83_0223DEE0(UnkStruct_ov83_0223E138 *param0, BgConfig *param1, enum HeapID heapID, NARC *param3);
 void ov83_0223DF10(UnkStruct_ov83_0223E138 *param0);
-void ov83_0223DF30(UnkStruct_ov83_0223E138 *param0, int param1);
+void ov83_0223DF30(UnkStruct_ov83_0223E138 *param0, enum Item item);
 void ov83_0223DF70(UnkStruct_ov83_0223E138 *param0);
 void ov83_0223DF84(UnkStruct_ov83_0223E138 *param0);
 void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0);
@@ -65,10 +67,10 @@ void ov83_0223E340(UnkStruct_ov83_0223E340 *param0);
 void ov83_0223E34C(UnkStruct_ov83_0223E340 *param0);
 void ov83_0223E368(UnkStruct_ov83_0223E340 *param0, SoftwareSpriteManager *param1, enum HeapID heapID, NARC *param3);
 void ov83_0223E438(UnkStruct_ov83_0223E340 *param0);
-void ov83_0223E484(UnkStruct_ov83_0223E340 *param0, u32 param1, BOOL param2);
-void ov83_0223E4A4(UnkStruct_ov83_0223E340 *param0, u16 param1);
-void ov83_0223E4C0(UnkStruct_ov83_0223E340 *param0, fx32 param1);
-void ov83_0223E4E0(UnkStruct_ov83_0223E340 *param0, u32 param1, u32 param2);
+void ov83_0223E484(UnkStruct_ov83_0223E340 *param0, u32 param1, BOOL visible);
+void ov83_0223E4A4(UnkStruct_ov83_0223E340 *param0, u16 rotation);
+void ov83_0223E4C0(UnkStruct_ov83_0223E340 *param0, fx32 scale);
+void ov83_0223E4E0(UnkStruct_ov83_0223E340 *param0, u32 param1, u32 alpha);
 void ov83_0223E500(UnkStruct_ov83_0223E340 *param0);
 void ov83_0223E51C(UnkStruct_ov83_0223E340 *param0, int param1);
 void ov83_0223E5A4(UnkStruct_ov83_0223E5C0 *param0, const UnkStruct_ov83_0223FE50 *param1, u32 playerCount, UnkStruct_ov83_0223D4CC *param3);
@@ -77,11 +79,11 @@ void ov83_0223E5DC(UnkStruct_ov83_0223E5C0 *param0, UnkStruct_ov83_0223D784 *par
 void ov83_0223E63C(UnkStruct_ov83_0223E5C0 *param0);
 void ov83_0223E658(UnkStruct_ov83_0223E5C0 *param0);
 void ov83_0223E69C(UnkStruct_ov83_0223E5C0 *param0, BOOL param1);
-void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5);
+void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5);
 void ov83_0223E6F8(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E720(UnkStruct_ov83_0223E824 *param0, BgConfig *param1, enum HeapID heapID, NARC *param3);
 void ov83_0223E760(UnkStruct_ov83_0223E824 *param0);
-void ov83_0223E908(UnkStruct_ov83_0223E824 *param0, u32 param1);
+void PoffinCooking_PrintTooFastTooSlowMessage(UnkStruct_ov83_0223E824 *param0, u32 stirMsgID);
 BOOL ov83_0223E984(const UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E994(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E9BC(UnkStruct_ov83_0223E824 *param0);

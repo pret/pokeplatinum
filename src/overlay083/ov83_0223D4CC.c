@@ -54,7 +54,7 @@ UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, v
     return v0;
 }
 
-BOOL ov83_0223D508(int param0, const void *param1, int param2, UnkStruct_ov83_0223D4CC *param3)
+BOOL ov83_0223D508(int param0, const void *poffin, int param2, UnkStruct_ov83_0223D4CC *param3)
 {
     if (param3->isInGroup == TRUE) {
         if (CommManager_GetCommType() == COMM_TYPE_POFFIN_WIFI) {
@@ -73,9 +73,9 @@ BOOL ov83_0223D508(int param0, const void *param1, int param2, UnkStruct_ov83_02
             }
         }
 
-        return CommSys_SendData(param0, param1, param2);
+        return CommSys_SendData(param0, poffin, param2);
     } else {
-        return ov83_0223D638(param3->unk_04, param0, param1, param2);
+        return ov83_0223D638(param3->unk_04, param0, poffin, param2);
     }
 }
 

@@ -23,6 +23,8 @@
 #include "system.h"
 #include "unk_0202419C.h"
 
+#include "res/text/bank/poffin_making.h"
+
 static void ov83_0223CC30(BgConfig **param0, enum HeapID heapID);
 static void ov83_0223CCCC(BgConfig **param0);
 static void ov83_0223CCF8(PoffinCooking *cooking);
@@ -35,8 +37,8 @@ static void ov83_0223CDD0(PoffinCooking *cooking, NARC *param1);
 static void ov83_0223CE7C(PoffinCooking *cooking);
 static void ov83_0223CE9C(PoffinCooking *cookingUnused);
 static void ov83_0223CF20(PoffinCooking *cookingUnused);
-static void ov83_0223CF2C(PoffinCooking *cooking);
-static void ov83_0223D068(PoffinCooking *cooking);
+static void PoffinCooking_InitMessages(PoffinCooking *app);
+static void PoffinCooking_FreeMessages(PoffinCooking *cooking);
 
 void ov83_0223C958(PoffinCooking *cooking)
 {
@@ -61,7 +63,7 @@ void ov83_0223C958(PoffinCooking *cooking)
     ov83_0223F2C4(&cooking->unk_AEC, &cooking->unk_2C, cooking->heapID, v0);
     ov83_0223F4CC(&cooking->unk_B6C, &cooking->unk_2C, cooking->unk_1CC, cooking->heapID);
 
-    ov83_0223CF2C(cooking);
+    PoffinCooking_InitMessages(cooking);
 
     NARC_dtor(v0);
 
@@ -89,7 +91,7 @@ void ov83_0223CAA4(PoffinCooking *cooking)
     ov83_0223CD54(cooking);
     ov83_0223CF20(cooking);
 
-    ov83_0223D068(cooking);
+    PoffinCooking_FreeMessages(cooking);
     gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
     GXLayers_SwapDisplay();
 }
@@ -372,59 +374,59 @@ static void ov83_0223CF20(PoffinCooking *cookingUnused)
     NNS_GfdResetFrmPlttVramState();
 }
 
-static void ov83_0223CF2C(PoffinCooking *cooking)
+static void PoffinCooking_InitMessages(PoffinCooking *cooking)
 {
-    int v0;
+    int i;
 
-    cooking->unk_15E0.unk_00 = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POFFIN_MAKING, cooking->heapID);
-    cooking->unk_15E0.unk_04 = StringTemplate_New(4, 64, cooking->heapID);
-    cooking->unk_15E0.unk_08 = String_Init(64, cooking->heapID);
-    cooking->unk_15E0.unk_0C = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 0);
-    cooking->unk_15E0.unk_10 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 1);
-    cooking->unk_15E0.unk_14 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 2);
-    cooking->unk_15E0.unk_18 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 20);
-    cooking->unk_15E0.unk_1C = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 21);
-    cooking->unk_15E0.unk_20 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 22);
-    cooking->unk_15E0.unk_24 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 23);
-    cooking->unk_15E0.unk_28 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 24);
-    cooking->unk_15E0.unk_2C = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 25);
-    cooking->unk_15E0.unk_30 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 8);
-    cooking->unk_15E0.unk_34 = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 9);
+    cooking->messages.msgLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POFFIN_MAKING, cooking->heapID);
+    cooking->messages.template = StringTemplate_New(4, 64, cooking->heapID);
+    cooking->messages.buffer = String_Init(64, cooking->heapID);
+    cooking->messages.communicatingStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_CommunicatingPleaseStandBy);
+    cooking->messages.itemWentInStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_TheItemWentIn);
+    cooking->messages.playerNameStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_PlayerName);
+    cooking->messages.putAwayStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_PlayerPutAwayThePoffinsInTheCase);
+    cooking->messages.keepCookingStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_WouldYouLikeToKeepCookingPoffins);
+    cooking->messages.droppedOutStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_SomeoneHasDroppedOut);
+    cooking->messages.chooseBerryStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_PleaseChooseBerryFromBag);
+    cooking->messages.fullCaseStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_ThePoffinCaseIsFull);
+    cooking->messages.noBerryStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_ThereIsntABerryToCook);
+    cooking->messages.dummyStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_Dummy8);
+    cooking->messages.resultsTitleStr = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_ResultsTitle);
 
-    for (v0 = 0; v0 < 5; v0++) {
-        cooking->unk_15E0.unk_38[v0] = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 3 + v0);
+    for (i = 0; i < POFFIN_COOKING_STIR_MESSAGE_COUNT; i++) {
+        cooking->messages.stirringStrs[i] = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_ItllBurnStirIt + i);
     }
 
-    for (v0 = 0; v0 < 10; v0++) {
-        cooking->unk_15E0.unk_4C[v0] = MessageLoader_GetNewString(cooking->unk_15E0.unk_00, 10 + v0);
+    for (i = 0; i < POFFIN_COOKING_RESULTS_MESSAGE_COUNT; i++) {
+        cooking->messages.resultStrs[i] = MessageLoader_GetNewString(cooking->messages.msgLoader, PoffinCooking_Text_Time + i);
     }
 }
 
-static void ov83_0223D068(PoffinCooking *cooking)
+static void PoffinCooking_FreeMessages(PoffinCooking *cooking)
 {
-    int v0;
+    int i;
 
-    String_Free(cooking->unk_15E0.unk_34);
-    String_Free(cooking->unk_15E0.unk_30);
-    String_Free(cooking->unk_15E0.unk_20);
-    String_Free(cooking->unk_15E0.unk_1C);
-    String_Free(cooking->unk_15E0.unk_18);
-    String_Free(cooking->unk_15E0.unk_14);
-    String_Free(cooking->unk_15E0.unk_10);
-    String_Free(cooking->unk_15E0.unk_0C);
-    String_Free(cooking->unk_15E0.unk_24);
-    String_Free(cooking->unk_15E0.unk_28);
-    String_Free(cooking->unk_15E0.unk_2C);
+    String_Free(cooking->messages.resultsTitleStr);
+    String_Free(cooking->messages.dummyStr);
+    String_Free(cooking->messages.droppedOutStr);
+    String_Free(cooking->messages.keepCookingStr);
+    String_Free(cooking->messages.putAwayStr);
+    String_Free(cooking->messages.playerNameStr);
+    String_Free(cooking->messages.itemWentInStr);
+    String_Free(cooking->messages.communicatingStr);
+    String_Free(cooking->messages.chooseBerryStr);
+    String_Free(cooking->messages.fullCaseStr);
+    String_Free(cooking->messages.noBerryStr);
 
-    for (v0 = 0; v0 < 5; v0++) {
-        String_Free(cooking->unk_15E0.unk_38[v0]);
+    for (i = 0; i < POFFIN_COOKING_STIR_MESSAGE_COUNT; i++) {
+        String_Free(cooking->messages.stirringStrs[i]);
     }
 
-    for (v0 = 0; v0 < 10; v0++) {
-        String_Free(cooking->unk_15E0.unk_4C[v0]);
+    for (i = 0; i < POFFIN_COOKING_RESULTS_MESSAGE_COUNT; i++) {
+        String_Free(cooking->messages.resultStrs[i]);
     }
 
-    String_Free(cooking->unk_15E0.unk_08);
-    StringTemplate_Free(cooking->unk_15E0.unk_04);
-    MessageLoader_Free(cooking->unk_15E0.unk_00);
+    String_Free(cooking->messages.buffer);
+    StringTemplate_Free(cooking->messages.template);
+    MessageLoader_Free(cooking->messages.msgLoader);
 }

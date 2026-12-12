@@ -71,8 +71,8 @@ typedef struct {
     BOOL isInGroup;
     UnkStruct_ov83_0223FE50 unk_1494;
     BOOL unk_15DC;
-    UnkStruct_ov83_0223DEA0 unk_15E0;
-    u16 unk_1654;
+    PoffinCookingMessages messages;
+    u16 unk_1654; // rotation
     u32 unk_1658;
     u16 unk_165C[5];
     u16 unk_1666;
