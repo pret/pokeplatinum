@@ -26,12 +26,14 @@ typedef unsigned short wchar_t;
 
 #define ALIGN_4 __attribute__((aligned(4)))
 
-#define ALIGN_PTR(ptr, alignment) ((void *)(((u32)(ptr) + (alignment - 1)) / (alignment) * (alignment)))
+#define ALIGN_PTR(ptr, alignment) ((void *)(((uPtr)(ptr) + (alignment - 1)) / (alignment) * (alignment)))
 
 typedef struct {
     int x;
     int y;
     int z;
 } Vec32;
+
+typedef u32 uPtr;
 
 #endif // POKEPLATINUM_GLOBAL_H

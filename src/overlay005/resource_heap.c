@@ -36,7 +36,7 @@ ResourceHeap *ResourceHeap_New(enum HeapID parentHeapID, enum HeapID heapID, u32
     resHeap->itemCount = itemCount;
     resHeap->heapSize = heapSize;
     resHeap->itemHeadersSize = itemHeadersSize;
-    resHeap->items = (void *)((u32)resHeap + sizeof(ResourceHeap));
+    resHeap->items = (void *)((uPtr)resHeap + sizeof(ResourceHeap));
 
     return resHeap;
 }
