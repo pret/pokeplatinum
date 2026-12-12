@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_STRUCT_OV83_0223B784_H
 #define POKEPLATINUM_STRUCT_OV83_0223B784_H
 
+#include "constants/game_options.h"
+
 #include "overlay083/struct_ov83_0223D4CC_decl.h"
 #include "overlay083/struct_ov83_0223D784.h"
 #include "overlay083/struct_ov83_0223D95C.h"
@@ -36,8 +38,8 @@ typedef struct {
     u8 unk_1B;
     int unk_1C;
     BgConfig *unk_20;
-    int unk_24;
-    int unk_28;
+    enum OptionsFrame optionsFrame;
+    int textDelay; // set but never used
     UnkStruct_ov83_0223D784 unk_2C;
     UnkStruct_ov83_0223D95C unk_1CC[6];
     BOOL unk_31C;
@@ -66,7 +68,7 @@ typedef struct {
     UnkStruct_ov83_0223F7A4 unk_1480;
     int playerCount;
     UnkStruct_ov83_0223D4CC *unk_148C;
-    int unk_1490;
+    BOOL isInGroup;
     UnkStruct_ov83_0223FE50 unk_1494;
     BOOL unk_15DC;
     UnkStruct_ov83_0223DEA0 unk_15E0;

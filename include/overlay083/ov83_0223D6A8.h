@@ -46,7 +46,7 @@ void ov83_0223DB4C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223DB4C *par
 void ov83_0223DC1C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223D784 *param1);
 void ov83_0223DC68(UnkStruct_ov83_0223DB30 *param0);
 u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0);
-void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, int param4, u32 param5);
+void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5);
 void ov83_0223DEC4(UnkStruct_ov83_0223E138 *param0);
 void ov83_0223DEE0(UnkStruct_ov83_0223E138 *param0, BgConfig *param1, enum HeapID heapID, NARC *param3);
 void ov83_0223DF10(UnkStruct_ov83_0223E138 *param0);
@@ -77,7 +77,7 @@ void ov83_0223E5DC(UnkStruct_ov83_0223E5C0 *param0, UnkStruct_ov83_0223D784 *par
 void ov83_0223E63C(UnkStruct_ov83_0223E5C0 *param0);
 void ov83_0223E658(UnkStruct_ov83_0223E5C0 *param0);
 void ov83_0223E69C(UnkStruct_ov83_0223E5C0 *param0, BOOL param1);
-void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, int param4, u32 param5);
+void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, UnkStruct_ov83_0223DEA0 *param2, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5);
 void ov83_0223E6F8(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E720(UnkStruct_ov83_0223E824 *param0, BgConfig *param1, enum HeapID heapID, NARC *param3);
 void ov83_0223E760(UnkStruct_ov83_0223E824 *param0);

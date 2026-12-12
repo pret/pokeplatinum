@@ -17,13 +17,13 @@ typedef struct {
     UnkStruct_ov83_022401AC unk_58;
     UnkStruct_ov83_0223DB4C unk_6C;
     UnkStruct_ov83_0223D2E8 unk_90[4];
-    Poffin *unk_100;
+    Poffin *resultPoffin;
     u32 unk_104[4];
     UnkStruct_ov83_0223DB4C_sub1 unk_114[4];
     u8 unk_124[4];
     u8 unk_128[4];
     u8 unk_12C[4];
-    u8 unk_130[4];
+    u8 netIDs[MAX_POFFIN_COOKING_PLAYERS];
     const TrainerInfo *unk_134[4];
     u8 unk_144;
     u8 unk_145;

@@ -47,10 +47,10 @@ int PoffinBerrySelection_LoadPoffinCookingApp(PoffinBerrySelectionData *data, in
     FS_EXTERN_OVERLAY(overlay83);
 
     const ApplicationManagerTemplate appTemplate = {
-        ov83_0223B5B0,
-        ov83_0223B65C,
-        ov83_0223B710,
-        FS_OVERLAY_ID(overlay83)
+        .init = PoffinCooking_Init,
+        .main = PoffinCooking_Main,
+        .exit = PoffinCooking_Exit,
+        .overlayID = FS_OVERLAY_ID(overlay83)
     };
 
     data->appMan = ApplicationManager_New(&appTemplate, data, data->heapID);

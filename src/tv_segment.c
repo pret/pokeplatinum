@@ -575,12 +575,12 @@ void sub_0206CFB4(TVBroadcast *broadcast, int param1)
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
 
-void sub_0206CFCC(TVBroadcast *broadcast, int param1)
+void sub_0206CFCC(TVBroadcast *broadcast, enum PoffinType type)
 {
     UnkStruct_0202E7F0 *v0 = sub_0202E7F0(broadcast);
 
     v0->unk_00 = 1;
-    v0->unk_01 = param1;
+    v0->poffinType = type;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
@@ -1822,7 +1822,7 @@ void TVSegment_Save_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem, u16 cus
 static int TVSegment_LoadMessage_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem, StringTemplate *template, TVEpisode *episode)
 {
     TVSegment_ThreeCheersForPoffinCorner *threeCheersForPoffinCorner = TVEpisode_GetSegment(episode);
-    int poffin = threeCheersForPoffinCorner->unk_00.unk_01;
+    enum PoffinType poffin = threeCheersForPoffinCorner->unk_00.poffinType;
 
     TVSegment_SetTemplateTrainerName(template, 0, episode);
     StringTemplate_SetPoffinName(template, 1, poffin);

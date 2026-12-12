@@ -3242,7 +3242,7 @@ static BOOL ScrCmd_OpenPoffinCooking(ScriptContext *ctx)
     void **poffinBerrySelectionCtx = FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_PARTY_MANAGEMENT_DATA);
 
     u8 isInGroup = ScriptContext_ReadHalfWord(ctx);
-    *poffinBerrySelectionCtx = PoffinBerrySelectionContext_Create(ctx->fieldSystem, isInGroup, HEAP_ID_FIELD2);
+    *poffinBerrySelectionCtx = PoffinBerrySelectionContext_CreateLocal(ctx->fieldSystem, isInGroup, HEAP_ID_FIELD2);
 
     ScriptContext_Pause(ctx, sub_02041CC8);
     return TRUE;

@@ -19,34 +19,34 @@
 #include "communication_system.h"
 #include "trainer_info.h"
 
-void ov83_0223D150(UnkStruct_ov83_0223B784 *param0, TrainerInfo *param1)
+void ov83_0223D150(UnkStruct_ov83_0223B784 *param0, TrainerInfo *trainerInfo)
 {
     int v0;
-    int v1;
+    int i;
 
-    if (param0->unk_1490 == 1) {
+    if (param0->isInGroup == TRUE) {
         param0->playerCount = CommSys_ConnectedCount();
     } else {
         param0->playerCount = 1;
     }
 
-    param0->unk_148C = ov83_0223D4CC(ov83_0223D144(), ov83_0223D14C(), param0, param0->unk_1490, param0->heapID);
-    memset(param0->unk_1494.unk_130, 4, sizeof(u8) * 4);
+    param0->unk_148C = ov83_0223D4CC(ov83_0223D144(), ov83_0223D14C(), param0, param0->isInGroup, param0->heapID);
+    memset(param0->unk_1494.netIDs, 4, sizeof(u8) * 4);
 
-    if (param0->unk_1490 == 1) {
+    if (param0->isInGroup == TRUE) {
         v0 = 0;
 
-        for (v1 = 0; v1 < 4; v1++) {
-            param0->unk_1494.unk_134[v1] = CommInfo_TrainerInfo(v1);
+        for (i = 0; i < MAX_POFFIN_COOKING_PLAYERS; i++) {
+            param0->unk_1494.unk_134[i] = CommInfo_TrainerInfo(i);
 
-            if (param0->unk_1494.unk_134[v1] != NULL) {
-                param0->unk_1494.unk_130[v0] = v1;
+            if (param0->unk_1494.unk_134[i] != NULL) {
+                param0->unk_1494.netIDs[v0] = i;
                 v0++;
             }
         }
     } else {
-        param0->unk_1494.unk_130[0] = 0;
-        param0->unk_1494.unk_134[0] = param1;
+        param0->unk_1494.netIDs[0] = 0;
+        param0->unk_1494.unk_134[0] = trainerInfo;
     }
 }
 
@@ -173,7 +173,7 @@ void ov83_0223D3D8(int param0, int param1, void *param2, void *param3)
 void ov83_0223D3F8(int param0, int param1, void *param2, void *param3)
 {
     UnkStruct_ov83_0223B784 *v0 = param3;
-    memcpy(v0->unk_1494.unk_100, param2, param1);
+    memcpy(v0->unk_1494.resultPoffin, param2, param1);
 }
 
 void ov83_0223D410(int param0, int param1, void *param2, void *param3)
