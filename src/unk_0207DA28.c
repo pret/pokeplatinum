@@ -209,7 +209,7 @@ static BOOL sub_0207DA28(FieldTask *task)
         }
         break;
     case 14:
-        v2->unk_10 = PoffinBerrySelectionContext_CreateVoiceChat(fieldSystem, HEAP_ID_FIELD2, v2->unk_14);
+        v2->unk_10 = PoffinBerrySelectionContext_CreateOnline(fieldSystem, HEAP_ID_FIELD2, v2->unk_14);
         v2->unk_04++;
         break;
     case 15:

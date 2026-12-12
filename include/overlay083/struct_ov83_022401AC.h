@@ -5,8 +5,8 @@ typedef struct {
     u32 unk_00;
     u32 unk_04;
     u32 unk_08;
-    u8 unk_0C;
-    u8 unk_0D;
+    u8 type;
+    u8 level;
     u8 unk_0E;
     u8 unk_0F;
     u8 unk_10;

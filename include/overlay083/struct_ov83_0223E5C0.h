@@ -10,7 +10,7 @@ typedef struct {
     BOOL unk_00;
     Sprite *unk_04[4];
     const UnkStruct_ov83_0223FE50 *unk_14;
-    u32 unk_18;
+    u32 playerCount;
     UnkStruct_ov83_0223D4CC *unk_1C;
 } UnkStruct_ov83_0223E5C0;
 

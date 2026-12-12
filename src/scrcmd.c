@@ -3242,7 +3242,7 @@ static BOOL ScrCmd_OpenPoffinCooking(ScriptContext *ctx)
     void **poffinBerrySelectionCtx = FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_PARTY_MANAGEMENT_DATA);
 
     u8 isInGroup = ScriptContext_ReadHalfWord(ctx);
-    *poffinBerrySelectionCtx = PoffinBerrySelectionContext_Create(ctx->fieldSystem, isInGroup, HEAP_ID_FIELD2);
+    *poffinBerrySelectionCtx = PoffinBerrySelectionContext_CreateLocal(ctx->fieldSystem, isInGroup, HEAP_ID_FIELD2);
 
     ScriptContext_Pause(ctx, sub_02041CC8);
     return TRUE;
@@ -6207,7 +6207,7 @@ static BOOL ScrCmd_GivePoffin(ScriptContext *ctx)
 
     u8 smoothness = ScriptContext_GetVar(ctx);
     Poffin *poffin = Poffin_New(HEAP_ID_FIELD1);
-    int poffinFlavor = Poffin_MakePoffin(poffin, flavors, smoothness, FALSE);
+    enum PoffinType poffinType = Poffin_MakePoffin(poffin, flavors, smoothness, FALSE);
     PoffinCase *poffinCase = SaveData_GetPoffinCase(ctx->fieldSystem->saveData);
     u16 slotId = PoffinCase_AddPoffin(poffinCase, poffin);
 
@@ -6216,7 +6216,7 @@ static BOOL ScrCmd_GivePoffin(ScriptContext *ctx)
     if (slotId == POFFIN_NONE) {
         *destVar = POFFIN_NONE;
     } else {
-        *destVar = poffinFlavor;
+        *destVar = poffinType;
     }
 
     return FALSE;

@@ -435,9 +435,9 @@ UnkStruct_0202E7E4 *sub_0202E7E4(TVBroadcast *broadcast)
     return &broadcast->unk_ADE;
 }
 
-UnkStruct_0202E7F0 *sub_0202E7F0(TVBroadcast *broadcast)
+TVSegment_PoffinCooking_PoffinData *TVBroadcast_GetPoffinData(TVBroadcast *broadcast)
 {
-    return &broadcast->unk_B02;
+    return &broadcast->poffinData;
 }
 
 UnkStruct_0202E7FC *sub_0202E7FC(TVBroadcast *broadcast)

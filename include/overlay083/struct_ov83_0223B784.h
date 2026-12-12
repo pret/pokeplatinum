@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_STRUCT_OV83_0223B784_H
 #define POKEPLATINUM_STRUCT_OV83_0223B784_H
 
+#include "constants/game_options.h"
+
 #include "overlay083/struct_ov83_0223D4CC_decl.h"
 #include "overlay083/struct_ov83_0223D784.h"
 #include "overlay083/struct_ov83_0223D95C.h"
@@ -14,11 +16,11 @@
 #include "overlay083/struct_ov83_0223ED3C.h"
 #include "overlay083/struct_ov83_0223F29C.h"
 #include "overlay083/struct_ov83_0223F4AC.h"
-#include "overlay083/struct_ov83_0223F770.h"
 #include "overlay083/struct_ov83_0223F7A4.h"
 #include "overlay083/struct_ov83_0223F820.h"
 #include "overlay083/struct_ov83_0223FDB0.h"
 #include "overlay083/struct_ov83_0223FE50.h"
+#include "overlay083/struct_poffin_cooking.h"
 
 #include "bg_window.h"
 #include "software_sprite.h"
@@ -36,8 +38,8 @@ typedef struct {
     u8 unk_1B;
     int unk_1C;
     BgConfig *unk_20;
-    int unk_24;
-    int unk_28;
+    enum OptionsFrame optionsFrame;
+    int textDelay; // set but never used
     UnkStruct_ov83_0223D784 unk_2C;
     UnkStruct_ov83_0223D95C unk_1CC[6];
     BOOL unk_31C;
@@ -62,11 +64,11 @@ typedef struct {
     UnkStruct_ov83_0223ED3C unk_6D8;
     UnkStruct_ov83_0223F29C unk_AEC;
     UnkStruct_ov83_0223F4AC unk_B6C;
-    UnkStruct_ov83_0223F770 unk_1478;
+    PoffinCookingResultSprite resultSprite;
     UnkStruct_ov83_0223F7A4 unk_1480;
-    int unk_1488;
+    int playerCount;
     UnkStruct_ov83_0223D4CC *unk_148C;
-    int unk_1490;
+    BOOL isInGroup;
     UnkStruct_ov83_0223FE50 unk_1494;
     BOOL unk_15DC;
     UnkStruct_ov83_0223DEA0 unk_15E0;
@@ -74,6 +76,6 @@ typedef struct {
     u32 unk_1658;
     u16 unk_165C[5];
     u16 unk_1666;
-} UnkStruct_ov83_0223B784;
+} PoffinCooking;
 
 #endif // POKEPLATINUM_STRUCT_OV83_0223B784_H

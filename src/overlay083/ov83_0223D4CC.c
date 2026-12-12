@@ -30,7 +30,7 @@ typedef struct {
 } UnkStruct_ov83_0223D584;
 
 typedef struct UnkStruct_ov83_0223D4CC_t {
-    int unk_00;
+    int isInGroup;
     void *unk_04;
 } UnkStruct_ov83_0223D4CC;
 
@@ -39,13 +39,13 @@ static void ov83_0223D5CC(SysTask *param0, void *param1);
 static void ov83_0223D620(UnkStruct_ov83_0223D584 *param0);
 static BOOL ov83_0223D638(UnkStruct_ov83_0223D584 *param0, int param1, const void *param2, int param3);
 
-UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, void *param2, int param3, enum HeapID heapID)
+UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, void *param2, BOOL isInGroup, enum HeapID heapID)
 {
     UnkStruct_ov83_0223D4CC *v0 = Heap_Alloc(heapID, sizeof(UnkStruct_ov83_0223D4CC));
-    v0->unk_00 = param3;
+    v0->isInGroup = isInGroup;
     v0->unk_04 = NULL;
 
-    if (param3 == 1) {
+    if (isInGroup == TRUE) {
         CommCmd_Init(param0, param1, param2);
     } else {
         v0->unk_04 = ov83_0223D584(param0, param1, param2, heapID);
@@ -56,8 +56,8 @@ UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, v
 
 BOOL ov83_0223D508(int param0, const void *param1, int param2, UnkStruct_ov83_0223D4CC *param3)
 {
-    if (param3->unk_00 == 1) {
-        if (CommManager_GetCommType() == 29) {
+    if (param3->isInGroup == TRUE) {
+        if (CommManager_GetCommType() == COMM_TYPE_POFFIN_WIFI) {
             BOOL v0 = 1;
 
             if (CommSys_IsCmdQueued(param0)) {
@@ -81,7 +81,7 @@ BOOL ov83_0223D508(int param0, const void *param1, int param2, UnkStruct_ov83_02
 
 void ov83_0223D558(UnkStruct_ov83_0223D4CC *param0)
 {
-    if (param0->unk_00 == 0) {
+    if (param0->isInGroup == FALSE) {
         ov83_0223D620(param0->unk_04);
     }
 
@@ -90,7 +90,7 @@ void ov83_0223D558(UnkStruct_ov83_0223D4CC *param0)
 
 int ov83_0223D570(UnkStruct_ov83_0223D4CC *param0)
 {
-    if (param0->unk_00 == 1) {
+    if (param0->isInGroup == TRUE) {
         return CommSys_CurNetId();
     } else {
         return 0;

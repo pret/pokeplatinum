@@ -6,7 +6,6 @@
 
 #include "constants/communication/comm_available_connections.h"
 #include "constants/communication/comm_error.h"
-#include "constants/communication/comm_type.h"
 #include "constants/net.h"
 
 #include "nintendo_wfc/main.h"

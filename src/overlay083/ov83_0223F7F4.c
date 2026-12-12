@@ -3,6 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/flavor.h"
+
 #include "overlay083/struct_ov83_0223DB4C_sub1.h"
 #include "overlay083/struct_ov83_0223F820.h"
 #include "overlay083/struct_ov83_0223F88C.h"
@@ -124,9 +126,9 @@ static u32 ov83_0223F8AC(UnkStruct_ov83_0223F8AC *param0, int param1, int param2
     return 0;
 }
 
-u16 ov83_0223F900(UnkStruct_ov83_0223F8AC *param0, const UnkStruct_ov83_0223FE50 *param1, u32 param2, u32 param3)
+u16 ov83_0223F900(UnkStruct_ov83_0223F8AC *param0, const UnkStruct_ov83_0223FE50 *param1, u32 playerCount, u32 param3)
 {
-    int v0;
+    int i;
     s32 v1;
     s32 v2;
     int v3;
@@ -138,8 +140,8 @@ u16 ov83_0223F900(UnkStruct_ov83_0223F8AC *param0, const UnkStruct_ov83_0223FE50
     param0->unk_10 = 1;
     v1 = 0;
 
-    for (v0 = 0; v0 < param2; v0++) {
-        v3 = param1->unk_130[v0];
+    for (i = 0; i < playerCount; i++) {
+        v3 = param1->netIDs[i];
         v7 = ov83_0223F8AC(param0, param1->unk_90[v3].unk_00.unk_00, param1->unk_90[v3].unk_00.unk_01);
 
         switch (v7) {
@@ -163,7 +165,7 @@ u16 ov83_0223F900(UnkStruct_ov83_0223F8AC *param0, const UnkStruct_ov83_0223FE50
         }
     }
 
-    v2 = param2;
+    v2 = playerCount;
     v1 = v1 / v2;
     v4 = FX_Div(Unk_ov83_02240590[param0->unk_00] * FX32_ONE, 204 * FX32_ONE);
     v1 = FX_Mul(v1 * FX32_ONE, v4) >> FX32_SHIFT;
@@ -458,7 +460,7 @@ void ov83_0223FCE8(UnkStruct_ov83_0223FDB0_sub1 *param0, const UnkStruct_ov83_02
     }
 
     for (v3 = 0; v3 < param2; v3++) {
-        v4 = param1->unk_130[v3];
+        v4 = param1->netIDs[v3];
         v2 = &param1->unk_90[v4].unk_00;
 
         if (v2->unk_02 <= 600) {
@@ -467,7 +469,7 @@ void ov83_0223FCE8(UnkStruct_ov83_0223FDB0_sub1 *param0, const UnkStruct_ov83_02
     }
 
     for (v3 = 1; v3 < param2; v3++) {
-        v4 = param1->unk_130[v3];
+        v4 = param1->netIDs[v3];
         v0 = CalcDistance2D(v1->unk_00[0], v1->unk_04[0], v1->unk_00[v4], v1->unk_04[v4]);
 
         if (v0 > 32) {
@@ -497,7 +499,7 @@ void ov83_0223FDB0(UnkStruct_ov83_0223FDB0 *param0)
     ov83_0223FBBC(&param0->unk_0C, 0, 0, 0);
 }
 
-BOOL ov83_0223FDD8(UnkStruct_ov83_0223FDB0 *param0, const UnkStruct_ov83_0223FE50 *param1, u32 param2)
+BOOL ov83_0223FDD8(UnkStruct_ov83_0223FDB0 *param0, const UnkStruct_ov83_0223FE50 *param1, u32 playerCount)
 {
     s32 v0;
     BOOL v1 = ov83_0223FC58(&param0->unk_4C, &param0->unk_1C);
@@ -506,18 +508,18 @@ BOOL ov83_0223FDD8(UnkStruct_ov83_0223FDB0 *param0, const UnkStruct_ov83_0223FE5
         return 1;
     }
 
-    ov83_0223F900(&param0->unk_1C, param1, param2, param0->unk_0C.unk_00);
+    ov83_0223F900(&param0->unk_1C, param1, playerCount, param0->unk_0C.unk_00);
 
     v0 = ov83_0223FAA8(&param0->unk_1C);
 
     ov83_0223FAAC(&param0->unk_30, v0, param0->unk_4C.unk_08);
-    ov83_0223FCE8(&param0->unk_58, param1, param2, v0, param0->unk_4C.unk_08, param0->unk_1C.unk_10, ov83_0223FC3C(&param0->unk_0C, v0));
+    ov83_0223FCE8(&param0->unk_58, param1, playerCount, v0, param0->unk_4C.unk_08, param0->unk_1C.unk_10, ov83_0223FC3C(&param0->unk_0C, v0));
     ov83_0223FBBC(&param0->unk_0C, param0->unk_4C.unk_08, v0, param0->unk_58.unk_08);
 
     return 0;
 }
 
-void ov83_0223FE50(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int param2)
+void ov83_0223FE50(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int playerCountUnused)
 {
     int v0;
     UnkStruct_ov83_0223FCE8 *v1 = &param1->unk_04.unk_08;
@@ -554,7 +556,7 @@ void ov83_0223FE50(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *par
     v1->unk_0F = param0->unk_58.unk_0C;
 }
 
-void ov83_0223FEC0(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int param2)
+void ov83_0223FEC0(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int playerCountUnused)
 {
     int v0;
     UnkStruct_ov83_0223FCE8 *v1 = &param1->unk_04.unk_08;
@@ -603,7 +605,7 @@ void ov83_0223FEC0(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *par
     }
 }
 
-void ov83_0223FF44(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FCE8 *param1, int param2)
+void ov83_0223FF44(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FCE8 *param1, int playerCountUnused)
 {
     int v0;
     s32 v1;
@@ -645,9 +647,9 @@ static const u8 Unk_ov83_02240598[4] = {
     10
 };
 
-static int ov83_0223FFA8(u32 param0, u32 param1)
+static int ov83_0223FFA8(u32 param0, u32 playerCount)
 {
-    int v0 = ((param0 / 6) * Unk_ov83_02240598[param1 - 1]) / 10;
+    int v0 = ((param0 / 6) * Unk_ov83_02240598[playerCount - 1]) / 10;
 
     if (v0 > 9999) {
         v0 = 9999;
@@ -656,79 +658,81 @@ static int ov83_0223FFA8(u32 param0, u32 param1)
     return v0;
 }
 
-void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *param1, const UnkStruct_ov83_0223FE50 *param2, u32 param3, u32 param4)
+void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStruct_ov83_0223FE50 *param2, u32 playerCount, u32 heapID)
 {
-    BerryData *v0;
-    int v1, v2;
-    const UnkStruct_ov83_0223DB4C_sub1 *v3 = param2->unk_34.unk_00;
-    s32 v4[5] = { 0, 0, 0, 0, 0 };
-    s32 v5 = 0;
-    s32 v6[5];
-    s32 v7;
-    int v8;
-    int v9;
-    BOOL v10;
-    int v11;
+    BerryData *berryData;
+    int i, j;
+    const UnkStruct_ov83_0223DB4C_sub1 *berries = param2->unk_34.unk_00;
+    s32 flavorSums[FLAVOR_MAX] = { 0, 0, 0, 0, 0 };
+    s32 smoothnessSum = 0;
+    s32 flavorCalc[FLAVOR_MAX];
+    s32 finalSmoothness;
+    int berryCopies;
+    int maxBerryCopies;
+    BOOL isFoul;
+    int weakener;
     int v12;
-    int v13;
+    int negativeCount;
     int v14;
     int v15;
-    u8 v16[5];
+    u8 finalFlavors[FLAVOR_MAX];
     int v17, v18;
 
-    v9 = 0;
+    maxBerryCopies = 0;
 
-    for (v1 = 0; v1 < param3; v1++) {
-        v17 = param2->unk_130[v1];
-        v0 = BerryData_LoadDataByItemID(v3[v17].unk_00, param4);
+    for (i = 0; i < playerCount; i++) {
+        v17 = param2->netIDs[i];
+        berryData = BerryData_LoadDataByItemID(berries[v17].item, heapID);
 
-        v8 = 0;
+        berryCopies = 0;
 
-        for (v2 = 0; v2 < param3; v2++) {
-            v18 = param2->unk_130[v2];
+        for (j = 0; j < playerCount; j++) {
+            v18 = param2->netIDs[j];
 
-            if (v3[v17].unk_00 == v3[v18].unk_00) {
-                v8++;
+            if (berries[v17].item == berries[v18].item) {
+                berryCopies++;
             }
         }
 
-        if (v8 > v9) {
-            v9 = v8;
+        if (berryCopies > maxBerryCopies) {
+            maxBerryCopies = berryCopies;
         }
 
-        for (v2 = 0; v2 < 5; v2++) {
-            v4[v2] += BerryData_GetAttribute(v0, 5 + v2);
+        for (j = 0; j < FLAVOR_MAX; j++) {
+            flavorSums[j] += BerryData_GetAttribute(berryData, BERRYATTR_SPICINESS + j);
         }
 
-        v5 += BerryData_GetAttribute(v0, 10);
+        smoothnessSum += BerryData_GetAttribute(berryData, BERRYATTR_SMOOTHNESS);
 
-        Heap_Free(v0);
+        Heap_Free(berryData);
     }
 
-    if ((v9 >= 2) && (param3 > 1)) {
-        v10 = 1;
+    if ((maxBerryCopies >= 2) && (playerCount > 1)) {
+        isFoul = TRUE;
     } else {
-        v10 = 0;
+        isFoul = FALSE;
     }
 
-    v7 = (v5 / param3) - param3;
-    v13 = 0;
+    finalSmoothness = (smoothnessSum / playerCount) - playerCount;
+    negativeCount = 0;
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v11 = (v1 + 1) % 5;
-        v6[v1] = v4[v1] - v4[v11];
+    // For each Berry flavor total, subtract the Berry flavor total of that flavor's weakening flavor.
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        weakener = (i + 1) % FLAVOR_MAX;
+        flavorCalc[i] = flavorSums[i] - flavorSums[weakener];
 
-        if (v6[v1] < 0) {
-            v13++;
+        if (flavorCalc[i] < 0) {
+            negativeCount++;
         }
     }
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v6[v1] -= v13;
+    // Subtract 1 from each flavor for every flavor that is negative.
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        flavorCalc[i] -= negativeCount;
     }
 
-    if (v13 >= 4) {
-        v10 = 1;
+    if (negativeCount >= 4) {
+        isFoul = TRUE;
     }
 
     v14 = (((20 * 30) * 3) * 1000) / param0->unk_00;
@@ -739,53 +743,53 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *param1, const UnkStr
 
     v14 /= 10;
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v15 = v6[v1] * v14;
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        v15 = flavorCalc[i] * v14;
 
         if ((v15 % 100) >= 50) {
             v15 += 100;
         }
 
         v15 = v15 / 100;
-        v6[v1] = v15 - (param0->unk_30.unk_00 + param0->unk_30.unk_04);
+        flavorCalc[i] = v15 - (param0->unk_30.unk_00 + param0->unk_30.unk_04);
 
-        if (v6[v1] < 0) {
-            v6[v1] = 0;
+        if (flavorCalc[i] < 0) {
+            flavorCalc[i] = 0;
         }
     }
 
-    if (param3 > 1) {
-        v12 = ov83_0223FFA8(param0->unk_58.unk_00, param3);
+    if (playerCount > 1) {
+        v12 = ov83_0223FFA8(param0->unk_58.unk_00, playerCount);
 
         if (v12 > 10) {
             v12 = 10;
         }
 
-        v7 -= v12;
+        finalSmoothness -= v12;
     }
 
-    if (v7 < 15) {
-        v7 = 15;
+    if (finalSmoothness < 15) {
+        finalSmoothness = 15;
     }
 
-    for (v1 = 0; v1 < 5; v1++) {
-        v16[v1] = v6[v1];
+    for (i = 0; i < FLAVOR_MAX; i++) {
+        finalFlavors[i] = flavorCalc[i];
     }
 
-    param0->unk_04 = Poffin_MakePoffin(param1, v16, v7, v10);
-    param0->unk_08 = Poffin_CalcLevel(param1);
+    param0->type = Poffin_MakePoffin(poffin, finalFlavors, finalSmoothness, isFoul);
+    param0->level = Poffin_CalcLevel(poffin);
 }
 
-void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int param2)
+void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int playerCount)
 {
     UnkStruct_ov83_022401AC *v0 = &param1->unk_20;
     int v1;
 
     v0->unk_00 = param0->unk_30.unk_04;
     v0->unk_04 = param0->unk_30.unk_00;
-    v0->unk_08 = ov83_0223FFA8(param0->unk_58.unk_00, param2);
-    v0->unk_0C = param0->unk_04;
-    v0->unk_0D = param0->unk_08;
+    v0->unk_08 = ov83_0223FFA8(param0->unk_58.unk_00, playerCount);
+    v0->type = param0->type;
+    v0->level = param0->level;
 
     v1 = param0->unk_00;
     v0->unk_0E = v1 / (60 * 30);
