@@ -37,9 +37,19 @@ enum PoffinCookingPrintResultsCase {
     POFFIN_COOKING_PRINT_RESULTS_CASE_POFFINS_MADE,
 };
 
+enum PoffinCookingPrintPostResultsCase {
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_PLAYER_NAME,
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_KEEP_COOKING,
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_FULL_CASE,
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_CHOOSE_BERRY,
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_DROPPED_OUT,
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_NO_BERRY,
+    POFFIN_COOKING_PRINT_POST_RESULTS_CASE_COMMUNICATING,
+};
+
 void ov83_0223D754(UnkStruct_ov83_0223D784 *param0, int param1, int param2, enum HeapID heapID);
 void ov83_0223D784(UnkStruct_ov83_0223D784 *param0);
-void ov83_0223D7A8(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, NARC *param2, u32 param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, u32 heapID);
+void PoffinCooking_LoadBerryGraphics(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, NARC *param2, u32 param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, u32 heapID);
 void ov83_0223D894(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, NARC *param2, SpriteResource *param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 heapID);
 void ov83_0223D95C(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1);
 Sprite *ov83_0223D9A8(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, fx32 param2, fx32 param3, fx32 param4, int param5, enum HeapID heapID);
@@ -96,7 +106,7 @@ void ov83_0223E9BC(UnkStruct_ov83_0223E824 *param0);
 void ov83_0223E9D0(UnkStruct_ov83_0223E824 *param0);
 void PoffinCooking_PrintResults(UnkStruct_ov83_0223E824 *param0, u32 caseID);
 void ov83_0223EC70(UnkStruct_ov83_0223E824 *param0);
-void ov83_0223EC8C(UnkStruct_ov83_0223E824 *param0, u32 param1);
+void PoffinCooking_PostResultMessage(UnkStruct_ov83_0223E824 *param0, u32 param1);
 void ov83_0223ED3C(UnkStruct_ov83_0223ED3C *param0);
 void ov83_0223ED4C(UnkStruct_ov83_0223ED3C *param0);
 void ov83_0223ED6C(UnkStruct_ov83_0223ED3C *param0, UnkStruct_ov83_0223D784 *param1, UnkStruct_ov83_0223D95C *param2, enum HeapID heapID);
@@ -121,9 +131,9 @@ void ov83_0223F544(UnkStruct_ov83_0223F4AC *param0, int param1, int param2);
 void PoffinCookingResultSprite_New(PoffinCookingResultSprite *result, int x, int y, enum PoffinType type, enum HeapID heapID);
 void PoffinCookingResultSprite_Free(PoffinCookingResultSprite *result);
 void PoffinCookingResultSprite_Draw(PoffinCookingResultSprite *result);
-void ov83_0223F790(UnkStruct_ov83_0223F7A4 *param0, enum HeapID heapID, BgConfig *param2);
-void ov83_0223F7A4(UnkStruct_ov83_0223F7A4 *param0);
-void ov83_0223F7B0(UnkStruct_ov83_0223F7A4 *param0);
-u32 ov83_0223F7DC(UnkStruct_ov83_0223F7A4 *param0);
+void PoffinCookingYesNoMenu_New(PoffinCookingYesNoMenu *menu, enum HeapID heapID, BgConfig *bgConfig);
+void PoffinCookingYesNoMenu_Free(PoffinCookingYesNoMenu *menu);
+void PoffinCookingYesNoMenu_Init(PoffinCookingYesNoMenu *param0);
+u32 PoffinCookingYesNoMenu_ProcessInput(PoffinCookingYesNoMenu *menu);
 
 #endif // POKEPLATINUM_OV83_0223D6A8_H

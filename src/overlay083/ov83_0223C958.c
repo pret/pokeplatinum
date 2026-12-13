@@ -336,7 +336,7 @@ static void ov83_0223CDD0(PoffinCooking *cooking, NARC *param1)
         if ((v0 > 0) && (v1[v0] == 8)) {
             ov83_0223D894(&cooking->unk_2C, &cooking->unk_1CC[v0], param1, cooking->unk_1CC[0].unk_00[1], 14 + (3 * v0), 13 + (3 * v0), 12 + (3 * v0), 2000 + v0, cooking->heapID);
         } else {
-            ov83_0223D7A8(&cooking->unk_2C, &cooking->unk_1CC[v0], param1, v1[v0], 2, 14 + (3 * v0), 13 + (3 * v0), 12 + (3 * v0), 2000 + v0, cooking->heapID);
+            PoffinCooking_LoadBerryGraphics(&cooking->unk_2C, &cooking->unk_1CC[v0], param1, v1[v0], 2, 14 + (3 * v0), 13 + (3 * v0), 12 + (3 * v0), 2000 + v0, cooking->heapID);
         }
     }
 }

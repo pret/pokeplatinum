@@ -23,7 +23,7 @@ int ov83_0223D4B0(void);
 int ov83_0223D4B4(void);
 int ov83_0223D4B8(void);
 int ov83_0223D4BC(void);
-int ov83_0223D4C0(void);
+int PoffinCookingTotals_Size(void);
 int ov83_0223D4C4(void);
 int ov83_0223D4C8(void);
 

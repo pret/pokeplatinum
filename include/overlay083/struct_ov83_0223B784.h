@@ -65,7 +65,7 @@ typedef struct {
     UnkStruct_ov83_0223F29C unk_AEC;
     UnkStruct_ov83_0223F4AC unk_B6C;
     PoffinCookingResultSprite resultSprite;
-    UnkStruct_ov83_0223F7A4 unk_1480;
+    PoffinCookingYesNoMenu yesNoMenu;
     int playerCount;
     UnkStruct_ov83_0223D4CC *unk_148C;
     BOOL isInGroup;

@@ -30,7 +30,7 @@ void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *playerTrainerInfo)
         cooking->playerCount = 1;
     }
 
-    cooking->unk_148C = ov83_0223D4CC(ov83_0223D144(), ov83_0223D14C(), cooking, cooking->isInGroup, cooking->heapID);
+    cooking->unk_148C = ov83_0223D4CC(PoffinCooking_GetCommHandlers(), PoffinCooking_GetCommHandlersSize(), cooking, cooking->isInGroup, cooking->heapID);
     memset(cooking->unk_1494.netIDs, 4, sizeof(u8) * 4);
 
     if (cooking->isInGroup == TRUE) {
@@ -236,9 +236,9 @@ int ov83_0223D4BC(void)
     return sizeof(UnkStruct_ov83_0223D2E8);
 }
 
-int ov83_0223D4C0(void)
+int PoffinCookingTotals_Size(void)
 {
-    return sizeof(UnkStruct_ov83_022401AC);
+    return sizeof(PoffinCookingTotals);
 }
 
 int ov83_0223D4C4(void)

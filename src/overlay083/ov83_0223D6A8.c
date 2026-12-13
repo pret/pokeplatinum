@@ -192,12 +192,12 @@ void ov83_0223D784(UnkStruct_ov83_0223D784 *param0)
     }
 }
 
-void ov83_0223D7A8(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, NARC *param2, u32 param3, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, u32 heapID)
+void PoffinCooking_LoadBerryGraphics(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, NARC *param2, u32 paletteIdx, u32 param4, u32 param5, u32 param6, u32 param7, u32 param8, u32 heapID)
 {
     BOOL v0;
 
     param1->unk_00[0] = SpriteResourceCollection_AddTilesFromEx(param0->unk_190[0], param2, param5, 0, param8, NNS_G2D_VRAM_TYPE_2DMAIN, heapID, TRUE);
-    param1->unk_00[1] = SpriteResourceCollection_AddPaletteFromEx(param0->unk_190[1], param2, param3, 0, param8, NNS_G2D_VRAM_TYPE_2DMAIN, param4, heapID, TRUE);
+    param1->unk_00[1] = SpriteResourceCollection_AddPaletteFromEx(param0->unk_190[1], param2, paletteIdx, 0, param8, NNS_G2D_VRAM_TYPE_2DMAIN, param4, heapID, TRUE);
     param1->unk_10 = 0;
     param1->unk_00[2] = SpriteResourceCollection_AddFrom(param0->unk_190[2], param2, param6, 0, param8, 2, heapID);
     param1->unk_00[3] = SpriteResourceCollection_AddFrom(param0->unk_190[3], param2, param7, 0, param8, 3, heapID);
@@ -381,14 +381,15 @@ void ov83_0223DB30(UnkStruct_ov83_0223DB30 *param0)
 
 void ov83_0223DB4C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223DB4C *param1, UnkStruct_ov83_0223D784 *param2, UnkStruct_ov83_0223D95C *param3, u32 heapID)
 {
-    int v0;
+    int i;
     int v1;
-    NARC *v2 = NARC_ctor(NARC_INDEX_GRAPHIC__NTAG_GRA, heapID);
+    NARC *narc = NARC_ctor(NARC_INDEX_GRAPHIC__NTAG_GRA, heapID);
     v1 = 0;
 
-    for (v0 = 0; v0 < 4; v0++) {
-        if (param1->unk_00[v0].item != 0) {
-            ov83_0223D7A8(param2, &param0->unk_28[v1], v2, 70 + ((param1->unk_00[v0].item) - 149), 1, 6 + ((param1->unk_00[v0].item) - 149), 5, 4, 1000 + v0, heapID);
+    for (i = 0; i < POFFIN_COOKING_MAX_PLAYERS; i++) {
+        enum Item item = param1->unk_00[i].item;
+        if (item != ITEM_NONE) {
+            PoffinCooking_LoadBerryGraphics(param2, &param0->unk_28[v1], narc, 70 + (ITEM_TO_BERRY_ID(item)), 1, 6 + (ITEM_TO_BERRY_ID(item)), 5, 4, 1000 + i, heapID);
 
             param0->unk_08[v1] = ov83_0223D9A8(param2, &param0->unk_28[v1], 0, 0, 0, 0, heapID);
             Sprite_SetDrawFlag(param0->unk_08[v1], FALSE);
@@ -404,7 +405,7 @@ void ov83_0223DB4C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223DB4C *par
         }
     }
 
-    NARC_dtor(v2);
+    NARC_dtor(narc);
 
     param0->unk_00 = 1;
 }
@@ -1231,7 +1232,7 @@ void ov83_0223EC70(UnkStruct_ov83_0223E824 *param0)
     Window_ClearAndCopyToVRAM(param0->unk_08[2]);
 }
 
-void ov83_0223EC8C(UnkStruct_ov83_0223E824 *param0, u32 param1)
+void PoffinCooking_PostResultMessage(UnkStruct_ov83_0223E824 *param0, u32 caseID)
 {
     String *str;
     int v1;
@@ -1239,28 +1240,28 @@ void ov83_0223EC8C(UnkStruct_ov83_0223E824 *param0, u32 param1)
     ov83_0223E9D0(param0);
     Window_FillTilemap(param0->unk_08[3], 15);
 
-    switch (param1) {
-    case 0:
+    switch (caseID) {
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_PLAYER_NAME:
         StringTemplate_SetPlayerName(param0->messages->template, 0, param0->unk_24->trainerInfo[param0->unk_24->unk_144]);
         StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->putAwayStr);
         str = param0->messages->buffer;
         break;
-    case 1:
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_KEEP_COOKING:
         str = param0->messages->keepCookingStr;
         break;
-    case 2:
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_FULL_CASE:
         str = param0->messages->fullCaseStr;
         break;
-    case 3:
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_CHOOSE_BERRY:
         str = param0->messages->chooseBerryStr;
         break;
-    case 4:
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_DROPPED_OUT:
         str = param0->messages->droppedOutStr;
         break;
-    case 5:
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_NO_BERRY:
         str = param0->messages->noBerryStr;
         break;
-    case 6:
+    case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_COMMUNICATING:
         str = param0->messages->communicatingStr;
         break;
     }
@@ -1552,7 +1553,7 @@ void ov83_0223F2C4(UnkStruct_ov83_0223F29C *param0, UnkStruct_ov83_0223D784 *par
 
     param0->unk_00 = param1;
 
-    ov83_0223D7A8(param1, &param0->unk_04, param3, 33, 2, 32, 31, 30, 7000, heapID);
+    PoffinCooking_LoadBerryGraphics(param1, &param0->unk_04, param3, 33, 2, 32, 31, 30, 7000, heapID);
 
     for (v0 = 0; v0 < 4; v0++) {
         param0->unk_3C[v0].unk_00 = ov83_0223D9A8(param1, &param0->unk_04, 128 * FX32_ONE , 96 * FX32_ONE , 0, 0, heapID);
@@ -1827,38 +1828,38 @@ void PoffinCookingResultSprite_Draw(PoffinCookingResultSprite *result)
     PoffinSpriteManager_DrawSprites(result->spriteMan);
 }
 
-void ov83_0223F790(UnkStruct_ov83_0223F7A4 *param0, enum HeapID heapID, BgConfig *param2)
+void PoffinCookingYesNoMenu_New(PoffinCookingYesNoMenu *menu, enum HeapID heapID, BgConfig *bgConfig)
 {
-    param0->unk_00 = YesNoTouchMenu_New(heapID);
-    param0->unk_04 = param2;
+    menu->yesNoMenu = YesNoTouchMenu_New(heapID);
+    menu->bgConfig = bgConfig;
 }
 
-void ov83_0223F7A4(UnkStruct_ov83_0223F7A4 *param0)
+void PoffinCookingYesNoMenu_Free(PoffinCookingYesNoMenu *menu)
 {
-    YesNoTouchMenu_Free(param0->unk_00);
+    YesNoTouchMenu_Free(menu->yesNoMenu);
 }
 
-void ov83_0223F7B0(UnkStruct_ov83_0223F7A4 *param0)
+void PoffinCookingYesNoMenu_Init(PoffinCookingYesNoMenu *menu)
 {
-    YesNoTouchMenuParams v0;
+    YesNoTouchMenuParams params;
 
-    v0.bgConfig = param0->unk_04;
-    v0.bgLayer = BG_LAYER_MAIN_2;
-    v0.baseTile = (((1 + (18 + 12)) + 9) + (27 * 5));
-    v0.palette = 5;
-    v0.tilemapLeft = 24;
-    v0.tilemapTop = 8;
+    params.bgConfig = menu->bgConfig;
+    params.bgLayer = BG_LAYER_MAIN_2;
+    params.baseTile = (((1 + (18 + 12)) + 9) + (27 * 5));
+    params.palette = 5;
+    params.tilemapLeft = 24;
+    params.tilemapTop = 8;
 
-    YesNoTouchMenu_InitWithParams(param0->unk_00, &v0);
+    YesNoTouchMenu_InitWithParams(menu->yesNoMenu, &params);
 }
 
-u32 ov83_0223F7DC(UnkStruct_ov83_0223F7A4 *param0)
+u32 PoffinCookingYesNoMenu_ProcessInput(PoffinCookingYesNoMenu *menu)
 {
-    u32 v0 = YesNoTouchMenu_ProcessInput(param0->unk_00);
+    u32 input = YesNoTouchMenu_ProcessInput(menu->yesNoMenu);
 
-    if (v0 != YES_NO_TOUCH_MENU_NOTHING_CHOSEN) {
-        YesNoTouchMenu_Reset(param0->unk_00);
+    if (input != YES_NO_TOUCH_MENU_NOTHING_CHOSEN) {
+        YesNoTouchMenu_Reset(menu->yesNoMenu);
     }
 
-    return v0;
+    return input;
 }

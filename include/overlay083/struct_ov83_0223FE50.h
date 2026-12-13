@@ -12,9 +12,9 @@
 typedef struct {
     UnkStruct_ov83_0223DB4C_sub1 unk_00;
     UnkStruct_ov83_0223D2E8 unk_04;
-    UnkStruct_ov83_022401AC unk_20;
+    PoffinCookingTotals unk_20;
     UnkStruct_ov83_0223DB4C unk_34;
-    UnkStruct_ov83_022401AC unk_58;
+    PoffinCookingTotals unk_58;
     UnkStruct_ov83_0223DB4C unk_6C;
     UnkStruct_ov83_0223D2E8 unk_90[4];
     Poffin *resultPoffin;

@@ -18,7 +18,7 @@ typedef struct {
     BOOL unk_00;
     int unk_04;
     u8 unk_08[38];
-    int unk_30;
+    int size;
 } UnkStruct_ov83_0223D5CC;
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct UnkStruct_ov83_0223D4CC_t {
 static UnkStruct_ov83_0223D584 *ov83_0223D584(const CommCmdTable *param0, int param1, void *param2, enum HeapID heapID);
 static void ov83_0223D5CC(SysTask *param0, void *param1);
 static void ov83_0223D620(UnkStruct_ov83_0223D584 *param0);
-static BOOL ov83_0223D638(UnkStruct_ov83_0223D584 *param0, int param1, const void *param2, int param3);
+static BOOL ov83_0223D638(UnkStruct_ov83_0223D584 *param0, int param1, const void *data, int size);
 
 UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, void *param2, BOOL isInGroup, enum HeapID heapID)
 {
@@ -54,13 +54,13 @@ UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, v
     return v0;
 }
 
-BOOL ov83_0223D508(int param0, const void *poffin, int param2, UnkStruct_ov83_0223D4CC *param3)
+BOOL ov83_0223D508(int cmd, const void *data, int size, UnkStruct_ov83_0223D4CC *param3)
 {
     if (param3->isInGroup == TRUE) {
         if (CommManager_GetCommType() == COMM_TYPE_POFFIN_WIFI) {
             BOOL v0 = 1;
 
-            if (CommSys_IsCmdQueued(param0)) {
+            if (CommSys_IsCmdQueued(cmd)) {
                 v0 = 0;
             }
 
@@ -73,9 +73,9 @@ BOOL ov83_0223D508(int param0, const void *poffin, int param2, UnkStruct_ov83_02
             }
         }
 
-        return CommSys_SendData(param0, poffin, param2);
+        return CommSys_SendData(cmd, data, size);
     } else {
-        return ov83_0223D638(param3->unk_04, param0, poffin, param2);
+        return ov83_0223D638(param3->unk_04, cmd, data, size);
     }
 }
 
@@ -118,7 +118,7 @@ static void ov83_0223D5CC(SysTask *param0, void *param1)
     for (v1 = 0; v1 < 8; v1++) {
         if (v0->unk_00[v1].unk_00 == 1) {
             v0->unk_190[v0->unk_00[v1].unk_04].unk_00(
-                0, v0->unk_00[v1].unk_30, v0->unk_00[v1].unk_08, v0->unk_198);
+                0, v0->unk_00[v1].size, v0->unk_00[v1].unk_08, v0->unk_198);
 
             memset(&v0->unk_00[v1], 0, sizeof(UnkStruct_ov83_0223D5CC));
         }
@@ -131,15 +131,15 @@ static void ov83_0223D620(UnkStruct_ov83_0223D584 *param0)
     Heap_Free(param0);
 }
 
-static BOOL ov83_0223D638(UnkStruct_ov83_0223D584 *param0, int param1, const void *param2, int param3)
+static BOOL ov83_0223D638(UnkStruct_ov83_0223D584 *param0, int param1, const void *data, int size)
 {
-    int v0;
+    int i;
     int v1;
     UnkStruct_ov83_0223D5CC *v2 = NULL;
 
-    for (v0 = 0; v0 < 8; v0++) {
-        if (param0->unk_00[v0].unk_00 == 0) {
-            v2 = &param0->unk_00[v0];
+    for (i = 0; i < 8; i++) {
+        if (param0->unk_00[i].unk_00 == 0) {
+            v2 = &param0->unk_00[i];
             break;
         }
     }
@@ -149,17 +149,17 @@ static BOOL ov83_0223D638(UnkStruct_ov83_0223D584 *param0, int param1, const voi
 
     v1 = param0->unk_190[param1].unk_04();
 
-    GF_ASSERT(v1 == param3);
-    GF_ASSERT(param3 < 38);
+    GF_ASSERT(v1 == size);
+    GF_ASSERT(size < 38);
 
     v2->unk_04 = param1;
 
-    if (param3 > 0) {
-        memcpy(v2->unk_08, param2, param3);
+    if (size > 0) {
+        memcpy(v2->unk_08, data, size);
     }
 
-    v2->unk_30 = param3;
+    v2->size = size;
     v2->unk_00 = 1;
 
-    return 1;
+    return TRUE;
 }

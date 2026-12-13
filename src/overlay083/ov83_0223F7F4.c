@@ -781,7 +781,7 @@ void ov83_0223FFD4(UnkStruct_ov83_0223FDB0 *param0, Poffin *poffin, const UnkStr
 
 void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *param1, int playerCount)
 {
-    UnkStruct_ov83_022401AC *v0 = &param1->unk_20;
+    PoffinCookingTotals *v0 = &param1->unk_20;
     int timeCooking;
 
     v0->overflowCount = param0->unk_30.overflowCount;
