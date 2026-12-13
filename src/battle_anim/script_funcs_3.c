@@ -1104,12 +1104,12 @@ void BattleAnimScriptFunc_ScrollCustomBg(BattleAnimSystem *system)
         PLTT_DEST(BATTLE_BG_PALETTE_EFFECT));
     Bg_ClearTilemap(ctx->common.bgConfig, BATTLE_BG_BASE);
 
-    enum BgNarcMemberType member = BG_NARC_MEMBER_NSCR1;
+    enum BgNarcMemberType member = BG_NARC_MEMBER_NSCR_PLAYER_ATTACK;
 
     if (BattleAnimSystem_IsContest(system) == TRUE) {
-        member = BG_NARC_MEMBER_NSCR3;
+        member = BG_NARC_MEMBER_NSCR_CONTEST;
     } else if (BattleAnimUtil_GetBattlerSide(system, BattleAnimSystem_GetAttacker(system)) == BTLSCR_ENEMY) {
-        member = BG_NARC_MEMBER_NSCR2;
+        member = BG_NARC_MEMBER_NSCR_ENEMY_ATTACK;
     }
 
     Graphics_LoadTilemapToBgLayer(
@@ -1284,12 +1284,12 @@ void BattleAnimScriptFunc_MuddyWater(BattleAnimSystem *system)
         PLTT_DEST(BATTLE_BG_PALETTE_EFFECT));
     Bg_ClearTilemap(ctx->common.bgConfig, BATTLE_BG_BASE);
 
-    enum BgNarcMemberType member = BG_NARC_MEMBER_NSCR1;
+    enum BgNarcMemberType member = BG_NARC_MEMBER_NSCR_PLAYER_ATTACK;
 
     if (BattleAnimSystem_IsContest(system) == TRUE) {
-        member = BG_NARC_MEMBER_NSCR3;
+        member = BG_NARC_MEMBER_NSCR_CONTEST;
     } else if (BattleAnimUtil_GetBattlerSide(system, BattleAnimSystem_GetAttacker(system)) == BTLSCR_ENEMY) {
-        member = BG_NARC_MEMBER_NSCR2;
+        member = BG_NARC_MEMBER_NSCR_ENEMY_ATTACK;
     }
 
     Graphics_LoadTilemapToBgLayer(

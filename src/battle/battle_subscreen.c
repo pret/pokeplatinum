@@ -50,6 +50,7 @@
 #include "unk_02012744.h"
 #include "unk_0208C098.h"
 
+#include "res/graphics/battle/background/background.naix"
 #include "res/text/bank/battle_strings.h"
 
 static void *BattleSubscreen_Alloc(void);
@@ -136,14 +137,25 @@ static int GetCatchTutorialInputStep0(BattleSubscreen *btlSubscreen);
 static int GetCatchTutorialInputStep1(BattleSubscreen *btlSubscreen);
 static int GetCatchTutorialLowHPInput(BattleSubscreen *btlSubscreen);
 
+enum {
+    UI_INDEX_LOGO_POKE_BALL,
+    UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+    UI_INDEX_SILHOUETTE_MOVES,
+    UI_INDEX_BUTTON_MOVES_CANCEL,
+    UI_INDEX_BUTTON_TARGETS_CANCEL,
+    UI_INDEX_INDICATORS_TARGETS,
+    UI_INDEX_BUTTONS_YES_NO,
+    UI_INDEX_NONE = -1,
+};
+
 __attribute__((aligned(4))) static const u16 sBgScreenNarcIndices[] = {
-    0x31,
-    0x2A,
-    0x2F,
-    0x2B,
-    0x2C,
-    0x30,
-    0x2D
+    [UI_INDEX_LOGO_POKE_BALL] = ui_logo_poke_ball_NSCR_lz,
+    [UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON] = ui_buttons_fight_bag_run_pokemon_NSCR_lz,
+    [UI_INDEX_SILHOUETTE_MOVES] = ui_silhouette_moves_NSCR_lz,
+    [UI_INDEX_BUTTON_MOVES_CANCEL] = ui_button_moves_cancel_NSCR_lz,
+    [UI_INDEX_BUTTON_TARGETS_CANCEL] = ui_button_targets_cancel_NSCR_lz,
+    [UI_INDEX_INDICATORS_TARGETS] = ui_indicators_targets_NSCR_lz,
+    [UI_INDEX_BUTTONS_YES_NO] = ui_buttons_yes_no_NSCR_lz,
 };
 
 __attribute__((aligned(4))) static const u16 sMoveTypeIconPositions[][2] = {
@@ -391,253 +403,347 @@ __attribute__((aligned(4))) static const u8 sStopMenuButtonSlots[NELEMS(sStopMen
 };
 
 static const BattleMenuConfig sBattleMenuConfigs[] = {
-    // Menu structures
-    {
-        0x1C,
-        0xF2,
-        { 0xFFFF, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
-        NULL,
+    [BATTLE_MENU_CONFIG_BLANK] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_NONE,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = NULL,
+        .buttonResults = NULL,
+        .buttonSlots = NULL,
+        .handleCursorInput = NULL,
+        .saveCursorPos = NULL,
+        .drawMenu = NULL,
+        .processInput = NULL,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0x2, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sActionMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_OpenActionMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_PLAYER_SLOT_1] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_SILHOUETTE_MOVES,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sActionMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_OpenActionMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0x2, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sActionMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_OpenActionMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_PLAYER_SLOT_2] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_SILHOUETTE_MOVES,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sActionMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_OpenActionMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0x2, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sActionMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_DrawActionMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_PLAYER_SLOT_1_SLIDE_IN] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_SILHOUETTE_MOVES,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sActionMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_DrawActionMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0x2, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sActionMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_DrawActionMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_PLAYER_SLOT_2_SLIDE_IN] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_SILHOUETTE_MOVES,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sActionMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_DrawActionMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0x2, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sFirstBattleMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_OpenFirstBattleMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_FIRST_BATTLE_SLIDE_IN] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_SILHOUETTE_MOVES,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sFirstBattleMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_OpenFirstBattleMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0x2, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sFirstBattleMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_DrawFirstBattleMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_FIRST_BATTLE] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_SILHOUETTE_MOVES,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sFirstBattleMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_DrawFirstBattleMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sActionMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_OpenActionMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_SAFARI_SLIDE_IN] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sActionMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_OpenActionMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sActionMenuTouchRects,
-        sActionMenuButtonResults,
-        Unused_ov16_02270A08,
-        BattleSystem_Cursor_Menu,
-        SaveActionBattleMenuCursorPos,
-        BattleSubscreen_DrawActionMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_SAFARI] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sActionMenuTouchRects,
+        .buttonResults = sActionMenuButtonResults,
+        .buttonSlots = Unused_ov16_02270A08,
+        .handleCursorInput = BattleSystem_Cursor_Menu,
+        .saveCursorPos = SaveActionBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_DrawActionMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sPalParkMenuTouchRects,
-        sFightRunButtonResults,
-        sFightRunButtonSlots,
-        BattleSystem_Cursor_PalPark,
-        NULL,
-        BattleSubscreen_OpenPalParkMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_PAL_PARK_SLIDE_IN] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sPalParkMenuTouchRects,
+        .buttonResults = sFightRunButtonResults,
+        .buttonSlots = sFightRunButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_PalPark,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_OpenPalParkMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x1, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sPalParkMenuTouchRects,
-        sFightRunButtonResults,
-        sFightRunButtonSlots,
-        BattleSystem_Cursor_PalPark,
-        NULL,
-        BattleSubscreen_DrawPalParkMenu,
-        BattleSubscreen_ProcessActionInput,
+    [BATTLE_MENU_CONFIG_PAL_PARK] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_FIGHT_BAG_RUN_POKEMON,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sPalParkMenuTouchRects,
+        .buttonResults = sFightRunButtonResults,
+        .buttonSlots = sFightRunButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_PalPark,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawPalParkMenu,
+        .processInput = BattleSubscreen_ProcessActionInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x3, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sMoveSelectMenuTouchRects,
-        sMoveSelectButtonResults,
-        sMoveSelectButtonSlots,
-        BattleSystem_Cursor_Moves,
-        SaveMoveSelectBattleMenuCursorPos,
-        BattleSubscreen_DrawMoveSelectMenu,
-        BattleSubscreen_ProcessMoveInput,
+    [BATTLE_MENU_CONFIG_SELECT_MOVE] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTON_MOVES_CANCEL,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sMoveSelectMenuTouchRects,
+        .buttonResults = sMoveSelectButtonResults,
+        .buttonSlots = sMoveSelectButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_Moves,
+        .saveCursorPos = SaveMoveSelectBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_DrawMoveSelectMenu,
+        .processInput = BattleSubscreen_ProcessMoveInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x4, 0x5, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sTargetSelectMenuTouchRects,
-        sTargetSelectButtonResults,
-        sTargetSelectButtonSlots,
-        BattleSystem_Cursor_Battler,
-        SaveTargetSelectBattleMenuCursorPos,
-        BattleSubscreen_DrawTargetSelectMenu,
-        BattleSubscreen_ProcessTargetInput,
+    [BATTLE_MENU_CONFIG_SELECT_TARGET] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTON_TARGETS_CANCEL,
+            UI_INDEX_INDICATORS_TARGETS,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sTargetSelectMenuTouchRects,
+        .buttonResults = sTargetSelectButtonResults,
+        .buttonSlots = sTargetSelectButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_Battler,
+        .saveCursorPos = SaveTargetSelectBattleMenuCursorPos,
+        .drawMenu = BattleSubscreen_DrawTargetSelectMenu,
+        .processInput = BattleSubscreen_ProcessTargetInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x6, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sYesNoMenuTouchRects,
-        sYesNoButtonResults,
-        sYesNoButtonSlots,
-        BattleSystem_Cursor_YesNo,
-        NULL,
-        BattleSubscreen_DrawYesNoMenu,
-        BattleSubscreen_ProcessYesNoInput,
+    [BATTLE_MENU_CONFIG_YES_NO_BASIC] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_YES_NO,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sYesNoMenuTouchRects,
+        .buttonResults = sYesNoButtonResults,
+        .buttonSlots = sYesNoButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_YesNo,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawYesNoMenu,
+        .processInput = BattleSubscreen_ProcessYesNoInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x6, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sYesNoMenuTouchRects,
-        sYesNoButtonResults,
-        sYesNoButtonSlots,
-        BattleSystem_Cursor_YesNo,
-        NULL,
-        BattleSubscreen_DrawForgetMoveMenu,
-        BattleSubscreen_ProcessYesNoInput,
+    [BATTLE_MENU_CONFIG_YES_NO_FORGET_MOVE] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_YES_NO,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sYesNoMenuTouchRects,
+        .buttonResults = sYesNoButtonResults,
+        .buttonSlots = sYesNoButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_YesNo,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawForgetMoveMenu,
+        .processInput = BattleSubscreen_ProcessYesNoInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x6, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sYesNoMenuTouchRects,
-        sYesNoButtonResults,
-        sYesNoButtonSlots,
-        BattleSystem_Cursor_YesNo,
-        NULL,
-        BattleSubscreen_DrawGiveUpMoveMenu,
-        BattleSubscreen_ProcessYesNoInput,
+    [BATTLE_MENU_CONFIG_YES_NO_GIVE_UP_ON_MOVE] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_YES_NO,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sYesNoMenuTouchRects,
+        .buttonResults = sYesNoButtonResults,
+        .buttonSlots = sYesNoButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_YesNo,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawGiveUpMoveMenu,
+        .processInput = BattleSubscreen_ProcessYesNoInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x6, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sYesNoMenuTouchRects,
-        sYesNoButtonResults,
-        sYesNoButtonSlots,
-        BattleSystem_Cursor_YesNo,
-        NULL,
-        BattleSubscreen_DrawUseNextMonMenu,
-        BattleSubscreen_ProcessYesNoInput,
+    [BATTLE_MENU_CONFIG_YES_NO_NEXT_MON] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_YES_NO,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sYesNoMenuTouchRects,
+        .buttonResults = sYesNoButtonResults,
+        .buttonSlots = sYesNoButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_YesNo,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawUseNextMonMenu,
+        .processInput = BattleSubscreen_ProcessYesNoInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x6, 0xFFFF, 0x0, 0xFFFF },
-        { 0x2, 0x1, 0x3, 0x0 },
-        sYesNoMenuTouchRects,
-        sYesNoButtonResults,
-        sYesNoButtonSlots,
-        BattleSystem_Cursor_YesNo,
-        NULL,
-        BattleSubscreen_DrawSwitchMonMenu,
-        BattleSubscreen_ProcessYesNoInput,
+    [BATTLE_MENU_CONFIG_YES_NO_CHANGE_MON] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_YES_NO,
+            UI_INDEX_NONE,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 1, 3, 0 },
+        .touchScreenRects = sYesNoMenuTouchRects,
+        .buttonResults = sYesNoButtonResults,
+        .buttonSlots = sYesNoButtonSlots,
+        .handleCursorInput = BattleSystem_Cursor_YesNo,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawSwitchMonMenu,
+        .processInput = BattleSubscreen_ProcessYesNoInput,
     },
-    {
-        0x1C,
-        0xF2,
-        { 0x6, 0x4, 0x0, 0xFFFF },
-        { 0x2, 0x3, 0x3, 0x0 },
-        sStopMenuTouchRects,
-        sStopMenuButtonResults,
-        sStopMenuButtonSlots,
-        NULL,
-        NULL,
-        BattleSubscreen_DrawStopMenu,
-        BattleSubscreen_ProcessStopInput,
+    [BATTLE_MENU_CONFIG_STOP] = {
+        .unused_00 = 0x1C,
+        .unused_02 = 0xF2,
+        .bgTilemapBufIndices = {
+            UI_INDEX_BUTTONS_YES_NO,
+            UI_INDEX_BUTTON_TARGETS_CANCEL,
+            UI_INDEX_LOGO_POKE_BALL,
+            UI_INDEX_NONE,
+        },
+        .bgPriorities = { 2, 3, 3, 0 },
+        .touchScreenRects = sStopMenuTouchRects,
+        .buttonResults = sStopMenuButtonResults,
+        .buttonSlots = sStopMenuButtonSlots,
+        .handleCursorInput = NULL,
+        .saveCursorPos = NULL,
+        .drawMenu = BattleSubscreen_DrawStopMenu,
+        .processInput = BattleSubscreen_ProcessStopInput,
     },
 };
 
@@ -811,31 +917,100 @@ __attribute__((aligned(4))) static const int sMoveTargetSlotFlags[][4] = {
 
 static const struct {
     u16 bgPlttIndex;
-    u16 moveSlotPlttIndex;
+    u16 bgSpeedUpPlttIndex;
 } sSubscreenBgPlttIndices[] = {
-    { 0xF3, 0x10B },
-    { 0xF4, 0x10C },
-    { 0xF5, 0x10D },
-    { 0xF6, 0x10E },
-    { 0xF7, 0x10F },
-    { 0xF8, 0x110 },
-    { 0xF9, 0x111 },
-    { 0xFA, 0x112 },
-    { 0xFB, 0x113 },
-    { 0xFC, 0x114 },
-    { 0xFD, 0x115 },
-    { 0xFE, 0x116 },
-    { 0xFF, 0x117 },
-    { 0x100, 0x118 },
-    { 0x101, 0x119 },
-    { 0x102, 0x11A },
-    { 0x103, 0x11B },
-    { 0x11C, 0x11D },
-    { 0xFFFF, 0xFFFF },
-    { 0xFFFF, 0xFFFF },
-    { 0xFFFF, 0xFFFF },
-    { 0xFFFF, 0xFFFF },
-    { 0xFFFF, 0xFFFF },
+    [BACKGROUND_PLAIN] = {
+        ui_bg_plain_NCLR,
+        ui_bg_speed_up_plain_NCLR,
+    },
+    [BACKGROUND_WATER] = {
+        ui_bg_water_NCLR,
+        ui_bg_speed_up_water_NCLR,
+    },
+    [BACKGROUND_CITY] = {
+        ui_bg_city_NCLR,
+        ui_bg_speed_up_city_NCLR,
+    },
+    [BACKGROUND_FOREST] = {
+        ui_bg_forest_NCLR,
+        ui_bg_speed_up_forest_NCLR,
+    },
+    [BACKGROUND_MOUNTAIN] = {
+        ui_bg_mountain_NCLR,
+        ui_bg_speed_up_mountain_NCLR,
+    },
+    [BACKGROUND_SNOW] = {
+        ui_bg_snow_NCLR,
+        ui_bg_speed_up_snow_NCLR,
+    },
+    [BACKGROUND_INDOORS_1] = {
+        ui_bg_indoors_1_NCLR,
+        ui_bg_speed_up_indoors_1_NCLR,
+    },
+    [BACKGROUND_INDOORS_2] = {
+        ui_bg_indoors_2_NCLR,
+        ui_bg_speed_up_indoors_2_NCLR,
+    },
+    [BACKGROUND_INDOORS_3] = {
+        ui_bg_indoors_3_NCLR,
+        ui_bg_speed_up_indoors_3_NCLR,
+    },
+    [BACKGROUND_CAVE_1] = {
+        ui_bg_cave_1_NCLR,
+        ui_bg_speed_up_cave_1_NCLR,
+    },
+    [BACKGROUND_CAVE_2] = {
+        ui_bg_cave_2_NCLR,
+        ui_bg_speed_up_cave_2_NCLR,
+    },
+    [BACKGROUND_CAVE_3] = {
+        ui_bg_cave_3_NCLR,
+        ui_bg_speed_up_cave_3_NCLR,
+    },
+    [BACKGROUND_AARON] = {
+        ui_bg_aaron_NCLR,
+        ui_bg_speed_up_aaron_NCLR,
+    },
+    [BACKGROUND_BERTHA] = {
+        ui_bg_bertha_NCLR,
+        ui_bg_speed_up_bertha_NCLR,
+    },
+    [BACKGROUND_FLINT] = {
+        ui_bg_flint_NCLR,
+        ui_bg_speed_up_flint_NCLR,
+    },
+    [BACKGROUND_LUCIAN] = {
+        ui_bg_lucian_NCLR,
+        ui_bg_speed_up_lucian_NCLR,
+    },
+    [BACKGROUND_CYNTHIA] = {
+        ui_bg_cynthia_NCLR,
+        ui_bg_speed_up_cynthia_NCLR,
+    },
+    [BACKGROUND_DISTORTION_WORLD] = {
+        ui_bg_distortion_world_NCLR,
+        ui_bg_speed_up_distortion_world_NCLR,
+    },
+    [BACKGROUND_BATTLE_TOWER] = {
+        0xFFFF,
+        0xFFFF,
+    },
+    [BACKGROUND_BATTLE_FACTORY] = {
+        0xFFFF,
+        0xFFFF,
+    },
+    [BACKGROUND_BATTLE_ARCADE] = {
+        0xFFFF,
+        0xFFFF,
+    },
+    [BACKGROUND_BATTLE_CASTLE] = {
+        0xFFFF,
+        0xFFFF,
+    },
+    [BACKGROUND_BATTLE_HALL] = {
+        0xFFFF,
+        0xFFFF,
+    },
 };
 
 static void *BattleSubscreen_Alloc(void)
@@ -893,8 +1068,8 @@ void *BattleSubscreen_New(NARC *unused1, NARC *unused2, BattleSystem *battleSys,
     for (int i = 0; i < SNELEMS(btlSubscreen->tilemapBuffers); i++) {
         btlSubscreen->tilemapBuffers[i] = Heap_Alloc(HEAP_ID_BATTLE, 0x800);
 
-        if (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_FRONTIER && sBgScreenNarcIndices[i] == 49) {
-            bgNarcIndex = 170;
+        if (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_FRONTIER && sBgScreenNarcIndices[i] == ui_logo_poke_ball_NSCR_lz) {
+            bgNarcIndex = ui_logo_battle_frontier_NSCR_lz;
         } else {
             bgNarcIndex = sBgScreenNarcIndices[i];
         }
@@ -905,7 +1080,7 @@ void *BattleSubscreen_New(NARC *unused1, NARC *unused2, BattleSystem *battleSys,
         Heap_Free(scrnAlloc);
     }
 
-    int narcMemberIdx = BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_FRONTIER ? 340 : 242;
+    int narcMemberIdx = BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_FRONTIER ? ui_battle_frontier_NCLR : ui_default_NCLR;
     btlSubscreen->subscreenPaletteBuf = Heap_Alloc(HEAP_ID_BATTLE, 0x200);
 
     PaletteData_LoadBufferFromFileStart(pltData, NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, narcMemberIdx, HEAP_ID_BATTLE, PLTTBUF_SUB_BG, 0, PLTT_DEST(0));
@@ -930,7 +1105,7 @@ void *BattleSubscreen_New(NARC *unused1, NARC *unused2, BattleSystem *battleSys,
     }
 
     NNSG2dPaletteData *paletteData;
-    int moveSlotPlttNarcIndex;
+    int speedUpPlttIndex;
 
     btlSubscreen->normalMovePalBuf = Heap_Alloc(HEAP_ID_BATTLE, 0x40);
     btlSubscreen->speedUpMovePalBuf = Heap_Alloc(HEAP_ID_BATTLE, 0x40);
@@ -939,14 +1114,14 @@ void *BattleSubscreen_New(NARC *unused1, NARC *unused2, BattleSystem *battleSys,
     MI_CpuCopy16(&btlSubscreen->subscreenPaletteBuf[7 * 16], &btlSubscreen->normalMovePalBuf[16], 0x20);
 
     if (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_FRONTIER) {
-        moveSlotPlttNarcIndex = 341;
-    } else if (sSubscreenBgPlttIndices[bg].moveSlotPlttIndex != 0xffff) {
-        moveSlotPlttNarcIndex = sSubscreenBgPlttIndices[bg].moveSlotPlttIndex;
+        speedUpPlttIndex = ui_bg_speed_up_battle_frontier_NCLR;
+    } else if (sSubscreenBgPlttIndices[bg].bgSpeedUpPlttIndex != 0xffff) {
+        speedUpPlttIndex = sSubscreenBgPlttIndices[bg].bgSpeedUpPlttIndex;
     } else {
-        moveSlotPlttNarcIndex = 267;
+        speedUpPlttIndex = ui_bg_speed_up_plain_NCLR;
     }
 
-    void *plttAlloc = Graphics_GetPlttData(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, moveSlotPlttNarcIndex, &paletteData, HEAP_ID_BATTLE);
+    void *plttAlloc = Graphics_GetPlttData(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, speedUpPlttIndex, &paletteData, HEAP_ID_BATTLE);
 
     if (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_FRONTIER) {
         MI_CpuCopy16(paletteData->pRawData, btlSubscreen->speedUpMovePalBuf, 0x40);
@@ -995,7 +1170,7 @@ void BattleSubscreen_LoadGraphics(BattleSubscreen *btlSubscreen)
     BgConfig *bgConfig = BattleSystem_GetBgConfig(btlSubscreen->battleSys);
     PaletteData *paletteData = BattleSystem_GetPaletteData(btlSubscreen->battleSys);
 
-    int battleType = BattleSystem_GetBattleType(btlSubscreen->battleSys) & BATTLE_TYPE_FRONTIER ? 169 : 28;
+    int battleType = BattleSystem_GetBattleType(btlSubscreen->battleSys) & BATTLE_TYPE_FRONTIER ? ui_battle_frontier_NCGR_lz : ui_default_NCGR_lz;
 
     Graphics_LoadTilesToBgLayer(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, battleType, bgConfig, 4, 0, 0x6000, 1, HEAP_ID_BATTLE);
 
@@ -1683,7 +1858,7 @@ static void BattleSubscreen_DrawStopMenu(BattleSubscreen *btlSubscreen, int unus
 
     NNSG2dScreenData *screenData;
 
-    void *srcDataAlloc = Graphics_GetScrnData(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, 46, TRUE, &screenData, HEAP_ID_BATTLE);
+    void *srcDataAlloc = Graphics_GetScrnData(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, ui_button_stop_NSCR_lz, TRUE, &screenData, HEAP_ID_BATTLE);
     MI_CpuCopy32(screenData->rawData, btlSubscreen->tilemapBuffers[6], 0x800);
     Heap_Free(srcDataAlloc);
 
