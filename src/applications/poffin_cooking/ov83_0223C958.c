@@ -1,12 +1,12 @@
-#include "overlay083/ov83_0223C958.h"
+#include "applications/poffin_cooking/ov83_0223C958.h"
 
 #include <nitro.h>
 #include <string.h>
 
 #include "constants/graphics.h"
 
-#include "overlay083/ov83_0223D6A8.h"
-#include "overlay083/struct_ov83_0223B784.h"
+#include "applications/poffin_cooking/ov83_0223D6A8.h"
+#include "applications/poffin_cooking/struct_ov83_0223B784.h"
 
 #include "bg_window.h"
 #include "char_transfer.h"

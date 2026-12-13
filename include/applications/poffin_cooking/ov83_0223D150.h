@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_OV83_0223D150_H
 #define POKEPLATINUM_OV83_0223D150_H
 
-#include "overlay083/struct_ov83_0223B784.h"
+#include "applications/poffin_cooking/struct_ov83_0223B784.h"
 
 #include "trainer_info.h"
 

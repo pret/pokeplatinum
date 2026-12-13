@@ -5,7 +5,7 @@
 
 #include "struct_defs/comm_cmd_table.h"
 
-#include "overlay083/struct_ov83_0223D4CC_decl.h"
+#include "applications/poffin_cooking/struct_ov83_0223D4CC_decl.h"
 
 UnkStruct_ov83_0223D4CC *ov83_0223D4CC(const CommCmdTable *param0, int param1, void *param2, BOOL isInGroup, enum HeapID heapID);
 BOOL ov83_0223D508(int cmd, const void *data, int size, UnkStruct_ov83_0223D4CC *param3);

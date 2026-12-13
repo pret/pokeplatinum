@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_STRUCT_OV83_0223F4AC_H
 #define POKEPLATINUM_STRUCT_OV83_0223F4AC_H
 
-#include "overlay083/struct_ov83_0223F670.h"
+#include "applications/poffin_cooking/struct_ov83_0223F670.h"
 
 typedef struct {
     int unk_00;

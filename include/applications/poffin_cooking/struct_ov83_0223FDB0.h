@@ -3,11 +3,11 @@
 
 #include "constants/poffin.h"
 
-#include "overlay083/struct_ov83_0223F8AC.h"
-#include "overlay083/struct_ov83_0223FAAC.h"
-#include "overlay083/struct_ov83_0223FBA4.h"
-#include "overlay083/struct_ov83_0223FC58.h"
-#include "overlay083/struct_ov83_0223FDB0_sub1.h"
+#include "applications/poffin_cooking/struct_ov83_0223F8AC.h"
+#include "applications/poffin_cooking/struct_ov83_0223FAAC.h"
+#include "applications/poffin_cooking/struct_ov83_0223FBA4.h"
+#include "applications/poffin_cooking/struct_ov83_0223FC58.h"
+#include "applications/poffin_cooking/struct_ov83_0223FDB0_sub1.h"
 
 typedef struct {
     u32 timeCooking;

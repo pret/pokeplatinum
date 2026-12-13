@@ -1,4 +1,4 @@
-#include "overlay083/ov83_0223B5A0.h"
+#include "applications/poffin_cooking/application.h"
 
 #include <nitro.h>
 #include <string.h>
@@ -10,14 +10,14 @@
 #include "struct_decls/wi_fi_list.h"
 
 #include "applications/poffin_berry_selection.h"
+#include "applications/poffin_cooking/ov83_0223C958.h"
+#include "applications/poffin_cooking/ov83_0223D150.h"
+#include "applications/poffin_cooking/ov83_0223D4CC.h"
+#include "applications/poffin_cooking/ov83_0223D6A8.h"
+#include "applications/poffin_cooking/ov83_0223F7F4.h"
+#include "applications/poffin_cooking/struct_ov83_0223B784.h"
+#include "applications/poffin_cooking/struct_ov83_0223FCE8.h"
 #include "nintendo_wfc/main.h"
-#include "overlay083/ov83_0223C958.h"
-#include "overlay083/ov83_0223D150.h"
-#include "overlay083/ov83_0223D4CC.h"
-#include "overlay083/ov83_0223D6A8.h"
-#include "overlay083/ov83_0223F7F4.h"
-#include "overlay083/struct_ov83_0223B784.h"
-#include "overlay083/struct_ov83_0223FCE8.h"
 #include "savedata/save_table.h"
 
 #include "bag.h"

@@ -1,11 +1,11 @@
-#include "overlay083/ov83_0223D144.h"
+#include "applications/poffin_cooking/ov83_0223D144.h"
 
 #include <nitro.h>
 #include <string.h>
 
 #include "struct_defs/comm_cmd_table.h"
 
-#include "overlay083/ov83_0223D150.h"
+#include "applications/poffin_cooking/ov83_0223D150.h"
 
 #include "poffin.h"
 

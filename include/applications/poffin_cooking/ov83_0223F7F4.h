@@ -1,16 +1,16 @@
 #ifndef POKEPLATINUM_OV83_0223F7F4_H
 #define POKEPLATINUM_OV83_0223F7F4_H
 
-#include "overlay083/struct_ov83_0223F820.h"
-#include "overlay083/struct_ov83_0223F88C.h"
-#include "overlay083/struct_ov83_0223F8AC.h"
-#include "overlay083/struct_ov83_0223FAAC.h"
-#include "overlay083/struct_ov83_0223FBA4.h"
-#include "overlay083/struct_ov83_0223FC58.h"
-#include "overlay083/struct_ov83_0223FCE8.h"
-#include "overlay083/struct_ov83_0223FDB0.h"
-#include "overlay083/struct_ov83_0223FDB0_sub1.h"
-#include "overlay083/struct_ov83_0223FE50.h"
+#include "applications/poffin_cooking/struct_ov83_0223F820.h"
+#include "applications/poffin_cooking/struct_ov83_0223F88C.h"
+#include "applications/poffin_cooking/struct_ov83_0223F8AC.h"
+#include "applications/poffin_cooking/struct_ov83_0223FAAC.h"
+#include "applications/poffin_cooking/struct_ov83_0223FBA4.h"
+#include "applications/poffin_cooking/struct_ov83_0223FC58.h"
+#include "applications/poffin_cooking/struct_ov83_0223FCE8.h"
+#include "applications/poffin_cooking/struct_ov83_0223FDB0.h"
+#include "applications/poffin_cooking/struct_ov83_0223FDB0_sub1.h"
+#include "applications/poffin_cooking/struct_ov83_0223FE50.h"
 
 #include "poffin.h"
 

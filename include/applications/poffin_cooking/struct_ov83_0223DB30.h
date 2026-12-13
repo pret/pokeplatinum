@@ -1,8 +1,8 @@
 #ifndef POKEPLATINUM_STRUCT_OV83_0223DB30_H
 #define POKEPLATINUM_STRUCT_OV83_0223DB30_H
 
-#include "overlay083/struct_ov83_0223D95C.h"
-#include "overlay083/struct_ov83_0223DA94.h"
+#include "applications/poffin_cooking/struct_ov83_0223D95C.h"
+#include "applications/poffin_cooking/struct_ov83_0223DA94.h"
 
 #include "sprite.h"
 

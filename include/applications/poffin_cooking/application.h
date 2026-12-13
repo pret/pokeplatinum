@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_APPLICATIONS_POFFIN_COOKING_H
 #define POKEPLATINUM_APPLICATIONS_POFFIN_COOKING_H
 
-#include "overlay083/struct_ov83_0223B784.h"
+#include "applications/poffin_cooking/struct_ov83_0223B784.h"
 
 #include "overlay_manager.h"
 

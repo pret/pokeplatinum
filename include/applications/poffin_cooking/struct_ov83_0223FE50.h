@@ -1,10 +1,10 @@
 #ifndef POKEPLATINUM_STRUCT_OV83_0223FE50_H
 #define POKEPLATINUM_STRUCT_OV83_0223FE50_H
 
-#include "overlay083/struct_ov83_0223D2E8.h"
-#include "overlay083/struct_ov83_0223DB4C.h"
-#include "overlay083/struct_ov83_0223DB4C_sub1.h"
-#include "overlay083/struct_ov83_022401AC.h"
+#include "applications/poffin_cooking/struct_ov83_0223D2E8.h"
+#include "applications/poffin_cooking/struct_ov83_0223DB4C.h"
+#include "applications/poffin_cooking/struct_ov83_0223DB4C_sub1.h"
+#include "applications/poffin_cooking/struct_ov83_022401AC.h"
 
 #include "poffin.h"
 #include "trainer_info.h"

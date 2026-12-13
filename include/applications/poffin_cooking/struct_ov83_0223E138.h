@@ -5,8 +5,8 @@
 
 #include "constants/game_options.h"
 
-#include "overlay083/struct_ov83_0223DEA0.h"
-#include "overlay083/struct_ov83_0223FE50.h"
+#include "applications/poffin_cooking/struct_ov83_0223DEA0.h"
+#include "applications/poffin_cooking/struct_ov83_0223FE50.h"
 
 #include "bg_window.h"
 
