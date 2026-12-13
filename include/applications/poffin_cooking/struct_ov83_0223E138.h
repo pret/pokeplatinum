@@ -11,10 +11,10 @@
 #include "bg_window.h"
 
 typedef struct {
-    int unk_00;
+    enum HeapID heapID; // set, but never used
     BgConfig *unk_04;
-    Window *unk_08;
-    Window *unk_0C;
+    Window *messageWindow; // "item went in" and "communicating"
+    Window *playerNames;
     enum OptionsFrame optionsFrame;
     int playerCount;
     PoffinCookingMessages *messages;

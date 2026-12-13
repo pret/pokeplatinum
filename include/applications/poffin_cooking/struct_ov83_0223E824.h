@@ -10,7 +10,7 @@
 #include "sys_task_manager.h"
 
 typedef struct {
-    int unk_00;
+    enum HeapID heapID; // Set, but never used
     BgConfig *unk_04;
     Window *unk_08[4];
     enum OptionsFrame optionsFrame;

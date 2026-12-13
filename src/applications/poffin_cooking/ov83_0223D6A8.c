@@ -84,7 +84,7 @@ static void ov83_0223E09C(UnkStruct_ov83_0223E138 *param0, enum HeapID heapID);
 static void ov83_0223E138(UnkStruct_ov83_0223E138 *param0);
 static void ov83_0223E15C(UnkStruct_ov83_0223E138 *param0, enum HeapID heapID, NARC *param2);
 static void ov83_0223E208(UnkStruct_ov83_0223E138 *param0);
-static void ov83_0223E21C(Window *param0, String *param1, int param2, int param3);
+static void ov83_0223E21C(Window *window, String *string, int xOffset, int yOffset);
 static void ov83_0223E77C(UnkStruct_ov83_0223E824 *param0, enum HeapID heapID);
 static void ov83_0223E824(UnkStruct_ov83_0223E824 *param0);
 static void ov83_0223E844(UnkStruct_ov83_0223E824 *param0, enum HeapID heapID, NARC *param2);
@@ -104,9 +104,9 @@ static void ov83_0223F670(UnkStruct_ov83_0223F670 *param0);
 static void ov83_0223F6B4(UnkStruct_ov83_0223F670 *param0);
 static void ov83_0223F6CC(UnkStruct_ov83_0223F670 *param0, int param1, fx32 param2, fx32 param3, fx32 param4, fx32 param5, fx32 param6, fx32 param7);
 
-static int ov83_0223D6A8(int param0, const String *param1, int param2)
+static int ov83_0223D6A8(int param0, const String *string, enum Font font)
 {
-    u32 v0 = Font_CalcStringWidth(param2, param1, 0);
+    u32 v0 = Font_CalcStringWidth(font, string, 0);
     v0 /= 2;
     param0 -= v0;
 
@@ -255,17 +255,17 @@ void ov83_0223D95C(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *par
     }
 }
 
-Sprite *ov83_0223D9A8(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, fx32 param2, fx32 param3, fx32 param4, int param5, enum HeapID heapID)
+Sprite *ov83_0223D9A8(UnkStruct_ov83_0223D784 *param0, UnkStruct_ov83_0223D95C *param1, fx32 xPos, fx32 yPos, fx32 zPos, int priority, enum HeapID heapID)
 {
     SpriteListTemplate v0;
     Sprite *v1;
 
     v0.list = param0->unk_00;
     v0.resourceData = &param1->unk_14;
-    v0.position.x = param2;
-    v0.position.y = param3;
-    v0.position.z = param4;
-    v0.priority = param5;
+    v0.position.x = xPos;
+    v0.position.y = yPos;
+    v0.position.z = zPos;
+    v0.priority = priority;
     v0.vramType = NNS_G2D_VRAM_TYPE_2DMAIN;
     v0.heapID = heapID;
 
@@ -360,7 +360,8 @@ VecFx32 ov83_0223DAFC(fx32 param0, fx32 param1, fx32 param2)
     return v0;
 }
 
-static const UnkStruct_ov83_02240460 Unk_ov83_02240460[4] = {
+// Berry throw animations
+static const UnkStruct_ov83_02240460 Unk_ov83_02240460[POFFIN_COOKING_MAX_PLAYERS] = {
     { FX32_CONST(0), FX32_CONST(0), 0x40, 0x60, 0xFFFFFFFFFFFFFFE0, 0x58, 0x20, 0xA },
     { FX32_CONST(0), FX32_CONST(0), 0x118, 0x9C, 0xC0, 0x80, 0x20, 0x20 },
     { FX32_CONST(0), FX32_CONST(0), 0xFFFFFFFFFFFFFFE0, 0x80, 0x20, 0x60, 0x20, 0x20 },
@@ -427,20 +428,20 @@ void ov83_0223DC1C(UnkStruct_ov83_0223DB30 *param0, UnkStruct_ov83_0223D784 *par
 
 void ov83_0223DC68(UnkStruct_ov83_0223DB30 *param0)
 {
-    int v0;
+    int i;
     VecFx32 v1;
 
     GF_ASSERT(param0->unk_04 == 0);
 
-    for (v0 = 0; v0 < param0->playerCount; v0++) {
-        ov83_0223DA34(&param0->unk_10C[v0], Unk_ov83_02240460[v0].unk_08 * FX32_ONE, Unk_ov83_02240460[v0].unk_0A * FX32_ONE, Unk_ov83_02240460[v0].unk_00, Unk_ov83_02240460[v0].unk_10);
-        ov83_0223DA34(&param0->unk_16C[v0], Unk_ov83_02240460[v0].unk_0C * FX32_ONE, Unk_ov83_02240460[v0].unk_0E * FX32_ONE, Unk_ov83_02240460[v0].unk_04, Unk_ov83_02240460[v0].unk_10);
+    for (i = 0; i < param0->playerCount; i++) {
+        ov83_0223DA34(&param0->unk_10C[i], Unk_ov83_02240460[i].unk_08 * FX32_ONE, Unk_ov83_02240460[i].unk_0A * FX32_ONE, Unk_ov83_02240460[i].unk_00, Unk_ov83_02240460[i].unk_10);
+        ov83_0223DA34(&param0->unk_16C[i], Unk_ov83_02240460[i].unk_0C * FX32_ONE, Unk_ov83_02240460[i].unk_0E * FX32_ONE, Unk_ov83_02240460[i].unk_04, Unk_ov83_02240460[i].unk_10);
 
-        v1 = ov83_0223DAFC(param0->unk_10C[v0].unk_00, param0->unk_16C[v0].unk_00, 0);
-        Sprite_SetPosition(param0->unk_08[v0], &v1);
+        v1 = ov83_0223DAFC(param0->unk_10C[i].unk_00, param0->unk_16C[i].unk_00, 0);
+        Sprite_SetPosition(param0->unk_08[i], &v1);
 
-        param0->unk_1CC[v0] = 0;
-        param0->unk_1DC[v0] = Unk_ov83_02240460[v0].unk_11;
+        param0->unk_1CC[i] = 0;
+        param0->unk_1DC[i] = Unk_ov83_02240460[i].unk_11;
     }
 
     param0->unk_1EC = 0;
@@ -449,7 +450,7 @@ void ov83_0223DC68(UnkStruct_ov83_0223DB30 *param0)
 
 u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
 {
-    int v0;
+    int i;
     BOOL v1;
     VecFx32 v2;
     u32 v3 = 0;
@@ -470,30 +471,30 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
         }
     }
 
-    for (v0 = 0; v0 < param0->playerCount; v0++) {
-        switch (param0->unk_1CC[v0]) {
+    for (i = 0; i < param0->playerCount; i++) {
+        switch (param0->unk_1CC[i]) {
         case 0:
             break;
         case 1:
-            v1 = ov83_0223DA94(&param0->unk_10C[v0]);
-            ov83_0223DA94(&param0->unk_16C[v0]);
+            v1 = ov83_0223DA94(&param0->unk_10C[i]);
+            ov83_0223DA94(&param0->unk_16C[i]);
 
-            v2 = ov83_0223DAFC(param0->unk_10C[v0].unk_00, param0->unk_16C[v0].unk_00, 0);
-            Sprite_SetPosition(param0->unk_08[v0], &v2);
+            v2 = ov83_0223DAFC(param0->unk_10C[i].unk_00, param0->unk_16C[i].unk_00, 0);
+            Sprite_SetPosition(param0->unk_08[i], &v2);
 
             if (v1 == 1) {
-                Sprite_SetPosition(param0->unk_18[v0], &v2);
-                Sprite_SetDrawFlag(param0->unk_18[v0], TRUE);
-                Sprite_SetAnimateFlag(param0->unk_18[v0], 1);
-                Sprite_SetDrawFlag(param0->unk_08[v0], FALSE);
+                Sprite_SetPosition(param0->unk_18[i], &v2);
+                Sprite_SetDrawFlag(param0->unk_18[i], TRUE);
+                Sprite_SetAnimateFlag(param0->unk_18[i], TRUE);
+                Sprite_SetDrawFlag(param0->unk_08[i], FALSE);
                 Sound_PlayEffect(SEQ_SE_DP_NM09_sseq);
-                param0->unk_1CC[v0]++;
+                param0->unk_1CC[i]++;
             }
             break;
         case 2:
-            if (Sprite_IsAnimated(param0->unk_18[v0]) == 0) {
-                Sprite_SetDrawFlag(param0->unk_18[v0], FALSE);
-                param0->unk_1CC[v0]++;
+            if (Sprite_IsAnimated(param0->unk_18[i]) == 0) {
+                Sprite_SetDrawFlag(param0->unk_18[i], FALSE);
+                param0->unk_1CC[i]++;
             }
             break;
         case 3:
@@ -512,12 +513,12 @@ u32 ov83_0223DD30(UnkStruct_ov83_0223DB30 *param0)
     return v3;
 }
 
-void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5)
+void ov83_0223DEA0(UnkStruct_ov83_0223E138 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, enum HeapID heapID)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E138));
     param0->messages = messages;
     param0->playerCount = playerCount;
-    param0->unk_00 = param5;
+    param0->heapID = heapID;
     param0->unk_1C = param3;
     param0->optionsFrame = optionsFrame;
 }
@@ -550,29 +551,29 @@ void ov83_0223DF10(UnkStruct_ov83_0223E138 *param0)
     param0->unk_30 = 0;
 }
 
-void ov83_0223DF30(UnkStruct_ov83_0223E138 *param0, enum Item item)
+void PoffinCooking_PrintItemWentInMessage(UnkStruct_ov83_0223E138 *param0, enum Item item)
 {
     StringTemplate_SetItemName(param0->messages->template, 0, item);
     StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->itemWentInStr);
-    Window_FillTilemap(param0->unk_08, 15);
-    ov83_0223E21C(param0->unk_08, param0->messages->buffer, 0, 0);
-    Window_DrawMessageBoxWithScrollCursor(param0->unk_08, 0, 1, 0);
+    Window_FillTilemap(param0->messageWindow, 15);
+    ov83_0223E21C(param0->messageWindow, param0->messages->buffer, 0, 0);
+    Window_DrawMessageBoxWithScrollCursor(param0->messageWindow, 0, 1, 0);
 }
 
 void ov83_0223DF70(UnkStruct_ov83_0223E138 *param0)
 {
-    Window_ClearAndCopyToVRAM(param0->unk_08);
+    Window_ClearAndCopyToVRAM(param0->messageWindow);
     Bg_ClearTilemap(param0->unk_04, BG_LAYER_SUB_0);
 }
 
-void ov83_0223DF84(UnkStruct_ov83_0223E138 *param0)
+void PoffinCooking_Multiplayer_PrintCommunicatingMsg(UnkStruct_ov83_0223E138 *param0)
 {
-    Window_FillTilemap(param0->unk_08, 15);
-    ov83_0223E21C(param0->unk_08, param0->messages->communicatingStr, 0, 0);
-    Window_DrawMessageBoxWithScrollCursor(param0->unk_08, 0, 1, 0);
+    Window_FillTilemap(param0->messageWindow, 15);
+    ov83_0223E21C(param0->messageWindow, param0->messages->communicatingStr, 0, 0);
+    Window_DrawMessageBoxWithScrollCursor(param0->messageWindow, 0, 1, 0);
 }
 
-void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0)
+void PoffinCooking_Multiplayer_PrintPlayerNames(UnkStruct_ov83_0223E138 *param0)
 {
     int i;
     int v1;
@@ -580,7 +581,7 @@ void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0)
     int v3;
     int v4;
     int netID;
-    int v6, v7;
+    int xOffset, yOffset;
 
     if (param0->playerCount == 1) {
         return;
@@ -601,35 +602,35 @@ void ov83_0223DFAC(UnkStruct_ov83_0223E138 *param0)
         StringTemplate_SetPlayerName(param0->messages->template, 0, param0->unk_1C->trainerInfo[netID]);
         StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->playerNameStr);
 
-        v6 = ov83_0223D6A8((v3 * 8) + 32, param0->messages->buffer, 1);
-        v7 = (v4 * 8) + 8;
-        ov83_0223E21C(param0->unk_0C, param0->messages->buffer, v6, v7);
+        xOffset = ov83_0223D6A8((v3 * 8) + 32, param0->messages->buffer, FONT_MESSAGE);
+        yOffset = (v4 * 8) + 8;
+        ov83_0223E21C(param0->playerNames, param0->messages->buffer, xOffset, yOffset);
     }
 
-    Window_ScheduleCopyToVRAM(param0->unk_0C);
+    Window_ScheduleCopyToVRAM(param0->playerNames);
     Bg_ScheduleTilemapTransfer(param0->unk_04, 5);
 }
 
 static void ov83_0223E09C(UnkStruct_ov83_0223E138 *param0, enum HeapID heapID)
 {
-    param0->unk_08 = Window_New(heapID, 1);
-    param0->unk_0C = Window_New(heapID, 1);
+    param0->messageWindow = Window_New(heapID, 1);
+    param0->playerNames = Window_New(heapID, 1);
 
-    Window_Add(param0->unk_04, param0->unk_08, 4, 4, 19, 23, 4, 1, (18 + 12) + 1);
-    Window_Add(param0->unk_04, param0->unk_0C, 4, 6, 13, 20, 8, 1, (18 + 12) + 1);
-    Window_FillTilemap(param0->unk_08, 15);
-    Window_FillTilemap(param0->unk_0C, 0);
+    Window_Add(param0->unk_04, param0->messageWindow, 4, 4, 19, 23, 4, 1, (18 + 12) + 1);
+    Window_Add(param0->unk_04, param0->playerNames, 4, 6, 13, 20, 8, 1, (18 + 12) + 1);
+    Window_FillTilemap(param0->messageWindow, 15);
+    Window_FillTilemap(param0->playerNames, 0);
     LoadMessageBoxGraphics(param0->unk_04, BG_LAYER_SUB_0, 1, 0, param0->optionsFrame, heapID);
     Font_LoadScreenIndicatorsPalette(PAL_LOAD_SUB_BG, PLTT_OFFSET(1), heapID);
-    Window_DrawMessageBoxWithScrollCursor(param0->unk_08, 1, 1, 0);
+    Window_DrawMessageBoxWithScrollCursor(param0->messageWindow, 1, 1, 0);
 }
 
 static void ov83_0223E138(UnkStruct_ov83_0223E138 *param0)
 {
-    Window_Remove(param0->unk_08);
-    Windows_Delete(param0->unk_08, 1);
-    Window_Remove(param0->unk_0C);
-    Windows_Delete(param0->unk_0C, 1);
+    Window_Remove(param0->messageWindow);
+    Windows_Delete(param0->messageWindow, 1);
+    Window_Remove(param0->playerNames);
+    Windows_Delete(param0->playerNames, 1);
 }
 
 static void ov83_0223E15C(UnkStruct_ov83_0223E138 *param0, enum HeapID heapID, NARC *param2)
@@ -661,9 +662,9 @@ static void ov83_0223E208(UnkStruct_ov83_0223E138 *param0)
     Heap_Free(param0->unk_28);
 }
 
-static void ov83_0223E21C(Window *param0, String *param1, int param2, int param3)
+static void ov83_0223E21C(Window *window, String *string, int xOffset, int yOffset)
 {
-    Text_AddPrinterWithParamsAndColor(param0, FONT_MESSAGE, param1, param2, param3, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
+    Text_AddPrinterWithParamsAndColor(window, FONT_MESSAGE, string, xOffset, yOffset, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
 }
 
 void ov83_0223E244(UnkStruct_ov83_0223E244 *param0)
@@ -695,7 +696,7 @@ void ov83_0223E2C8(UnkStruct_ov83_0223E244 *param0)
 void ov83_0223E2E4(UnkStruct_ov83_0223E244 *param0)
 {
     Sprite_SetDrawFlag(param0->unk_08, TRUE);
-    Sprite_SetAnimateFlag(param0->unk_08, 1);
+    Sprite_SetAnimateFlag(param0->unk_08, TRUE);
 }
 
 void ov83_0223E2FC(UnkStruct_ov83_0223E244 *param0)
@@ -703,7 +704,7 @@ void ov83_0223E2FC(UnkStruct_ov83_0223E244 *param0)
     VecFx32 v0;
 
     Sprite_SetDrawFlag(param0->unk_08, TRUE);
-    Sprite_SetAnimateFlag(param0->unk_08, 1);
+    Sprite_SetAnimateFlag(param0->unk_08, TRUE);
 
     v0.x = 168 * FX32_ONE;
     v0.y = 60 * FX32_ONE;
@@ -713,11 +714,11 @@ void ov83_0223E2FC(UnkStruct_ov83_0223E244 *param0)
 
 BOOL ov83_0223E32C(UnkStruct_ov83_0223E244 *param0)
 {
-    if (Sprite_IsAnimated(param0->unk_08) == 0) {
-        return 1;
+    if (Sprite_IsAnimated(param0->unk_08) == FALSE) {
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
 static const u8 Unk_ov83_02240414[3] = {
@@ -988,12 +989,12 @@ void ov83_0223E69C(UnkStruct_ov83_0223E5C0 *param0, BOOL param1)
     }
 }
 
-void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, u32 param5)
+void ov83_0223E6D4(UnkStruct_ov83_0223E824 *param0, int playerCount, PoffinCookingMessages *messages, UnkStruct_ov83_0223FE50 *param3, enum OptionsFrame optionsFrame, enum HeapID heapID)
 {
     memset(param0, 0, sizeof(UnkStruct_ov83_0223E824));
     param0->messages = messages;
     param0->playerCount = playerCount;
-    param0->unk_00 = param5;
+    param0->heapID = heapID;
     param0->unk_24 = param3;
     param0->optionsFrame = optionsFrame;
 }
@@ -1242,7 +1243,7 @@ void PoffinCooking_PostResultMessage(UnkStruct_ov83_0223E824 *param0, u32 caseID
 
     switch (caseID) {
     case POFFIN_COOKING_PRINT_POST_RESULTS_CASE_PLAYER_NAME:
-        StringTemplate_SetPlayerName(param0->messages->template, 0, param0->unk_24->trainerInfo[param0->unk_24->unk_144]);
+        StringTemplate_SetPlayerName(param0->messages->template, 0, param0->unk_24->trainerInfo[param0->unk_24->playerNetID]);
         StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->putAwayStr);
         str = param0->messages->buffer;
         break;
@@ -1516,7 +1517,7 @@ static void ov83_0223F1C0(UnkStruct_ov83_0223F054 *param0, int param1, fx32 para
     }
 
     Sprite_SetAnim(param0->unk_78, param14);
-    Sprite_SetAnimateFlag(param0->unk_78, 1);
+    Sprite_SetAnimateFlag(param0->unk_78, TRUE);
     Sprite_SetExplicitPriority(param0->unk_78, 2);
 }
 
@@ -1804,7 +1805,7 @@ static void ov83_0223F6CC(UnkStruct_ov83_0223F670 *param0, int param1, fx32 para
     Sprite_SetDrawFlag(param0->unk_44, TRUE);
     Sprite_SetAnim(param0->unk_44, param1);
     Sprite_RestartAnim(param0->unk_44);
-    Sprite_SetAnimateFlag(param0->unk_44, 1);
+    Sprite_SetAnimateFlag(param0->unk_44, TRUE);
     Sprite_SetExplicitPriority(param0->unk_44, 2);
 
     param0->unk_00 = 1;

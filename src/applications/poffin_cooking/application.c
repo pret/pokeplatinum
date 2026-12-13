@@ -285,7 +285,7 @@ static int ov83_0223B78C(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_OBJ, 1);
 
         if (cooking->playerCount > 1) {
-            ov83_0223DF84(&cooking->unk_5B0);
+            PoffinCooking_Multiplayer_PrintCommunicatingMsg(&cooking->unk_5B0);
         }
 
         ov83_0223E484(&cooking->unk_608, 3, TRUE);
@@ -374,7 +374,7 @@ static int ov83_0223B964(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
 static int ov83_0223B9EC(PoffinBerrySelectionData *berrySelectUnused, PoffinCooking *cooking, int *param2)
 {
     u32 v0;
-    int v1;
+    int netID;
     BOOL v2;
 
     switch (*param2) {
@@ -394,8 +394,8 @@ static int ov83_0223B9EC(PoffinBerrySelectionData *berrySelectUnused, PoffinCook
             ov83_0223DF70(&cooking->unk_5B0);
             cooking->timer = 24;
         } else if (v0 != 0) {
-            v1 = cooking->unk_1494.netIDs[v0 - 2];
-            ov83_0223DF30(&cooking->unk_5B0, cooking->unk_1494.unk_6C.unk_00[v1].item);
+            netID = cooking->unk_1494.netIDs[v0 - 2];
+            PoffinCooking_PrintItemWentInMessage(&cooking->unk_5B0, cooking->unk_1494.unk_6C.unk_00[netID].item);
         }
         break;
     case 3:
@@ -408,11 +408,11 @@ static int ov83_0223B9EC(PoffinBerrySelectionData *berrySelectUnused, PoffinCook
         (*param2)++;
         break;
     case 4:
-        if (ov83_0223E32C(&cooking->unk_5FC) == 0) {
+        if (ov83_0223E32C(&cooking->unk_5FC) == FALSE) {
             break;
         }
 
-        ov83_0223DFAC(&cooking->unk_5B0);
+        PoffinCooking_Multiplayer_PrintPlayerNames(&cooking->unk_5B0);
         ov83_0223E2E4(&cooking->unk_5E4);
         (*param2)++;
         break;
@@ -551,7 +551,7 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
         (*param2)++;
         break;
     case 1:
-        if (ov83_0223E32C(&cooking->unk_5F0) == 0) {
+        if (ov83_0223E32C(&cooking->unk_5F0) == FALSE) {
             break;
         }
 
@@ -1077,7 +1077,7 @@ static void ov83_0223C82C(PoffinBerrySelectionData *berrySelect, PoffinCooking *
     int i;
 
     cooking->unk_1494.resultPoffin = Poffin_New(cooking->heapID);
-    cooking->unk_1494.unk_144 = ov83_0223D570(cooking->unk_148C);
+    cooking->unk_1494.playerNetID = ov83_0223D570(cooking->unk_148C);
 
     for (i = 0; i < 4; i++) {
         cooking->unk_1494.unk_90[i].unk_00.unk_00 = 128;

@@ -25,7 +25,7 @@ typedef struct {
     u8 unk_12C[4];
     u8 netIDs[POFFIN_COOKING_MAX_PLAYERS];
     const TrainerInfo *trainerInfo[POFFIN_COOKING_MAX_PLAYERS];
-    u8 unk_144;
+    u8 playerNetID;
     u8 unk_145;
 } UnkStruct_ov83_0223FE50;
 
