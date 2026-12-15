@@ -9616,14 +9616,14 @@
                                            42](ListMenuPrintCallback,func) found in local src_overlay005_field_menu.c.o
                                             43](ListMenu_SetAltTextColors,func) found in global src_list_menu.c.o
                                           41](ListMenu_New,func) found in global src_list_menu.c.o
-                                           42](ColoredArrow_New,func) found in global src_colored_arrow.c.o
-                                            43](chars$13219,object) found in local src_colored_arrow.c.o
-                                           42](ColoredArrow_SetColor,func) found in global src_colored_arrow.c.o
+                                           42](MenuCursor_New,func) found in global src_menu_cursor.c.o
+                                            43](chars$13219,object) found in local src_menu_cursor.c.o
+                                           42](MenuCursor_SetColor,func) found in global src_menu_cursor.c.o
                                            42](PrintEntries,func) found in local src_list_menu.c.o
                                             43](PrintEntry,func) found in local src_list_menu.c.o
                                              44](Text_AddPrinterWithParamsColorAndSpacing,func) found in global src_text.c.o
                                            42](PrintCursor,func) found in local src_list_menu.c.o
-                                            43](ColoredArrow_Print,func) found in global src_colored_arrow.c.o
+                                            43](MenuCursor_Print,func) found in global src_menu_cursor.c.o
                                            42](InvokeCursorCallback,func) found in local src_list_menu.c.o
                                           41](FieldMenuManager_UpdateListMenuAltText,func) found in local src_overlay005_field_menu.c.o
                                            42](ListMenu_CalcTrueCursorPos,func) found in global src_list_menu.c.o
@@ -9636,7 +9636,7 @@
                                              44](ScrollList,func) found in local src_list_menu.c.o
                                            42](FieldMenuManager_DeleteWithListMenu,func) found in local src_overlay005_field_menu.c.o
                                             43](ListMenu_Free,func) found in global src_list_menu.c.o
-                                             44](ColoredArrow_Free,func) found in global src_colored_arrow.c.o
+                                             44](MenuCursor_Free,func) found in global src_menu_cursor.c.o
                                             43](Window_EraseStandardFrame,func) found in global src_render_window.c.o
                                              44](Window_ClearAndCopyToVRAM,func) found in global src_bg_window.c.o
                                         39](ScriptContext_Pause,func) found in global src_field_script_context.c.o
@@ -10335,7 +10335,7 @@
                                                      52](PoffinTypeList_New,func) found in global src_poffin_types.c.o
                                                     51](InitWindows,func) found in local src_applications_poffin_case_manager.c.o
                                                      52](PoffinManager_PrintHeaderandButtons,func) found in global src_applications_poffin_case_menus.c.o
-                                                      53](yOffsets$15615,object) found in local src_applications_poffin_case_menus.c.o
+                                                      53](yOffsets$15640,object) found in local src_applications_poffin_case_menus.c.o
                                                     51](PoffinManager_InitSpriteSystem,func) found in global src_applications_poffin_case_sprites.c.o
                                                      52](VramTransfer_New,func) found in global src_vram_transfer.c.o
                                                       53](NNS_GfdInitVramTransferManager,func) found in global libnnsgfd.a
@@ -10477,12 +10477,12 @@
                                                         55](SpriteResourceCollection_AddFrom,func) found in global src_sprite_resource.c.o
                                                         55](SpriteResourceCollection_AddPaletteFrom,func) found in global src_sprite_resource.c.o
                                                        54](.rodata,section) found in local src_poffin_sprite.c.o
-                                                     52](@15348,object) found in local src_applications_poffin_case_sprites.c.o
-                                                      53](@15356,object) found in local src_applications_poffin_case_sprites.c.o
-                                                      53](@15355,object) found in local src_applications_poffin_case_sprites.c.o
-                                                      53](@15354,object) found in local src_applications_poffin_case_sprites.c.o
-                                                      53](@15353,object) found in local src_applications_poffin_case_sprites.c.o
-                                                      53](@15352,object) found in local src_applications_poffin_case_sprites.c.o
+                                                     52](@15373,object) found in local src_applications_poffin_case_sprites.c.o
+                                                      53](@15381,object) found in local src_applications_poffin_case_sprites.c.o
+                                                      53](@15380,object) found in local src_applications_poffin_case_sprites.c.o
+                                                      53](@15379,object) found in local src_applications_poffin_case_sprites.c.o
+                                                      53](@15378,object) found in local src_applications_poffin_case_sprites.c.o
+                                                      53](@15377,object) found in local src_applications_poffin_case_sprites.c.o
                                                     51](InitSprites,func) found in local src_applications_poffin_case_manager.c.o
                                                      52](SpriteSystem_NewSpriteFromResourceHeader,func) found in global src_sprite_system.c.o
                                                       53](CreateSpriteFromResourceHeader,func) found in local src_sprite_system.c.o
@@ -21005,7 +21005,7 @@
                                                                   65](UndergroundMenu_PrintMenuDescription,func) found in global src_underground_vendors.c.o
                                                                   65](UndergroundPC_HandleStoreGoodsMenu,func) found in local src_underground_pc.c.o
                                                                    66](UndergroundItemListMenu_ProcessInput,func) found in global src_underground_item_list_menu.c.o
-                                                                    67](UndergroundItemListMenu_DrawColoredArrow,func) found in local src_underground_item_list_menu.c.o
+                                                                    67](UndergroundItemListMenu_DrawCursor,func) found in local src_underground_item_list_menu.c.o
                                                                     67](Underground_IsGoodAtSlotPlacedInBase,func) found in global src_underground.c.o
                                                                     67](ListMenu_SetChoices,func) found in global src_list_menu.c.o
                                                                    66](UndergroundMenu_UpdateScrollPrompts,func) found in global src_underground_menus.c.o
@@ -22629,7 +22629,7 @@
                                                        54](BoxPokemon_IconPaletteIndex,func) found in global src_pokemon_icon.c.o
                                                       53](SysTask_TickPokeIconAnim,func) found in local src_battle_battle_subscreen.c.o
                                                      52](ClearMenuSlotBg,func) found in local src_battle_battle_subscreen.c.o
-                                                    51](SaveTargetSelectMenuCursorPos,func) found in local src_battle_battle_subscreen.c.o
+                                                    51](SaveTargetSelectBattleMenuCursorPos,func) found in local src_battle_battle_subscreen.c.o
                                                      52](BattlerData_GetSavedCursorPosition,func) found in global src_battle_battle_display.c.o
                                                     51](BattleSystem_Cursor_Battler,func) found in local src_battle_battle_subscreen.c.o
                                                      52](CursorRenderer_DrawSplitAnchor,func) found in global src_battle_cursor_renderer.c.o
@@ -22649,7 +22649,7 @@
                                                        54](GetMoveTypePalette,func) found in global src_overlay011_move_palettes.c.o
                                                         55](sMovePaletteTable,object) found in local src_overlay011_move_palettes.c.o
                                                      52](LoadEmptyMoveSlotBg,func) found in local src_battle_battle_subscreen.c.o
-                                                    51](SaveMoveSelectMenuCursorPos,func) found in local src_battle_battle_subscreen.c.o
+                                                    51](SaveMoveSelectBattleMenuCursorPos,func) found in local src_battle_battle_subscreen.c.o
                                                     51](BattleSystem_Cursor_Moves,func) found in local src_battle_battle_subscreen.c.o
                                                     51](sMoveSelectButtonSlots,object) found in local src_battle_battle_subscreen.c.o
                                                     51](BattleSubscreen_ProcessActionInput,func) found in local src_battle_battle_subscreen.c.o
@@ -22665,7 +22665,7 @@
                                                        54](BattleSystem_SetCommandSelectionFlags,func) found in global src_battle_battle_system.c.o
                                                       53](HBlankCallback_SlideInPanel,func) found in local src_battle_battle_subscreen.c.o
                                                       53](SysTask_ApplySlideInBgOffsets,func) found in local src_battle_battle_subscreen.c.o
-                                                    51](SaveActionMenuCursorPos,func) found in local src_battle_battle_subscreen.c.o
+                                                    51](SaveActionBattleMenuCursorPos,func) found in local src_battle_battle_subscreen.c.o
                                                     51](BattleSystem_Cursor_Menu,func) found in local src_battle_battle_subscreen.c.o
                                                     51](Unused_ov16_02270A08,object) found in local src_battle_battle_subscreen.c.o
                                                     51](BattleSubscreen_OpenActionMenu,func) found in local src_battle_battle_subscreen.c.o
@@ -27682,7 +27682,7 @@
                                                         55](StringTemplate_SetESGreeting,func) found in global src_string_template.c.o
                                                       53](ov70_0225E20C,func) found in global src_overlay070_ov70_0225D9A4.c.o
                                                       53](ov70_0225DF8C,func) found in global src_overlay070_ov70_0225D9A4.c.o
-                                                      53](v3$17061,object) found in local src_overlay070_ov70_02266E9C.c.o
+                                                      53](v3$17086,object) found in local src_overlay070_ov70_02266E9C.c.o
                                                      52](ov70_02268BA4,func) found in local src_overlay070_ov70_02266E9C.c.o
                                                      52](ov66_0222ECD4,func) found in global src_overlay066_ov66_0222DDF0.c.o
                                                      52](ov66_0222EE24,func) found in global src_overlay066_ov66_0222DDF0.c.o
@@ -27803,7 +27803,7 @@
                                                       53](ov70_02266CCC,func) found in local src_overlay070_ov70_02265F38.c.o
                                                       53](ov70_0225E104,func) found in global src_overlay070_ov70_0225D9A4.c.o
                                                        54](ov70_0225EFE0,func) found in local src_overlay070_ov70_0225D9A4.c.o
-                                                      53](v0$17039,object) found in local src_overlay070_ov70_02265F38.c.o
+                                                      53](v0$17064,object) found in local src_overlay070_ov70_02265F38.c.o
                                                      52](ov70_02266CFC,func) found in local src_overlay070_ov70_02265F38.c.o
                                                       53](ov70_02266D08,func) found in local src_overlay070_ov70_02265F38.c.o
                                                        54](ov70_0225E14C,func) found in global src_overlay070_ov70_0225D9A4.c.o
@@ -27877,7 +27877,7 @@
                                                      52](ov66_0222F05C,func) found in global src_overlay066_ov66_0222DDF0.c.o
                                                     51](ov70_02268390,func) found in global src_overlay070_ov70_02266E9C.c.o
                                                      52](ov70_02268FB8,func) found in local src_overlay070_ov70_02266E9C.c.o
-                                                      53](v2$17214,object) found in local src_overlay070_ov70_02266E9C.c.o
+                                                      53](v2$17239,object) found in local src_overlay070_ov70_02266E9C.c.o
                                                      52](ov70_02269090,func) found in local src_overlay070_ov70_02266E9C.c.o
                                                      52](ov70_02269018,func) found in local src_overlay070_ov70_02266E9C.c.o
                                                       53](ov70_0225E28C,func) found in global src_overlay070_ov70_0225D9A4.c.o
@@ -29723,7 +29723,7 @@
                                                 47](InitSpriteManager,func) found in local src_applications_frontier_battle_arcade_main.c.o
                                                  48](BattleArcadeApp_InitSpriteManager,func) found in global src_applications_frontier_battle_arcade_sprite_manager.c.o
                                                   49](InitCharPlttTransferBuffers,func) found in local src_applications_frontier_battle_arcade_sprite_manager.c.o
-                                                   50](@15680,object) found in local src_applications_frontier_battle_arcade_sprite_manager.c.o
+                                                   50](@15705,object) found in local src_applications_frontier_battle_arcade_sprite_manager.c.o
                                                   49](InitSubScreenSpriteResources,func) found in local src_applications_frontier_battle_arcade_sprite_manager.c.o
                                                   49](InitMainScreenSpriteResources,func) found in local src_applications_frontier_battle_arcade_sprite_manager.c.o
                                                   49](InitItemSpriteResources,func) found in local src_applications_frontier_battle_arcade_sprite_manager.c.o
@@ -30123,7 +30123,7 @@
                                                 47](InitSpriteManager,func) found in local src_applications_frontier_battle_castle_self_app.c.o
                                                  48](BattleCastleApp_InitSpriteManager,func) found in global src_applications_frontier_battle_castle_sprite_manager.c.o
                                                   49](InitCharPlttTransferBuffers,func) found in local src_applications_frontier_battle_castle_sprite_manager.c.o
-                                                   50](@15738,object) found in local src_applications_frontier_battle_castle_sprite_manager.c.o
+                                                   50](@15763,object) found in local src_applications_frontier_battle_castle_sprite_manager.c.o
                                                   49](InitItemIconSpriteResources,func) found in local src_applications_frontier_battle_castle_sprite_manager.c.o
                                                   49](sCapacities,object) found in local src_applications_frontier_battle_castle_sprite_manager.c.o
                                                 47](BattleCastleApp_InitWindows,func) found in global src_applications_frontier_battle_castle_windows.c.o
@@ -37928,7 +37928,7 @@
                  16](GetNextOccupiedWcSlot,func) found in local src_main_menu_wonder_cards_app.c.o
                   17](MysteryGift_CheckIsWcSlotOccupied,func) found in global src_mystery_gift.c.o
                  16](ov97_02232054,func) found in global src_main_menu_ov97_02232054.c.o
-                  17](@17399,object) found in local src_main_menu_ov97_02232054.c.o
+                  17](@17424,object) found in local src_main_menu_ov97_02232054.c.o
                  16](ov97_02232074,func) found in global src_main_menu_ov97_02232054.c.o
                  16](LoadWondercardGraphics,func) found in local src_main_menu_wonder_cards_app.c.o
                   17](LoadTilemapBufferFromNarc,func) found in local src_main_menu_wonder_cards_app.c.o
@@ -41997,15 +41997,15 @@
   020149BC 00000000 .text   $t	(src_particle_system.c.o)
   020149D4 0000001C .text   ParticleSystem_GetEmitterConvergenceForce	(src_particle_system.c.o)
   020149D4 00000000 .text   $t	(src_particle_system.c.o)
-  020149F0 00000000 .text   $t	(src_colored_arrow.c.o)
-  020149F0 00000030 .text   ColoredArrow_New	(src_colored_arrow.c.o)
-  02014A18 00000000 .text   $d	(src_colored_arrow.c.o)
-  02014A20 00000020 .text   ColoredArrow_Free	(src_colored_arrow.c.o)
-  02014A20 00000000 .text   $t	(src_colored_arrow.c.o)
-  02014A40 00000016 .text   ColoredArrow_SetColor	(src_colored_arrow.c.o)
-  02014A40 00000000 .text   $t	(src_colored_arrow.c.o)
-  02014A58 0000002C .text   ColoredArrow_Print	(src_colored_arrow.c.o)
-  02014A58 00000000 .text   $t	(src_colored_arrow.c.o)
+  020149F0 00000000 .text   $t	(src_menu_cursor.c.o)
+  020149F0 00000030 .text   MenuCursor_New	(src_menu_cursor.c.o)
+  02014A18 00000000 .text   $d	(src_menu_cursor.c.o)
+  02014A20 00000020 .text   MenuCursor_Free	(src_menu_cursor.c.o)
+  02014A20 00000000 .text   $t	(src_menu_cursor.c.o)
+  02014A40 00000016 .text   MenuCursor_SetColor	(src_menu_cursor.c.o)
+  02014A40 00000000 .text   $t	(src_menu_cursor.c.o)
+  02014A58 0000002C .text   MenuCursor_Print	(src_menu_cursor.c.o)
+  02014A58 00000000 .text   $t	(src_menu_cursor.c.o)
   02014A84 00000000 .text   $t	(src_easy_chat_sentence.c.o)
   02014A84 00000018 .text   EasyChatSentence_Init	(src_easy_chat_sentence.c.o)
   02014A98 00000000 .text   $d	(src_easy_chat_sentence.c.o)
@@ -66398,8 +66398,8 @@
   020E543C 0000000C .rodata sParticleSystemDefaultCameraTarget	(src_particle_system.c.o)
   020E5448 0000000C .rodata sParticleSystemDefaultCameraPos	(src_particle_system.c.o)
   020E5454 00000040 .rodata sParticleSystemAllocFuncs	(src_particle_system.c.o)
-  020E5494 00000000 .rodata .rodata	(src_colored_arrow.c.o)
-  020E5494 00000004 .rodata chars$13219	(src_colored_arrow.c.o)
+  020E5494 00000000 .rodata .rodata	(src_menu_cursor.c.o)
+  020E5494 00000004 .rodata chars$13219	(src_menu_cursor.c.o)
   020E5498 00000000 .rodata .rodata	(src_easy_chat_sentence.c.o)
   020E5498 0000000A .rodata sTextBanksByType	(src_easy_chat_sentence.c.o)
   020E54A2 00000028 .rodata defaultFrontierSentenceData$14477	(src_easy_chat_sentence.c.o)
@@ -90391,7 +90391,7 @@
   0226BEC0 000001E0 .text   BattleSystem_Cursor_Menu	(src_battle_battle_subscreen.c.o)
   0226C080 00000000 .text   $d	(src_battle_battle_subscreen.c.o)
   0226C0A0 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
-  0226C0A0 00000060 .text   SaveActionMenuCursorPos	(src_battle_battle_subscreen.c.o)
+  0226C0A0 00000060 .text   SaveActionBattleMenuCursorPos	(src_battle_battle_subscreen.c.o)
   0226C0F4 00000000 .text   $d	(src_battle_battle_subscreen.c.o)
   0226C100 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
   0226C100 000000F8 .text   BattleSystem_Cursor_PalPark	(src_battle_battle_subscreen.c.o)
@@ -90400,7 +90400,7 @@
   0226C1F8 00000180 .text   BattleSystem_Cursor_Moves	(src_battle_battle_subscreen.c.o)
   0226C364 00000000 .text   $d	(src_battle_battle_subscreen.c.o)
   0226C378 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
-  0226C378 00000050 .text   SaveMoveSelectMenuCursorPos	(src_battle_battle_subscreen.c.o)
+  0226C378 00000050 .text   SaveMoveSelectBattleMenuCursorPos	(src_battle_battle_subscreen.c.o)
   0226C3C0 00000000 .text   $d	(src_battle_battle_subscreen.c.o)
   0226C3C8 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
   0226C3C8 000005F0 .text   BattleSystem_Cursor_Battler	(src_battle_battle_subscreen.c.o)
@@ -90408,7 +90408,7 @@
   0226C6BC 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
   0226C9B0 00000000 .text   $d	(src_battle_battle_subscreen.c.o)
   0226C9B8 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
-  0226C9B8 0000005C .text   SaveTargetSelectMenuCursorPos	(src_battle_battle_subscreen.c.o)
+  0226C9B8 0000005C .text   SaveTargetSelectBattleMenuCursorPos	(src_battle_battle_subscreen.c.o)
   0226CA08 00000000 .text   $d	(src_battle_battle_subscreen.c.o)
   0226CA14 00000000 .text   $t	(src_battle_battle_subscreen.c.o)
   0226CA14 000000FC .text   BattleSystem_Cursor_YesNo	(src_battle_battle_subscreen.c.o)
@@ -104318,7 +104318,7 @@
   02248C08 00000000 .text   $t	(src_underground_item_list_menu.c.o)
   02248C08 0000009C .text   UndergroundItemListMenu_New	(src_underground_item_list_menu.c.o)
   02248CA0 00000000 .text   $d	(src_underground_item_list_menu.c.o)
-  02248CA4 0000007A .text   UndergroundItemListMenu_DrawColoredArrow	(src_underground_item_list_menu.c.o)
+  02248CA4 0000007A .text   UndergroundItemListMenu_DrawCursor	(src_underground_item_list_menu.c.o)
   02248CA4 00000000 .text   $t	(src_underground_item_list_menu.c.o)
   02248D20 00000000 .text   $t	(src_underground_item_list_menu.c.o)
   02248D20 000001D8 .text   UndergroundItemListMenu_ProcessInput	(src_underground_item_list_menu.c.o)
@@ -120753,13 +120753,13 @@
   0226DAF8 00000030 .rodata Unk_ov70_0226DAF8	(src_overlay070_ov70_022630A4.c.o)
   0226DB28 00000090 .rodata Unk_ov70_0226DB28	(src_overlay070_ov70_022630A4.c.o)
   0226DBB8 000000D8 .rodata Unk_ov70_0226DBB8	(src_overlay070_ov70_022630A4.c.o)
-  0226DC90 00000002 .rodata v0$17039	(src_overlay070_ov70_02265F38.c.o)
+  0226DC90 00000002 .rodata v0$17064	(src_overlay070_ov70_02265F38.c.o)
   0226DC94 00000000 .rodata .rodata	(src_overlay070_ov70_02265F38.c.o)
   0226DC94 00000020 .rodata Unk_ov70_0226DC94	(src_overlay070_ov70_02265F38.c.o)
-  0226DCB4 00000008 .rodata v2$17214	(src_overlay070_ov70_02266E9C.c.o)
+  0226DCB4 00000008 .rodata v2$17239	(src_overlay070_ov70_02266E9C.c.o)
   0226DCBC 00000020 .rodata Unk_ov70_0226DCBC	(src_overlay070_ov70_02266E9C.c.o)
   0226DCBC 00000000 .rodata .rodata	(src_overlay070_ov70_02266E9C.c.o)
-  0226DCDC 00000080 .rodata v3$17061	(src_overlay070_ov70_02266E9C.c.o)
+  0226DCDC 00000080 .rodata v3$17086	(src_overlay070_ov70_02266E9C.c.o)
   0226DD5C 0000058C .rodata Unk_ov70_0226DD5C	(src_overlay070_ov70_02266E9C.c.o)
   0226E2E8 00000003 .rodata Unk_ov70_0226E2E8	(src_overlay070_ov70_02269190.c.o)
   0226E2EC 00000000 .rodata .rodata	(src_overlay070_ov70_02269190.c.o)
@@ -122875,15 +122875,15 @@
   021D39A8 00000068 .rodata windowParams$15795	(src_applications_poffin_case_manager.c.o)
   021D3A10 000000A8 .rodata @15764	(src_applications_poffin_case_manager.c.o)
   021D3AB8 000000C8 .rodata sSpriteTemplates	(src_applications_poffin_case_manager.c.o)
-  021D3B80 00000006 .rodata yOffsets$15615	(src_applications_poffin_case_menus.c.o)
-  021D3B88 00000008 .rodata winTemplate$15604	(src_applications_poffin_case_menus.c.o)
+  021D3B80 00000006 .rodata yOffsets$15640	(src_applications_poffin_case_menus.c.o)
+  021D3B88 00000008 .rodata winTemplate$15629	(src_applications_poffin_case_menus.c.o)
   021D3B88 00000000 .rodata .rodata	(src_applications_poffin_case_menus.c.o)
   021D3B90 00000020 .rodata sActionMenuTemplate	(src_applications_poffin_case_menus.c.o)
   021D3BB0 00000020 .rodata sPoffinMenuTemplate	(src_applications_poffin_case_menus.c.o)
-  021D3BD0 00000014 .rodata @15350	(src_applications_poffin_case_sprites.c.o)
+  021D3BD0 00000014 .rodata @15375	(src_applications_poffin_case_sprites.c.o)
   021D3BD0 00000000 .rodata .rodata	(src_applications_poffin_case_sprites.c.o)
-  021D3BE4 0000001C .rodata @15357	(src_applications_poffin_case_sprites.c.o)
-  021D3C00 00000020 .rodata @15348	(src_applications_poffin_case_sprites.c.o)
+  021D3BE4 0000001C .rodata @15382	(src_applications_poffin_case_sprites.c.o)
+  021D3C00 00000020 .rodata @15373	(src_applications_poffin_case_sprites.c.o)
   021D3C20 00000003 .rodata @15767	(src_applications_poffin_case_cutscene.c.o)
   021D3C20 00000000 .rodata .rodata	(src_applications_poffin_case_cutscene.c.o)
   021D3C24 00000008 .rodata winTemplate$15794	(src_applications_poffin_case_cutscene.c.o)
@@ -122898,11 +122898,11 @@
 #>021D3CFC          SDK_OVERLAY.poffin_case.SINIT_END (linker command file)
 #>021D3D00          SDK_OVERLAY.poffin_case.TEXT_END (linker command file)
 #>021D3D00          SDK_OVERLAY.poffin_case.DATA_START (linker command file)
-  021D3D00 00000019 .data   @15353	(src_applications_poffin_case_sprites.c.o)
-  021D3D1C 00000019 .data   @15352	(src_applications_poffin_case_sprites.c.o)
-  021D3D38 0000001A .data   @15355	(src_applications_poffin_case_sprites.c.o)
-  021D3D54 0000001A .data   @15354	(src_applications_poffin_case_sprites.c.o)
-  021D3D70 0000001B .data   @15356	(src_applications_poffin_case_sprites.c.o)
+  021D3D00 00000019 .data   @15378	(src_applications_poffin_case_sprites.c.o)
+  021D3D1C 00000019 .data   @15377	(src_applications_poffin_case_sprites.c.o)
+  021D3D38 0000001A .data   @15380	(src_applications_poffin_case_sprites.c.o)
+  021D3D54 0000001A .data   @15379	(src_applications_poffin_case_sprites.c.o)
+  021D3D70 0000001B .data   @15381	(src_applications_poffin_case_sprites.c.o)
 #>021D3DA0          SDK_OVERLAY.poffin_case.DATA_END (linker command file)
 #>021D3DA0          SDK_OVERLAY.poffin_case.END (linker command file)
 #>00002F80          SDK_OVERLAY.poffin_case.TEXT_SIZE (linker command file)
@@ -129624,12 +129624,12 @@
   0223D758 00000054 .rodata @18814	(src_main_menu_mystery_gift_app.c.o)
   0223D7AC 00000010 .rodata gWonderCardsAppTemplate	(src_main_menu_wonder_cards_app.c.o)
   0223D7BC 00000000 .rodata .rodata	(src_main_menu_ov97_02232054.c.o)
-  0223D7BC 00000010 .rodata @17405	(src_main_menu_ov97_02232054.c.o)
-  0223D7CC 0000001C .rodata @17413	(src_main_menu_ov97_02232054.c.o)
-  0223D7E8 0000001C .rodata @17407	(src_main_menu_ov97_02232054.c.o)
-  0223D804 0000001C .rodata @17411	(src_main_menu_ov97_02232054.c.o)
-  0223D820 0000001C .rodata @17409	(src_main_menu_ov97_02232054.c.o)
-  0223D83C 00000028 .rodata @17399	(src_main_menu_ov97_02232054.c.o)
+  0223D7BC 00000010 .rodata @17430	(src_main_menu_ov97_02232054.c.o)
+  0223D7CC 0000001C .rodata @17438	(src_main_menu_ov97_02232054.c.o)
+  0223D7E8 0000001C .rodata @17432	(src_main_menu_ov97_02232054.c.o)
+  0223D804 0000001C .rodata @17436	(src_main_menu_ov97_02232054.c.o)
+  0223D820 0000001C .rodata @17434	(src_main_menu_ov97_02232054.c.o)
+  0223D83C 00000028 .rodata @17424	(src_main_menu_ov97_02232054.c.o)
   0223D864 00000010 .rodata gGBAMigratorAppTemplate	(src_main_menu_gba_migrator.c.o)
   0223D874 00000010 .rodata @18136	(src_main_menu_gba_migrator.c.o)
   0223D874 00000000 .rodata .rodata	(src_main_menu_gba_migrator.c.o)
@@ -135130,7 +135130,7 @@
   0224A1DC 00000028 .rodata @20633	(src_applications_frontier_battle_castle_opponent_app.c.o)
   0224A204 00000004 .rodata sCapacities	(src_applications_frontier_battle_castle_sprite_manager.c.o)
   0224A208 00000000 .rodata .rodata	(src_applications_frontier_battle_castle_sprite_manager.c.o)
-  0224A208 00000010 .rodata @15738	(src_applications_frontier_battle_castle_sprite_manager.c.o)
+  0224A208 00000010 .rodata @15763	(src_applications_frontier_battle_castle_sprite_manager.c.o)
   0224A218 00000010 .rodata sWinTemplates	(src_applications_frontier_battle_castle_windows.c.o)
   0224A218 00000000 .rodata .rodata	(src_applications_frontier_battle_castle_windows.c.o)
   0224A228 00000060 .rodata sOpponentAppWinTemplates	(src_applications_frontier_battle_castle_windows.c.o)
@@ -135312,7 +135312,7 @@
   02243738 00000028 .rodata @20309	(src_applications_frontier_battle_arcade_main.c.o)
   02243760 00000004 .rodata sCapacities	(src_applications_frontier_battle_arcade_sprite_manager.c.o)
   02243764 00000000 .rodata .rodata	(src_applications_frontier_battle_arcade_sprite_manager.c.o)
-  02243764 00000010 .rodata @15680	(src_applications_frontier_battle_arcade_sprite_manager.c.o)
+  02243764 00000010 .rodata @15705	(src_applications_frontier_battle_arcade_sprite_manager.c.o)
   02243774 00000000 .rodata .rodata	(src_applications_frontier_battle_arcade_windows.c.o)
   02243774 00000010 .rodata sWinTemplates	(src_applications_frontier_battle_arcade_windows.c.o)
 #>02243784          SDK_OVERLAY.battle_arcade_app.SINIT_START (linker command file)
