@@ -358,7 +358,7 @@ void ov17_02250B00(UnkStruct_ov17_0224FCA0 *param0)
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
-    G2_SetWndOutsidePlane((GX_WND_PLANEMASK_ALL) ^ (GX_WND_PLANEMASK_BG2), TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG2, TRUE);
     G2_SetWnd0Position(0, 0, 255, 0);
     G2_SetWnd1Position(0, 0, 255, 0);
 
