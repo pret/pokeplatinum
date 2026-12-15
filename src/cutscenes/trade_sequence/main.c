@@ -27,6 +27,8 @@
 #include "sys_task_manager.h"
 #include "system.h"
 
+#include "res/graphics/battle/background/background.naix"
+
 typedef struct PaletteShimmerSpark {
     PaletteShimmerEffect *shimmerEffect;
     int paletteIndex;
@@ -531,9 +533,9 @@ void TradeSequence_LoadPokemonPlatform(TradeSequenceData *sequenceData, int poke
     u32 narcMemberIdx;
 
     if (pokemonIndex == 0) {
-        narcMemberIdx = 262;
+        narcMemberIdx = pokemon_sprite_small_NSCR;
     } else {
-        narcMemberIdx = (sequenceData->flipSprite) ? 263 : 262;
+        narcMemberIdx = (sequenceData->flipSprite) ? pokemon_sprite_small_flipped_NSCR : pokemon_sprite_small_NSCR;
     }
 
     screenBuffer = Graphics_GetScrnData(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, narcMemberIdx, FALSE, &screenData, HEAP_ID_TRADE_SEQUENCE);

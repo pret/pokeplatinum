@@ -591,23 +591,23 @@
     // Plays the stat increase animation
     // mode: The mode of the animation (STAT_CHANGE_MODE_ATTACKER or STAT_CHANGE_MODE_DEFENDER)
     .macro Func_StatChangeUp mode:req
-    CallFunc 80, 0, \mode
+    CallFunc 80, STAT_CHANGE_ANIM_UP, \mode
     .endm
 
     // Plays the stat decrease animation
     // mode: The mode of the animation (STAT_CHANGE_MODE_ATTACKER or STAT_CHANGE_MODE_DEFENDER)
     .macro Func_StatChangeDown mode:req
-    CallFunc 81, 1, \mode
+    CallFunc 81, STAT_CHANGE_ANIM_DOWN, \mode
     .endm
 
     // Plays the generic heal animation
     // mode: The mode of the animation (STAT_CHANGE_MODE_ATTACKER or STAT_CHANGE_MODE_DEFENDER)
     .macro Func_StatChangeHeal mode:req
-    CallFunc 82, 2, \mode
+    CallFunc 82, STAT_CHANGE_ANIM_HEAL, \mode
     .endm
 
     // Plays the metal coat animation (used by Iron Defense, Metal Claw, etc.)
     // mode: The mode of the animation (STAT_CHANGE_MODE_ATTACKER or STAT_CHANGE_MODE_DEFENDER)
     .macro Func_StatChangeMetal mode:req
-    CallFunc 83, 3, \mode
+    CallFunc 83, STAT_CHANGE_ANIM_METAL, \mode
     .endm

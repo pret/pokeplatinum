@@ -15,6 +15,8 @@
 #include "sprite_system.h"
 #include "sys_task_manager.h"
 
+#include "res/graphics/battle/background/background.naix"
+
 // -------------------------------------------------------------------
 // Stat Change
 // -------------------------------------------------------------------
@@ -61,15 +63,35 @@ enum {
     STAT_CHANGE_MEMBER_TILES,
     STAT_CHANGE_MEMBER_PALETTE,
     STAT_CHANGE_MEMBER_TILEMAP,
-    STAT_CHANGE_MEMBER_UNKNOWN,
+    STAT_CHANGE_MEMBER_UNUSED,
     STAT_CHANGE_MEMBER_COUNT,
 };
 
 static const int sStatChangeNarcMemberTable[][STAT_CHANGE_MEMBER_COUNT] = {
-    { 0x3C, 0x122, 0x3D, 0x3D },
-    { 0x36, 0x11F, 0x37, 0x37 },
-    { 0x38, 0x120, 0x39, 0x39 },
-    { 0x3A, 0x121, 0x3B, 0x3B }
+    [STAT_CHANGE_ANIM_UP] = {
+        stat_change_up_NCGR_lz,
+        stat_change_up_NCLR,
+        stat_change_up_NSCR_lz,
+        stat_change_up_NSCR_lz,
+    },
+    [STAT_CHANGE_ANIM_DOWN] = {
+        stat_change_down_NCGR_lz,
+        stat_change_down_NCLR,
+        stat_change_down_NSCR_lz,
+        stat_change_down_NSCR_lz,
+    },
+    [STAT_CHANGE_ANIM_HEAL] = {
+        stat_change_heal_NCGR_lz,
+        stat_change_heal_NCLR,
+        stat_change_heal_NSCR_lz,
+        stat_change_heal_NSCR_lz,
+    },
+    [STAT_CHANGE_ANIM_METAL] = {
+        stat_change_metal_NCGR_lz,
+        stat_change_metal_NCLR,
+        stat_change_metal_NSCR_lz,
+        stat_change_metal_NSCR_lz,
+    },
 };
 
 static void StatChangeConfig_SetStepSize(StatChangeConfig *config, s16 stepX, s16 stepY)

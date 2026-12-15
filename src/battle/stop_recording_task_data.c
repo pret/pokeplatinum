@@ -59,7 +59,7 @@ static void SysTask_StopRecording(SysTask *sysTask, void *srtDataPtr)
             bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
             objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 18, 0, NULL);
+            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_STOP, 0, NULL);
             NARC_dtor(bgNarc);
             NARC_dtor(objNarc);
         }

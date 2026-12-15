@@ -3,7 +3,7 @@
 L_0:
     LoadParticleResource 0, selfdestruct_spa
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 2
-    SwitchBg 21, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_SELFDESTRUCT, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     Func_ShakeBg 8, 8, 0, 20, 0
     PlayLoopedSoundEffectL SEQ_SE_DP_W120_sseq, 2, 10
@@ -17,6 +17,6 @@ L_0:
     WaitForAllEmitters
     UnloadParticleSystem 0
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 2
-    RestoreBg 21, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_SELFDESTRUCT, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End

@@ -17,7 +17,7 @@ L_0:
     Delay 5
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    SwitchBg 22, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_FIRE_BLAST, BATTLE_BG_SWITCH_MODE_FADE
     StopSoundEffect SEQ_SE_DP_W172_sseq
     PlaySoundEffectR SEQ_SE_DP_W172B_sseq
     Delay 10
@@ -28,6 +28,6 @@ L_0:
     WaitForAllEmitters
     UnloadParticleSystem 0
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    RestoreBg 22, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_FIRE_BLAST, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End
