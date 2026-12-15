@@ -165,8 +165,18 @@ static void ProcParams(dp_node root, ItemData *item)
         .accStages   = dp_bits(dp_try(params, ".accStages"), 4),
         .critStages  = dp_bits(dp_try(params, ".critStages"), 2),
 
-        .hpRestored = dp_s8(dp_try(params, ".hpRestored")),
-        .ppRestored = dp_s8(dp_try(params, ".ppRestored")) & 0x7F,
+        // The game has a special interpretation for certain negative values:
+        //
+        //   -3 ->  25% of maximum HP
+        //   -2 ->  50% of maximum HP
+        //   -1 -> 100% of maximum HP
+        //
+        // Anything else up to 252 is treated as a flat restoration.
+        .hpRestored = dp_int_in(dp_try(params, ".hpRestored"), -3, 252),
+
+        // Similar for PP, but only -1 (fully restored) is supported, and the
+        // flat value cannot exceed 126.
+        .ppRestored = dp_int_in(dp_try(params, ".ppRestored"), -1, 126) & 0x7F,
 
         .hpEVs          = dp_s8(dp_try(params, ".hpEVs")),
         .atkEVs         = dp_s8(dp_try(params, ".atkEVs")),
