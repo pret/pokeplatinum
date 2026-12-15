@@ -711,7 +711,7 @@ static BOOL ov68_0225CE48(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB
         case 0:
             param0->unk_28 = 3;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             param0->unk_28 = 9;
             break;
         }
@@ -964,7 +964,7 @@ static u32 ov68_0225D330(UnkStruct_ov68_0225D128 *param0, enum HeapID heapID)
 {
     u32 v0 = Menu_ProcessInputAndHandleExit(param0->unk_20, heapID);
 
-    if (v0 != 0xffffffff) {
+    if (v0 != MENU_NOTHING_CHOSEN) {
         param0->unk_20 = NULL;
     }
 
@@ -1126,7 +1126,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         case 0:
             param0->unk_60 = 9;
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             param0->unk_60 = 20;
             break;
         }

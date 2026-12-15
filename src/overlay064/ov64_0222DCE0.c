@@ -1317,9 +1317,9 @@ static int ov64_0222EA70(UnkStruct_ov64_0222F038 *param0, UnkStruct_ov64_0222E06
         v3 = Menu_ProcessInputAndHandleExit(param0->unk_2C, heapID);
 
         switch (v3) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             ov64_0222F050(param0);
             param1->unk_04 = 3;
             break;
@@ -1695,9 +1695,9 @@ static int ov64_0222F0C4(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
         v0 = Menu_ProcessInputAndHandleExit(param0->unk_FC, heapID);
 
         switch (v0) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             ov64_0222FF18(param0);
             ov64_0222EA28(param2, 1);
             param1->unk_04 = 2;
@@ -2105,9 +2105,9 @@ static u32 ov64_0222FB24(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
     v0 = ListMenu_ProcessInput(param0->unk_F8);
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return v1;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
         ov64_0222EA28(param2, 1);
         v1 = 2;
