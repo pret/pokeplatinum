@@ -115,8 +115,8 @@ static const SpriteTemplate sPokemonPreviewSpriteTemplate = {
         POKEMON_PREVIEW_RESOURCE_ID,
         POKEMON_PREVIEW_RESOURCE_ID,
         POKEMON_PREVIEW_RESOURCE_ID,
-        NULL,
-        NULL,
+        0,
+        0,
     },
     .bgPriority = 0,
     .vramTransfer = FALSE,
@@ -852,7 +852,7 @@ static void LoadAndDrawPokemonPreviewSprite(SpriteResourceManager *param0, u16 s
     void *buf = PokemonSpriteManager_New(param0->heapID);
 
     PokemonSpriteTemplate sprite;
-    BuildPokemonSpriteTemplate(&sprite, species, gender, FACE_FRONT, FALSE, NULL, NULL);
+    BuildPokemonSpriteTemplate(&sprite, species, gender, FACE_FRONT, FALSE, 0, 0);
     DrawPokemonPreviewSprite(param0, &sprite);
     PokemonSpriteManager_Free(buf);
 }
