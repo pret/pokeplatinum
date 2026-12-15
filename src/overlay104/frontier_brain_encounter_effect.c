@@ -650,7 +650,7 @@ static void SetupBannerAndBannerTask(FrontierBrainEncounterEffect *encEffect, co
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
-    G2_SetWndOutsidePlane((GX_WND_PLANEMASK_ALL) ^ GX_WND_PLANEMASK_BG1, TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
     G2_SetWnd0Position(0, 0, 0, 0);
     G2_SetWnd1Position(0, 0, 0, 0);
 
