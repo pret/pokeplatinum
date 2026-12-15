@@ -362,7 +362,7 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
         NNSG2dPaletteData *palette;
 
         if (NNS_G2dGetUnpackedPaletteData(nclrBuffer, &palette)) {
-            palette->pRawData = (void *)((u32)palette->pRawData + srcOffset);
+            palette->pRawData = (void *)((uPtr)palette->pRawData + srcOffset);
 
             if (size == 0) {
                 size = palette->szByte - srcOffset;

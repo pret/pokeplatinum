@@ -2470,7 +2470,7 @@ static void DrawMoveTypeIcons(BattleSubscreen *btlSubscreen)
                 objCharPtr = G2S_GetOBJCharPtr();
                 imageProxy = Sprite_GetImageProxy(btlSubscreen->moveSelectSprites[i]->sprite);
 
-                MI_CpuCopy16(moveDisplayData->moveIcons[i], (void *)((u32)objCharPtr + imageProxy->vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DSUB]), sub_0208C098(6));
+                MI_CpuCopy16(moveDisplayData->moveIcons[i], (void *)((uPtr)objCharPtr + imageProxy->vramLocation.baseAddrOfVram[NNS_G2D_VRAM_TYPE_2DSUB]), sub_0208C098(6));
             }
         }
     }
