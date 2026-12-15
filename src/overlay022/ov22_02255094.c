@@ -10,6 +10,7 @@
 
 #include "bg_window.h"
 #include "char_transfer.h"
+#include "enums.h"
 #include "graphics.h"
 #include "gx_layers.h"
 #include "heap.h"
@@ -240,8 +241,8 @@ void ov22_02255360(void)
 void ov22_02255390(void)
 {
     GX_SetVisibleWnd(GX_WNDMASK_W0);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 0);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_OBJ, 0);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, FALSE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_OBJ, FALSE);
     G2_SetWnd0Position(8 + 2, 16 + 2, (136 + 2) + (112 - (2 * 2)), (16 + 2) + (129 - (2 * 2)));
     G2_SetBG0Priority(0);
     G2_SetBG1Priority(1);

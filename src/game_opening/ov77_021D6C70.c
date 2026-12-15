@@ -201,7 +201,7 @@ BOOL ov77_021D6E78(UnkStruct_ov77_021D6CFC *param0, const u8 param1, const int p
 
     switch (*v0) {
     case 0:
-        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, 1);
+        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, TRUE);
         PokemonSprite_SetAttribute(param0->unk_04[param1], MON_SPRITE_SCALE_X, 0x400);
         PokemonSprite_SetAttribute(param0->unk_04[param1], MON_SPRITE_SCALE_Y, 0x400);
         PokemonSprite_SetAttribute(param0->unk_04[param1], MON_SPRITE_HIDE, 0);
@@ -221,7 +221,7 @@ BOOL ov77_021D6E78(UnkStruct_ov77_021D6CFC *param0, const u8 param1, const int p
         break;
     case 3:
         if (ParticleSystem_GetActiveEmitterCount(param0->unk_18) == 0) {
-            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_OBJ, 1);
+            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_OBJ, TRUE);
             (*v0)++;
         }
         break;

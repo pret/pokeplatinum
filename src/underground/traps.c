@@ -4922,8 +4922,8 @@ static void TouchRadar_Task(SysTask *sysTask, void *data)
     case TOUCH_RADAR_STATE_INIT:
         G2_SetBlendAlpha(GX_BLEND_PLANEMASK_OBJ, GX_BLEND_PLANEMASK_BG0, 14, 7);
         G2_SetWnd0Position(255 - 16, 0, 256, 16);
-        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 0);
-        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, FALSE);
+        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
         GX_SetVisibleWnd(GX_WNDMASK_W0);
 
         CommPlayerMan_PauseFieldSystem();

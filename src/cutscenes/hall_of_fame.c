@@ -696,8 +696,8 @@ static void ov86_0223B74C(HallOfFameMan *hallOfFameMan)
     Bg_CopyTilemapBufferToVRAM(hallOfFameMan->bgConfig, 1);
 
     G2_SetWnd0Position(0, 0, 0, 0);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG2, 1);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, 1);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG2, TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_W0);
 
     NARC_dtor(narc);

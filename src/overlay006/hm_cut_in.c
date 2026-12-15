@@ -2034,13 +2034,13 @@ static void CutIn_InitPlaneMasks(HMCutIn *cutIn)
 {
     cutIn->planeMaskInside = (GX_WND_PLANEMASK_BG3) | GX_WND_PLANEMASK_OBJ;
     cutIn->effectInside = 0;
-    cutIn->planeMaskOutside = (GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ) & (~(GX_WND_PLANEMASK_BG3));
+    cutIn->planeMaskOutside = (GX_WND_PLANEMASK_ALL) & (~(GX_WND_PLANEMASK_BG3));
     cutIn->effectOutside = 1;
 }
 
 static void CutIn_InitPlaneMasksForFly(HMCutIn *cutIn)
 {
-    cutIn->planeMaskOutside = (GX_WND_PLANEMASK_OBJ | GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3) & (~(GX_WND_PLANEMASK_BG3));
+    cutIn->planeMaskOutside = (GX_WND_PLANEMASK_OBJ | GX_WND_PLANEMASK_BGALL) & (~(GX_WND_PLANEMASK_BG3));
     cutIn->effectOutside = 1;
 }
 

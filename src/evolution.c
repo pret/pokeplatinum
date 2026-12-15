@@ -913,8 +913,8 @@ static void Evolution_InitGraphics(EvolutionData *evolutionData, BgConfig *bgCon
 
     GX_SetVisibleWnd(GX_WNDMASK_W0);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, NULL);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_OBJ, NULL);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, FALSE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_OBJ, FALSE);
 
     evolutionData->windowLeft = 0;
     evolutionData->windowTop = 0;

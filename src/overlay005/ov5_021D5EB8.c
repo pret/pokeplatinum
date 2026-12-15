@@ -5483,7 +5483,7 @@ static void ov5_021DB7F8(SysTask *param0, void *param1)
     GXWndPlane v1 = G2_GetWndOutsidePlane();
     int v2 = GX_GetVisibleWnd();
 
-    G2_SetWnd1InsidePlane((GX_BLEND_ALL), 1);
+    G2_SetWnd1InsidePlane((GX_BLEND_ALL), TRUE);
     G2_SetWndOutsidePlane((GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD), v1.effect);
     G2_SetWnd1Position(0, 0, 255, 192);
     GX_SetVisibleWnd(v2 | GX_WNDMASK_W1);
