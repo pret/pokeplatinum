@@ -13,7 +13,7 @@
     "accuracy": 100,
     "pp": 5,
     "effect": {
-        "type": "BATTLE_EFFECT_HALVE_DEFENSE",
+        "type": "BATTLE_EFFECT_FAINT_SELF_HALVE_TARGET_DEFENSE",
         "chance": 0
     },
     "range": "RANGE_ALL_ADJACENT",

@@ -1,0 +1,11 @@
+#include "macros/btlcmd.inc"
+
+
+RecoilThird:
+    CheckAbility CHECK_NOT_HAVE, BTLSCR_ATTACKER, ABILITY_RECKLESS, Hit
+    UpdateVar OPCODE_SET, BTLVAR_POWER_MULTI, 12
+Hit:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_INDIRECT, MOVE_SIDE_EFFECT_ON_HIT|MOVE_SUBSCRIPT_PTR_RECOIL_1_3
+    CalcCrit 
+    CalcDamage 
+    End 

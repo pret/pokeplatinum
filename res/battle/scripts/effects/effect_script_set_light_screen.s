@@ -1,0 +1,6 @@
+#include "macros/btlcmd.inc"
+
+
+SetLightScreen:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_DIRECT, MOVE_SIDE_EFFECT_ON_HIT|MOVE_SUBSCRIPT_PTR_LIGHT_SCREEN
+    End 

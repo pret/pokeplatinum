@@ -13,7 +13,7 @@
     "accuracy": 100,
     "pp": 20,
     "effect": {
-        "type": "BATTLE_EFFECT_HIT_LAST_WHIFF_IF_HIT",
+        "type": "BATTLE_EFFECT_HIT_LAST_FAIL_IF_HIT",
         "chance": 0
     },
     "range": "RANGE_SINGLE_TARGET",
