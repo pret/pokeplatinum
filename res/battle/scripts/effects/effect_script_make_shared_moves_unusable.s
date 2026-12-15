@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-MakeSharedMovesUnuseable:
+MakeSharedMovesUnusable:
     TryImprison MoveFailed
     // {0} sealed the opponent’s move(s)!
     BufferMessage BattleStrings_Text_PokemonSealedTheOpponentsMoves_Ally, TAG_NICKNAME, BTLSCR_ATTACKER

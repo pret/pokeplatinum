@@ -239,7 +239,7 @@ Basic_ScoreMoveEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STATUS_SLEEP_NEXT_TURN, Basic_CheckCannotSleep
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_HELD_ITEM, Basic_CheckCanRemoveItem
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SET_HP_EQUAL_TO_USER, Basic_CheckNonStandardDamageOrChargeTurn
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSEABLE, Basic_CheckCanImprison
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSABLE, Basic_CheckCanImprison
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_STATUS, Basic_CheckCanRefreshStatus
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_INCREASE_POWER_WITH_WEIGHT, Basic_CheckNonStandardDamageOrChargeTurn
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_ELECTRIC_DAMAGE, Basic_CheckCanMudSport
@@ -248,13 +248,13 @@ Basic_ScoreMoveEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_DEF_UP, Basic_CheckBulkUp
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_FIRE_DAMAGE, Basic_CheckWaterSport
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SP_ATK_SP_DEF_UP, Basic_CheckCalmMind
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_DEF_UP, Basic_CheckDragonDance
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SPEED_UP, Basic_CheckDragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_CAMOUFLAGE, Basic_CheckCamouflage
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_HALF_REMOVE_FLYING_TYPE, Basic_CheckCanRecoverHP
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_GRAVITY, Basic_CheckGravityActive
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_IGNORE_EVATION_REMOVE_DARK_IMMUNE, Basic_CheckMiracleEye
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_POWER_BASED_ON_LOW_SPEED, Basic_CheckNonStandardDamageOrChargeTurn
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_FAINT_AND_FULL_HEAL_NEXT_MON, Basic_CheckHealingWish
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEALING_WISH, Basic_CheckHealingWish
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_NATURAL_GIFT, Basic_CheckNaturalGift
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DOUBLE_SPEED_3_TURNS, Basic_CheckTailwind
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_RANDOM_STAT_UP_2, Basic_CheckAcupressure
@@ -282,7 +282,7 @@ Basic_ScoreMoveEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TRICK_ROOM, Basic_CheckTrickRoom
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SP_ATK_DOWN_2_OPPOSITE_GENDER, Basic_CheckCaptivate
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STEALTH_ROCK, Basic_CheckStealthRock
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_FAINT_FULL_RESTORE_NEXT_MON, Basic_CheckLunarDance
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_LUNAR_DANCE, Basic_CheckLunarDance
     PopOrEnd 
 
 Basic_CheckCannotSleep:
@@ -1741,7 +1741,7 @@ Expert_Main:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SET_HP_EQUAL_TO_USER, Expert_Endeavor
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DECREASE_POWER_WITH_LESS_USER_HP, Expert_WaterSpout
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SWITCH_ABILITIES, Expert_ChangeUserAbility
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSEABLE, Expert_Imprison
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSABLE, Expert_Imprison
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_STATUS, Expert_Refresh
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STEAL_STATUS_MOVE, Expert_Snatch
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_RECOIL_THIRD, Expert_RecoilMove
@@ -1754,14 +1754,14 @@ Expert_Main:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HIGH_CRITICAL_POISON_HIT, Expert_HighCritical
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_FIRE_DAMAGE, Expert_WaterSport
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SP_ATK_SP_DEF_UP, Expert_StatusSpDefenseUp
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_DEF_UP, Expert_DragonDance
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SPEED_UP, Expert_DragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_HALF_REMOVE_FLYING_TYPE, Expert_Recovery
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_GRAVITY, Expert_Gravity
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_IGNORE_EVATION_REMOVE_DARK_IMMUNE, Expert_MiracleEye
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DOUBLE_POWER_HEAL_SLEEP, Expert_WakeUpSlap
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SPEED_DOWN_HIT, Expert_HammerArm
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_POWER_BASED_ON_LOW_SPEED, Expert_GyroBall
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_FAINT_AND_FULL_HEAL_NEXT_MON, Expert_HealingWish
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEALING_WISH, Expert_HealingWish
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DOUBLE_POWER_WHEN_BELOW_HALF, Expert_Brine
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_PROTECT, Expert_Feint
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_EAT_BERRY, Expert_Pluck
@@ -1804,7 +1804,7 @@ Expert_Main:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SP_ATK_DOWN_2_OPPOSITE_GENDER, Expert_Captivate
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STEALTH_ROCK, Expert_StealthRock
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_RECOIL_HALF, Expert_RecoilMove
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_FAINT_FULL_RESTORE_NEXT_MON, Expert_HealingWish
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_LUNAR_DANCE, Expert_HealingWish
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SHADOW_FORCE, Expert_ShadowForce
 
     // All other moves have no additional logic.
@@ -3254,17 +3254,17 @@ Expert_Encore_EncouragedMoveEffects:
     TableEntry BATTLE_EFFECT_RECYCLE
     TableEntry BATTLE_EFFECT_REMOVE_HELD_ITEM
     TableEntry BATTLE_EFFECT_SWITCH_ABILITIES
-    TableEntry BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSEABLE
+    TableEntry BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSABLE
     TableEntry BATTLE_EFFECT_HEAL_STATUS
     TableEntry BATTLE_EFFECT_REMOVE_ALL_PP_ON_DEFEAT
     TableEntry BATTLE_EFFECT_CONFUSE_ALL
     TableEntry BATTLE_EFFECT_HALVE_ELECTRIC_DAMAGE
     TableEntry BATTLE_EFFECT_HALVE_FIRE_DAMAGE
-    TableEntry BATTLE_EFFECT_ATK_SP_DEF_UP
+    TableEntry BATTLE_EFFECT_ATK_SPEED_UP
     TableEntry BATTLE_EFFECT_CAMOUFLAGE
     TableEntry BATTLE_EFFECT_GRAVITY
     TableEntry BATTLE_EFFECT_IGNORE_EVATION_REMOVE_DARK_IMMUNE
-    TableEntry BATTLE_EFFECT_FAINT_AND_FULL_HEAL_NEXT_MON
+    TableEntry BATTLE_EFFECT_HEALING_WISH
     TableEntry BATTLE_EFFECT_NATURAL_GIFT
     TableEntry BATTLE_EFFECT_REMOVE_PROTECT
     TableEntry BATTLE_EFFECT_DOUBLE_SPEED_3_TURNS
@@ -5387,8 +5387,8 @@ Expert_HealBlock:
     IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_GROUND_TRAP_USER_CONTINUOUS_HEAL, Expert_HealBlock_TryScorePlus1
     IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_RESTORE_HP_EVERY_TURN, Expert_HealBlock_TryScorePlus1
     IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_STATUS_LEECH_SEED, Expert_HealBlock_TryScorePlus1
-    IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_FAINT_AND_FULL_HEAL_NEXT_MON, Expert_HealBlock_TryScorePlus1
-    IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_FAINT_FULL_RESTORE_NEXT_MON, Expert_HealBlock_TryScorePlus1
+    IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_HEALING_WISH, Expert_HealBlock_TryScorePlus1
+    IfMoveEffectKnown AI_BATTLER_DEFENDER, BATTLE_EFFECT_LUNAR_DANCE, Expert_HealBlock_TryScorePlus1
     IfMoveEffect AI_BATTLER_ATTACKER, MOVE_EFFECT_LEECH_SEED, Expert_HealBlock_TryScorePlus1
     IfMoveEffect AI_BATTLER_DEFENDER, MOVE_EFFECT_AQUA_RING, Expert_HealBlock_TryScorePlus1
     IfMoveEffect AI_BATTLER_DEFENDER, MOVE_EFFECT_INGRAIN, Expert_HealBlock_TryScorePlus1
@@ -6481,7 +6481,7 @@ SetupFirstTurn_SetupEffects:
     TableEntry BATTLE_EFFECT_SP_ATK_UP_CAUSE_CONFUSION
     TableEntry BATTLE_EFFECT_STATUS_BURN
     TableEntry BATTLE_EFFECT_GROUND_TRAP_USER_CONTINUOUS_HEAL
-    TableEntry BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSEABLE
+    TableEntry BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSABLE
     TableEntry BATTLE_EFFECT_CONFUSE_ALL
     TableEntry BATTLE_EFFECT_ATK_DEF_DOWN
     TableEntry BATTLE_EFFECT_DEF_SP_DEF_UP
@@ -7756,8 +7756,8 @@ CheckHP_DiscourageAtHighHP:
     TableEntry BATTLE_EFFECT_FAINT_AND_ATK_SP_ATK_DOWN_2
     TableEntry BATTLE_EFFECT_REMOVE_ALL_PP_ON_DEFEAT
     TableEntry BATTLE_EFFECT_HEAL_HALF_REMOVE_FLYING_TYPE
-    TableEntry BATTLE_EFFECT_FAINT_AND_FULL_HEAL_NEXT_MON
-    TableEntry BATTLE_EFFECT_FAINT_FULL_RESTORE_NEXT_MON
+    TableEntry BATTLE_EFFECT_HEALING_WISH
+    TableEntry BATTLE_EFFECT_LUNAR_DANCE
     TableEntry TABLE_END
 
 CheckHP_DiscourageAtMediumHP:
@@ -7802,7 +7802,7 @@ CheckHP_DiscourageAtMediumHP:
     TableEntry BATTLE_EFFECT_DEF_SP_DEF_UP
     TableEntry BATTLE_EFFECT_ATK_DEF_UP
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_UP
-    TableEntry BATTLE_EFFECT_ATK_SP_DEF_UP
+    TableEntry BATTLE_EFFECT_ATK_SPEED_UP
     TableEntry BATTLE_EFFECT_PREVENT_CRITS
     TableEntry BATTLE_EFFECT_SWAP_ATK_SP_ATK_STAT_CHANGES
     TableEntry BATTLE_EFFECT_SWAP_DEF_SP_DEF_STAT_CHANGES
@@ -7855,7 +7855,7 @@ CheckHP_DiscourageAtLowHP:
     TableEntry BATTLE_EFFECT_DEF_SP_DEF_UP
     TableEntry BATTLE_EFFECT_ATK_DEF_UP
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_UP
-    TableEntry BATTLE_EFFECT_ATK_SP_DEF_UP
+    TableEntry BATTLE_EFFECT_ATK_SPEED_UP
     TableEntry BATTLE_EFFECT_HALVE_ELECTRIC_DAMAGE
     TableEntry BATTLE_EFFECT_HALVE_FIRE_DAMAGE
     TableEntry BATTLE_EFFECT_RANDOM_STAT_UP_2
@@ -7905,7 +7905,7 @@ CheckHP_Target_DiscourageAtMediumHP:
     TableEntry BATTLE_EFFECT_DEF_SP_DEF_UP
     TableEntry BATTLE_EFFECT_ATK_DEF_UP
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_UP
-    TableEntry BATTLE_EFFECT_ATK_SP_DEF_UP
+    TableEntry BATTLE_EFFECT_ATK_SPEED_UP
     TableEntry BATTLE_EFFECT_RANDOM_STAT_UP_2
     TableEntry BATTLE_EFFECT_INCREASE_POWER_WITH_MORE_HP
     TableEntry BATTLE_EFFECT_SP_ATK_DOWN_2_OPPOSITE_GENDER
@@ -7970,7 +7970,7 @@ CheckHP_Target_DiscourageAtLowHP:
     TableEntry BATTLE_EFFECT_DEF_SP_DEF_UP
     TableEntry BATTLE_EFFECT_ATK_DEF_UP
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_UP
-    TableEntry BATTLE_EFFECT_ATK_SP_DEF_UP
+    TableEntry BATTLE_EFFECT_ATK_SPEED_UP
     TableEntry BATTLE_EFFECT_RANDOM_STAT_UP_2
     TableEntry BATTLE_EFFECT_INCREASE_POWER_WITH_MORE_HP
     TableEntry BATTLE_EFFECT_SP_ATK_DOWN_2_OPPOSITE_GENDER
@@ -8058,7 +8058,7 @@ Harrassment_Effects:
     TableEntry BATTLE_EFFECT_NATURE_POWER
     TableEntry BATTLE_EFFECT_STATUS_SLEEP_NEXT_TURN
     TableEntry BATTLE_EFFECT_REMOVE_HELD_ITEM
-    TableEntry BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSEABLE
+    TableEntry BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSABLE
     TableEntry BATTLE_EFFECT_SECRET_POWER
     TableEntry BATTLE_EFFECT_CONFUSE_ALL
     TableEntry BATTLE_EFFECT_ATK_DEF_DOWN
