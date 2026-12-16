@@ -830,37 +830,37 @@ void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, const u8 tag)
     MapPropOneShotAnimationManager_UnloadAnimation(fieldSystem->mapPropAnimMan, fieldSystem->mapPropOneShotAnimMan, tag);
 }
 
-void ov5_021D4D78(const int param0, const int param1, const int param2, FieldSystem *fieldSystem)
+void FieldSystem_PlayBicycleSlopeAnimation(const int playerX, const int playerZ, const int animationIndex, FieldSystem *fieldSystem)
 {
-    BOOL v0;
-    MapProp *v1;
-    TerrainCollisionHitbox v2;
-    int v3;
-    int v4[] = {
+    BOOL success;
+    MapProp *slope;
+    TerrainCollisionHitbox hitbox;
+    int modelID;
+    int slopeModelIDs[] = {
         bike_muddy_slope_nsbmd,
         bike_dungeon_muddy_slope_nsbmd
     };
 
-    TerrainCollisionHitbox_Init(param0, param1, 0, -1, 1, 3, &v2);
+    TerrainCollisionHitbox_Init(playerX, playerZ, 0, -1, 1, 3, &hitbox);
 
-    v0 = FieldSystem_FindCollidingLoadedMapPropByModelIDs(fieldSystem, v4, NELEMS(v4), &v2, &v1, &v3);
-    GF_ASSERT(v0);
+    success = FieldSystem_FindCollidingLoadedMapPropByModelIDs(fieldSystem, slopeModelIDs, NELEMS(slopeModelIDs), &hitbox, &slope, &modelID);
+    GF_ASSERT(success);
 
     {
-        NNSG3dRenderObj *v5;
+        NNSG3dRenderObj *renderObj;
 
-        v5 = MapProp_GetRenderObj(v1);
-        v0 = MapPropAnimationManager_AddAnimationToRenderObj(v3, param2, 1, v5, fieldSystem->mapPropAnimMan);
-        GF_ASSERT(v0);
+        renderObj = MapProp_GetRenderObj(slope);
+        success = MapPropAnimationManager_AddAnimationToRenderObj(modelID, animationIndex, 1, renderObj, fieldSystem->mapPropAnimMan);
+        GF_ASSERT(success);
     }
     {
-        MapPropAnimation *v6;
+        MapPropAnimation *animation;
 
-        v6 = MapPropAnimationManager_GetAnimation(v3, param2, fieldSystem->mapPropAnimMan);
+        animation = MapPropAnimationManager_GetAnimation(modelID, animationIndex, fieldSystem->mapPropAnimMan);
 
-        MapPropAnimation_GoToFirstFrame(v6);
-        MapPropAnimation_SetAnimationPaused(v6, 0);
-        MapPropAnimation_StartLoop(v6);
+        MapPropAnimation_GoToFirstFrame(animation);
+        MapPropAnimation_SetAnimationPaused(animation, 0);
+        MapPropAnimation_StartLoop(animation);
     }
 }
 

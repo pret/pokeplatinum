@@ -499,7 +499,7 @@ Overlay overlay5
 	Object src/overlay005/ov5_021ECA70.c
 	Object src/overlay005/ov5_021ECC20.c
 	Object src/overlay005/ov5_021ECE40.c
-	Object src/overlay005/ov5_021EE75C.c
+	Object src/overlay005/bicycle_slope.c
 	Object src/overlay005/size_contest.c
 	Object src/overlay005/loaded_map_buffers.c
 	Object src/overlay005/bdhc.c

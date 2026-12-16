@@ -15,6 +15,7 @@
 #include "field/field_system_sub2_t.h"
 #include "overlay005/area_data.h"
 #include "overlay005/area_light.h"
+#include "overlay005/bicycle_slope.h"
 #include "overlay005/dynamic_terrain_height.h"
 #include "overlay005/field_camera.h"
 #include "overlay005/field_effect_manager.h"
@@ -33,7 +34,6 @@
 #include "overlay005/ov5_021EA714.h"
 #include "overlay005/ov5_021ECC20.h"
 #include "overlay005/ov5_021ECE40.h"
-#include "overlay005/ov5_021EE75C.h"
 #include "overlay005/ov5_021EF4BC.h"
 #include "overlay005/ov5_021F10E8.h"
 #include "overlay005/secret_base_props.h"
@@ -889,7 +889,7 @@ static void ov5_021D1968(FieldSystem *fieldSystem)
 
     TextureResourceManager_LoadTexture(fieldSystem->unk_04->unk_10, AreaDataManager_GetMapTexture(fieldSystem->areaDataManager));
     DynamicMapFeatures_Init(fieldSystem);
-    ov5_021EE7C0(fieldSystem);
+    BicycleSlope_StartTask(fieldSystem);
     SetVBlankCallback(fieldmap, fieldSystem);
 }
 
