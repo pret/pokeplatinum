@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+BideNoTarget:
     // {0} unleashed energy!
     PrintMessage BattleStrings_Text_PokemonUnleashedEnergy_Ally, TAG_NICKNAME, BTLSCR_ATTACKER
     Wait 
