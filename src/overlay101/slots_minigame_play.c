@@ -117,7 +117,6 @@ typedef enum {
     SLOTSMINIGAME_CONTINUE_ANIMATION_COUNT,
 } SlotsMinigame_ContinueAnimation;
 
-
 typedef struct {
     u16 red : 5;
     u16 green : 5;
