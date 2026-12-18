@@ -31,7 +31,7 @@ typedef struct {
 
 static void ov62_02247D74(UnkStruct_0208C06C *param0, BOOL param1);
 static void ov62_02247DB4(UnkStruct_0208C06C *param0);
-static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2);
+static void ov62_02247DD8(UnkStruct_0208C06C *param0, int entryID, int param2);
 static void ov62_02247E9C(UnkStruct_0208C06C *param0);
 static void ov62_02247F7C(UnkStruct_0208C06C *param0);
 static BOOL ov62_02247FA8(UnkStruct_0208C06C *param0);
@@ -55,12 +55,12 @@ static void ov62_02247DB4(UnkStruct_0208C06C *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
 }
 
-static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2)
+static void ov62_02247DD8(UnkStruct_0208C06C *param0, int entryID, int param2)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
 
-    if (param1 == 282) {
+    if (entryID == pl_msg_00000010_00282) {
         StringTemplate *v2;
         String *v3;
         String *v4;
@@ -71,7 +71,7 @@ static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2)
         v3 = sub_02030B94(v5, HEAP_ID_102);
 
         ov62_022349A8(param0, v3);
-        v4 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v4 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
         StringTemplate_SetString(v2, 0, v3, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v2, v0, v4);
@@ -79,7 +79,7 @@ static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2)
         String_Free(v4);
         StringTemplate_Free(v2);
     } else {
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     }
 
     Window_FillTilemap(v1, 0xCC);
@@ -102,7 +102,7 @@ static void ov62_02247E9C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 4, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 130);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00130);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -116,7 +116,7 @@ static void ov62_02247E9C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 18, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 131);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00131);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -214,7 +214,7 @@ static BOOL ov62_02248114(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 2)) {
-            ov62_02247DD8(param0, 282, param0->unk_86C);
+            ov62_02247DD8(param0, pl_msg_00000010_00282, param0->unk_86C);
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
             param0->unk_08++;
@@ -225,7 +225,7 @@ static BOOL ov62_02248114(UnkStruct_0208C06C *param0)
     case 2:
         if (TouchScreen_LocationPressed(&Unk_ov62_02249788[0])) {
             ov62_02234520(param0);
-            ov62_02247DD8(param0, 283, 0);
+            ov62_02247DD8(param0, pl_msg_00000010_00283, 0);
             param0->unk_08++;
         } else if (TouchScreen_LocationPressed(&Unk_ov62_02249788[1])) {
             ov62_02234520(param0);
@@ -269,7 +269,7 @@ static BOOL ov62_02248114(UnkStruct_0208C06C *param0)
         if (ov62_022342CC(param0)) {
             ov62_022339A0(param0);
             ov62_022338A8(param0);
-            ov62_02247DD8(param0, 285, 0);
+            ov62_02247DD8(param0, pl_msg_00000010_00285, 0);
             param0->unk_08++;
         } else {
             ov62_0222FB60(param0, 3);

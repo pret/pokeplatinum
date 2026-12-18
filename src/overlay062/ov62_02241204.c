@@ -156,8 +156,8 @@ static BOOL ov62_022446E8(UnkStruct_0208C06C *param0);
 static BOOL ov62_02244700(UnkStruct_0208C06C *param0);
 static BOOL ov62_02244720(UnkStruct_0208C06C *param0);
 static void ov62_022448E0(UnkStruct_ov62_022312B0 *param0, UnkStruct_0208C06C *param1, int param2);
-static void ov62_022449B8(UnkStruct_0208C06C *param0, int param1, BOOL param2);
-static void ov62_02244AB4(UnkStruct_0208C06C *param0, int param1, int param2);
+static void ov62_022449B8(UnkStruct_0208C06C *param0, int entryID, BOOL param2);
+static void ov62_02244AB4(UnkStruct_0208C06C *param0, int entryID, int param2);
 static void ov62_02244BE4(UnkStruct_0208C06C *param0);
 static void ov62_02244CA4(UnkStruct_0208C06C *param0);
 static BOOL ov62_02244CD4(UnkStruct_0208C06C *param0);
@@ -172,7 +172,7 @@ static BOOL ov62_02245334(UnkStruct_0208C06C *param0);
 static BOOL ov62_0224536C(UnkStruct_0208C06C *param0);
 static BOOL ov62_022454D8(UnkStruct_0208C06C *param0);
 static void ov62_022455C4(UnkStruct_0208C06C *param0);
-static void ov62_022455E4(UnkStruct_0208C06C *param0, int param1);
+static void ov62_022455E4(UnkStruct_0208C06C *param0, int entryID);
 static void ov62_02245640(UnkStruct_0208C06C *param0);
 static void ov62_0224568C(UnkStruct_0208C06C *param0);
 static void ov62_0224576C(UnkStruct_0208C06C *param0);
@@ -601,7 +601,14 @@ static void ov62_022417C0(UnkStruct_0208C06C *param0, int param1)
         { 5, 11, 20, 2 },
         { 5, 15, 20, 2 },
     };
-    const int v6[] = { 48, 49, 50, 125, 125, 125 };
+    const int v6[] = {
+        pl_msg_00000010_00048,
+        pl_msg_00000010_00049,
+        pl_msg_00000010_00050,
+        pl_msg_00000010_00125,
+        pl_msg_00000010_00125,
+        pl_msg_00000010_00125,
+    };
 
     switch (param1) {
     case 0:
@@ -649,20 +656,20 @@ static void ov62_022418DC(UnkStruct_0208C06C *param0, int param1)
     UnkStruct_ov62_02241204 *v0 = param0->unk_860;
     Window *v1;
     String *v2;
-    int v3;
+    int entryID;
 
     v1 = &v0->unk_614[3];
     Window_FillTilemap(v1, 0x0);
 
     if (param1 == 0xff) {
-        v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 125);
+        v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00125);
     } else {
         if ((param1 == UnkEnum_0202F510_33) || (param1 == UnkEnum_0202F510_34) || (param1 == UnkEnum_0202F510_35) || (param1 == UnkEnum_0202F510_36)) {
-            v3 = 165 + (param1 - UnkEnum_0202F510_33);
-            v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, v3);
+            entryID = pl_msg_00000010_00165 + (param1 - UnkEnum_0202F510_33);
+            v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         } else {
-            v3 = 132 + param1;
-            v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, v3);
+            entryID = pl_msg_00000010_00132 + param1;
+            v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         }
     }
 
@@ -682,7 +689,7 @@ static void ov62_02241954(UnkStruct_0208C06C *param0, int param1)
     Window_FillTilemap(v1, 0x0);
 
     if (param1 == 0xffff) {
-        v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 125);
+        v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00125);
     } else {
         v2 = String_Init(255, HEAP_ID_102);
         MessageLoader_GetSpeciesName(param1, HEAP_ID_102, v3);
@@ -706,18 +713,18 @@ static void ov62_022419D4(UnkStruct_0208C06C *param0, int country, int region)
     Window_FillTilemap(v1, 0x0);
 
     if ((country == 0xff) && (region == 0xff)) {
-        v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 125);
+        v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00125);
     } else {
         v4 = ov62_02231690(HEAP_ID_102);
 
         if (region != 0) {
             v2 = String_Init(255, HEAP_ID_102);
-            v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, 23);
+            v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00023);
             StringTemplate_SetRegionName(v4, 0, country, region);
             StringTemplate_Format(v4, v2, v3);
         } else {
             v2 = String_Init(255, HEAP_ID_102);
-            v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, 22);
+            v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00022);
             StringTemplate_SetCountryName(v4, 0, country);
             StringTemplate_Format(v4, v2, v3);
         }
@@ -743,7 +750,11 @@ static void ov62_02241AA4(UnkStruct_0208C06C *param0, int param1)
         { 7, 8, 20, 2 },
         { 7, 13, 20, 2 },
     };
-    const int v6[] = { 48, 49, 50 };
+    const int v6[] = {
+        pl_msg_00000010_00048,
+        pl_msg_00000010_00049,
+        pl_msg_00000010_00050,
+    };
 
     switch (param1) {
     case 0:
@@ -825,7 +836,7 @@ static void ov62_02241C38(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v4, 2, 3, 3, 20, 4, 14, v2);
     Window_FillTilemap(v4, 0x0);
 
-    v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, 126);
+    v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00126);
     Text_AddPrinterWithParamsAndColor(v4, FONT_SYSTEM, v3, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
     Window_ScheduleCopyToVRAM(v4);
     String_Free(v3);
@@ -835,7 +846,7 @@ static void ov62_02241C38(UnkStruct_0208C06C *param0)
     Window_Init(v4);
     Window_Add(param0->unk_14.unk_10, v4, 6, 11, 6, 10, 4, 14, v2);
     Window_FillTilemap(v4, 0x0);
-    v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, 95);
+    v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00095);
 
     {
         u32 v5 = (80 - Font_CalcMaxLineWidth(FONT_SYSTEM, v3, 0)) / 2;
@@ -878,7 +889,7 @@ static BOOL ov62_02241D24(UnkStruct_0208C06C *param0)
     case 1:
         ov62_02231664(&v0->unk_08, 0);
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 0)) {
-            ov62_02231AAC(param0, 124);
+            ov62_02231AAC(param0, pl_msg_00000010_00124);
             ov62_022417C0(param0, 0);
             ov62_02241AA4(param0, 0);
 
@@ -1085,7 +1096,7 @@ static BOOL ov62_022420B0(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231B3C(param0, 113);
+        ov62_02231B3C(param0, pl_msg_00000010_00113);
         v0->unk_4C2 = 0xff;
         ov62_022418DC(param0, v0->unk_4C2);
         ov62_02245C08(param0, 1);
@@ -1186,7 +1197,7 @@ static BOOL ov62_0224227C(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231B3C(param0, 114);
+        ov62_02231B3C(param0, pl_msg_00000010_00114);
         v0->unk_4C0 = 0xffff;
         ov62_02241954(param0, v0->unk_4C0);
         ov62_02245C08(param0, 1);
@@ -1215,7 +1226,7 @@ static void ov62_022422C0(UnkStruct_0208C06C *a0)
         Window_Init(r4);
         Window_Add(sp14->unk_14.unk_10, r4, 6, sp24, sp20, sp1c, r6, 0xe, sp28);
         Window_FillTilemap(r4, 0);
-        sp2c = MessageLoader_GetNewString(sp14->unk_14.unk_34, r7 + 0x44);
+        sp2c = MessageLoader_GetNewString(sp14->unk_14.unk_34, pl_msg_00000010_00068 + r7);
         int sp30 = ov62_0223429C(r4, sp2c);
         int sp18 = ((r6 * 8) - 0x10) / 2;
         if (ov62_02242748(sp14, r7) == 1) {
@@ -1310,7 +1321,7 @@ static BOOL ov62_02242534(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231B3C(param0, 114);
+        ov62_02231B3C(param0, pl_msg_00000010_00114);
         ov62_02245C08(param0, 1);
         ov62_022343B8(param0, 58, 7);
         param0->unk_08++;
@@ -1541,7 +1552,7 @@ static BOOL ov62_02242970(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231B3C(param0, 115);
+        ov62_02231B3C(param0, pl_msg_00000010_00115);
         v0->country = 0xff;
         v0->region = 0xff;
         ov62_022419D4(param0, v0->country, v0->region);
@@ -1620,7 +1631,7 @@ static BOOL ov62_02242B34(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 2)) {
-            ov62_02231B3C(param0, 124);
+            ov62_02231B3C(param0, pl_msg_00000010_00124);
             ov62_02241AA4(param0, 0);
             param0->unk_08++;
         }
@@ -1646,7 +1657,7 @@ static BOOL ov62_02242BB8(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231B3C(param0, 117);
+        ov62_02231B3C(param0, pl_msg_00000010_00117);
         Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
         param0->unk_08++;
         break;
@@ -1673,7 +1684,7 @@ static BOOL ov62_02242BB8(UnkStruct_0208C06C *param0)
             param0->unk_08++;
         } else {
             Sound_StopEffect(1381, 0);
-            param0->unk_14.unk_4F0.unk_0C = 118;
+            param0->unk_14.unk_4F0.unk_0C = pl_msg_00000010_00118;
             param0->unk_08++;
         }
         break;
@@ -1910,7 +1921,7 @@ static BOOL ov62_0224312C(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 0)) {
-            ov62_02231AAC(param0, 124);
+            ov62_02231AAC(param0, pl_msg_00000010_00124);
             ov62_022417C0(param0, 0);
             ov62_02241954(param0, v0->unk_4C0);
             ov62_022418DC(param0, v0->unk_4C2);
@@ -2095,7 +2106,7 @@ static BOOL ov62_02243514(UnkStruct_0208C06C *param0)
             PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
             break;
         case 2:
-            ov62_02231AAC(param0, 277);
+            ov62_02231AAC(param0, pl_msg_00000010_00277);
             param0->unk_08++;
             break;
         case 3:
@@ -2282,7 +2293,7 @@ static BOOL ov62_0224391C(UnkStruct_0208C06C *param0)
         PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
         break;
     case 2:
-        ov62_02231AAC(param0, 117);
+        ov62_02231AAC(param0, pl_msg_00000010_00117);
         ov62_02234358(param0, param0->unk_6F0, 128, 96);
 
         sub_0208B9E0(param0->unk_6F0, 1);
@@ -2618,7 +2629,7 @@ static BOOL ov62_02243FA8(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 0)) {
-            ov62_0223197C(param0, 112);
+            ov62_0223197C(param0, pl_msg_00000010_00112);
             param0->unk_08++;
         }
         PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_MAIN_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
@@ -2726,7 +2737,7 @@ static BOOL ov62_02244258(UnkStruct_0208C06C *param0)
     switch (param0->unk_08) {
     case 0:
 
-        ov62_0223197C(param0, 117);
+        ov62_0223197C(param0, pl_msg_00000010_00117);
         ov62_02234358(param0, param0->unk_6F4, 128, 96);
 
         sub_0208B9E0(param0->unk_6F4, 1);
@@ -3016,10 +3027,10 @@ static void ov62_022448E0(UnkStruct_ov62_022312B0 *param0, UnkStruct_0208C06C *p
     v1 = param1->unk_14.unk_34;
 
     if (param1->unk_88C[param2] == NULL) {
-        v0 = MessageLoader_GetNewString(v1, 8);
+        v0 = MessageLoader_GetNewString(v1, pl_msg_00000010_00008);
     } else {
         v3 = ov62_02231690(HEAP_ID_102);
-        v4 = MessageLoader_GetNewString(param1->unk_14.unk_34, 7);
+        v4 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00007);
         v5 = sub_02030B94(param1->unk_88C[param2], HEAP_ID_102);
         ov62_022349A8(param1, v5);
         v0 = String_Init(255, HEAP_ID_102);
@@ -3038,7 +3049,7 @@ static void ov62_022448E0(UnkStruct_ov62_022312B0 *param0, UnkStruct_0208C06C *p
     Window_Remove(&v2);
 }
 
-static void ov62_022449B8(UnkStruct_0208C06C *param0, int param1, BOOL param2)
+static void ov62_022449B8(UnkStruct_0208C06C *param0, int entryID, BOOL param2)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
@@ -3049,7 +3060,7 @@ static void ov62_022449B8(UnkStruct_0208C06C *param0, int param1, BOOL param2)
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 2, 1, 19, 30, 4, 14, 300);
 
-    if (param1 == 100) {
+    if (entryID == pl_msg_00000010_00100) {
         StringTemplate *v3;
         String *v4;
         String *v5;
@@ -3059,14 +3070,14 @@ static void ov62_022449B8(UnkStruct_0208C06C *param0, int param1, BOOL param2)
         v0 = String_Init(255, HEAP_ID_102);
         v4 = sub_02030B94(v6, HEAP_ID_102);
         ov62_022349A8(param0, v4);
-        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         StringTemplate_SetString(v3, 0, v4, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v3, v0, v5);
         String_Free(v4);
         String_Free(v5);
         StringTemplate_Free(v3);
     } else {
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     }
 
     Window_FillTilemap(v1, 0xCC);
@@ -3075,13 +3086,13 @@ static void ov62_022449B8(UnkStruct_0208C06C *param0, int param1, BOOL param2)
     String_Free(v0);
 }
 
-static void ov62_02244AB4(UnkStruct_0208C06C *param0, int param1, int param2)
+static void ov62_02244AB4(UnkStruct_0208C06C *param0, int entryID, int param2)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
     UnkStruct_ov62_02241204 *v2 = param0->unk_860;
 
-    if (param1 == 100) {
+    if (entryID == pl_msg_00000010_00100) {
         StringTemplate *v3;
         String *v4;
         String *v5;
@@ -3091,13 +3102,13 @@ static void ov62_02244AB4(UnkStruct_0208C06C *param0, int param1, int param2)
         v0 = String_Init(255, HEAP_ID_102);
         v4 = sub_02030B94(v6, HEAP_ID_102);
         ov62_022349A8(param0, v4);
-        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         StringTemplate_SetString(v3, 0, v4, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v3, v0, v5);
         String_Free(v4);
         String_Free(v5);
         StringTemplate_Free(v3);
-    } else if (param1 == 102) {
+    } else if (entryID == pl_msg_00000010_00102) {
         StringTemplate *v7;
         String *v8;
         String *v9;
@@ -3107,14 +3118,14 @@ static void ov62_02244AB4(UnkStruct_0208C06C *param0, int param1, int param2)
         v0 = String_Init(255, HEAP_ID_102);
         v8 = sub_02030B94(v10, HEAP_ID_102);
         ov62_022349A8(param0, v8);
-        v9 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v9 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         StringTemplate_SetString(v7, 0, v8, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v7, v0, v9);
         String_Free(v8);
         String_Free(v9);
         StringTemplate_Free(v7);
     } else {
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     }
 
     Window_FillTilemap(v1, 0xCC);
@@ -3203,7 +3214,7 @@ static BOOL ov62_02244CD4(UnkStruct_0208C06C *param0)
             PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
             break;
         case 2:
-            ov62_02231AAC(param0, 277);
+            ov62_02231AAC(param0, pl_msg_00000010_00277);
             param0->unk_08++;
             break;
         case 3:
@@ -3475,7 +3486,7 @@ static BOOL ov62_0224536C(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231AAC(param0, 119);
+        ov62_02231AAC(param0, pl_msg_00000010_00119);
         Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
         param0->unk_08++;
         break;
@@ -3514,7 +3525,7 @@ static BOOL ov62_0224536C(UnkStruct_0208C06C *param0)
 
             param0->unk_08 = 0xFF;
         } else {
-            ov62_02231AAC(param0, 119);
+            ov62_02231AAC(param0, pl_msg_00000010_00119);
             ov62_022469A0(v0, param0);
             Sound_StopEffect(1381, 0);
             Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
@@ -3592,7 +3603,7 @@ static void ov62_022455C4(UnkStruct_0208C06C *param0)
     Window_Remove(&v0->unk_6D4[0]);
 }
 
-static void ov62_022455E4(UnkStruct_0208C06C *param0, int param1)
+static void ov62_022455E4(UnkStruct_0208C06C *param0, int entryID)
 {
     UnkStruct_ov62_02241204 *v0 = param0->unk_860;
     Window *v1;
@@ -3601,7 +3612,7 @@ static void ov62_022455E4(UnkStruct_0208C06C *param0, int param1)
 
     v1 = &v0->unk_6D4[0];
     Window_FillTilemap(v1, 0x0);
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     v3 = ov62_0223429C(v1, v2);
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v3, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
     String_Free(v2);
@@ -3618,7 +3629,7 @@ static void ov62_02245640(UnkStruct_0208C06C *param0)
 
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 6, 8, 3, 16, 2, 14, v2);
-    ov62_022455E4(param0, 121 + v0->unk_1CC);
+    ov62_022455E4(param0, pl_msg_00000010_00121 + v0->unk_1CC);
 }
 
 static void ov62_0224568C(UnkStruct_0208C06C *param0)
@@ -3635,7 +3646,7 @@ static void ov62_0224568C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 4, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 130);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00130);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -3650,7 +3661,7 @@ static void ov62_0224568C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 18, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 131);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00131);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -3778,7 +3789,7 @@ static void ov62_022458A0(u32 param0, enum TouchScreenButtonState param1, void *
 
         if (country == COUNTRY_NONE) {
             Sound_PlayEffect(SEQ_SE_PL_BREC58_sseq);
-            ov62_02231B3C(v0, 128);
+            ov62_02231B3C(v0, pl_msg_00000010_00128);
         } else {
             v1->unk_4C5 = param0;
             ov62_0222FB60(v0, 5);
@@ -3793,7 +3804,7 @@ static void ov62_022458A0(u32 param0, enum TouchScreenButtonState param1, void *
 
         if (ov62_02241780(v0) == 0) {
             Sound_PlayEffect(SEQ_SE_PL_BREC58_sseq);
-            ov62_02231B3C(v0, 116);
+            ov62_02231B3C(v0, pl_msg_00000010_00116);
         } else {
             ov62_0222FB60(v0, 12);
         }
@@ -4088,7 +4099,7 @@ static BOOL ov62_02245D80(UnkStruct_0208C06C *param0)
         break;
     default:
         v0->unk_1CC ^= 1;
-        ov62_022455E4(param0, 121 + v0->unk_1CC);
+        ov62_022455E4(param0, pl_msg_00000010_00121 + v0->unk_1CC);
         return 1;
     }
 
@@ -4133,7 +4144,7 @@ static BOOL ov62_02245ECC(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 1)) {
-            ov62_022449B8(param0, 100, 0);
+            ov62_022449B8(param0, pl_msg_00000010_00100, 0);
             param0->unk_08++;
         }
 
@@ -4157,7 +4168,7 @@ static BOOL ov62_02245FE4(UnkStruct_0208C06C *param0)
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 1, 2)) {
             Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, 84, param0->unk_14.unk_10, 7, 0, 0, 0, HEAP_ID_102);
-            ov62_02244AB4(param0, 102, v0->unk_1C8);
+            ov62_02244AB4(param0, pl_msg_00000010_00102, v0->unk_1C8);
             param0->unk_08++;
         }
 
@@ -4198,7 +4209,7 @@ static BOOL ov62_02246090(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 2)) {
-            ov62_02244AB4(param0, 100, 0);
+            ov62_02244AB4(param0, pl_msg_00000010_00100, 0);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
             param0->unk_08++;
         }
@@ -4227,7 +4238,7 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 1, 2)) {
             Bg_ClearTilemap(param0->unk_14.unk_10, 6);
-            ov62_02244AB4(param0, 278, 0);
+            ov62_02244AB4(param0, pl_msg_00000010_00278, 0);
             ov62_022342BC(param0);
             param0->unk_08++;
         }
@@ -4252,7 +4263,7 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
             return 0;
         }
 
-        ov62_02244AB4(param0, 280, 0);
+        ov62_02244AB4(param0, pl_msg_00000010_00280, 0);
 
         {
             u64 v2 = sub_0202FE98(sub_0202FE04(), 4, 0);
@@ -4276,7 +4287,7 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
             param0->unk_08++;
         }
 
-        ov62_02244AB4(param0, 281, 0);
+        ov62_02244AB4(param0, pl_msg_00000010_00281, 0);
         break;
     case 6:
         if (!TouchScreen_Tapped()) {
@@ -4603,7 +4614,7 @@ static void ov62_022469A0(UnkStruct_ov62_02241204 *param0, UnkStruct_0208C06C *p
         v7[1] = v6 % 100000;
         v6 /= 100000;
         v7[2] = v6;
-        v1 = MessageLoader_GetNewString(param1->unk_14.unk_34, 295);
+        v1 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00295);
         v2 = String_Init(255, HEAP_ID_102);
 
         String_FormatInt(v8, v7[0], 5, 2, 1);
