@@ -19,7 +19,7 @@ typedef struct {
     Window unk_18;
     const UnkStruct_ov62_02248CDC *unk_28;
     ManagedSprite *unk_2C[2];
-    MessageLoader *unk_34;
+    MessageLoader *unk_34; // for TEXT_BANK_UNK_0010
     UnkStruct_ov62_02233310_sub1 unk_38;
     BOOL unk_48;
     u8 padding_4C[4];

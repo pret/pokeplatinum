@@ -203,7 +203,7 @@ BOOL ov62_02231974(UnkStruct_0208C06C *param0)
     return param0->unk_870;
 }
 
-void ov62_0223197C(UnkStruct_0208C06C *param0, int param1)
+void ov62_0223197C(UnkStruct_0208C06C *param0, int entryID)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
@@ -221,7 +221,7 @@ void ov62_0223197C(UnkStruct_0208C06C *param0, int param1)
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 6, 1, 19, 30, 4, 14, 32);
 
-    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
     Window_FillTilemap(v1, 0xCC);
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v0, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 12), NULL);
@@ -254,7 +254,7 @@ void ov62_02231A88(UnkStruct_0208C06C *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
 }
 
-void ov62_02231AAC(UnkStruct_0208C06C *param0, int param1)
+void ov62_02231AAC(UnkStruct_0208C06C *param0, int entryID)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
@@ -270,7 +270,7 @@ void ov62_02231AAC(UnkStruct_0208C06C *param0, int param1)
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 2, 1, 19, 30, 4, 14, 32);
 
-    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
     Window_FillTilemap(v1, 0xCC);
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v0, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 12), NULL);
@@ -278,7 +278,7 @@ void ov62_02231AAC(UnkStruct_0208C06C *param0, int param1)
     String_Free(v0);
 }
 
-void ov62_02231B3C(UnkStruct_0208C06C *param0, int param1)
+void ov62_02231B3C(UnkStruct_0208C06C *param0, int entryID)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
@@ -287,7 +287,7 @@ void ov62_02231B3C(UnkStruct_0208C06C *param0, int param1)
         return;
     }
 
-    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
     Window_FillTilemap(v1, 0xCC);
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v0, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 12), NULL);
@@ -309,7 +309,7 @@ void ov62_02231B8C(UnkStruct_0208C06C *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
 }
 
-void ov62_02231BC4(UnkStruct_0208C06C *param0, int param1)
+void ov62_02231BC4(UnkStruct_0208C06C *param0, int entryID)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
@@ -333,7 +333,7 @@ void ov62_02231BC4(UnkStruct_0208C06C *param0, int param1)
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 6, 1, 19, 30, 4, 14, 32);
 
-    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
     Window_FillTilemap(v1, 0xCC);
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v0, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 12), NULL);
@@ -371,19 +371,20 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             { 0x4, 0x15, 0x18, 0x2 }
         };
 
+        // ???
         const int Unk_ov62_022489F8[] = {
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14,
-            0x14
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
         };
 
         v1 = 1;
@@ -415,7 +416,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
         v10 = &param0->unk_0C[0];
         v6 = sub_02030B94(v11, HEAP_ID_102);
         ov62_022349A8(param1, v6);
-        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 13);
+        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00013);
         v8 = String_Init(255, HEAP_ID_102);
 
         StringTemplate_SetString(v9, 0, v6, 0, 1, GAME_LANGUAGE);
@@ -434,7 +435,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             int v12 = sub_02030CCC(v11);
 
             v10 = &param0->unk_0C[2];
-            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, 15);
+            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00015);
             v7 = sub_02030B94(v11, HEAP_ID_102);
             ov62_022349A8(param1, v7);
             v8 = String_Init(255, HEAP_ID_102);
@@ -454,7 +455,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
 
         {
             v10 = &param0->unk_0C[3];
-            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, 16);
+            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00016);
             Window_FillTilemap(v10, 0x00);
             Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, ov62_0223429C(v10, v8), 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
             Window_ScheduleCopyToVRAM(v10);
@@ -467,14 +468,14 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
                 v10 = &param0->unk_0C[4];
                 Window_FillTilemap(v10, 0x00);
                 if (country == 0) {
-                    v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, 21);
+                    v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00021);
 
                     Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
                     Window_ScheduleCopyToVRAM(v10);
                     String_Free(v8);
                 } else {
                     v8 = String_Init(255, HEAP_ID_102);
-                    v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, 22);
+                    v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00022);
                     StringTemplate_SetCountryName(v9, 0, country);
                     StringTemplate_Format(v9, v8, v6);
 
@@ -486,7 +487,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
                         v10 = &param0->unk_0C[5];
                         Window_FillTilemap(v10, 0x00);
                         v8 = String_Init(255, HEAP_ID_102);
-                        v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, 23);
+                        v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00023);
                         StringTemplate_SetRegionName(v9, 0, country, region);
                         StringTemplate_Format(v9, v8, v6);
 
@@ -503,7 +504,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
 
         {
             v10 = &param0->unk_0C[6];
-            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, 17);
+            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00017);
             Window_FillTilemap(v10, 0x00);
             Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, ov62_0223429C(v10, v8), 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
             Window_ScheduleCopyToVRAM(v10);
@@ -773,18 +774,18 @@ static void ov62_022323CC(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *p
     v3 = &param0->unk_18;
 
     if ((country == COUNTRY_NONE) && (region == 0)) {
-        v0 = MessageLoader_GetNewString(param1->unk_14.unk_34, 125);
+        v0 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00125);
     } else {
         v2 = ov62_02231690(HEAP_ID_102);
 
         if (region != 0) {
             v0 = String_Init(255, HEAP_ID_102);
-            v1 = MessageLoader_GetNewString(param1->unk_14.unk_34, 23);
+            v1 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00023);
             StringTemplate_SetRegionName(v2, 0, country, region);
             StringTemplate_Format(v2, v0, v1);
         } else {
             v0 = String_Init(255, HEAP_ID_102);
-            v1 = MessageLoader_GetNewString(param1->unk_14.unk_34, 22);
+            v1 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00022);
             StringTemplate_SetCountryName(v2, 0, country);
             StringTemplate_Format(v2, v0, v1);
         }
@@ -888,7 +889,7 @@ void ov62_02232594(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *param1, 
         for (v0 = 0; v0 < param0->unk_10; v0++) {
             v4 = String_Init(255, HEAP_ID_102);
             v5 = String_Init(255, HEAP_ID_102);
-            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, 99);
+            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00099);
 
             String_FormatInt(v5, (v0 + 1), 2, 1, 1);
             String_CopyChars(v4, param1->unk_8B4.unk_1D58[v0]->unk_00.unk_00);
@@ -972,7 +973,7 @@ void ov62_02232778(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *param1, 
     }
 
     for (v0 = 0; v0 < param0->unk_10; v0++) {
-        v3 = MessageLoader_GetNewString(param1->unk_14.unk_34, 88 + param5);
+        v3 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00088 + param5);
 
         v4 = String_Init(255, HEAP_ID_102);
         v6 = String_Init(255, HEAP_ID_102);
@@ -1158,7 +1159,7 @@ int ov62_02232C78(UnkStruct_ov62_02233310 *a0, UnkStruct_0208C06C *a1, int a2, i
     }
 
     for (i = sp18; i < sp34; i++) {
-        sp54 = MessageLoader_GetNewString(a1->unk_14.unk_34, 88 + a3);
+        sp54 = MessageLoader_GetNewString(a1->unk_14.unk_34, pl_msg_00000010_00088 + a3);
         sp50 = String_Init(255, HEAP_ID_102);
         r7 = String_Init(255, HEAP_ID_102);
         sp48 = String_Init(255, HEAP_ID_102);
@@ -1301,7 +1302,7 @@ int ov62_02233064(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *param1)
         for (v4 = 0; v4 < param0->unk_10; v4++) {
             v7 = String_Init(255, HEAP_ID_102);
             v8 = String_Init(255, HEAP_ID_102);
-            v9 = MessageLoader_GetNewString(param1->unk_14.unk_34, 99);
+            v9 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00099);
 
             String_FormatInt(v8, (v5 + v4 + 1), 2, 1, 1);
             String_CopyChars(v7, param1->unk_8B4.unk_1D58[v5 + v4]->unk_00.unk_00);
@@ -1989,7 +1990,12 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
         };
 
         int v5[] = {
-            0x14, 0x14, 0x14, 0xA, 0x14, 0x14
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00010,
+            pl_msg_00000010_00020,
+            pl_msg_00000010_00020,
         };
 
         v1 = 1;
@@ -2028,7 +2034,7 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
         v10 = &param0->unk_3C[0];
         v6 = sub_02030B94(v11, HEAP_ID_102);
         ov62_022349A8(param1, v6);
-        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 7);
+        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00007);
         v8 = String_Init(255, HEAP_ID_102);
 
         StringTemplate_SetString(v9, 0, v6, 0, 1, GAME_LANGUAGE);
@@ -2045,7 +2051,7 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
             int v12 = sub_0202FE98(param0->unk_04, 3, 0);
 
             v10 = &param0->unk_3C[1];
-            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, 132 + v12);
+            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00132 + v12);
 
             Window_FillTilemap(v10, 0x0);
             Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -2060,7 +2066,7 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
             if (v13 != 0) {
                 v10 = &param0->unk_3C[2];
                 v6 = String_Init(255, HEAP_ID_102);
-                v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 9);
+                v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00009);
                 v8 = String_Init(255, HEAP_ID_102);
 
                 String_FormatInt(v6, v13, 4, 0, 1);
@@ -2099,9 +2105,9 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
                 int v20 = (v16[2] / 10) % 10;
 
                 if ((v20 == 0) && (v14 != 0)) {
-                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 12);
+                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00012);
                 } else {
-                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 11);
+                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00011);
                 }
             }
 
@@ -2531,55 +2537,55 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
     param0->unk_14.unk_4F0.unk_18 = 1;
 
     {
-        int v0 = 194;
+        int v0 = pl_msg_00000010_00194;
 
         switch (param3) {
         case 0:
             switch (param2) {
             case 0:
-                v0 = 244;
+                v0 = pl_msg_00000010_00244;
                 break;
             case 1:
-                v0 = 245;
+                v0 = pl_msg_00000010_00245;
                 break;
             case 2:
-                v0 = 246;
+                v0 = pl_msg_00000010_00246;
                 break;
             case 3:
-                v0 = 247;
+                v0 = pl_msg_00000010_00247;
                 break;
             case 4:
-                v0 = 248;
+                v0 = pl_msg_00000010_00248;
                 break;
             case 5:
-                v0 = 249;
+                v0 = pl_msg_00000010_00249;
                 break;
             case 6:
-                v0 = 250;
+                v0 = pl_msg_00000010_00250;
                 break;
             case 7:
-                v0 = 251;
+                v0 = pl_msg_00000010_00251;
                 break;
             case 8:
-                v0 = 252;
+                v0 = pl_msg_00000010_00252;
                 break;
             case 9:
-                v0 = 253;
+                v0 = pl_msg_00000010_00253;
                 break;
             case 10:
-                v0 = 254;
+                v0 = pl_msg_00000010_00254;
                 break;
             case 11:
-                v0 = 255;
+                v0 = pl_msg_00000010_00255;
                 break;
             case 12:
-                v0 = 256;
+                v0 = pl_msg_00000010_00256;
                 break;
             case 13:
-                v0 = 257;
+                v0 = pl_msg_00000010_00257;
                 break;
             case 14:
-                v0 = 258;
+                v0 = pl_msg_00000010_00258;
                 break;
             default:
                 GF_ASSERT(FALSE);
@@ -2589,34 +2595,34 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
         case 1:
             switch (param2) {
             case 0:
-                v0 = 259;
+                v0 = pl_msg_00000010_00259;
                 break;
             case 1:
-                v0 = 260;
+                v0 = pl_msg_00000010_00260;
                 break;
             case 2:
-                v0 = 261;
+                v0 = pl_msg_00000010_00261;
                 break;
             case 3:
-                v0 = 262;
+                v0 = pl_msg_00000010_00262;
                 break;
             case 4:
-                v0 = 263;
+                v0 = pl_msg_00000010_00263;
                 break;
             case 5:
-                v0 = 264;
+                v0 = pl_msg_00000010_00264;
                 break;
             case 6:
-                v0 = 265;
+                v0 = pl_msg_00000010_00265;
                 break;
             case 7:
-                v0 = 266;
+                v0 = pl_msg_00000010_00266;
                 break;
             case 8:
-                v0 = 267;
+                v0 = pl_msg_00000010_00267;
                 break;
             case 9:
-                v0 = 268;
+                v0 = pl_msg_00000010_00268;
                 break;
             default:
                 GF_ASSERT(FALSE);
@@ -2628,22 +2634,22 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 0:
                 switch (param2) {
                 case 0:
-                    v0 = 194;
+                    v0 = pl_msg_00000010_00194;
                     break;
                 case 1:
-                    v0 = 195;
+                    v0 = pl_msg_00000010_00195;
                     break;
                 case 2:
-                    v0 = 196;
+                    v0 = pl_msg_00000010_00196;
                     break;
                 case 3:
-                    v0 = 197;
+                    v0 = pl_msg_00000010_00197;
                     break;
                 case 4:
-                    v0 = 198;
+                    v0 = pl_msg_00000010_00198;
                     break;
                 case 5:
-                    v0 = 199;
+                    v0 = pl_msg_00000010_00199;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2653,16 +2659,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 1:
                 switch (param2) {
                 case 0:
-                    v0 = 200;
+                    v0 = pl_msg_00000010_00200;
                     break;
                 case 1:
-                    v0 = 201;
+                    v0 = pl_msg_00000010_00201;
                     break;
                 case 2:
-                    v0 = 202;
+                    v0 = pl_msg_00000010_00202;
                     break;
                 case 3:
-                    v0 = 203;
+                    v0 = pl_msg_00000010_00203;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2672,25 +2678,25 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 2:
                 switch (param2) {
                 case 0:
-                    v0 = 204;
+                    v0 = pl_msg_00000010_00204;
                     break;
                 case 1:
-                    v0 = 205;
+                    v0 = pl_msg_00000010_00205;
                     break;
                 case 2:
-                    v0 = 206;
+                    v0 = pl_msg_00000010_00206;
                     break;
                 case 3:
-                    v0 = 207;
+                    v0 = pl_msg_00000010_00207;
                     break;
                 case 4:
-                    v0 = 208;
+                    v0 = pl_msg_00000010_00208;
                     break;
                 case 5:
-                    v0 = 209;
+                    v0 = pl_msg_00000010_00209;
                     break;
                 case 6:
-                    v0 = 210;
+                    v0 = pl_msg_00000010_00210;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2700,16 +2706,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 3:
                 switch (param2) {
                 case 0:
-                    v0 = 211;
+                    v0 = pl_msg_00000010_00211;
                     break;
                 case 1:
-                    v0 = 212;
+                    v0 = pl_msg_00000010_00212;
                     break;
                 case 2:
-                    v0 = 213;
+                    v0 = pl_msg_00000010_00213;
                     break;
                 case 3:
-                    v0 = 214;
+                    v0 = pl_msg_00000010_00214;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2719,13 +2725,13 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 4:
                 switch (param2) {
                 case 0:
-                    v0 = 215;
+                    v0 = pl_msg_00000010_00215;
                     break;
                 case 1:
-                    v0 = 216;
+                    v0 = pl_msg_00000010_00216;
                     break;
                 case 2:
-                    v0 = 217;
+                    v0 = pl_msg_00000010_00217;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2735,22 +2741,22 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 5:
                 switch (param2) {
                 case 0:
-                    v0 = 218;
+                    v0 = pl_msg_00000010_00218;
                     break;
                 case 1:
-                    v0 = 219;
+                    v0 = pl_msg_00000010_00219;
                     break;
                 case 2:
-                    v0 = 220;
+                    v0 = pl_msg_00000010_00220;
                     break;
                 case 3:
-                    v0 = 221;
+                    v0 = pl_msg_00000010_00221;
                     break;
                 case 4:
-                    v0 = 222;
+                    v0 = pl_msg_00000010_00222;
                     break;
                 case 5:
-                    v0 = 223;
+                    v0 = pl_msg_00000010_00223;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2760,28 +2766,28 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 6:
                 switch (param2) {
                 case 0:
-                    v0 = 224;
+                    v0 = pl_msg_00000010_00224;
                     break;
                 case 1:
-                    v0 = 225;
+                    v0 = pl_msg_00000010_00225;
                     break;
                 case 2:
-                    v0 = 226;
+                    v0 = pl_msg_00000010_00226;
                     break;
                 case 3:
-                    v0 = 227;
+                    v0 = pl_msg_00000010_00227;
                     break;
                 case 4:
-                    v0 = 228;
+                    v0 = pl_msg_00000010_00228;
                     break;
                 case 5:
-                    v0 = 229;
+                    v0 = pl_msg_00000010_00229;
                     break;
                 case 6:
-                    v0 = 230;
+                    v0 = pl_msg_00000010_00230;
                     break;
                 case 7:
-                    v0 = 231;
+                    v0 = pl_msg_00000010_00231;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2791,16 +2797,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 7:
                 switch (param2) {
                 case 0:
-                    v0 = 232;
+                    v0 = pl_msg_00000010_00232;
                     break;
                 case 1:
-                    v0 = 233;
+                    v0 = pl_msg_00000010_00233;
                     break;
                 case 2:
-                    v0 = 234;
+                    v0 = pl_msg_00000010_00234;
                     break;
                 case 3:
-                    v0 = 235;
+                    v0 = pl_msg_00000010_00235;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2810,16 +2816,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 8:
                 switch (param2) {
                 case 0:
-                    v0 = 236;
+                    v0 = pl_msg_00000010_00236;
                     break;
                 case 1:
-                    v0 = 237;
+                    v0 = pl_msg_00000010_00237;
                     break;
                 case 2:
-                    v0 = 238;
+                    v0 = pl_msg_00000010_00238;
                     break;
                 case 3:
-                    v0 = 239;
+                    v0 = pl_msg_00000010_00239;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2923,6 +2929,6 @@ static void ov62_022349E4(String *param0, enum HeapID heapID)
     String_Clear(param0);
     v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0010, heapID);
 
-    MessageLoader_GetString(v0, 332, param0);
+    MessageLoader_GetString(v0, pl_msg_00000010_00332, param0);
     MessageLoader_Free(v0);
 }
