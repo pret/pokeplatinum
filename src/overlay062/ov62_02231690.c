@@ -2927,7 +2927,7 @@ static void ov62_022349E4(String *param0, enum HeapID heapID)
     MessageLoader *v0;
 
     String_Clear(param0);
-    v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0010, heapID);
+    v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_VS_RECORDER, heapID);
 
     MessageLoader_GetString(v0, pl_msg_00000010_00332, param0);
     MessageLoader_Free(v0);
