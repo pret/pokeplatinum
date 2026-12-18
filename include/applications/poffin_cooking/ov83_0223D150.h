@@ -5,8 +5,8 @@
 
 #include "trainer_info.h"
 
-void ov83_0223D150(PoffinCooking *cooking, TrainerInfo *playerTrainerInfo);
-void ov83_0223D1EC(PoffinCooking *cooking);
+void ov83_0223D150(PoffinCookingApp *app, TrainerInfo *playerTrainerInfo);
+void ov83_0223D1EC(PoffinCookingApp *app);
 void ov83_0223D204(int param0, int param1, void *param2, void *param3);
 void ov83_0223D210(int param0, int param1, void *param2, void *param3);
 void ov83_0223D21C(int param0, int param1, void *param2, void *param3);
