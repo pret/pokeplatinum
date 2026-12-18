@@ -5,7 +5,7 @@ typedef struct {
     int unk_00;
     int unk_04;
     int unk_08;
-    int unk_0C;
+    int unk_0C; // Entry ID for TEXT_BANK_UNK_0010
     int unk_10;
     int unk_14;
     BOOL unk_18;

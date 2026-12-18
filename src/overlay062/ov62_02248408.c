@@ -21,6 +21,8 @@
 #include "system.h"
 #include "unk_0202F1D4.h"
 
+#include "res/text/bank/unk_0010.h"
+
 static void ov62_0224856C(String *param0, enum HeapID heapID);
 
 extern BattleRecording *gBattleRecording;
@@ -100,7 +102,7 @@ static void ov62_0224856C(String *param0, enum HeapID heapID)
 
     v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0010, heapID);
 
-    MessageLoader_GetString(v0, 332, param0);
+    MessageLoader_GetString(v0, pl_msg_00000010_00332, param0);
     MessageLoader_Free(v0);
 }
 

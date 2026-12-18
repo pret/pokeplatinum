@@ -38,6 +38,8 @@
 #include "unk_0208C010.h"
 #include "vram_transfer.h"
 
+#include "res/text/bank/unk_0010.h"
+
 static void ov62_0222F670(BgConfig *param0);
 static void ov62_0222F848(UnkStruct_0208C06C *param0);
 
@@ -689,7 +691,7 @@ BOOL ov62_0222FD3C(UnkStruct_0208C06C *param0)
     default:
         if ((v0 == 0) || (v0 == 1) || (v0 == 2) || (v0 == 3)) {
             if (param0->unk_87C[v0] == NULL) {
-                ov62_0223197C(param0, 269);
+                ov62_0223197C(param0, pl_msg_00000010_00269);
                 v1 = 0;
             }
         }
@@ -700,14 +702,14 @@ BOOL ov62_0222FD3C(UnkStruct_0208C06C *param0)
             v1 = DressUpPhoto_HasData(photo);
 
             if (v1 == FALSE) {
-                ov62_0223197C(param0, 290);
+                ov62_0223197C(param0, pl_msg_00000010_00290);
             }
         }
         break;
     case 6:
         if (v0 == 100) {
             if (ov62_02231974(param0)) {
-                ov62_0223197C(param0, 273);
+                ov62_0223197C(param0, pl_msg_00000010_00273);
                 v1 = 0;
             }
         }
@@ -715,7 +717,7 @@ BOOL ov62_0222FD3C(UnkStruct_0208C06C *param0)
     case 2:
         if (v0 == 9999) {
             if (param0->unk_87C[0] == NULL) {
-                ov62_0223197C(param0, 129);
+                ov62_0223197C(param0, pl_msg_00000010_00129);
                 v1 = 0;
             }
         }
@@ -770,9 +772,9 @@ static void ov62_0222FE1C(u32 param0, enum TouchScreenButtonState param1, void *
         }
 
         if (v0->unk_86C == 999) {
-            ov62_02231BC4(v0, 193);
+            ov62_02231BC4(v0, pl_msg_00000010_00193);
         } else if (v0->unk_86C == 9999) {
-            ov62_02231BC4(v0, 301);
+            ov62_02231BC4(v0, pl_msg_00000010_00301);
         } else {
             if (v0->unk_89C) {
                 ov62_02231A1C(v0);
