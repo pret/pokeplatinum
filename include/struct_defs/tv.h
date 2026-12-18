@@ -4,7 +4,6 @@
 #include "constants/tv_broadcast.h"
 
 #include "struct_defs/struct_0202E7E4.h"
-#include "struct_defs/struct_0202E7F0.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
@@ -12,6 +11,7 @@
 #include "struct_defs/struct_0202E828.h"
 #include "struct_defs/struct_0202E834.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
+#include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
 #include "charcode.h"
 
@@ -54,7 +54,7 @@ typedef struct TVBroadcast {
     TVWifiEpisode unk_8AC[8];
     TVSegment_ContestHall_ShowcasedPokemon showcasedPokemon;
     UnkStruct_0202E7E4 unk_ADE;
-    UnkStruct_0202E7F0 unk_B02;
+    TVSegment_PoffinCooking_PoffinData poffinData;
     UnkStruct_0202E7FC unk_B04;
     UnkStruct_0202E808 safariGame;
     UnkStruct_0202E810 unk_B10;

@@ -1,0 +1,9 @@
+#ifndef POKEPLATINUM_STRUCT_TV_SEGMENT_POFFIN_COOKING_POFFIN_DATA
+#define POKEPLATINUM_STRUCT_TV_SEGMENT_POFFIN_COOKING_POFFIN_DATA
+
+typedef struct TVSegment_PoffinCooking_PoffinData {
+    u8 hasCooked;
+    u8 poffinType;
+} TVSegment_PoffinCooking_PoffinData;
+
+#endif // POKEPLATINUM_STRUCT_TV_SEGMENT_POFFIN_COOKING_POFFIN_DATA
