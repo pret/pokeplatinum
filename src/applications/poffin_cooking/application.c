@@ -571,10 +571,10 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *berrySelect, PoffinCooking *c
 
         if (cooking->isInGroup == FALSE) {
             GameRecords_IncrementTrainerScore(records, TRAINER_SCORE_EVENT_COOKED_POFFINS_ALONE);
-            GameRecords_IncrementRecordValue(records, RECORD_TIMES_COOKING_POFFINS_ALONE);
+            GameRecords_IncrementRecordValue(records, RECORD_TIMES_COOKED_POFFINS_ALONE);
         } else {
             GameRecords_IncrementTrainerScore(records, TRAINER_SCORE_EVENT_COOKED_POFFINS_IN_A_GROUP);
-            GameRecords_IncrementRecordValue(records, RECORD_TIMES_COOKING_POFFINS_IN_A_GROUP);
+            GameRecords_IncrementRecordValue(records, RECORD_TIMES_COOKED_POFFINS_IN_A_GROUP);
         }
     }
 
