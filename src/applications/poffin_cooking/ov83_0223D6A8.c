@@ -714,7 +714,7 @@ void ov83_0223E2FC(UnkStruct_ov83_0223E244 *param0)
 
 BOOL ov83_0223E32C(UnkStruct_ov83_0223E244 *param0)
 {
-    if (Sprite_IsAnimated(param0->unk_08) == FALSE) {
+    if (!Sprite_IsAnimated(param0->unk_08)) {
         return TRUE;
     }
 
@@ -1177,7 +1177,7 @@ static void PoffinCooking_PrintTimeOverflowedBurnedTotal(UnkStruct_ov83_0223E824
     Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_TIME], 0, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     StringTemplate_SetNumber(param0->messages->template, 0, param0->unk_24->unk_58.minutes, 2, 2, 1);
     StringTemplate_SetNumber(param0->messages->template, 1, param0->unk_24->unk_58.seconds, 2, 2, 1);
-    StringTemplate_SetNumber(param0->messages->template, 2, param0->unk_24->unk_58.subseconds, 2, 2, 1);
+    StringTemplate_SetNumber(param0->messages->template, 2, param0->unk_24->unk_58.centiseconds, 2, 2, 1);
     StringTemplate_Format(param0->messages->template, param0->messages->buffer, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_TIME_TOTAL]);
     Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->buffer, 160, 24, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);
     Text_AddPrinterWithParamsAndColor(param0->unk_08[1], FONT_SYSTEM, param0->messages->resultStrs[POFFIN_COOKING_RESULTS_MESSAGE_OVERFLOWED], 0, 48, TEXT_SPEED_INSTANT, TEXT_COLOR(1, 2, 15), NULL);

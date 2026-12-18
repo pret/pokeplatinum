@@ -795,5 +795,5 @@ void ov83_022401AC(UnkStruct_ov83_0223FDB0 *param0, UnkStruct_ov83_0223FE50 *par
     timeCooking -= v0->minutes * (60 * 30);
     v0->seconds = timeCooking / 30;
     timeCooking -= v0->seconds * 30;
-    v0->subseconds = (100 * timeCooking) / 30;
+    v0->centiseconds = (100 * timeCooking) / 30;
 }

@@ -9,7 +9,7 @@ typedef struct PoffinCookingTotals {
     u8 level;
     u8 minutes;
     u8 seconds;
-    u8 subseconds;
+    u8 centiseconds;
     u8 padding[3];
 } PoffinCookingTotals;
 

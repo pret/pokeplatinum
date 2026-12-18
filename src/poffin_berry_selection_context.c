@@ -14,7 +14,7 @@
 #include "save_player.h"
 #include "savedata.h"
 
-static PoffinBerrySelectionContext *CreateContext_Internal(BOOL isInGroup, SaveData *saveData, enum HeapID heapID, JournalEntry *journalEntry)
+static PoffinBerrySelectionContext *PoffinBerrySelectionContext_New(BOOL isInGroup, SaveData *saveData, enum HeapID heapID, JournalEntry *journalEntry)
 {
     PoffinBerrySelectionContext *ctx = Heap_Alloc(heapID, sizeof(PoffinBerrySelectionContext));
     MI_CpuClear8(ctx, sizeof(PoffinBerrySelectionContext));
@@ -45,17 +45,17 @@ static void FieldTask_OpenPoffinBerrySelection(FieldSystem *fieldSystem, PoffinB
     FieldSystem_StartChildProcess(fieldSystem, &appTemplate, ctx);
 }
 
-PoffinBerrySelectionContext *PoffinBerrySelectionContext_CreateLocal(FieldSystem *fieldSystem, BOOL isInGroup, enum HeapID heapID)
+PoffinBerrySelectionContext *PoffinBerrySelectionContext_NewLocal(FieldSystem *fieldSystem, BOOL isInGroup, enum HeapID heapID)
 {
-    PoffinBerrySelectionContext *ctx = CreateContext_Internal(isInGroup, FieldSystem_GetSaveData(fieldSystem), heapID, fieldSystem->journalEntry);
+    PoffinBerrySelectionContext *ctx = PoffinBerrySelectionContext_New(isInGroup, FieldSystem_GetSaveData(fieldSystem), heapID, fieldSystem->journalEntry);
     FieldTask_OpenPoffinBerrySelection(fieldSystem, ctx);
 
     return ctx;
 }
 
-PoffinBerrySelectionContext *PoffinBerrySelectionContext_CreateOnline(FieldSystem *fieldSystem, enum HeapID heapID, BOOL voiceChat)
+PoffinBerrySelectionContext *PoffinBerrySelectionContext_NewOnline(FieldSystem *fieldSystem, enum HeapID heapID, BOOL voiceChat)
 {
-    PoffinBerrySelectionContext *ctx = CreateContext_Internal(TRUE, FieldSystem_GetSaveData(fieldSystem), heapID, fieldSystem->journalEntry);
+    PoffinBerrySelectionContext *ctx = PoffinBerrySelectionContext_New(TRUE, FieldSystem_GetSaveData(fieldSystem), heapID, fieldSystem->journalEntry);
     ctx->isOnline = TRUE;
     ctx->voiceChat = voiceChat;
 
