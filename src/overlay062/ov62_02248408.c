@@ -21,7 +21,7 @@
 #include "system.h"
 #include "unk_0202F1D4.h"
 
-#include "res/text/bank/unk_0010.h"
+#include "res/text/bank/vs_recorder.h"
 
 static void ov62_0224856C(String *param0, enum HeapID heapID);
 
@@ -100,7 +100,7 @@ static void ov62_0224856C(String *param0, enum HeapID heapID)
 
     String_Clear(param0);
 
-    v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0010, heapID);
+    v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_VS_RECORDER, heapID);
 
     MessageLoader_GetString(v0, pl_msg_00000010_00332, param0);
     MessageLoader_Free(v0);
