@@ -1332,7 +1332,7 @@ Overlay poffin_berry_selection
 Overlay poffin_cooking
 {
 	After poffin_berry_selection
-	Object src/applications/poffin_cooking/application.c
+	Object src/applications/poffin_cooking/main.c
 	Object src/applications/poffin_cooking/ov83_0223C958.c
 	Object src/applications/poffin_cooking/ov83_0223D144.c
 	Object src/applications/poffin_cooking/ov83_0223D150.c

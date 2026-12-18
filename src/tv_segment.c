@@ -17,7 +17,6 @@
 #include "struct_defs/image_clips.h"
 #include "struct_defs/special_encounter.h"
 #include "struct_defs/struct_0202E7E4.h"
-#include "struct_defs/struct_0202E7F0.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
@@ -25,6 +24,7 @@
 #include "struct_defs/struct_0202E828.h"
 #include "struct_defs/struct_0202E834.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
+#include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
 #include "applications/poketch/poketch_system.h"
 #include "field/field_system.h"

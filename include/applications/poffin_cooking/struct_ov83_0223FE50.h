@@ -4,7 +4,7 @@
 #include "applications/poffin_cooking/struct_ov83_0223D2E8.h"
 #include "applications/poffin_cooking/struct_ov83_0223DB4C.h"
 #include "applications/poffin_cooking/struct_ov83_0223DB4C_sub1.h"
-#include "applications/poffin_cooking/struct_ov83_022401AC.h"
+#include "applications/poffin_cooking/struct_poffin_cooking_totals.h"
 
 #include "poffin.h"
 #include "trainer_info.h"

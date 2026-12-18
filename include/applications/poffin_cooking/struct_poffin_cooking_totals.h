@@ -1,7 +1,7 @@
-#ifndef POKEPLATINUM_STRUCT_OV83_022401AC_H
-#define POKEPLATINUM_STRUCT_OV83_022401AC_H
+#ifndef POKEPLATINUM_STRUCT_POFFIN_COOKING_TOTALS
+#define POKEPLATINUM_STRUCT_POFFIN_COOKING_TOTALS
 
-typedef struct {
+typedef struct PoffinCookingTotals {
     u32 overflowCount;
     u32 burnedCount;
     u32 sparkleBonus; // set, but never read
@@ -13,4 +13,4 @@ typedef struct {
     u8 padding[3];
 } PoffinCookingTotals;
 
-#endif // POKEPLATINUM_STRUCT_OV83_022401AC_H
+#endif // POKEPLATINUM_STRUCT_POFFIN_COOKING_TOTALS

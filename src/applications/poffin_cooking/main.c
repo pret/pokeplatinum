@@ -1,4 +1,4 @@
-#include "applications/poffin_cooking/application.h"
+#include "applications/poffin_cooking/main.h"
 
 #include <nitro.h>
 #include <string.h>
@@ -117,10 +117,9 @@ static void PoffinCooking_VBlankCallback(void *data)
 BOOL PoffinCooking_Init(ApplicationManager *appMan, int *stateUnused)
 {
     PoffinBerrySelectionData *berrySelect = ApplicationManager_Args(appMan);
-    PoffinCookingApp *app;
 
     Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_POFFIN_COOKING, HEAP_SIZE_POFFIN_COOKING);
-    app = ApplicationManager_NewData(appMan, sizeof(PoffinCookingApp), HEAP_ID_POFFIN_COOKING);
+    PoffinCookingApp *app = ApplicationManager_NewData(appMan, sizeof(PoffinCookingApp), HEAP_ID_POFFIN_COOKING);
     memset(app, 0, sizeof(PoffinCookingApp));
 
     berrySelect->buffer = app;

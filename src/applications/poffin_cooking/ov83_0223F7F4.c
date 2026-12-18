@@ -16,7 +16,7 @@
 #include "applications/poffin_cooking/struct_ov83_0223FDB0.h"
 #include "applications/poffin_cooking/struct_ov83_0223FDB0_sub1.h"
 #include "applications/poffin_cooking/struct_ov83_0223FE50.h"
-#include "applications/poffin_cooking/struct_ov83_022401AC.h"
+#include "applications/poffin_cooking/struct_poffin_cooking_totals.h"
 
 #include "berry_data.h"
 #include "heap.h"

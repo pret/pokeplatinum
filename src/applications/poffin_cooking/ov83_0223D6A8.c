@@ -23,10 +23,10 @@
 #include "applications/poffin_cooking/struct_ov83_0223F410.h"
 #include "applications/poffin_cooking/struct_ov83_0223F4AC.h"
 #include "applications/poffin_cooking/struct_ov83_0223F670.h"
-#include "applications/poffin_cooking/struct_ov83_0223F7A4.h"
 #include "applications/poffin_cooking/struct_ov83_0223FCE8.h"
 #include "applications/poffin_cooking/struct_ov83_0223FE50.h"
 #include "applications/poffin_cooking/struct_poffin_cooking_result_sprite.h"
+#include "applications/poffin_cooking/struct_poffin_cooking_yes_no_menu.h"
 
 #include "bg_window.h"
 #include "font.h"

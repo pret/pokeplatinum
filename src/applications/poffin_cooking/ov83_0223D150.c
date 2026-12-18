@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "applications/poffin_cooking/application.h"
+#include "applications/poffin_cooking/main.h"
 #include "applications/poffin_cooking/ov83_0223D144.h"
 #include "applications/poffin_cooking/ov83_0223D4CC.h"
 #include "applications/poffin_cooking/ov83_0223F7F4.h"
@@ -13,7 +13,7 @@
 #include "applications/poffin_cooking/struct_ov83_0223DB4C_sub1.h"
 #include "applications/poffin_cooking/struct_ov83_0223F88C.h"
 #include "applications/poffin_cooking/struct_ov83_0223FCE8.h"
-#include "applications/poffin_cooking/struct_ov83_022401AC.h"
+#include "applications/poffin_cooking/struct_poffin_cooking_totals.h"
 
 #include "communication_information.h"
 #include "communication_system.h"

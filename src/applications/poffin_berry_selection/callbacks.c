@@ -4,7 +4,7 @@
 #include "applications/bag/application.h"
 #include "applications/berry_tag.h"
 #include "applications/poffin_berry_selection.h"
-#include "applications/poffin_cooking/application.h"
+#include "applications/poffin_cooking/main.h"
 
 #include "bag.h"
 #include "bag_context.h"

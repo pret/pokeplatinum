@@ -3,7 +3,7 @@
 
 #include "poffin_sprite.h"
 
-typedef struct {
+typedef struct PoffinCookingResultSprite {
     PoffinSpriteManager *spriteMan;
     PoffinSprite *sprite;
 } PoffinCookingResultSprite;
