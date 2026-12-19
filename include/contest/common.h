@@ -126,12 +126,12 @@ typedef struct ContestEffectData {
     ContestEffectMessage actingMessages[CONTEST_EFFECT_NUM_ACTING_MESSAGES];
 } ContestEffectData;
 
-typedef struct OpponentDressUp {
+typedef struct OpponentDressUpTemplate {
     PhotoAccessory accessories[CONTEST_PHOTO_ACCESSORY_COUNT];
     u8 numAccessories;
     s8 monPriority;
     s8 backdrop;
     u8 padding_53;
-} OpponentDressUp;
+} OpponentDressUpTemplate;
 
 #endif // POKEPLATINUM_CONTEST_COMMON_H

@@ -458,8 +458,8 @@ void Contest_SelectOpponents(Contest *contest, enum HeapID heapID, int numOppone
 
 void Contest_DressUpOpponentPhotos(Contest *contest, enum HeapID heapID)
 {
-    OpponentDressUp *dressUps = LoadMemberFromNARC(NARC_INDEX_CONTEST__DATA__CONTEST_DATA, CONTEST_DATA_OPPONENT_DRESS_UPS, FALSE, heapID, TRUE);
-    OpponentDressUp *dressUp;
+    OpponentDressUpTemplate *dressUps = LoadMemberFromNARC(NARC_INDEX_CONTEST__DATA__CONTEST_DATA, CONTEST_DATA_OPPONENT_DRESS_UPS, FALSE, heapID, TRUE);
+    OpponentDressUpTemplate *dressUp;
     int firstOpponentID;
     int dressUpID;
 
