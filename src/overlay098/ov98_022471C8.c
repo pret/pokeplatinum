@@ -17,7 +17,6 @@
 #include "overlay098/struct_ov98_02246E88.h"
 
 #include "bg_window.h"
-#include "colored_arrow.h"
 #include "comm_manager.h"
 #include "font.h"
 #include "game_options.h"
@@ -27,6 +26,7 @@
 #include "inlines.h"
 #include "list_menu.h"
 #include "menu.h"
+#include "menu_cursor.h"
 #include "message.h"
 #include "narc.h"
 #include "network_icon.h"
@@ -90,7 +90,7 @@ typedef struct {
     int unk_C0;
     Window unk_C4;
     Window unk_D4;
-    ColoredArrow *unk_E4;
+    MenuCursor *unk_E4;
     s32 unk_E8;
     UnkStruct_ov61_0222C3B0 unk_EC;
 } UnkStruct_ov98_02247704;
@@ -640,7 +640,7 @@ static void ov98_02247704(UnkStruct_ov98_02247704 *param0)
     Bg_MaskPalette(BG_LAYER_MAIN_0, 0);
     Bg_MaskPalette(BG_LAYER_SUB_0, 0);
 
-    inline_ov61_0222C3B0(&param0->unk_EC, v1, 4, 109);
+    inline_ov61_0222C3B0(&param0->unk_EC, v1, 4, HEAP_ID_109);
 
     NARC_dtor(v1);
 
@@ -706,7 +706,7 @@ static Menu *ov98_02247B24(BgConfig *param0, int param1, int param2)
     v0.tilemapTop = param1;
     v0.baseTile = param2;
 
-    return Menu_MakeYesNoChoice(param0, &v0, 1 + (18 + 12), 11, 109);
+    return Menu_MakeYesNoChoice(param0, &v0, 1 + (18 + 12), 11, HEAP_ID_109);
 }
 
 static Menu *ov98_02247B58(BgConfig *param0, int param1, int param2, int param3)
@@ -717,7 +717,7 @@ static Menu *ov98_02247B58(BgConfig *param0, int param1, int param2, int param3)
     v0.tilemapTop = param1;
     v0.baseTile = param2;
 
-    return Menu_MakeYesNoChoiceWithCursorAt(param0, &v0, 1 + (18 + 12), 11, param3, 109);
+    return Menu_MakeYesNoChoiceWithCursorAt(param0, &v0, 1 + (18 + 12), 11, param3, HEAP_ID_109);
 }
 
 static int ov98_02247B98(UnkStruct_ov98_02247704 *param0)
@@ -767,9 +767,9 @@ static int ov98_02247B98(UnkStruct_ov98_02247704 *param0)
         v0 = ListMenu_ProcessInput(param0->unk_A4);
 
         switch (v0) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             Sound_PlayEffect(SE_CONFIRM_sseq_3);
             ov98_02246E88(param0->unk_00, 6, 0);
             param0->unk_9C = 29;
@@ -820,10 +820,10 @@ static int ov98_02247D50(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 ov98_02249714(param0, param0->unk_34, 27, TEXT_SPEED_FAST, 0xf0f);
                 sub_02030D5C(param0->unk_00->saveData, 0, 0);
             } else {
@@ -858,10 +858,10 @@ static int ov98_02247E38(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_08 = 0;
             } else {
                 ov98_02249714(param0, param0->unk_34, 29, TEXT_SPEED_FAST, 0xf0f);
@@ -910,7 +910,7 @@ static void ov98_02247F08(UnkStruct_ov98_02247704 *param0)
     v0 = MessageLoader_GetNewString(param0->unk_34, 43);
     Text_AddPrinterWithParams(&param0->unk_D4, FONT_SYSTEM, v0, Unk_ov98_02249D60[1][0] + 12, Unk_ov98_02249D60[1][1], TEXT_SPEED_NO_TRANSFER, NULL);
     String_Free(v0);
-    ColoredArrow_Print(param0->unk_E4, &param0->unk_D4, Unk_ov98_02249D60[param0->unk_B0][0], Unk_ov98_02249D60[param0->unk_B0][1]);
+    MenuCursor_Print(param0->unk_E4, &param0->unk_D4, Unk_ov98_02249D60[param0->unk_B0][0], Unk_ov98_02249D60[param0->unk_B0][1]);
     Window_CopyToVRAM(&param0->unk_D4);
 }
 
@@ -1007,7 +1007,7 @@ static int ov98_02248350(UnkStruct_ov98_02247704 *param0)
         Window_DrawStandardFrame(&param0->unk_D4, TRUE, 31, 11);
         Window_CopyToVRAM(&param0->unk_D4);
 
-        param0->unk_E4 = ColoredArrow_New(HEAP_ID_109);
+        param0->unk_E4 = MenuCursor_New(HEAP_ID_109);
 
         Window_FillTilemap(&param0->unk_48, 15);
         Window_EraseMessageBox(&param0->unk_48, TRUE);
@@ -1080,7 +1080,7 @@ static int ov98_02248350(UnkStruct_ov98_02247704 *param0)
         Window_ClearAndCopyToVRAM(&param0->unk_D4);
         Window_Remove(&param0->unk_D4);
 
-        ColoredArrow_Free(param0->unk_E4);
+        MenuCursor_Free(param0->unk_E4);
 
         Bg_ClearTilemap(param0->unk_04, BG_LAYER_MAIN_3);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, FALSE);
@@ -1107,10 +1107,10 @@ static int ov98_02248684(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_94++;
             } else {
                 ov98_02249714(param0, param0->unk_34, 9, TEXT_SPEED_FAST, 0xf0f);
@@ -1133,10 +1133,10 @@ static int ov98_02248684(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     default: {
-        int v2 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v2 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v2 != 0xffffffff) {
-            if (v2 == 0xfffffffe) {
+        if (v2 != MENU_NOTHING_CHOSEN) {
+            if (v2 == MENU_CANCEL) {
                 ov98_02249714(param0, param0->unk_34, 10, TEXT_SPEED_FAST, 0xf0f);
                 ov98_02247AE8(param0, 34, 0);
             } else {
@@ -1196,10 +1196,10 @@ static int ov98_02248804(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 3: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 ov98_02247AE8(param0, 34, 0);
             } else {
                 param0->unk_94++;
@@ -1223,10 +1223,10 @@ static int ov98_02248804(UnkStruct_ov98_02247704 *param0)
 
 static int ov98_022488F8(UnkStruct_ov98_02247704 *param0)
 {
-    int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+    int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-    if (v0 != 0xffffffff) {
-        if (v0 == 0xfffffffe) {
+    if (v0 != MENU_NOTHING_CHOSEN) {
+        if (v0 == MENU_CANCEL) {
             CommManager_EndWifiMail();
             ov98_02246E88(param0->unk_00, 6, 0);
             param0->unk_08 = 29;
@@ -1587,10 +1587,10 @@ static int ov98_02248DF4(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_08 = 21;
             } else {
                 param0->unk_94++;
@@ -1631,10 +1631,10 @@ static int ov98_02248EE0(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, 109);
+        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
-        if (v0 != 0xffffffff) {
-            if (v0 == 0xfffffffe) {
+        if (v0 != MENU_NOTHING_CHOSEN) {
+            if (v0 == MENU_CANCEL) {
                 param0->unk_08 = 19;
             } else {
                 ov98_02247AE8(param0, 26, 0);

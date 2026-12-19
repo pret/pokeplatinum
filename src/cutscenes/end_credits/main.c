@@ -153,11 +153,11 @@ BOOL EndCreditsApp_Init(ApplicationManager *appMan, int *state)
     endCreditsApp->mainScreenStringsManager = EndCreditsStrings_CreateManager(endCreditsApp->bgConfig, -240 - 192 - 16, BG_LAYER_SUB_1, 15, endCreditsApp->messageLoader);
 
     G2_SetWnd0Position(0, 192 - 24, 255, 192);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, 1);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, 1);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2S_SetWnd0Position(0, 0, 255, 24);
-    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, 1);
-    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, 1);
+    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
+    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_W0);
     GXS_SetVisibleWnd(GX_WNDMASK_W0);
 

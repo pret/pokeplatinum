@@ -958,7 +958,7 @@ static void ov22_02256C38(UnkStruct_ov22_02255D44 *param0)
 
 static void ov22_02256C48(UnkStruct_ov22_02255D44 *param0, BOOL *param1)
 {
-    SysTask *v0 = SysTask_StartAndAllocateParam(ov22_02256C70, sizeof(UnkStruct_ov22_02256C48), 10, 13);
+    SysTask *v0 = SysTask_StartAndAllocateParam(ov22_02256C70, sizeof(UnkStruct_ov22_02256C48), 10, HEAP_ID_13);
     UnkStruct_ov22_02256C48 *v1 = SysTask_GetParam(v0);
     v1->unk_00 = param0;
     v1->unk_04 = param1;
@@ -1038,7 +1038,7 @@ static void ov22_02256C70(SysTask *param0, void *param1)
 
 static void ov22_02256DB8(UnkStruct_ov22_02255D44 *param0, BOOL *param1)
 {
-    SysTask *v0 = SysTask_StartAndAllocateParam(ov22_02256DE0, sizeof(UnkStruct_ov22_02256C48), 10, 13);
+    SysTask *v0 = SysTask_StartAndAllocateParam(ov22_02256DE0, sizeof(UnkStruct_ov22_02256C48), 10, HEAP_ID_13);
     UnkStruct_ov22_02256C48 *v1 = SysTask_GetParam(v0);
 
     v1->unk_00 = param0;
@@ -1178,7 +1178,7 @@ static void ov22_02256FD8(ContestPhoto *param0, UnkStruct_ov22_02257964 *param1,
     ContestPhoto_SetMonFromSprite(param0, param1->unk_2C.unk_4C.mon, &param1->unk_2C.unk_4C);
 
     if (trainerInfo) {
-        name = TrainerInfo_NameNewString(trainerInfo, 13);
+        name = TrainerInfo_NameNewString(trainerInfo, HEAP_ID_13);
         gender = TrainerInfo_Gender(trainerInfo);
         ContestPhoto_SetTrainerNameAndGender(param0, name, gender);
         String_Free(name);

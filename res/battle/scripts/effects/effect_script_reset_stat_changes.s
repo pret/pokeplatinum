@@ -1,0 +1,6 @@
+#include "macros/btlcmd.inc"
+
+
+ResetStatChanges:
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_FLAGS_INDIRECT, MOVE_SIDE_EFFECT_ON_HIT|MOVE_SUBSCRIPT_PTR_RESET_ALL_STAT_STAGES
+    End 

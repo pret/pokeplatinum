@@ -13,7 +13,7 @@
     "accuracy": 100,
     "pp": 30,
     "effect": {
-        "type": "BATTLE_EFFECT_PSYWAVE",
+        "type": "BATTLE_EFFECT_MAGNITUDE",
         "chance": 0
     },
     "range": "RANGE_ALL_ADJACENT",

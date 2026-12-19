@@ -270,7 +270,7 @@ int ContestPhoto_Size(void)
     return sizeof(ContestPhoto);
 }
 
-DressUpPhoto *DressUpPhoto_New(u32 heapID)
+DressUpPhoto *DressUpPhoto_New(enum HeapID heapID)
 {
     DressUpPhoto *duPhoto = Heap_Alloc(heapID, sizeof(DressUpPhoto));
     DressUpPhoto_InitInternal(duPhoto);
@@ -278,7 +278,7 @@ DressUpPhoto *DressUpPhoto_New(u32 heapID)
     return duPhoto;
 }
 
-ContestPhoto *ContestPhoto_New(u32 heapID)
+ContestPhoto *ContestPhoto_New(enum HeapID heapID)
 {
     ContestPhoto *contestPhoto = Heap_Alloc(heapID, sizeof(ContestPhoto));
     ContestPhoto_InitInternal(contestPhoto);

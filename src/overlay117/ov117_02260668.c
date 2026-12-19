@@ -349,8 +349,8 @@ int ov117_0226098C(ApplicationManager *appMan, int *param1)
         case 1:
             GX_SetVisibleWnd(GX_WNDMASK_W1);
             G2_SetWnd1Position(4, 192 - 32 + 8, 8 * 9 + 4, 192 - 8);
-            G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_OBJ, 0);
-            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+            G2_SetWnd1InsidePlane(GX_WND_PLANEMASK_OBJ, FALSE);
+            G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
             ov117_02266210(v0);
             v0->unk_20 = 2;
         case 2:

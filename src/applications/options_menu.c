@@ -266,7 +266,7 @@ BOOL OptionsMenu_Main(ApplicationManager *appMan, int *state)
         choiceYesNo = ProcessConfirmationInput(menuData);
 
         if (choiceYesNo != MENU_NOTHING_CHOSEN) {
-            if (choiceYesNo == 0) {
+            if (choiceYesNo == MENU_YES) {
                 Sound_StopEffect(SE_CONFIRM_sseq_3, 0);
                 Sound_PlayEffect(SEQ_SE_DP_SAVE_sseq);
                 menuData->saveSelections = 1;
@@ -743,7 +743,7 @@ static const u8 sFirstChoicePerEntry[MAX_ENTRIES] = {
     OptionsMenu_Text_BattleStyleShift,
     OptionsMenu_Text_ButtonModeNormal,
     OptionsMenu_Text_MessageBoxStyle_01,
-    NULL,
+    0,
 };
 
 static void LoadAllEntryChoices(OptionsMenuData *menuData)

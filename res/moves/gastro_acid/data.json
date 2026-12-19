@@ -13,7 +13,7 @@
     "accuracy": 100,
     "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_SUPRESS_ABILITY",
+        "type": "BATTLE_EFFECT_SUPPRESS_ABILITY",
         "chance": 0
     },
     "range": "RANGE_SINGLE_TARGET",

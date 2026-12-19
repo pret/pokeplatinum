@@ -115,7 +115,6 @@ static void ov65_0222E87C(UnkStruct_ov65_0222EBE0 *param0, UnkStruct_ov65_022354
 static void ov65_0222E8A8(UnkStruct_ov65_0222EBE0 *param0, UnkStruct_ov65_022354D8 *param1);
 static int ov65_02230164(UnkStruct_ov65_0222EBE0 *param0);
 static UnkStruct_ov65_022354D8 *ov65_0222E8D4(UnkStruct_ov65_0222EBE0 *param0, u32 param1);
-static void ov65_0222E90C(BgConfig *param0, UnkStruct_ov65_0222E99C *param1, NARC *param2, u32 param3);
 static void ov65_0222E99C(UnkStruct_ov65_0222E99C *param0);
 static void ov65_0222E9C0(BgConfig *param0, UnkStruct_ov65_0222E99C *param1, u32 param2, u8 param3, u8 param4, u32 param5, u32 param6);
 static void ov65_0222EA38(BgConfig *param0, UnkStruct_ov65_0222E99C *param1, u32 param2, u8 param3, u8 param4, u32 param5);
@@ -702,7 +701,7 @@ static void ov65_0222E01C(UnkStruct_ov65_0222EBE0 *param0)
     ov65_0222E638(param0->unk_15C);
     ov65_0222ECA8(param0, v0);
 
-    inline_ov61_0222C3B0(&param0->unk_E2C, v0, 4, 54);
+    inline_ov61_0222C3B0(&param0->unk_E2C, v0, 4, HEAP_ID_54);
 
     SetVBlankCallback(ov65_0222E5E0, param0);
 
@@ -1193,19 +1192,19 @@ static UnkStruct_ov65_022354D8 *ov65_0222E8D4(UnkStruct_ov65_0222EBE0 *param0, u
     return NULL;
 }
 
-static void ov65_0222E90C(BgConfig *param0, UnkStruct_ov65_0222E99C *param1, NARC *param2, u32 param3)
+static void ov65_0222E90C(BgConfig *param0, UnkStruct_ov65_0222E99C *param1, NARC *param2, u32 heapID)
 {
-    Graphics_LoadPaletteFromOpenNARC(param2, 13, 0, 8 * 32, 2 * 32, param3);
-    Graphics_LoadPaletteFromOpenNARC(param2, 13, 4, 13 * 32, 2 * 32, param3);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(param2, 12, param0, 1, 0, 0, 0, param3);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(param2, 12, param0, 6, 0, 0, 0, param3);
+    Graphics_LoadPaletteFromOpenNARC(param2, 13, 0, 8 * 32, 2 * 32, heapID);
+    Graphics_LoadPaletteFromOpenNARC(param2, 13, 4, 13 * 32, 2 * 32, heapID);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(param2, 12, param0, 1, 0, 0, 0, heapID);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(param2, 12, param0, 6, 0, 0, 0, heapID);
 
     if (param1->unk_08 == NULL) {
-        param1->unk_08 = Graphics_GetCharDataFromOpenNARC(param2, 12, 0, &param1->unk_0C, param3);
+        param1->unk_08 = Graphics_GetCharDataFromOpenNARC(param2, 12, 0, &param1->unk_0C, heapID);
     }
 
     if (param1->unk_00 == NULL) {
-        param1->unk_00 = Graphics_GetScrnDataFromOpenNARC(param2, 14, 0, &param1->unk_04, param3);
+        param1->unk_00 = Graphics_GetScrnDataFromOpenNARC(param2, 14, 0, &param1->unk_04, heapID);
     }
 }
 
@@ -1461,7 +1460,7 @@ static void ov65_0222EDD0(void)
 {
     {
         CharTransferTemplate v0 = {
-            20, 128 * 1024, 16 * 1024, 54
+            20, 128 * 1024, 16 * 1024, HEAP_ID_54
         };
 
         CharTransfer_InitWithVramModes(&v0, GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_32K);
@@ -1479,7 +1478,7 @@ static void ov65_0222EE18(UnkStruct_ov65_0222EBE0 *param0, NARC *param1)
     int v0;
 
     NNS_G2dInitOamManagerModule();
-    RenderOam_Init(0, 126, 0, 32, 0, 126, 0, 32, 54);
+    RenderOam_Init(0, 126, 0, 32, 0, 126, 0, 32, HEAP_ID_54);
 
     param0->unk_18C = SpriteList_InitRendering(8, &param0->unk_190, HEAP_ID_54);
 
@@ -1617,7 +1616,7 @@ static int ov65_0222F010(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
             ov65_02232CA8(param0, 18);
 
-            param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, 54);
+            param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
             param0->unk_3A8 = 6;
         } else if (!DWC_CheckValidConsole(WiFiList_GetUserData(param0->unk_00))) {
             ov65_02232CA8(param0, 20);
@@ -1634,7 +1633,7 @@ static int ov65_0222F010(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F164(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_02238944, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_02238944, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 2;
     }
 
@@ -1644,12 +1643,12 @@ static int ov65_0222F164(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F1A8(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             param0->unk_04 = CommManager_LoginWifiBattleServer(param0->saveData, sizeof(UnkStruct_0207DFAC));
             ov65_02232B58(param0, 23, 1);
             GF_ASSERT(param0->unk_188 == NULL);
@@ -1672,7 +1671,7 @@ static int ov65_0222F21C(UnkStruct_ov65_0222EBE0 *param0, int param1)
         Bg_SetPriority(BG_LAYER_MAIN_1, 0);
         Bg_SetPriority(BG_LAYER_MAIN_0, 3);
 
-        param0->unk_184 = Menu_MakeYesNoChoiceWithCursorAt(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, 1, 54);
+        param0->unk_184 = Menu_MakeYesNoChoiceWithCursorAt(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, 1, HEAP_ID_54);
         param0->unk_3A8 = 4;
     }
 
@@ -1682,17 +1681,17 @@ static int ov65_0222F21C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F288(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
         Window_EraseMessageBox(&param0->unk_360, 0);
         Window_Remove(&param0->unk_360);
 
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             ov65_02232CA8(param0, 22);
-            param0->unk_184 = Menu_MakeYesNoChoiceWithCursorAt(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, 1, 54);
+            param0->unk_184 = Menu_MakeYesNoChoiceWithCursorAt(param0->unk_15C, &Unk_ov65_02238954, (512 - (18 + 12)) - 9, 11, 1, HEAP_ID_54);
             param0->unk_3A8 = 5;
         } else {
             param0->unk_3A8 = 34;
@@ -1705,9 +1704,9 @@ static int ov65_0222F288(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
         Bg_SetPriority(BG_LAYER_MAIN_3, 0);
@@ -1717,7 +1716,7 @@ static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
         Window_EraseMessageBox(&param0->unk_360, 0);
         Window_Remove(&param0->unk_360);
 
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             WiFiList_Init(param0->unk_00);
             Email_Init(SaveData_SaveTable(param0->saveData, SAVE_TABLE_ENTRY_EMAIL));
             BattleFrontierSave_ClearAllWFCStats(SaveData_GetBattleFrontier(param0->saveData));
@@ -1738,9 +1737,9 @@ static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F3DC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
     } else {
         Bg_SetPriority(BG_LAYER_MAIN_0, 3);
@@ -1750,7 +1749,7 @@ static int ov65_0222F3DC(UnkStruct_ov65_0222EBE0 *param0, int param1)
         Window_EraseMessageBox(&param0->unk_360, 0);
         Window_Remove(&param0->unk_360);
 
-        if (v1 == 0) {
+        if (v1 == MENU_YES) {
             param0->unk_3A8 = 14;
             param0->unk_04 = CommManager_LoginWifiBattleServer(param0->saveData, sizeof(UnkStruct_0207DFAC));
             ov65_02232B58(param0, 23, 1);
@@ -1984,7 +1983,7 @@ static int ov65_0222F808(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F868(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 12;
     }
 
@@ -1994,11 +1993,11 @@ static int ov65_0222F868(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F8AC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         CommManager_LogoutWifi();
         ov65_02232E58(param0, 16);
         param0->unk_3A8 = 13;
@@ -2029,8 +2028,8 @@ static int ov65_0222F90C(UnkStruct_ov65_0222EBE0 *param0, int param1)
                 param0->unk_B4C[v0] = NULL;
             }
 
-            RenderOam_ClearMain(54);
-            RenderOam_ClearSub(54);
+            RenderOam_ClearMain(HEAP_ID_54);
+            RenderOam_ClearSub(HEAP_ID_54);
         }
 
         if (ov65_02232FCC(param0) == 1) {
@@ -2226,7 +2225,7 @@ static void ov65_0222FD70(UnkStruct_ov65_0222EBE0 *param0)
     TextColor v0;
     int v1, v2, v3;
     TrainerInfo *v4 = SaveData_GetTrainerInfo(param0->saveData);
-    String *v5 = TrainerInfo_NameNewString(v4, 54);
+    String *v5 = TrainerInfo_NameNewString(v4, HEAP_ID_54);
     u32 v6;
 
     if (!Window_IsInUse(&param0->unk_340)) {
@@ -2330,7 +2329,7 @@ static int ov65_0222FFAC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
     v3 = NARC_ctor(NARC_INDEX_DATA__WIFIP2PMATCH, HEAP_ID_54);
 
-    ov65_0222E90C(param0->unk_15C, &param0->unk_BD0, v3, 54);
+    ov65_0222E90C(param0->unk_15C, &param0->unk_BD0, v3, HEAP_ID_54);
     ov65_02232F30(param0);
     ov65_02232DFC(param0);
 
@@ -2353,7 +2352,7 @@ static int ov65_0222FFAC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
         param0->unk_115A = sub_0202AFB4(param0->unk_00);
 
-        ov65_02235060(&param0->unk_3EC, 54, v3, param0->unk_15C, v5, param0->unk_115A);
+        ov65_02235060(&param0->unk_3EC, HEAP_ID_54, v3, param0->unk_15C, v5, param0->unk_115A);
         v4 = ov65_02235380(&param0->unk_3EC, v5);
         ov65_0222E87C(param0, v4);
     }
@@ -2823,7 +2822,7 @@ static int ov65_022309D0(UnkStruct_ov65_0222EBE0 *param0, int param1)
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
         WiFiList_SetHostFriendCurrentDate(param0->unk_00, NintendoWFC_GetHostFriendIdx());
 
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 26;
     }
 
@@ -2833,14 +2832,14 @@ static int ov65_022309D0(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_02230A30(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         if ((CommManager_GetMatchmakingState() >= 4) || CommManager_GetDisconnectedWifi() || !CommSys_IsPlayerConnected(0)) {
             ov65_02232DFC(param0);
 
             ov65_02232E58(param0, 16);
-            Menu_DestroyForExit(param0->unk_184, 54);
+            Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
             param0->unk_3D0 = -1;
             param0->unk_3BC = 20;
             param0->unk_3A8 = 65;
@@ -2849,7 +2848,7 @@ static int ov65_02230A30(UnkStruct_ov65_0222EBE0 *param0, int param1)
         }
 
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         if (!CommManager_CheckWifiError()) {
             ov65_02232E58(param0, 16);
             CommManager_EndBattleWifiMatch();
@@ -3010,7 +3009,7 @@ static int ov65_02230D20(UnkStruct_ov65_0222EBE0 *param0, int param1)
     ov65_022355FC(&param0->unk_3EC);
 
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 41;
     }
 
@@ -3020,23 +3019,23 @@ static int ov65_02230D20(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_02230D6C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     ov65_022355FC(&param0->unk_3EC);
 
     if ((param0->unk_3D0 == -1) && (NintendoWFC_GetLatestNewClientFriendIdx() != WFC_NOT_A_FRIEND)) {
         NintendoWFC_SetVoiceChatEnabled(param0->unk_04->unk_00.unk_21);
 
-        if (v1 == 0xffffffff) {
-            Menu_DestroyForExit(param0->unk_184, 54);
+        if (v1 == MENU_NOTHING_CHOSEN) {
+            Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         }
 
-        v1 = 1;
+        v1 = MENU_NO;
     }
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         ov65_02232E58(param0, 16);
         CommManager_SetState_LoginWifi();
         ov65_0223503C(param0);
@@ -3253,13 +3252,13 @@ static int ov65_02230FBC(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v0 = ListMenu_ProcessInput(param0->unk_158);
 
     if (0 != ov65_02230140(param0)) {
-        v0 = 0xfffffffe;
+        v0 = MENU_CANCEL;
     }
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return param1;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         param0->unk_3A8 = 19;
         ov65_02232DFC(param0);
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
@@ -3442,9 +3441,9 @@ static int ov65_02231440(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v0 = ListMenu_ProcessInput(param0->unk_158);
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return param1;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
         param0->unk_3A8 = 36;
         break;
@@ -3764,7 +3763,7 @@ static BOOL ov65_02231A54(void)
 static void ov65_02231A74(UnkStruct_ov65_0222EBE0 *param0, u32 unused)
 {
     JournalEntry *journalEntry = SaveData_GetJournal(param0->saveData);
-    void *journalEntryOnlineEvent = JournalEntry_CreateEventMisc(54, ONLINE_EVENT_WIFI_CLUB);
+    void *journalEntryOnlineEvent = JournalEntry_CreateEventMisc(HEAP_ID_54, ONLINE_EVENT_WIFI_CLUB);
 
     JournalEntry_SaveData(journalEntry, journalEntryOnlineEvent, JOURNAL_ONLINE_EVENT);
 }
@@ -3782,7 +3781,7 @@ static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v6 = ov65_02230140(param0);
 
     if (0 != v6) {
-        v0 = 0xfffffffe;
+        v0 = MENU_CANCEL;
     }
 
     v2 = ov65_02235254(&param0->unk_3EC);
@@ -3803,7 +3802,7 @@ static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         if (v7 == NULL) {
             ListMenu_Free(param0->unk_158, NULL, NULL);
             ov65_02232DC0(param0, v2 - 1);
@@ -3827,7 +3826,7 @@ static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
         return param1;
 
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
         param0->unk_3A8 = 19;
         break;
@@ -4367,7 +4366,7 @@ static int ov65_022325AC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_022325C4(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 58;
     }
 
@@ -4377,23 +4376,23 @@ static int ov65_022325C4(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_02232608(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (Text_IsPrinterActive(param0->unk_180) != 0) {
         return param1;
     }
 
     if (0 != ov65_02230140(param0)) {
-        if (v1 == 0xffffffff) {
-            Menu_DestroyForExit(param0->unk_184, 54);
+        if (v1 == MENU_NOTHING_CHOSEN) {
+            Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         }
 
-        v1 = 0xfffffffe;
+        v1 = MENU_CANCEL;
     }
 
-    if (v1 == 0xffffffff) {
+    if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
-    } else if (v1 == 0) {
+    } else if (v1 == MENU_YES) {
         ov65_02232B58(param0, 26, 1);
         param0->unk_3A8 = 59;
         param0->unk_3BC = 1;
@@ -4454,7 +4453,7 @@ static int ov65_02232734(UnkStruct_ov65_0222EBE0 *param0, int param1)
     CommManager_SetErrorHandling(0, 1);
 
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 62;
     }
 
@@ -4471,18 +4470,18 @@ static int ov65_0223278C(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     if (CommManager_IsLoginBattleWifi() || CommManager_GetDisconnectedWifi() || (CommManager_GetMatchmakingState() >= 3)) {
-        Menu_DestroyForExit(param0->unk_184, 54);
+        Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         ov65_02232B58(param0, 101, 0);
         param0->unk_3A8 = 28;
     } else if (CommManager_CheckWifiError()) {
-        Menu_DestroyForExit(param0->unk_184, 54);
+        Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         ov65_0222F6EC(param0);
     } else {
-        v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+        v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             return param1;
-        } else if (v1 == 0) {
+        } else if (v1 == MENU_YES) {
             ov65_02232B58(param0, 138, 0);
             GF_ASSERT(param0->unk_188 == NULL);
             param0->unk_188 = Window_AddWaitDial(&param0->unk_330, 512 - (18 + 12));
@@ -4534,7 +4533,7 @@ static int ov65_0223288C(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, 54);
+        param0->unk_184 = Menu_MakeYesNoChoice(param0->unk_15C, &Unk_ov65_0223894C, (512 - (18 + 12)) - 9, 11, HEAP_ID_54);
         param0->unk_3A8 = 64;
     }
 
@@ -4555,7 +4554,7 @@ static int ov65_0223294C(UnkStruct_ov65_0222EBE0 *param0, int param1)
         v5 = ov65_0222E8D4(param0, v3);
 
         if (v5 == NULL) {
-            Menu_DestroyForExit(param0->unk_184, 54);
+            Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
             ov65_02232DC0(param0, v3 - 1);
             ov65_02232B58(param0, 16, 0);
             param0->unk_3A8 = 29;
@@ -4566,7 +4565,7 @@ static int ov65_0223294C(UnkStruct_ov65_0222EBE0 *param0, int param1)
             v4 = v6->unk_21;
 
             if ((param0->unk_3DE != v2) || (param0->unk_3E0 != v4)) {
-                Menu_DestroyForExit(param0->unk_184, 54);
+                Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
                 ov65_02232DC0(param0, v3 - 1);
                 ov65_02232B58(param0, 16, 0);
                 param0->unk_3A8 = 29;
@@ -4576,20 +4575,20 @@ static int ov65_0223294C(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     if (CommManager_GetMatchmakingState() >= 3) {
-        Menu_DestroyForExit(param0->unk_184, 54);
+        Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         ov65_02232B58(param0, 18, 0);
         CommManager_EndWifiMatch();
         param0->unk_3A8 = 29;
         return param1;
     } else if (CommManager_CheckWifiError()) {
-        Menu_DestroyForExit(param0->unk_184, 54);
+        Menu_DestroyForExit(param0->unk_184, HEAP_ID_54);
         ov65_0222F6EC(param0);
     } else {
-        v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, 54);
+        v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
-        if (v1 == 0xffffffff) {
+        if (v1 == MENU_NOTHING_CHOSEN) {
             return param1;
-        } else if (v1 == 0) {
+        } else if (v1 == MENU_YES) {
             v2 = ov65_0222DED4(param0->unk_3DE);
 
             if (29 == v2) {

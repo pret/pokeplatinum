@@ -57,7 +57,7 @@ BgConfig *BgConfig_New(enum HeapID heapID)
     return bgConfig;
 }
 
-u32 BgConfig_GetHeapID(BgConfig *bgConfig)
+enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig)
 {
     return bgConfig->heapID;
 }
@@ -760,7 +760,7 @@ static void CopyOrDecompressData(const void *src, void *dest, u32 size)
         return;
     }
 
-    if ((((u32)src % 4) == 0) && (((u32)dest % 4) == 0) && (((u16)size % 4) == 0)) {
+    if ((((uPtr)src % 4) == 0) && (((uPtr)dest % 4) == 0) && (((u16)size % 4) == 0)) {
         MI_CpuCopy32(src, dest, size);
         return;
     }

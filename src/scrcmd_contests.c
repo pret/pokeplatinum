@@ -1,7 +1,6 @@
 #include "scrcmd_contests.h"
 
 #include <nitro.h>
-#include <string.h>
 
 #include "constants/string.h"
 
@@ -12,6 +11,7 @@
 #include "overlay005/hblank_system.h"
 #include "overlay006/link_contest_record_display.h"
 
+#include "chatot_cry.h"
 #include "field_script_context.h"
 #include "field_system.h"
 #include "image_clips.h"

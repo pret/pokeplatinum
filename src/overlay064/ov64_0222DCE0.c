@@ -950,7 +950,7 @@ static void ov64_0222E3D8(UnkStruct_ov64_0222E21C *param0, enum HeapID heapID)
 
     {
         CharTransferTemplate v2 = {
-            64, 0x14000, 0, 0
+            64, 0x14000, 0, HEAP_ID_SYSTEM
         };
 
         v2.heapID = heapID;
@@ -1317,9 +1317,9 @@ static int ov64_0222EA70(UnkStruct_ov64_0222F038 *param0, UnkStruct_ov64_0222E06
         v3 = Menu_ProcessInputAndHandleExit(param0->unk_2C, heapID);
 
         switch (v3) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             ov64_0222F050(param0);
             param1->unk_04 = 3;
             break;
@@ -1695,9 +1695,9 @@ static int ov64_0222F0C4(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
         v0 = Menu_ProcessInputAndHandleExit(param0->unk_FC, heapID);
 
         switch (v0) {
-        case 0xffffffff:
+        case MENU_NOTHING_CHOSEN:
             break;
-        case 0xfffffffe:
+        case MENU_CANCEL:
             ov64_0222FF18(param0);
             ov64_0222EA28(param2, 1);
             param1->unk_04 = 2;
@@ -2105,9 +2105,9 @@ static u32 ov64_0222FB24(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
     v0 = ListMenu_ProcessInput(param0->unk_F8);
 
     switch (v0) {
-    case 0xffffffff:
+    case MENU_NOTHING_CHOSEN:
         return v1;
-    case 0xfffffffe:
+    case MENU_CANCEL:
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
         ov64_0222EA28(param2, 1);
         v1 = 2;
@@ -2295,8 +2295,8 @@ static void ov64_0222FF5C(UnkStruct_ov64_0222F0C4 *param0)
 
     Sprite_SetPosition(param0->unk_104, &v0);
 
-    G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2, 0);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+    G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BGALL ^ GX_WND_PLANEMASK_BG3, FALSE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
 
     Sound_PlayEffect(SEQ_SE_DP_UG_025_sseq);

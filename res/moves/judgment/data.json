@@ -13,7 +13,7 @@
     "accuracy": 100,
     "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_JUDGEMENT",
+        "type": "BATTLE_EFFECT_JUDGMENT",
         "chance": 0
     },
     "range": "RANGE_SINGLE_TARGET",

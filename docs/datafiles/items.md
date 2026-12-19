@@ -76,8 +76,8 @@ or in battle. All fields are optional and default to `0` or `false`.
 | `speedStages`       | `u8`    | Speed stage change (0–4).                                        |
 | `accStages`         | `u8`    | Accuracy stage change (0–4).                                     |
 | `critStages`        | `u8`    | Critical-hit ratio stage change (0–2).                           |
-| `hpRestored`        | `s8`    | HP restored. Use `-1` for 100%, `-2` for 50%, or `-3` for 25%.   |
-| `ppRestored`        | `s8`    | PP restored. Use `-1` for 100%.                                  |
+| `hpRestored`        | `int`   | HP restored (0-252); `-1` for 100%, `-2` for 50%, `-3` for 25%.  |
+| `ppRestored`        | `int`   | PP restored (0-126); `-1` for 100%.                              |
 | `hpEVs`             | `s8`    | HP EVs gained.                                                   |
 | `atkEVs`            | `s8`    | Attack EVs gained.                                               |
 | `defEVs`            | `s8`    | Defense EVs gained.                                              |

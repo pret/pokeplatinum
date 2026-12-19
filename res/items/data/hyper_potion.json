@@ -27,6 +27,6 @@
   "fieldUseFunc": "ITEM_USE_FUNC_HEALING",
   "battleUseCategory": "BATTLE_USE_CATEGORY_HEALING",
   "itemUseParams": {
-    "hpRestored": -56
+    "hpRestored": 200
   }
 }

@@ -367,8 +367,8 @@ static void ov101_021D11A4(BgConfig *param0)
 static void ov101_021D11D0(void)
 {
     GX_SetVisibleWnd(GX_WNDMASK_W0);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
     G2_SetWnd0Position(0, 0, 255, 255);
 }
 
@@ -476,7 +476,7 @@ void ov101_021D14E4(UnkStruct_ov101_021D13C8 *param0)
 static void ov101_021D150C(void)
 {
     CharTransferTemplate v0 = {
-        32, 0x4000, 0x4000, 79
+        32, 0x4000, 0x4000, HEAP_ID_79
     };
 
     CharTransfer_InitWithVramModes(&v0, GX_OBJVRAMMODE_CHAR_1D_128K, GX_OBJVRAMMODE_CHAR_1D_128K);
@@ -495,7 +495,7 @@ static void ov101_021D1550(UnkStruct_ov101_021D13C8 *param0)
 {
     NNS_G2dInitOamManagerModule();
 
-    RenderOam_Init(0, 128, 0, 32, 0, 128, 0, 32, 79);
+    RenderOam_Init(0, 128, 0, 32, 0, 128, 0, 32, HEAP_ID_79);
     param0->unk_450 = ov101_021D7E48(HEAP_ID_79, 64, 32, 64, 16, 64, 32, 11, 8, 11, 11);
     ov101_021D15BC(param0);
 }
