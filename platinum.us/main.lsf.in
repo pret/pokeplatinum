@@ -1283,7 +1283,7 @@ Overlay game_opening
 {
 	After main
 	Object src/applications/title_screen.c
-	Object src/game_opening/ov77_021D25B0.c
+	Object src/cutscenes/game_opening/opening_cutscene.c
 	Object src/game_opening/ov77_021D54B0.c
 	Object src/game_opening/ov77_021D6670.c
 	Object src/game_opening/ov77_021D6C70.c
