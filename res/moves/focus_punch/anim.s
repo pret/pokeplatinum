@@ -22,7 +22,7 @@ L_2:
     PlaySoundEffectR SEQ_SE_DP_W025B_sseq
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    SwitchBg 31, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_FOCUS_PUNCH, BATTLE_BG_SWITCH_MODE_FADE
     Func_MoveBattler BATTLE_ANIM_BATTLER_SPRITE_ATTACKER, 16, -8, 2
     Delay 10
     Func_ShakeBg 5, 0, 1, 6, 0
@@ -33,6 +33,6 @@ L_2:
     UnloadParticleSystem 0
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    RestoreBg 31, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_FOCUS_PUNCH, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End
