@@ -361,7 +361,7 @@ Basic_CheckHighStatStage_Defense_NoSimple:
     PopOrEnd 
 
 Basic_CheckHighStatStage_Speed:
-    IfFieldConditionsMask FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
+    IfFieldConditionActive FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
     LoadBattlerAbility AI_BATTLER_ATTACKER
     IfLoadedNotEqualTo ABILITY_SIMPLE, Basic_CheckHighStatStage_Speed_NoSimple
     IfStatStageGreaterThan AI_BATTLER_ATTACKER, BATTLE_STAT_SPEED, 8, ScoreMinus10
@@ -436,7 +436,7 @@ Basic_CheckLowStatStage_Defense:
     GoTo Basic_CheckClearBodyEffect
 
 Basic_CheckLowStatStage_Speed:
-    IfFieldConditionsMask FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
+    IfFieldConditionActive FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
     IfStatStageEqualTo AI_BATTLER_DEFENDER, BATTLE_STAT_SPEED, 0, ScoreMinus10
     CheckBattlerAbility AI_BATTLER_DEFENDER, ABILITY_SPEED_BOOST
     IfLoadedEqualTo AI_HAVE, ScoreMinus10
@@ -1001,7 +1001,7 @@ Basic_CheckCalmMind_NoSimple:
 
 Basic_CheckDragonDance:
     // If Trick Room is in effect, score -10.
-    IfFieldConditionsMask FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
+    IfFieldConditionActive FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
 
     // If the attacker's ability is Simple and either Attack or Speed are already at
     // +3, score -10.
@@ -1025,7 +1025,7 @@ Basic_CheckCamouflage:
 
 Basic_CheckGravityActive:
     // If Gravity is already active, score -10.
-    IfFieldConditionsMask FIELD_CONDITION_GRAVITY, ScoreMinus10
+    IfFieldConditionActive FIELD_CONDITION_GRAVITY, ScoreMinus10
     PopOrEnd 
 
 Basic_CheckMiracleEye:
@@ -1044,7 +1044,7 @@ Basic_CheckHealingWish:
     // If none of the attacker's party members are statused or at less than 100% HP,
     // score additional -10.
     IfPartyMemberStatus AI_BATTLER_ATTACKER, MON_CONDITION_ANY, Basic_CheckHealingWish_Terminate
-    IfAnyPartyMemberIsWounded AI_BATTLER_ATTACKER, Basic_CheckHealingWish_Terminate
+    IfAnyPartyMemberMissingHP AI_BATTLER_ATTACKER, Basic_CheckHealingWish_Terminate
     GoTo ScoreMinus10
 
 Basic_CheckHealingWish_Terminate:
@@ -1128,7 +1128,7 @@ Basic_NaturalGiftBerries:
 Basic_CheckTailwind:
     // If Trick Room is currently active or Tailwind is already active for the attacker's side
     // of the field, score -10.
-    IfFieldConditionsMask FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
+    IfFieldConditionActive FIELD_CONDITION_TRICK_ROOM, ScoreMinus10
     IfSideCondition AI_BATTLER_ATTACKER, SIDE_CONDITION_TAILWIND, ScoreMinus10
     PopOrEnd 
 
@@ -1556,9 +1556,9 @@ Basic_CheckLunarDance:
 
     // If none of the attacker's party members are statused, at less than 100% HP, or at
     // less than full PP on all of their moves, score -10.
-    IfAnyPartyMemberIsWounded AI_BATTLER_ATTACKER, Basic_CheckLunarDance_Terminate
+    IfAnyPartyMemberMissingHP AI_BATTLER_ATTACKER, Basic_CheckLunarDance_Terminate
     IfPartyMemberStatus AI_BATTLER_ATTACKER, MON_CONDITION_ANY, Basic_CheckLunarDance_Terminate
-    IfAnyPartyMemberUsedPP AI_BATTLER_ATTACKER, Basic_CheckLunarDance_Terminate
+    IfAnyPartyMemberMissingPP AI_BATTLER_ATTACKER, Basic_CheckLunarDance_Terminate
     GoTo ScoreMinus10
 
 Basic_CheckLunarDance_Terminate:
@@ -6355,7 +6355,7 @@ EvalAttack_Main:
     IfTargetIsPartner Terminate
 
     // If the move's maximum non-critical damage roll kills, then we use a different score routine.
-    IfCurrentMoveKills USE_MAX_DAMAGE, EvalAttack_ApplyKillBonuses
+    IfCurrentMoveKOs USE_MAX_DAMAGE, EvalAttack_ApplyKillBonuses
 
     // If this move does not out-damage all other moves, score -1.
     FlagMoveDamageScore USE_MAX_DAMAGE
@@ -6657,7 +6657,7 @@ TagStrategy_Main:
 
 TagStrategy_TryScoreMinus1:
     // If the maximum roll would kill, do not reduce the score
-    IfCurrentMoveKills USE_MAX_DAMAGE, TagStrategy_ScoreMove
+    IfCurrentMoveKOs USE_MAX_DAMAGE, TagStrategy_ScoreMove
 
     // If the target is on their last Pokemon, do not reduce the score
     IfHPPercentEqualTo AI_BATTLER_DEFENDER_PARTNER, 0, TagStrategy_ScoreMove
@@ -6669,7 +6669,7 @@ TagStrategy_TryScoreMinus1:
 
 TagStrategy_TryScoreMinus2:
     // If the maximum roll would kill, do not reduce the score
-    IfCurrentMoveKills USE_MAX_DAMAGE, TagStrategy_ScoreMove
+    IfCurrentMoveKOs USE_MAX_DAMAGE, TagStrategy_ScoreMove
 
     // If the target is on their last Pokemon, do not reduce the score
     IfHPPercentEqualTo AI_BATTLER_DEFENDER_PARTNER, 0, TagStrategy_ScoreMove
@@ -6917,7 +6917,7 @@ TagStrategy_Sandstorm_End:
 
 TagStrategy_Gravity:
     // If Gravity is currently active, score -30
-    IfFieldConditionsMask FIELD_CONDITION_GRAVITY, TagStrategy_PartnerScoreMinus30
+    IfFieldConditionActive FIELD_CONDITION_GRAVITY, TagStrategy_PartnerScoreMinus30
 
     // Apply the following score modifiers:
     //  - For each allied battler which has Levitate, a Flying typing, or is under the effect of
