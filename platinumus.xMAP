@@ -22296,7 +22296,7 @@
                                                 47](BattleSystem_SetLinkClientReceiverState,func) found in global src_battle_battle_system.c.o
                                                 47](BattleSystem_SetCommandIsEndWait,func) found in global src_battle_battle_system.c.o
                                              44](BattleMain_SetNetworkIconStrength,func) found in local src_battle_battle_main.c.o
-                                             44](@20776,object) found in local src_battle_battle_main.c.o
+                                             44](@20777,object) found in local src_battle_battle_main.c.o
                                              44](BattleMain_LinkCommVBlankCallback,func) found in local src_battle_battle_main.c.o
                                             43](BattleMain_HandleLinkCommHandshake,func) found in local src_battle_battle_main.c.o
                                              44](CommManager_Dummy_02038A1C,func) found in global src_comm_manager.c.o
@@ -22807,7 +22807,7 @@
                                                    50](MakeBattleSubMenuCursor,func) found in global src_battle_sub_menus_battle_sub_menu_cursor.c.o
                                                    50](InitializeBackground,func) found in local src_battle_sub_menus_battle_bag.c.o
                                                     51](SetScreenGraphicsModes,func) found in global src_bg_window.c.o
-                                                    51](@17189,object) found in local src_battle_sub_menus_battle_bag.c.o
+                                                    51](@17190,object) found in local src_battle_sub_menus_battle_bag.c.o
                                                    50](LoadGraphicsData,func) found in local src_battle_sub_menus_battle_bag.c.o
                                                     51](BattleBagButtons_InitializeButtonData,func) found in global src_battle_sub_menus_battle_bag_buttons.c.o
                                                      52](LoadButtonData,func) found in local src_battle_sub_menus_battle_bag_buttons.c.o
@@ -22861,7 +22861,7 @@
                                                      52](PrintUseItemDesc,func) found in local src_battle_sub_menus_battle_bag_text.c.o
                                                    50](BattleBagSprites_InitializeSprites,func) found in global src_battle_sub_menus_battle_bag_sprites.c.o
                                                     51](InitializeSpriteManager,func) found in local src_battle_sub_menus_battle_bag_sprites.c.o
-                                                     52](@16213,object) found in local src_battle_sub_menus_battle_bag_sprites.c.o
+                                                     52](@16214,object) found in local src_battle_sub_menus_battle_bag_sprites.c.o
                                                     51](LoadSpriteData,func) found in local src_battle_sub_menus_battle_bag_sprites.c.o
                                                     51](InitializeSprites,func) found in local src_battle_sub_menus_battle_bag_sprites.c.o
                                                      52](CreateSprite,func) found in local src_battle_sub_menus_battle_bag_sprites.c.o
@@ -22952,7 +22952,7 @@
                                                   49](BattlePartyTask_Initialize,func) found in local src_battle_sub_menus_battle_party.c.o
                                                    50](InitialisePartyPokemon,func) found in local src_battle_sub_menus_battle_party.c.o
                                                    50](InitializeBackground,func) found in local src_battle_sub_menus_battle_party.c.o
-                                                    51](@17212,object) found in local src_battle_sub_menus_battle_party.c.o
+                                                    51](@17213,object) found in local src_battle_sub_menus_battle_party.c.o
                                                    50](LoadGraphicsData,func) found in local src_battle_sub_menus_battle_party.c.o
                                                     51](BattlePartyButtons_InitializeButtonData,func) found in global src_battle_sub_menus_battle_party_buttons.c.o
                                                      52](LoadButtonData,func) found in local src_battle_sub_menus_battle_party_buttons.c.o
@@ -22998,7 +22998,7 @@
                                                    50](BattlePartyButtons_LoadScreenPaletteData,func) found in global src_battle_sub_menus_battle_party_buttons.c.o
                                                    50](BattlePartySprites_InitializeSprites,func) found in global src_battle_sub_menus_battle_party_sprites.c.o
                                                     51](InitializeSpriteManager,func) found in local src_battle_sub_menus_battle_party_sprites.c.o
-                                                     52](@16772,object) found in local src_battle_sub_menus_battle_party_sprites.c.o
+                                                     52](@16773,object) found in local src_battle_sub_menus_battle_party_sprites.c.o
                                                     51](LoadPartyPokemonSpriteData,func) found in local src_battle_sub_menus_battle_party_sprites.c.o
                                                     51](LoadSummaryStatusesSpriteData,func) found in local src_battle_sub_menus_battle_party_sprites.c.o
                                                      52](PokemonSummaryScreen_StatusIconPltt,func) found in global src_applications_pokemon_summary_screen_main.c.o
@@ -23196,11 +23196,11 @@
                                                   49](BattleAnimSystem_SetDefaultAlphaBlending,func) found in global src_battle_anim_battle_anim_system.c.o
                                                   49](BattleAnimSystem_IsActive,func) found in global src_battle_anim_battle_anim_system.c.o
                                                   49](BattleAnimSystem_IsContest,func) found in global src_battle_anim_battle_anim_system.c.o
-                                                  49](@21839,object) found in local src_battle_anim_battle_anim_system.c.o
+                                                  49](@21840,object) found in local src_battle_anim_battle_anim_system.c.o
                                                    50](BattleBgRestore_FlagsOnly,func) found in local src_battle_anim_battle_anim_system.c.o
                                                     51](BattleBgSwitch_ApplyFlags,func) found in local src_battle_anim_battle_anim_system.c.o
                                                      52](BattleBgSwitch_IsFlagSet,func) found in local src_battle_anim_battle_anim_system.c.o
-                                                     52](@22796,object) found in local src_battle_anim_battle_anim_system.c.o
+                                                     52](@22797,object) found in local src_battle_anim_battle_anim_system.c.o
                                                     51](BattleAnimSystem_CancelBgAnim,func) found in global src_battle_anim_battle_anim_system.c.o
                                                    50](BattleBgRestore_Fade,func) found in local src_battle_anim_battle_anim_system.c.o
                                                     51](Bg_SetControlParam,func) found in global src_bg_window.c.o
@@ -24512,7 +24512,7 @@
                                                     51](sTrainerClassPrizeMul,object) found in local src_battle_battle_script.c.o
                                                    50](BattleSystem_CalcMoneyPenalty,func) found in global src_battle_battle_system.c.o
                                                     51](Party_GetMaxLevel,func) found in global src_pokemon.c.o
-                                                    51](badgeMul$18687,object) found in local src_battle_battle_system.c.o
+                                                    51](badgeMul$18688,object) found in local src_battle_battle_system.c.o
                                                    50](TrainerInfo_TakeMoney,func) found in global src_trainer_info.c.o
                                                   49](BtlCmd_PrintTrainerMessage,func) found in local src_battle_battle_script.c.o
                                                   49](BtlCmd_SetHealthBoxStatusIcon,func) found in local src_battle_battle_script.c.o
@@ -85040,19 +85040,19 @@
   022384F0 000000A4 .text   IsFormSymmetrical	(src_battle_anim_is_form_symmetrical.c.o)
   02238590 00000000 .text   $d	(src_battle_anim_is_form_symmetrical.c.o)
   02238594 00000000 .rodata .rodata	(src_battle_anim_battle_anim_system.c.o)
-  02238594 00000010 .rodata @22796	(src_battle_anim_battle_anim_system.c.o)
-  022385A4 00000010 .rodata @22423	(src_battle_anim_battle_anim_system.c.o)
-  022385B4 00000018 .rodata @23534	(src_battle_anim_battle_anim_system.c.o)
+  02238594 00000010 .rodata @22797	(src_battle_anim_battle_anim_system.c.o)
+  022385A4 00000010 .rodata @22424	(src_battle_anim_battle_anim_system.c.o)
+  022385B4 00000018 .rodata @23535	(src_battle_anim_battle_anim_system.c.o)
   022385CC 00000018 .rodata sBattleBgSwitchFuncs	(src_battle_anim_battle_anim_system.c.o)
-  022385E4 00000018 .rodata @22600	(src_battle_anim_battle_anim_system.c.o)
-  022385FC 00000018 .rodata @23488	(src_battle_anim_battle_anim_system.c.o)
-  02238614 00000018 .rodata @23478	(src_battle_anim_battle_anim_system.c.o)
+  022385E4 00000018 .rodata @22601	(src_battle_anim_battle_anim_system.c.o)
+  022385FC 00000018 .rodata @23489	(src_battle_anim_battle_anim_system.c.o)
+  02238614 00000018 .rodata @23479	(src_battle_anim_battle_anim_system.c.o)
   0223862C 00000018 .rodata sBattleAnimSoundFuncs	(src_battle_anim_battle_anim_system.c.o)
   02238644 0000001C .rodata sBattleBgAnimFuncs	(src_battle_anim_battle_anim_system.c.o)
   02238660 00000020 .rodata sBgWaveScrollSpeeds	(src_battle_anim_battle_anim_system.c.o)
-  02238680 00000034 .rodata @21839	(src_battle_anim_battle_anim_system.c.o)
-  022386B4 00000090 .rodata @22256	(src_battle_anim_battle_anim_system.c.o)
-  02238744 00000090 .rodata @22267	(src_battle_anim_battle_anim_system.c.o)
+  02238680 00000034 .rodata @21840	(src_battle_anim_battle_anim_system.c.o)
+  022386B4 00000090 .rodata @22257	(src_battle_anim_battle_anim_system.c.o)
+  02238744 00000090 .rodata @22268	(src_battle_anim_battle_anim_system.c.o)
   022387D4 00000154 .rodata sBattleAnimScriptCmdTable	(src_battle_anim_battle_anim_system.c.o)
   02238928 00000488 .rodata sBgNarcIndices	(src_battle_anim_battle_anim_system.c.o)
   02238DB0 00000000 .rodata .rodata	(src_battle_anim_battle_particle_util.c.o)
@@ -85900,17 +85900,17 @@
   02228B64 00000198 .text   BattleSubMenuCursorTick	(src_battle_sub_menus_battle_sub_menu_cursor.c.o)
   02228CF0 00000000 .text   $d	(src_battle_sub_menus_battle_sub_menu_cursor.c.o)
   02228CFC 00000000 .rodata .rodata	(src_battle_sub_menus_battle_party.c.o)
-  02228CFC 00000006 .rodata @17369	(src_battle_sub_menus_battle_party.c.o)
-  02228D04 00000010 .rodata @17212	(src_battle_sub_menus_battle_party.c.o)
+  02228CFC 00000006 .rodata @17370	(src_battle_sub_menus_battle_party.c.o)
+  02228D04 00000010 .rodata @17213	(src_battle_sub_menus_battle_party.c.o)
   02228D14 00000010 .rodata sConfirmLearnMoveScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
   02228D24 00000014 .rodata sSelectPokemonScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
   02228D38 00000014 .rodata sPokemonSummaryScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
   02228D4C 00000018 .rodata sMoveSummaryScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
   02228D64 00000018 .rodata sRestoreMovePPScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
-  02228D7C 0000001C .rodata @17214	(src_battle_sub_menus_battle_party.c.o)
-  02228D98 0000001C .rodata @17220	(src_battle_sub_menus_battle_party.c.o)
-  02228DB4 0000001C .rodata @17216	(src_battle_sub_menus_battle_party.c.o)
-  02228DD0 0000001C .rodata @17218	(src_battle_sub_menus_battle_party.c.o)
+  02228D7C 0000001C .rodata @17215	(src_battle_sub_menus_battle_party.c.o)
+  02228D98 0000001C .rodata @17221	(src_battle_sub_menus_battle_party.c.o)
+  02228DB4 0000001C .rodata @17217	(src_battle_sub_menus_battle_party.c.o)
+  02228DD0 0000001C .rodata @17219	(src_battle_sub_menus_battle_party.c.o)
   02228DEC 00000020 .rodata sPartyPokemonScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
   02228E0C 00000020 .rodata sLearnMoveScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
   02228E2C 00000024 .rodata sPokemonMovesScreenTouchRects	(src_battle_sub_menus_battle_party.c.o)
@@ -85949,7 +85949,7 @@
   022292B4 00000010 .rodata sMoveSummaryScreenPokemonTypeSpritePositions	(src_battle_sub_menus_battle_party_sprites.c.o)
   022292C4 00000010 .rodata sPokemonSummaryScreenPokemonTypeSpritePositions	(src_battle_sub_menus_battle_party_sprites.c.o)
   022292D4 00000018 .rodata sConfirmLearnMoveScreenCursorPositions	(src_battle_sub_menus_battle_party_sprites.c.o)
-  022292EC 00000018 .rodata @16772	(src_battle_sub_menus_battle_party_sprites.c.o)
+  022292EC 00000018 .rodata @16773	(src_battle_sub_menus_battle_party_sprites.c.o)
   02229304 00000020 .rodata sPokemonSummaryScreenCursorPositions	(src_battle_sub_menus_battle_party_sprites.c.o)
   02229324 00000020 .rodata sPokemonMovesScreenMoveTypeSpritePositions	(src_battle_sub_menus_battle_party_sprites.c.o)
   02229344 00000020 .rodata sSelectPokemonScreenCursorPositions	(src_battle_sub_menus_battle_party_sprites.c.o)
@@ -85998,10 +85998,10 @@
   02229924 00000088 .rodata sButtonDimensions	(src_battle_sub_menus_battle_party_buttons.c.o)
   022299AC 0000000C .rodata sUseItemMenuTouchRects	(src_battle_sub_menus_battle_bag.c.o)
   022299AC 00000000 .rodata .rodata	(src_battle_sub_menus_battle_bag.c.o)
-  022299B8 00000010 .rodata @17189	(src_battle_sub_menus_battle_bag.c.o)
-  022299C8 0000001C .rodata @17195	(src_battle_sub_menus_battle_bag.c.o)
-  022299E4 0000001C .rodata @17193	(src_battle_sub_menus_battle_bag.c.o)
-  02229A00 0000001C .rodata @17191	(src_battle_sub_menus_battle_bag.c.o)
+  022299B8 00000010 .rodata @17190	(src_battle_sub_menus_battle_bag.c.o)
+  022299C8 0000001C .rodata @17196	(src_battle_sub_menus_battle_bag.c.o)
+  022299E4 0000001C .rodata @17194	(src_battle_sub_menus_battle_bag.c.o)
+  02229A00 0000001C .rodata @17192	(src_battle_sub_menus_battle_bag.c.o)
   02229A1C 0000001C .rodata sMenuTouchRects	(src_battle_sub_menus_battle_bag.c.o)
   02229A38 00000028 .rodata sPocketMenuTouchRects	(src_battle_sub_menus_battle_bag.c.o)
   02229A60 00000000 .rodata .rodata	(src_battle_sub_menus_battle_bag_text.c.o)
@@ -86016,7 +86016,7 @@
   02229BC0 00000008 .rodata sLastUsedItemSpritePosition	(src_battle_sub_menus_battle_bag_sprites.c.o)
   02229BC8 0000000C .rodata screenCursorPositions	(src_battle_sub_menus_battle_bag_sprites.c.o)
   02229BD4 00000010 .rodata useItemScreenCursorPositions	(src_battle_sub_menus_battle_bag_sprites.c.o)
-  02229BE4 00000018 .rodata @16213	(src_battle_sub_menus_battle_bag_sprites.c.o)
+  02229BE4 00000018 .rodata @16214	(src_battle_sub_menus_battle_bag_sprites.c.o)
   02229BFC 00000018 .rodata catchTutorialCursorPositions	(src_battle_sub_menus_battle_bag_sprites.c.o)
   02229C14 00000030 .rodata menuScreenCursorPositions	(src_battle_sub_menus_battle_bag_sprites.c.o)
   02229C44 00000030 .rodata sPocketItemSpritePositions	(src_battle_sub_menus_battle_bag_sprites.c.o)
@@ -90553,34 +90553,34 @@
   0226E260 00000000 .rodata .rodata	(src_battle_battle_main.c.o)
   0226E260 00000004 .rodata sLinkSingleBattleBattlerTypes	(src_battle_battle_main.c.o)
   0226E264 00000008 .rodata sLinkDoubleBattleBattlerTypes	(src_battle_battle_main.c.o)
-  0226E26C 00000010 .rodata @20331	(src_battle_battle_main.c.o)
-  0226E27C 00000010 .rodata @20778	(src_battle_battle_main.c.o)
+  0226E26C 00000010 .rodata @20332	(src_battle_battle_main.c.o)
+  0226E27C 00000010 .rodata @20779	(src_battle_battle_main.c.o)
   0226E28C 00000010 .rodata sLink2vs2BattleBattlerTypes	(src_battle_battle_main.c.o)
   0226E29C 00000014 .rodata sTransferTemplate	(src_battle_battle_main.c.o)
   0226E2B0 00000018 .rodata sCapacities	(src_battle_battle_main.c.o)
-  0226E2C8 0000001C .rodata @20780	(src_battle_battle_main.c.o)
+  0226E2C8 0000001C .rodata @20781	(src_battle_battle_main.c.o)
   0226E2E4 00000020 .rodata sOamTemplate	(src_battle_battle_main.c.o)
-  0226E304 00000028 .rodata @20776	(src_battle_battle_main.c.o)
-  0226E32C 00000028 .rodata @20329	(src_battle_battle_main.c.o)
-  0226E354 00000028 .rodata @20688	(src_battle_battle_main.c.o)
-  0226E37C 00000028 .rodata @20692	(src_battle_battle_main.c.o)
-  0226E3A4 00000054 .rodata @20218	(src_battle_battle_main.c.o)
-  0226E3F8 00000054 .rodata @20333	(src_battle_battle_main.c.o)
+  0226E304 00000028 .rodata @20777	(src_battle_battle_main.c.o)
+  0226E32C 00000028 .rodata @20330	(src_battle_battle_main.c.o)
+  0226E354 00000028 .rodata @20689	(src_battle_battle_main.c.o)
+  0226E37C 00000028 .rodata @20693	(src_battle_battle_main.c.o)
+  0226E3A4 00000054 .rodata @20219	(src_battle_battle_main.c.o)
+  0226E3F8 00000054 .rodata @20334	(src_battle_battle_main.c.o)
   0226E44C 00000114 .rodata sBackgroundColors	(src_battle_battle_main.c.o)
   0226E560 00000004 .rodata sDoubleBattleBattlerTypes	(src_battle_battle_main.c.o)
-  0226E564 00000009 .rodata badgeMul$18687	(src_battle_battle_system.c.o)
+  0226E564 00000009 .rodata badgeMul$18688	(src_battle_battle_system.c.o)
   0226E570 00000004 .rodata sBasicBallMod	(src_battle_battle_script.c.o)
   0226E574 00000005 .rodata sCurrentPPScaledPower	(src_battle_battle_script.c.o)
   0226E57C 00000008 .rodata sProtectSuccessRate	(src_battle_battle_script.c.o)
   0226E57C 00000000 .rodata .rodata	(src_battle_battle_script.c.o)
   0226E584 0000000C .rodata sHPPixelsToFlailPower	(src_battle_battle_script.c.o)
   0226E590 00000016 .rodata sRarePickupItems	(src_battle_battle_script.c.o)
-  0226E5A8 00000018 .rodata @22143	(src_battle_battle_script.c.o)
-  0226E5C0 00000018 .rodata @22153	(src_battle_battle_script.c.o)
-  0226E5D8 00000018 .rodata @22155	(src_battle_battle_script.c.o)
+  0226E5A8 00000018 .rodata @22144	(src_battle_battle_script.c.o)
+  0226E5C0 00000018 .rodata @22154	(src_battle_battle_script.c.o)
+  0226E5D8 00000018 .rodata @22156	(src_battle_battle_script.c.o)
   0226E5F0 00000018 .rodata sWeightToPower	(src_battle_battle_script.c.o)
-  0226E608 00000018 .rodata @22119	(src_battle_battle_script.c.o)
-  0226E620 00000018 .rodata @22141	(src_battle_battle_script.c.o)
+  0226E608 00000018 .rodata @22120	(src_battle_battle_script.c.o)
+  0226E620 00000018 .rodata @22142	(src_battle_battle_script.c.o)
   0226E638 0000001A .rodata sSafariCatchRate	(src_battle_battle_script.c.o)
   0226E652 0000001A .rodata sTerrainMove	(src_battle_battle_script.c.o)
   0226E66C 00000024 .rodata sCommonPickupItems	(src_battle_battle_script.c.o)
@@ -90613,11 +90613,11 @@
   0226F068 0000010C .rodata sBattleCommands	(src_battle_battle_io_command.c.o)
   0226F174 00000006 .rodata sBallThrowTypes	(src_battle_battle_display.c.o)
   0226F17C 00000000 .rodata .rodata	(src_battle_battle_display.c.o)
-  0226F17C 00000018 .rodata @18582	(src_battle_battle_display.c.o)
+  0226F17C 00000018 .rodata @18583	(src_battle_battle_display.c.o)
   0226F194 0000001A .rodata sFleeRateMultipliers	(src_battle_battle_display.c.o)
   0226F1AE 00000022 .rodata sFadeColors	(src_battle_battle_display.c.o)
   0226F1D0 0000005C .rodata sFadeTargets	(src_battle_battle_display.c.o)
-  0226F22C 000000F0 .rodata @18710	(src_battle_battle_display.c.o)
+  0226F22C 000000F0 .rodata @18711	(src_battle_battle_display.c.o)
   0226F31C 00000018 .rodata sTerrainFlashAnimIDs	(src_battle_battle_display.c.o)
   0226F334 00000006 .rodata sArrowOffsetX	(src_battle_healthbox.c.o)
   0226F33C 00000010 .rodata sBallCountVRAMTransfer	(src_battle_healthbox.c.o)
@@ -90653,7 +90653,7 @@
   022701C8 00000002 .rodata sYesNoMenuButtonLayout	(src_battle_battle_subscreen.c.o)
   022701CC 00000002 .rodata palParkMenuButtonLayout	(src_battle_battle_subscreen.c.o)
   022701D0 00000004 .rodata sStopButtonPressTilemapRects	(src_battle_battle_subscreen.c.o)
-  022701D4 00000004 .rodata @18031	(src_battle_battle_subscreen.c.o)
+  022701D4 00000004 .rodata @18033	(src_battle_battle_subscreen.c.o)
   022701D8 00000004 .rodata sStopMenuButtonResults	(src_battle_battle_subscreen.c.o)
   022701DC 00000006 .rodata sSelectTargetMenuButtonLayout	(src_battle_battle_subscreen.c.o)
   022701E4 00000006 .rodata sMoveMenuButtonLayout	(src_battle_battle_subscreen.c.o)
@@ -90666,7 +90666,7 @@
   0227021C 00000008 .rodata sYesNoButtonPressTilemapRects	(src_battle_battle_subscreen.c.o)
   02270224 00000008 .rodata sYesNoButtonResults	(src_battle_battle_subscreen.c.o)
   0227022C 00000008 .rodata sEmptyMoveSlotTileOffsets	(src_battle_battle_subscreen.c.o)
-  02270234 0000000C .rodata @18980	(src_battle_battle_subscreen.c.o)
+  02270234 0000000C .rodata @18982	(src_battle_battle_subscreen.c.o)
   02270240 0000000C .rodata sYesNoButtonPressKeyframes	(src_battle_battle_subscreen.c.o)
   0227024C 0000000C .rodata sYesNoMenuTouchRects	(src_battle_battle_subscreen.c.o)
   02270258 0000000C .rodata sPalParkMenuTouchRects	(src_battle_battle_subscreen.c.o)
