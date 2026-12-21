@@ -21,7 +21,7 @@ typedef struct BicycleSlopeTaskData {
 
 static void BicycleSlope_Init(UnkStruct_ov5_021D1BEC *task, FieldSystem *fieldSystem, void *data)
 {
-    BicycleSlopeTaskData *taskData = (BicycleSlopeTaskData *)data;
+    BicycleSlopeTaskData *taskData = data;
 
     taskData->prevX = 0;
     taskData->prevZ = 0;
@@ -34,22 +34,21 @@ static void BicycleSlope_Destroy(UnkStruct_ov5_021D1BEC *task, FieldSystem *fiel
 
 static void BicycleSlope_Update(UnkStruct_ov5_021D1BEC *task, FieldSystem *fieldSystem, void *data)
 {
-    u8 tileBehavior;
-    int playerX, playerZ;
-    u8 animationIndex;
-    BicycleSlopeTaskData *taskData = (BicycleSlopeTaskData *)data;
+    BicycleSlopeTaskData *taskData = data;
 
-    playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
-    playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
+    int playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
+    int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
 
-    if ((taskData->prevX == playerX) && (taskData->prevZ == playerZ)) {
+    if (taskData->prevX == playerX && taskData->prevZ == playerZ) {
         return;
     }
 
     taskData->prevX = playerX;
     taskData->prevZ = playerZ;
 
-    tileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, playerX, playerZ);
+    u8 tileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, playerX, playerZ);
+
+    u8 animationIndex;
 
     if (TileBehavior_IsBikeSlopeBottom(tileBehavior)) {
         animationIndex = 0;
