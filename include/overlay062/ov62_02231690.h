@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_OV62_02231690_H
 #define POKEPLATINUM_OV62_02231690_H
 
+#include "constants/appearance.h"
+
 #include "struct_decls/struct_0202F41C_decl.h"
 #include "struct_defs/struct_0208B878.h"
 #include "struct_defs/struct_0208C06C.h"
@@ -35,7 +37,7 @@ void ov62_02231AAC(UnkStruct_0208C06C *param0, int entryID);
 void ov62_02231B3C(UnkStruct_0208C06C *param0, int entryID);
 void ov62_02231B8C(UnkStruct_0208C06C *param0);
 void ov62_02231BC4(UnkStruct_0208C06C *param0, int entryID);
-int ov62_02232234(int param0, int param1);
+int ov62_02232234(enum TrainerAppearance appearance, int param1);
 void ov62_02232378(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1);
 void ov62_02232394(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1);
 void ov62_022323B8(UnkStruct_ov62_022323B8 *param0, int param1);

@@ -31,6 +31,7 @@
 #include "overlay062/struct_ov62_0223CAA4.h"
 #include "overlay062/struct_ov62_02248CDC.h"
 
+#include "appearance.h"
 #include "bg_window.h"
 #include "easy_chat_sentence.h"
 #include "enums.h"
@@ -371,20 +372,20 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             { 0x4, 0x15, 0x18, 0x2 }
         };
 
-        // ???
+        // Dummied out?
         const int Unk_ov62_022489F8[] = {
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
         };
 
         v1 = 1;
@@ -416,7 +417,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
         v10 = &param0->unk_0C[0];
         v6 = sub_02030B94(v11, HEAP_ID_102);
         ov62_022349A8(param1, v6);
-        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00013);
+        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_TrainersProfile);
         v8 = String_Init(255, HEAP_ID_102);
 
         StringTemplate_SetString(v9, 0, v6, 0, 1, GAME_LANGUAGE);
@@ -435,7 +436,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             int v12 = sub_02030CCC(v11);
 
             v10 = &param0->unk_0C[2];
-            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00015);
+            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_BirthMonth);
             v7 = sub_02030B94(v11, HEAP_ID_102);
             ov62_022349A8(param1, v7);
             v8 = String_Init(255, HEAP_ID_102);
@@ -455,7 +456,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
 
         {
             v10 = &param0->unk_0C[3];
-            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00016);
+            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_Location);
             Window_FillTilemap(v10, 0x00);
             Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, ov62_0223429C(v10, v8), 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
             Window_ScheduleCopyToVRAM(v10);
@@ -468,7 +469,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
                 v10 = &param0->unk_0C[4];
                 Window_FillTilemap(v10, 0x00);
                 if (country == 0) {
-                    v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00021);
+                    v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_Unspecified);
 
                     Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
                     Window_ScheduleCopyToVRAM(v10);
@@ -504,7 +505,7 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
 
         {
             v10 = &param0->unk_0C[6];
-            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00017);
+            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_TrainersQuote);
             Window_FillTilemap(v10, 0x00);
             Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, ov62_0223429C(v10, v8), 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
             Window_ScheduleCopyToVRAM(v10);
@@ -643,43 +644,45 @@ static void ov62_02232200(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
     Sprite_DeleteAndFreeResources(param0->unk_08);
 }
 
-static const int Unk_ov62_02248AD8[16][4] = {
-    { 0x3, 0x3C, 0x11, 0x12 },
-    { 0x5, 0x6, 0x13, 0x14 },
-    { 0xB, 0x18, 0x15, 0x16 },
-    { 0x1F, 0x39, 0x17, 0x18 },
-    { 0x32, 0x30, 0x19, 0x1A },
-    { 0x33, 0xE, 0x1B, 0x1C },
-    { 0x3E, 0x20, 0x1D, 0x1E },
-    { 0x46, 0x31, 0x1F, 0x20 },
-    { 0x6, 0x3, 0x21, 0x22 },
-    { 0x7, 0xA, 0x23, 0x24 },
-    { 0xD, 0x24, 0x25, 0x26 },
-    { 0xE, 0x19, 0x27, 0x28 },
-    { 0x23, 0x55, 0x29, 0x2A },
-    { 0x25, 0x23, 0x2B, 0x2C },
-    { 0x2A, 0x12, 0x2D, 0x2E },
-    { 0x3F, 0x21, 0x2F, 0x30 }
+static const int Unk_ov62_02248AD8[TRAINER_APPEARANCE_COUNT][4] = {
+    // clang-format off
+    [TRAINER_APPEARANCE_SCHOOL_KID_M]  = { 0x3, 0x3C, 0x11, 0x12 },
+    [TRAINER_APPEARANCE_BUG_CATCHER]   = { 0x5, 0x6, 0x13, 0x14 },
+    [TRAINER_APPEARANCE_ACE_TRAINER_M] = { 0xB, 0x18, 0x15, 0x16 },
+    [TRAINER_APPEARANCE_ROUGHNECK]     = { 0x1F, 0x39, 0x17, 0x18 },
+    [TRAINER_APPEARANCE_RUIN_MANIAC]   = { 0x32, 0x30, 0x19, 0x1A },
+    [TRAINER_APPEARANCE_BLACK_BELT]    = { 0x33, 0xE, 0x1B, 0x1C },
+    [TRAINER_APPEARANCE_RICH_BOY]      = { 0x3E, 0x20, 0x1D, 0x1E },
+    [TRAINER_APPEARANCE_PSYCHIC_M]     = { 0x46, 0x31, 0x1F, 0x20 },
+    [TRAINER_APPEARANCE_LASS]          = { 0x6, 0x3, 0x21, 0x22 },
+    [TRAINER_APPEARANCE_BATTLE_GIRL]   = { 0x7, 0xA, 0x23, 0x24 },
+    [TRAINER_APPEARANCE_BEAUTY]        = { 0xD, 0x24, 0x25, 0x26 },
+    [TRAINER_APPEARANCE_ACE_TRAINER_F] = { 0xE, 0x19, 0x27, 0x28 },
+    [TRAINER_APPEARANCE_IDOL]          = { 0x23, 0x55, 0x29, 0x2A },
+    [TRAINER_APPEARANCE_SOCIALITE]     = { 0x25, 0x23, 0x2B, 0x2C },
+    [TRAINER_APPEARANCE_COWGIRL]       = { 0x2A, 0x12, 0x2D, 0x2E },
+    [TRAINER_APPEARANCE_LADY]          = { 0x3F, 0x21, 0x2F, 0x30 }
+    // clang-format on
 };
 
-int ov62_02232234(int param0, int param1)
+int ov62_02232234(enum TrainerAppearance appearance, int param1)
 {
-    int v0 = param0;
+    int index = appearance;
 
-    if ((param0 > 16) || (param0 < 0)) {
+    if ((appearance > TRAINER_APPEARANCE_COUNT) || (appearance < 0)) {
         GF_ASSERT(FALSE);
-        v0 = 0;
+        index = 0;
     }
 
     if (param1 == 4) {
-        return 316 + v0;
+        return VsRecorder_Text_SchoolKidMale + index;
     }
 
     if (param1 >= 5) {
         return 0;
     }
 
-    return Unk_ov62_02248AD8[v0][param1];
+    return Unk_ov62_02248AD8[index][param1];
 }
 
 static void ov62_0223226C(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1)
@@ -705,14 +708,15 @@ static void ov62_0223226C(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             v6 = 16;
         }
     } else {
-        int v9 = sub_02030CDC(param0->unk_00);
+        int appearance = sub_02030CDC(param0->unk_00);
 
-        if (v9 >= 16) {
-            v9 = 0;
+        // Redundant because sub_02030CDC already handles sanitization
+        if (appearance >= TRAINER_APPEARANCE_COUNT) {
+            appearance = TRAINER_APPEARANCE_SCHOOL_KID_M;
         }
 
-        v5 = ov62_02232234(v9, 2);
-        v6 = ov62_02232234(v9, 3);
+        v5 = ov62_02232234(appearance, 2);
+        v6 = ov62_02232234(appearance, 3);
     }
 
     SpriteSystem_LoadPaletteBuffer(v3, PLTTBUF_MAIN_OBJ, v1, v2, NARC_INDEX_GRAPHIC__WIFI2DCHAR, v5, FALSE, 1, NNS_G2D_VRAM_TYPE_2DMAIN, 165535);
@@ -774,7 +778,7 @@ static void ov62_022323CC(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *p
     v3 = &param0->unk_18;
 
     if ((country == COUNTRY_NONE) && (region == 0)) {
-        v0 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00125);
+        v0 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_Undefined);
     } else {
         v2 = ov62_02231690(HEAP_ID_102);
 
@@ -889,7 +893,7 @@ void ov62_02232594(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *param1, 
         for (v0 = 0; v0 < param0->unk_10; v0++) {
             v4 = String_Init(255, HEAP_ID_102);
             v5 = String_Init(255, HEAP_ID_102);
-            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00099);
+            v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_Colon);
 
             String_FormatInt(v5, (v0 + 1), 2, 1, 1);
             String_CopyChars(v4, param1->unk_8B4.unk_1D58[v0]->unk_00.unk_00);
@@ -1302,7 +1306,7 @@ int ov62_02233064(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *param1)
         for (v4 = 0; v4 < param0->unk_10; v4++) {
             v7 = String_Init(255, HEAP_ID_102);
             v8 = String_Init(255, HEAP_ID_102);
-            v9 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00099);
+            v9 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_Colon);
 
             String_FormatInt(v8, (v5 + v4 + 1), 2, 1, 1);
             String_CopyChars(v7, param1->unk_8B4.unk_1D58[v5 + v4]->unk_00.unk_00);
@@ -1990,12 +1994,12 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
         };
 
         int v5[] = {
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00010,
-            pl_msg_00000010_00020,
-            pl_msg_00000010_00020,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Battle,
+            VsRecorder_Text_Dummy20,
+            VsRecorder_Text_Dummy20,
         };
 
         v1 = 1;
@@ -2034,7 +2038,7 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
         v10 = &param0->unk_3C[0];
         v6 = sub_02030B94(v11, HEAP_ID_102);
         ov62_022349A8(param1, v6);
-        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00007);
+        v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_TrainersVideo);
         v8 = String_Init(255, HEAP_ID_102);
 
         StringTemplate_SetString(v9, 0, v6, 0, 1, GAME_LANGUAGE);
@@ -2051,7 +2055,7 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
             int v12 = sub_0202FE98(param0->unk_04, 3, 0);
 
             v10 = &param0->unk_3C[1];
-            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00132 + v12);
+            v8 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_ColosseumSingleNoRestrictions + v12);
 
             Window_FillTilemap(v10, 0x0);
             Text_AddPrinterWithParamsAndColor(v10, FONT_SYSTEM, v8, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -2105,9 +2109,9 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
                 int v20 = (v16[2] / 10) % 10;
 
                 if ((v20 == 0) && (v14 != 0)) {
-                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00012);
+                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_VideoNumberStar);
                 } else {
-                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, pl_msg_00000010_00011);
+                    v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_VideoNumber);
                 }
             }
 
@@ -2537,55 +2541,55 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
     param0->unk_14.unk_4F0.unk_18 = 1;
 
     {
-        int v0 = pl_msg_00000010_00194;
+        int v0 = VsRecorder_Text_Dummy194;
 
         switch (param3) {
         case 0:
             switch (param2) {
             case 0:
-                v0 = pl_msg_00000010_00244;
+                v0 = VsRecorder_Text_Dummy244;
                 break;
             case 1:
-                v0 = pl_msg_00000010_00245;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10601;
                 break;
             case 2:
-                v0 = pl_msg_00000010_00246;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10602;
                 break;
             case 3:
-                v0 = pl_msg_00000010_00247;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10603;
                 break;
             case 4:
-                v0 = pl_msg_00000010_00248;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10604;
                 break;
             case 5:
-                v0 = pl_msg_00000010_00249;
+                v0 = VsRecorder_Text_UnableToConnectErrorCode10605;
                 break;
             case 6:
-                v0 = pl_msg_00000010_00250;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10606;
                 break;
             case 7:
-                v0 = pl_msg_00000010_00251;
+                v0 = VsRecorder_Text_UnableToConnectErrorCode10607;
                 break;
             case 8:
-                v0 = pl_msg_00000010_00252;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10608;
                 break;
             case 9:
-                v0 = pl_msg_00000010_00253;
+                v0 = VsRecorder_Text_AnErrorOcurredErrorCode10609;
                 break;
             case 10:
-                v0 = pl_msg_00000010_00254;
+                v0 = VsRecorder_Text_ThereIsNoResponseErrorCode10610;
                 break;
             case 11:
-                v0 = pl_msg_00000010_00255;
+                v0 = VsRecorder_Text_ThereIsNoResponseErrorCode10611;
                 break;
             case 12:
-                v0 = pl_msg_00000010_00256;
+                v0 = VsRecorder_Text_ThereIsNoResponseErrorCode10612;
                 break;
             case 13:
-                v0 = pl_msg_00000010_00257;
+                v0 = VsRecorder_Text_CommunicationWasInterruptedErrorCode10613;
                 break;
             case 14:
-                v0 = pl_msg_00000010_00258;
+                v0 = VsRecorder_Text_UnableToConnectErrorCode10614;
                 break;
             default:
                 GF_ASSERT(FALSE);
@@ -2595,34 +2599,34 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
         case 1:
             switch (param2) {
             case 0:
-                v0 = pl_msg_00000010_00259;
+                v0 = VsRecorder_Text_Dummy259;
                 break;
             case 1:
-                v0 = pl_msg_00000010_00260;
+                v0 = VsRecorder_Text_Dummy260;
                 break;
             case 2:
-                v0 = pl_msg_00000010_00261;
+                v0 = VsRecorder_Text_Dummy261;
                 break;
             case 3:
-                v0 = pl_msg_00000010_00262;
+                v0 = VsRecorder_Text_Dummy262;
                 break;
             case 4:
-                v0 = pl_msg_00000010_00263;
+                v0 = VsRecorder_Text_Dummy263;
                 break;
             case 5:
-                v0 = pl_msg_00000010_00264;
+                v0 = VsRecorder_Text_Dummy264;
                 break;
             case 6:
-                v0 = pl_msg_00000010_00265;
+                v0 = VsRecorder_Text_Dummy265;
                 break;
             case 7:
-                v0 = pl_msg_00000010_00266;
+                v0 = VsRecorder_Text_TheConnectionToTheServerWasLostTouchTheTouchScreenToContinue;
                 break;
             case 8:
-                v0 = pl_msg_00000010_00267;
+                v0 = VsRecorder_Text_Dummy267;
                 break;
             case 9:
-                v0 = pl_msg_00000010_00268;
+                v0 = VsRecorder_Text_Dummy268;
                 break;
             default:
                 GF_ASSERT(FALSE);
@@ -2634,22 +2638,22 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 0:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00194;
+                    v0 = VsRecorder_Text_Dummy194;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00195;
+                    v0 = VsRecorder_Text_UserAuthenticationError;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00196;
+                    v0 = VsRecorder_Text_ThisDataIsAlreadyRegisteredTouchTheTouchScreenToContinueDressUp;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00197;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheDressUpData;
                     break;
                 case 4:
-                    v0 = pl_msg_00000010_00198;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData;
                     break;
                 case 5:
-                    v0 = pl_msg_00000010_00199;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2659,16 +2663,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 1:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00200;
+                    v0 = VsRecorder_Text_Dummy200;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00201;
+                    v0 = VsRecorder_Text_UserAuthenticationError2;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00202;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheChosenPokemon;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00203;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue2;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2678,25 +2682,25 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 2:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00204;
+                    v0 = VsRecorder_Text_Dummy204;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00205;
+                    v0 = VsRecorder_Text_UserAuthenticationError3;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00206;
+                    v0 = VsRecorder_Text_ThisDataIsAlreadyRegisteredTouchTheTouchScreenToContinueBox;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00207;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheBoxData;
                     break;
                 case 4:
-                    v0 = pl_msg_00000010_00208;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData2;
                     break;
                 case 5:
-                    v0 = pl_msg_00000010_00209;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithYourParty;
                     break;
                 case 6:
-                    v0 = pl_msg_00000010_00210;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue3;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2706,16 +2710,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 3:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00211;
+                    v0 = VsRecorder_Text_Dummy211;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00212;
+                    v0 = VsRecorder_Text_UserAuthenticationError4;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00213;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithYourParty2;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00214;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue4;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2725,13 +2729,13 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 4:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00215;
+                    v0 = VsRecorder_Text_Dummy215;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00216;
+                    v0 = VsRecorder_Text_UserAuthenticationError5;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00217;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue5;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2741,22 +2745,22 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 5:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00218;
+                    v0 = VsRecorder_Text_Dummy218;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00219;
+                    v0 = VsRecorder_Text_UserAuthenticationError6;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00220;
+                    v0 = VsRecorder_Text_Dummy220;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00221;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithRankingRecord;
                     break;
                 case 4:
-                    v0 = pl_msg_00000010_00222;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData3;
                     break;
                 case 5:
-                    v0 = pl_msg_00000010_00223;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue6;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2766,28 +2770,28 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 6:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00224;
+                    v0 = VsRecorder_Text_Dummy224;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00225;
+                    v0 = VsRecorder_Text_UserAuthenticationError7;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00226;
+                    v0 = VsRecorder_Text_ThisDataIsAlreadyRegisteredTouchTheTouchScreenToContinueBattleVideo;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00227;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheBattleVideo;
                     break;
                 case 4:
-                    v0 = pl_msg_00000010_00228;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData4;
                     break;
                 case 5:
-                    v0 = pl_msg_00000010_00229;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue7;
                     break;
                 case 6:
-                    v0 = pl_msg_00000010_00230;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithYourPokemonDataWasNotSent;
                     break;
                 case 7:
-                    v0 = pl_msg_00000010_00231;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheRecipientsPokemonDataWasNotSent;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2797,16 +2801,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 7:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00232;
+                    v0 = VsRecorder_Text_Dummy232;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00233;
+                    v0 = VsRecorder_Text_UserAuthenticationError8;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00234;
+                    v0 = VsRecorder_Text_ThereAppearsToBeAProblemWithTheSearchCriteria;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00235;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue8;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2816,16 +2820,16 @@ int ov62_022345B8(UnkStruct_0208C06C *param0, int param1, int param2, int param3
             case 8:
                 switch (param2) {
                 case 0:
-                    v0 = pl_msg_00000010_00236;
+                    v0 = VsRecorder_Text_Dummy236;
                     break;
                 case 1:
-                    v0 = pl_msg_00000010_00237;
+                    v0 = VsRecorder_Text_UserAuthenticationError9;
                     break;
                 case 2:
-                    v0 = pl_msg_00000010_00238;
+                    v0 = VsRecorder_Text_NoMatchingBattleVideosFoundTouchTheTouchScreenToContinue;
                     break;
                 case 3:
-                    v0 = pl_msg_00000010_00239;
+                    v0 = VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue9;
                     break;
                 default:
                     GF_ASSERT(FALSE);
@@ -2929,6 +2933,6 @@ static void ov62_022349E4(String *param0, enum HeapID heapID)
     String_Clear(param0);
     v0 = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_VS_RECORDER, heapID);
 
-    MessageLoader_GetString(v0, pl_msg_00000010_00332, param0);
+    MessageLoader_GetString(v0, VsRecorder_Text_Plato, param0);
     MessageLoader_Free(v0);
 }

@@ -6,7 +6,7 @@
 #include "easy_chat_sentence.h"
 
 typedef struct UnkStruct_02030A80_t {
-    u16 unk_00[8];
+    charcode_t unk_00[TRAINER_NAME_LEN + 1];
     u32 id;
     u8 gender;
     u8 month;

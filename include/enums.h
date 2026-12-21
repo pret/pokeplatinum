@@ -1,6 +1,7 @@
 #ifndef POKEPLATINUM_ENUMS_H
 #define POKEPLATINUM_ENUMS_H
 
+// Battle modes?
 typedef enum {
     UnkEnum_0202F510_00,
     UnkEnum_0202F510_01,

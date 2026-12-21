@@ -45,7 +45,7 @@ static void ov62_02234A10(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v2, 2, 8, 16, 16, 2, 14, 300);
     Window_FillTilemap(v2, 0x0);
 
-    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00192);
+    v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_TouchHere);
     v1 = ov62_0223429C(v2, v0);
 
     Text_AddPrinterWithParamsAndColor(v2, FONT_SYSTEM, v0, v1, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 14, 0), NULL);

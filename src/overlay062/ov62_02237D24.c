@@ -409,7 +409,7 @@ static BOOL ov62_022380B0(UnkStruct_0208C06C *param0)
         ov62_02234358(param0, param0->unk_6F0, 128, 96);
         sub_0208B9E0(param0->unk_6F0, 1);
         sub_0208BA08(param0->unk_6F0, 24, 24);
-        ov62_02231AAC(param0, pl_msg_00000010_00286);
+        ov62_02231AAC(param0, VsRecorder_Text_SendingYourDressUpData);
         v0->unk_2DC = sub_02030A80(HEAP_ID_102);
         sub_02030AA0(v0->unk_2DC, param0->saveData);
         Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
@@ -611,7 +611,7 @@ static BOOL ov62_02238610(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 0)) {
-            ov62_02231AAC(param0, pl_msg_00000010_00114);
+            ov62_02231AAC(param0, VsRecorder_Text_PleaseChooseThePokemon);
             ov62_02239BD8(param0);
             param0->unk_08++;
         }
@@ -672,7 +672,7 @@ static BOOL ov62_02238794(UnkStruct_0208C06C *param0)
         break;
     case 1:
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 2)) {
-            ov62_02231AAC(param0, pl_msg_00000010_00114);
+            ov62_02231AAC(param0, VsRecorder_Text_PleaseChooseThePokemon);
             ov62_02234540(param0, 1);
             ov62_022335B0(&param0->unk_14.unk_46C, param0);
 
@@ -841,7 +841,7 @@ static BOOL ov62_02238B70(UnkStruct_0208C06C *param0)
         ov62_02234358(param0, param0->unk_6F0, 128, 96);
         sub_0208B9E0(param0->unk_6F0, 1);
         sub_0208BA08(param0->unk_6F0, 24, 24);
-        ov62_02231AAC(param0, pl_msg_00000010_00287);
+        ov62_02231AAC(param0, VsRecorder_Text_ReceivingDressUpData);
         Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
         param0->unk_08++;
         break;
@@ -880,7 +880,7 @@ static BOOL ov62_02238B70(UnkStruct_0208C06C *param0)
             v0->unk_230.unk_00 = 0;
             ov62_0222FB60(param0, 7);
         } else {
-            ov62_02231AAC(param0, pl_msg_00000010_00293);
+            ov62_02231AAC(param0, VsRecorder_Text_NoMatchingDataWasFoundTouchTheTouchScreenToContinue);
             param0->unk_08++;
             param0->unk_0C = 0;
         }
@@ -1126,7 +1126,7 @@ static BOOL ov62_0223900C(UnkStruct_0208C06C *param0)
         break;
     default:
         v0->unk_0C ^= 1;
-        ov62_02239440(param0, pl_msg_00000010_00121 + v0->unk_0C);
+        ov62_02239440(param0, VsRecorder_Text_ViewProfile + v0->unk_0C);
         ov62_0222FB60(param0, 8);
         break;
     }
@@ -1263,7 +1263,7 @@ static void ov62_02239498(UnkStruct_0208C06C *param0)
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 6, 8, 3, 16, 2, 14, v2);
 
-    ov62_02239440(param0, pl_msg_00000010_00121);
+    ov62_02239440(param0, VsRecorder_Text_ViewProfile);
 }
 
 static void ov62_022394D8(void *param0)
@@ -1604,7 +1604,7 @@ static void ov62_02239BD8(UnkStruct_0208C06C *param0)
         Window_Init(v1);
         Window_Add(param0->unk_14.unk_10, v1, 6, v5, v6, v7, v8, 14, v4);
         Window_FillTilemap(v1, 0x00);
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, pl_msg_00000010_00068 + v3);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_ABC + v3);
         v9 = ov62_0223429C(v1, v0);
         v10 = (8 * v8 - 16) / 2;
         if (ov62_02239984(param0, v3) == 1) {
