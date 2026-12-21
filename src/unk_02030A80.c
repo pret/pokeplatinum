@@ -81,10 +81,10 @@ void sub_02030AA0(UnkStruct_02030A80 *param0, SaveData *saveData)
 
 String *sub_02030B94(const UnkStruct_02030A80 *param0, enum HeapID heapID)
 {
-    String *v0 = String_Init((7 * 2) + 1, heapID);
+    String *name = String_Init((TRAINER_NAME_LEN * sizeof(charcode_t)) + 1, heapID);
 
-    String_CopyNumChars(v0, param0->unk_00, (7 * 2) + 1);
-    return v0;
+    String_CopyNumChars(name, param0->unk_00, (TRAINER_NAME_LEN * sizeof(charcode_t)) + 1);
+    return name;
 }
 
 u32 sub_02030BAC(const UnkStruct_02030A80 *param0)
@@ -192,7 +192,7 @@ int sub_02030CCC(const UnkStruct_02030A80 *param0)
 
 int sub_02030CDC(const UnkStruct_02030A80 *param0)
 {
-    if (param0->appearance > TRAINER_APPEARANCE_LADY) {
+    if (param0->appearance > TRAINER_APPEARANCE_COUNT - 1) {
         return TRAINER_APPEARANCE_SCHOOL_KID_M;
     }
 

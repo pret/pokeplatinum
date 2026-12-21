@@ -15,7 +15,7 @@ typedef struct Appearance {
     int class2;
 } Appearance;
 
-static const Appearance sTrainerAppearances[APPEARANCES_COUNT * 2] = {
+static const Appearance sTrainerAppearances[TRAINER_APPEARANCE_COUNT] = {
     // male appearances
     [TRAINER_APPEARANCE_SCHOOL_KID_M] = { 3, TRAINER_CLASS_SCHOOL_KID_MALE, TRAINER_CLASS_SCHOOL_KID_MALE },
     [TRAINER_APPEARANCE_BUG_CATCHER] = { 5, TRAINER_CLASS_BUG_CATCHER, TRAINER_CLASS_BUG_CATCHER },
