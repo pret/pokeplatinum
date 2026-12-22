@@ -3,7 +3,7 @@
 
 #include <nitro/fx/fx.h>
 
-#include "generated/battle_script_battlers.h"
+#include "constants/battle_script_battlers.h"
 
 #include "battle_anim/battle_anim_system.h"
 
