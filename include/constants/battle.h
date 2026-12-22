@@ -10,7 +10,7 @@
 #include "constants/battle/system_control.h"
 #include "constants/battle/terrain.h"
 #include "constants/battle/turn_flags.h"
-#include "generated/battle_message_tags.h"
+#include "constants/battle_message_tags.h"
 #include "generated/battle_mon_params.h"
 #include "generated/battle_move_subscript_ptrs.h"
 #include "generated/battle_side_effect_types.h"
