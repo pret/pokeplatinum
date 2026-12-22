@@ -4,7 +4,7 @@
 #include <string.h>
 
 #include "field/field_system.h"
-#include "overlay005/ov5_021EA714.h"
+#include "overlay005/field_poketch.h"
 #include "overlay056/ov56_022561C0.h"
 
 #include "field_comm_manager.h"
@@ -35,7 +35,7 @@ static const BottomScreenHandlers sBottomScreenHandlers[] = {
     { ov5_021D5C4C, NULL, ov5_021D5C78, ov5_021D5CA0 },
     { ov5_021D5C54, NULL, ov5_021D5C80, ov5_021D5CAC },
     { ov5_021D5C5C, NULL, ov5_021D5C88, ov5_021D5CA8 },
-    { ov5_021EA830, NULL, ov5_021EA848, ov5_021EA854 }
+    { FieldSystem_InitPoketchUnavailableScreen, NULL, FieldSystem_EndPoketchUnavailableScreen, FieldSystem_IsPoketchUnavailableScreenDone }
 };
 
 static int FieldSystem_GetBottomScreenIndex(FieldSystem *fieldSystem)
@@ -80,7 +80,7 @@ BOOL FieldSystem_IsBottomScreenDone(FieldSystem *fieldSystem)
 
 static void ov5_021D5C4C(FieldSystem *fieldSystem)
 {
-    ov5_021EA728(fieldSystem);
+    FieldSystem_InitPoketchScreen(fieldSystem);
 }
 
 static void ov5_021D5C54(FieldSystem *fieldSystem)
@@ -96,7 +96,7 @@ static void ov5_021D5C5C(FieldSystem *fieldSystem)
 
 static void ov5_021D5C78(FieldSystem *fieldSystem)
 {
-    ov5_021EA790(fieldSystem);
+    FieldSystem_EndPoketchScreen(fieldSystem);
 }
 
 static void ov5_021D5C80(FieldSystem *fieldSystem)
@@ -112,7 +112,7 @@ static void ov5_021D5C88(FieldSystem *fieldSystem)
 
 static BOOL ov5_021D5CA0(FieldSystem *fieldSystem)
 {
-    return ov5_021EA7CC(fieldSystem);
+    return FieldSystem_IsPoketchScreenDone(fieldSystem);
 }
 
 static BOOL ov5_021D5CA8(FieldSystem *fieldSystem)

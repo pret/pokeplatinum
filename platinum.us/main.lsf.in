@@ -491,7 +491,7 @@ Overlay overlay5
 	Object src/overlay005/encounter_effect_core.c
 	Object src/overlay005/daycare.c
 	Object src/overlay005/land_data.c
-	Object src/overlay005/ov5_021EA714.c
+	Object src/overlay005/field_poketch.c
 	Object src/overlay005/ov5_021EA874.c
 	Object src/overlay005/ov5_021EAFA4.c
 	Object src/overlay005/object_event_gfx_data.c
