@@ -43,7 +43,7 @@ static int FieldSystem_GetBottomScreenIndex(FieldSystem *fieldSystem)
     int fieldBottomScreen = fieldSystem->bottomScreen;
 
     GF_ASSERT(fieldBottomScreen != 0);
-    GF_ASSERT(fieldBottomScreen < 5);
+    GF_ASSERT(fieldBottomScreen < FIELD_BOTTOM_SCREEN_NONE);
 
     return fieldBottomScreen - 1;
 }
