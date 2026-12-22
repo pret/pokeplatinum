@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_BATTLE_BTLCMD_H
 #define POKEPLATINUM_BATTLE_BTLCMD_H
 
-#include "generated/battle_script_battlers.h"
+#include "constants/battle_script_battlers.h"
 #include "generated/battle_script_check_side_condition_ops.h"
 #include "generated/battle_script_opcodes.h"
 #include "generated/battle_script_side_conditions.h"

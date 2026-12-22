@@ -4,6 +4,7 @@
 #include <nitro.h>
 
 #include "constants/battle/battle_anim.h"
+#include "constants/battle_script_battlers.h"
 #include "constants/graphics.h"
 
 #include "battle_anim/battle_anim_helpers.h"
@@ -13,7 +14,6 @@
 #include "battle_anim/script_funcs_4.h"
 #include "battle_anim/struct_ov12_022380DC.h"
 
-#include "battle_script_battlers.h"
 #include "bg_window.h"
 #include "heap.h"
 #include "math_util.h"

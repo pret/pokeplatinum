@@ -6,13 +6,13 @@
 #include <string.h>
 
 #include "constants/battle/battle_anim.h"
+#include "constants/battle_script_battlers.h"
 #include "constants/graphics.h"
 
 #include "battle_anim/battle_anim_helpers.h"
 #include "battle_anim/battle_anim_system.h"
 #include "battle_anim/battle_anim_util.h"
 
-#include "battle_script_battlers.h"
 #include "buffer_manager.h"
 #include "heap.h"
 #include "inlines.h"
