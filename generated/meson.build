@@ -13,7 +13,6 @@ metang_exe = find_program('metang', native: true)
 metang_generators = {
     'abilities': { 'type': 'enum', 'tag': 'Ability' },
     'ai_flags': { 'type': 'mask', 'tag': 'AIFlag', 'extra': ['--no-auto'] },
-    'battle_context_params': { 'type': 'enum', 'tag': 'BattleContextParam' },
     'battle_message_tags': { 'type': 'enum', 'tag': 'BattleMessageTag' },
     'battle_mon_params': { 'type': 'enum', 'tag': 'BattleMonParam' },
     'battle_move_subscript_ptrs': { 'type': 'enum', 'tag': 'BattleMoveSubscriptPtr' },

@@ -9,7 +9,6 @@
 #include "constants/battle/system_control.h"
 #include "constants/battle/terrain.h"
 #include "constants/battle/turn_flags.h"
-#include "generated/battle_context_params.h"
 #include "generated/battle_message_tags.h"
 #include "generated/battle_mon_params.h"
 #include "generated/battle_move_subscript_ptrs.h"
@@ -31,6 +30,24 @@ enum BattleBootState {
     BATTLER_BOOT_STATE_NORMAL = 0,
     BATTLER_BOOT_STATE_AI,
     BATTLER_BOOT_STATE_LINK,
+};
+
+enum BattleContextParam {
+    BATTLECTX_SIDE_CONDITIONS_MASK = 0,
+    BATTLECTX_SIDE_MIST_TURNS,
+    BATTLECTX_SELECTED_PARTY_SLOT,
+    BATTLECTX_TOTAL_TURNS,
+    BATTLECTX_LEVEL_UP_MONS,
+    BATTLECTX_SAFARI_ESCAPE_COUNT,
+    BATTLECTX_TOTAL_FAINTED_FOR,
+    BATTLECTX_TOTAL_DAMAGE_FOR,
+    BATTLECTX_ACTION_FOR,
+    BATTLECTX_AICTX_DEFENDER,
+    BATTLECTX_SWITCHING_MASK,
+    BATTLECTX_AICTX_SELECTED_TARGET,
+    BATTLECTX_ACTION_TEMP_FOR,
+    BATTLECTX_CONTROL_COMMAND,
+    BATTLECTX_NEXT_CONTROL_COMMAND,
 };
 
 #define BATTLE_TYPE_SINGLES        (0 << 0)
