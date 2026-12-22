@@ -13,7 +13,6 @@ metang_exe = find_program('metang', native: true)
 metang_generators = {
     'abilities': { 'type': 'enum', 'tag': 'Ability' },
     'ai_flags': { 'type': 'mask', 'tag': 'AIFlag', 'extra': ['--no-auto'] },
-    'battle_script_battlers': { 'type': 'enum', 'tag': 'Battler' },
     'battle_script_check_side_condition_ops': { 'type': 'enum', 'tag': 'BattleScriptCheckSideConditionOp' },
     'battle_script_opcodes': { 'type': 'enum', 'tag': 'BattleScriptOpCode' },
     'battle_script_side_conditions': { 'type': 'enum', 'tag': 'BattleScriptSideCondition' },
