@@ -10,7 +10,6 @@
 #include "constants/heap.h"
 #include "constants/sound.h"
 #include "constants/species.h"
-#include "generated/battle_message_tags.h"
 #include "generated/items.h"
 #include "generated/trainer_classes.h"
 
