@@ -7250,10 +7250,10 @@
          8](Mail_Reset,func) found in global src_mail.c.o
           9](gGameLanguage,object) found in global src_game_version.c.o
         7](Mailbox_SaveSize,func) found in global src_mail.c.o
-        7](ImageClips_Init,func) found in global src_unk_020298BC.c.o
-         8](FashionCase_Init,func) found in local src_unk_020298BC.c.o
-          9](BackdropFlags_SetCount,func) found in local src_unk_020298BC.c.o
-        7](ImageClips_SaveSize,func) found in global src_unk_020298BC.c.o
+        7](ImageClips_Init,func) found in global src_image_clips.c.o
+         8](FashionCase_Init,func) found in local src_image_clips.c.o
+          9](BackdropFlags_SetCount,func) found in local src_image_clips.c.o
+        7](ImageClips_SaveSize,func) found in global src_image_clips.c.o
         7](RegulationBattles_Init,func) found in global src_battle_regulation.c.o
         7](BattleRegulation_SaveSize,func) found in global src_battle_regulation.c.o
         7](Underground_Init,func) found in global src_underground.c.o
@@ -9834,12 +9834,12 @@
                                                 47](Sprite_SetExplicitPalette2,func) found in global src_sprite_system.c.o
                                                  48](Sprite_SetExplicitPalette,func) found in global src_sprite.c.o
                                              44](MoveReminder_DrawContestMovesText,func) found in local src_applications_move_reminder.c.o
-                                              45](sub_0209577C,func) found in global src_unk_02094EDC.c.o
+                                              45](Contest_GetMoveEffectDescriptionMessageID,func) found in global src_contest_logic.c.o
                                               45](MoveReminder_DrawAppealPointHearts,func) found in local src_applications_move_reminder.c.o
                                                46](MoveReminder_DrawEmptyHearts,func) found in local src_applications_move_reminder.c.o
                                                 47](MoveReminder_DrawHeart,func) found in local src_applications_move_reminder.c.o
-                                               46](sub_02095734,func) found in global src_unk_02094EDC.c.o
-                                                47](Unk_020F568C,object) found in global src_unk_02094EDC.c.o
+                                               46](Contest_GetMoveEffectAppeal,func) found in global src_contest_logic.c.o
+                                                47](sContestEffects,object) found in local src_contest_logic.c.o
                                              44](MoveReminder_DrawTypeIcons,func) found in local src_applications_move_reminder.c.o
                                               45](ManagedSprite_SetPositionXY,func) found in global src_sprite_system.c.o
                                                46](Sprite_SetPositionXY,func) found in global src_sprite_system.c.o
@@ -11852,7 +11852,7 @@
                                                      52](ov61_0222B1B4,func) found in global src_overlay061_ov61_0222B008.c.o
                                                       53](ov61_0222AFA4,func) found in global src_overlay061_ov61_0222AE60.c.o
                                                       53](ov61_0222AE60,func) found in global src_overlay061_ov61_0222AE60.c.o
-                                                       54](sub_0202A75C,func) found in global src_unk_020298BC.c.o
+                                                       54](sub_0202A75C,func) found in global src_image_clips.c.o
                                                      52](ov61_0222BB48,func) found in global src_overlay061_ov61_0222B008.c.o
                                                      52](Sound_StopEffect,func) found in global src_sound_playback.c.o
                                                       53](NNS_SndPlayerStopSeqBySeqNo,func) found in global libnnssnd.a
@@ -11878,19 +11878,19 @@
                                                      52](Unk_ov62_02248CB0,object) found in local src_overlay062_ov62_02237D24.c.o
                                                     51](ov62_02237F08,func) found in local src_overlay062_ov62_02237D24.c.o
                                                      52](ov62_02239518,func) found in local src_overlay062_ov62_02237D24.c.o
-                                                     52](SaveData_GetImageClips,func) found in global src_unk_020298BC.c.o
-                                                     52](ImageClips_GetDressUpPhoto,func) found in global src_unk_020298BC.c.o
-                                                      53](IsValidMagic,func) found in local src_unk_020298BC.c.o
+                                                     52](SaveData_GetImageClips,func) found in global src_image_clips.c.o
+                                                     52](ImageClips_GetDressUpPhoto,func) found in global src_image_clips.c.o
+                                                      53](IsValidMagic,func) found in local src_image_clips.c.o
                                                      52](ov22_0225AF8C,func) found in global src_overlay022_ov22_0225AF8C.c.o
                                                       53](ov22_0225B4E4,func) found in local src_overlay022_ov22_0225AF8C.c.o
                                                       53](ov22_0225B4F8,func) found in local src_overlay022_ov22_0225AF8C.c.o
-                                                       54](DressUpPhoto_GetPhotoMon,func) found in global src_unk_020298BC.c.o
-                                                       54](sub_0202A110,func) found in global src_unk_020298BC.c.o
-                                                       54](sub_0202A150,func) found in global src_unk_020298BC.c.o
-                                                       54](sub_0202A1DC,func) found in global src_unk_020298BC.c.o
+                                                       54](DressUpPhoto_GetPhotoMon,func) found in global src_image_clips.c.o
+                                                       54](DressUpPhoto_HasAccessory,func) found in global src_image_clips.c.o
+                                                       54](DressUpPhoto_GetAccessory,func) found in global src_image_clips.c.o
+                                                       54](DressUpPhoto_GetBackdrop,func) found in global src_image_clips.c.o
                                                       53](ov22_0225B1BC,func) found in local src_overlay022_ov22_0225AF8C.c.o
-                                                       54](PhotoPokemon_CopyToPokemon,func) found in global src_unk_020298BC.c.o
-                                                        55](PhotoPokemon_CopyToPokemonInternal,func) found in local src_unk_020298BC.c.o
+                                                       54](PhotoPokemon_CopyToPokemon,func) found in global src_image_clips.c.o
+                                                        55](PhotoPokemon_CopyToPokemonInternal,func) found in local src_image_clips.c.o
                                                        54](ov22_0225B2D4,func) found in local src_overlay022_ov22_0225AF8C.c.o
                                                         55](ov22_0225547C,func) found in global src_overlay022_ov22_02255094.c.o
                                                          56](ov22_02255748,func) found in local src_overlay022_ov22_02255094.c.o
@@ -11908,7 +11908,7 @@
                                                          56](ov22_02255410,func) found in global src_overlay022_ov22_02255094.c.o
                                                           57](ov22_02255CB8,func) found in local src_overlay022_ov22_02255094.c.o
                                                          56](ov22_0225B5A8,func) found in local src_overlay022_ov22_0225AF8C.c.o
-                                                          57](sub_0202A624,func) found in global src_unk_020298BC.c.o
+                                                          57](PhotoAccessory_GetAccessoryID,func) found in global src_image_clips.c.o
                                                         55](ov22_022551B4,func) found in global src_overlay022_ov22_02255094.c.o
                                                          56](ov22_022557A0,func) found in local src_overlay022_ov22_02255094.c.o
                                                           57](SoftwareSprite_LoadChars,func) found in global src_software_sprite.c.o
@@ -11930,9 +11930,9 @@
                                                         55](ov22_022578F4,func) found in global src_overlay022_ov22_022578F4.c.o
                                                          56](ov22_022594C0,func) found in global src_overlay022_ov22_02259484.c.o
                                                          56](ov22_02259520,func) found in global src_overlay022_ov22_02259484.c.o
-                                                        55](PhotoPokemon_GetXPos,func) found in global src_unk_020298BC.c.o
-                                                        55](PhotoPokemon_GetYPos,func) found in global src_unk_020298BC.c.o
-                                                        55](PhotoPokemon_GetPriority,func) found in global src_unk_020298BC.c.o
+                                                        55](PhotoPokemon_GetXPos,func) found in global src_image_clips.c.o
+                                                        55](PhotoPokemon_GetYPos,func) found in global src_image_clips.c.o
+                                                        55](PhotoPokemon_GetPriority,func) found in global src_image_clips.c.o
                                                         55](ov22_02257964,func) found in global src_overlay022_ov22_022578F4.c.o
                                                          56](ov22_022590C0,func) found in global src_overlay022_ov22_02259098.c.o
                                                           57](ov22_022590D4,func) found in global src_overlay022_ov22_02259098.c.o
@@ -11947,9 +11947,9 @@
                                                            58](ov22_0225936C,func) found in local src_overlay022_ov22_02259098.c.o
                                                          56](ov22_022591D0,func) found in global src_overlay022_ov22_02259098.c.o
                                                          56](ov22_022591EC,func) found in global src_overlay022_ov22_02259098.c.o
-                                                        55](PhotoAccessory_GetXPos,func) found in global src_unk_020298BC.c.o
-                                                        55](PhotoAccessory_GetYPos,func) found in global src_unk_020298BC.c.o
-                                                        55](PhotoAccessory_GetPriority,func) found in global src_unk_020298BC.c.o
+                                                        55](PhotoAccessory_GetXPos,func) found in global src_image_clips.c.o
+                                                        55](PhotoAccessory_GetYPos,func) found in global src_image_clips.c.o
+                                                        55](PhotoAccessory_GetPriority,func) found in global src_image_clips.c.o
                                                         55](ov22_022579FC,func) found in global src_overlay022_ov22_022578F4.c.o
                                                          56](ov22_02254E20,func) found in global src_overlay022_ov22_02254DE0.c.o
                                                           57](ov22_02254FE0,func) found in local src_overlay022_ov22_02254DE0.c.o
@@ -11991,9 +11991,9 @@
                                                             59](ov22_02254EF4,func) found in global src_overlay022_ov22_02254DE0.c.o
                                                      52](ov22_0225B074,func) found in global src_overlay022_ov22_0225AF8C.c.o
                                                      52](ov62_02239724,func) found in local src_overlay062_ov62_02237D24.c.o
-                                                      53](DressUpPhoto_SetTrainerName,func) found in global src_unk_020298BC.c.o
-                                                       54](PhotoPokemon_SetTrainerName,func) found in global src_unk_020298BC.c.o
-                                                      53](DressUpPhoto_GetTitleWord,func) found in global src_unk_020298BC.c.o
+                                                      53](DressUpPhoto_SetTrainerName,func) found in global src_image_clips.c.o
+                                                       54](PhotoPokemon_SetTrainerName,func) found in global src_image_clips.c.o
+                                                      53](DressUpPhoto_GetTitleWord,func) found in global src_image_clips.c.o
                                                        54](EasyChatSentence_GetWord,func) found in global src_easy_chat_sentence.c.o
                                                      52](ov62_022394D8,func) found in local src_overlay062_ov62_02237D24.c.o
                                                       53](ov22_0225B06C,func) found in global src_overlay022_ov22_0225AF8C.c.o
@@ -12002,12 +12002,12 @@
                                                      52](ov62_02239608,func) found in local src_overlay062_ov62_02237D24.c.o
                                                       53](ov62_0223958C,func) found in local src_overlay062_ov62_02237D24.c.o
                                                     51](ov62_02237D24,func) found in local src_overlay062_ov62_02237D24.c.o
-                                                     52](DressUpPhoto_New,func) found in global src_unk_020298BC.c.o
+                                                     52](DressUpPhoto_New,func) found in global src_image_clips.c.o
                                                    50](Unk_ov62_02248D20,object) found in global src_overlay062_ov62_02237D24.c.o
                                                     51](ov62_0223921C,func) found in local src_overlay062_ov62_02237D24.c.o
                                                      52](ov61_0222AE80,func) found in global src_overlay061_ov61_0222AE60.c.o
-                                                      53](sub_0202A824,func) found in global src_unk_020298BC.c.o
-                                                       54](DressUpPhoto_Size,func) found in global src_unk_020298BC.c.o
+                                                      53](sub_0202A824,func) found in global src_image_clips.c.o
+                                                       54](DressUpPhoto_Size,func) found in global src_image_clips.c.o
                                                      52](ov61_0222AFC0,func) found in global src_overlay061_ov61_0222AE60.c.o
                                                      52](ov62_02239854,func) found in local src_overlay062_ov62_02237D24.c.o
                                                     51](ov62_0223900C,func) found in local src_overlay062_ov62_02237D24.c.o
@@ -12436,7 +12436,7 @@
                                                     51](ov62_0222FF40,func) found in global src_overlay062_ov62_0222F2C0.c.o
                                                      52](ov62_0222FE1C,func) found in local src_overlay062_ov62_0222F2C0.c.o
                                                       53](ov62_0222FD3C,func) found in global src_overlay062_ov62_0222F2C0.c.o
-                                                       54](DressUpPhoto_HasData,func) found in global src_unk_020298BC.c.o
+                                                       54](DressUpPhoto_HasData,func) found in global src_image_clips.c.o
                                                        54](ov62_02231974,func) found in global src_overlay062_ov62_02231690.c.o
                                                       53](ov62_02230014,func) found in global src_overlay062_ov62_0222F2C0.c.o
                                                       53](ov62_02231BC4,func) found in global src_overlay062_ov62_02231690.c.o
@@ -14647,9 +14647,9 @@
                                                46](ov59_021D2CB4,func) found in global src_overlay059_ov59_021D2B44.c.o
                                                46](ov59_021D2C70,func) found in global src_overlay059_ov59_021D2B44.c.o
                                                46](ov59_021D300C,func) found in local src_overlay059_ov59_021D2F88.c.o
-                                                47](sub_0202A6A8,func) found in global src_unk_020298BC.c.o
-                                                 48](sub_0202A638,func) found in local src_unk_020298BC.c.o
-                                                 48](DressUpPhoto_Copy,func) found in global src_unk_020298BC.c.o
+                                                47](ImageClips_AddReceivedDressUpPhotos,func) found in global src_image_clips.c.o
+                                                 48](ImageClips_IsNewDressUpPhoto,func) found in local src_image_clips.c.o
+                                                 48](DressUpPhoto_Copy,func) found in global src_image_clips.c.o
                                                46](ov59_021D2FE0,func) found in local src_overlay059_ov59_021D2F88.c.o
                                                46](ov59_021D2FD4,func) found in local src_overlay059_ov59_021D2F88.c.o
                                                46](ov59_021D2FBC,func) found in local src_overlay059_ov59_021D2F88.c.o
@@ -19145,7 +19145,7 @@
                                                                                     83](CreateWildMon,func) found in local src_overlay006_wild_encounters.c.o
                                                                                      84](GetNatureForWildMon,func) found in local src_overlay006_wild_encounters.c.o
                                                                                      84](sub_02074088,func) found in global src_pokemon.c.o
-                                                                                      85](sub_02074128,func) found in global src_pokemon.c.o
+                                                                                      85](Pokemon_CreatePersonalityWithGenderAndNature,func) found in global src_pokemon.c.o
                                                                                      84](sub_02074044,func) found in global src_pokemon.c.o
                                                                                    82](CreateWildMon_FromRadarNoChain,func) found in local src_overlay006_wild_encounters.c.o
                                                                                     83](TryGetSlotForTypeMatchAbility,func) found in local src_overlay006_wild_encounters.c.o
@@ -19939,16 +19939,16 @@
                                                             59](SealCase_CountSealOccurrenceAnywhere,func) found in global src_ball_seal_info.c.o
                                                              60](SealCase_CountSealOccurrenceInUse,func) found in global src_ball_seal_info.c.o
                                                            58](GetNumAccessories,func) found in local src_bag_context.c.o
-                                                            59](ImageClips_GetFashionCase,func) found in global src_unk_020298BC.c.o
-                                                            59](FashionCase_GetTotalAccessories,func) found in global src_unk_020298BC.c.o
-                                                             60](FashionCase_GetAccessoryCount,func) found in global src_unk_020298BC.c.o
-                                                              61](Accessory_CanHaveMultiple,func) found in local src_unk_020298BC.c.o
-                                                              61](NonUniqueAccessoryFlags_GetCount,func) found in local src_unk_020298BC.c.o
-                                                              61](UniqueAccessoryFlags_GetCount,func) found in local src_unk_020298BC.c.o
+                                                            59](ImageClips_GetFashionCase,func) found in global src_image_clips.c.o
+                                                            59](FashionCase_GetTotalAccessories,func) found in global src_image_clips.c.o
+                                                             60](FashionCase_GetAccessoryCount,func) found in global src_image_clips.c.o
+                                                              61](Accessory_CanHaveMultiple,func) found in local src_image_clips.c.o
+                                                              61](NonUniqueAccessoryFlags_GetCount,func) found in local src_image_clips.c.o
+                                                              61](UniqueAccessoryFlags_GetCount,func) found in local src_image_clips.c.o
                                                            58](GetNumBackdrops,func) found in local src_bag_context.c.o
-                                                            59](FashionCase_GetTotalBackdrops,func) found in global src_unk_020298BC.c.o
-                                                             60](FashionCase_GetBackdropCount,func) found in global src_unk_020298BC.c.o
-                                                              61](BackdropFlags_GetCount,func) found in local src_unk_020298BC.c.o
+                                                            59](FashionCase_GetTotalBackdrops,func) found in global src_image_clips.c.o
+                                                             60](FashionCase_GetBackdropCount,func) found in global src_image_clips.c.o
+                                                              61](BackdropFlags_GetCount,func) found in local src_image_clips.c.o
                                                            58](GetNumCoins,func) found in local src_bag_context.c.o
                                                             59](SaveData_GetCoins,func) found in global src_save_player.c.o
                                                             59](Coins_GetValue,func) found in global src_coins.c.o
@@ -26003,7 +26003,7 @@
                                                       53](ov114_0225D400,func) found in local src_overlay114_ov114_0225C700.c.o
                                                        54](ov114_0225D474,func) found in local src_overlay114_ov114_0225C700.c.o
                                                         55](DestroyWaitDialTaskOnly,func) found in global src_render_window.c.o
-                                                      53](LockTextSpeed,func) found in global src_unk_02094EDC.c.o
+                                                      53](LockTextSpeed,func) found in global src_contest_logic.c.o
                                                      52](ov114_0225D678,func) found in local src_overlay114_ov114_0225C700.c.o
                                                      52](ov114_0225D0D8,func) found in local src_overlay114_ov114_0225C700.c.o
                                                      52](ov114_0225D058,func) found in local src_overlay114_ov114_0225C700.c.o
@@ -26042,7 +26042,7 @@
                                                         55](ov114_0225D190,func) found in local src_overlay114_ov114_0225C700.c.o
                                                       53](ov114_0225C78C,func) found in global src_overlay114_ov114_0225C700.c.o
                                                       53](ov114_0225D290,func) found in local src_overlay114_ov114_0225C700.c.o
-                                                       54](SetLockTextWithAutoScroll,func) found in global src_unk_02094EDC.c.o
+                                                       54](SetLockTextWithAutoScroll,func) found in global src_contest_logic.c.o
                                                       53](ov114_0225D688,func) found in local src_overlay114_ov114_0225C700.c.o
                                                        54](ov114_0225E244,func) found in local src_overlay114_ov114_0225C700.c.o
                                                         55](ov114_0225CBF0,func) found in local src_overlay114_ov114_0225C700.c.o
@@ -28610,7 +28610,7 @@
                                            42](ov22_0225562C,func) found in global src_overlay022_ov22_02255094.c.o
                                             43](ov22_02255AC0,func) found in local src_overlay022_ov22_02255094.c.o
                                           41](ov22_0225B660,func) found in global src_overlay022_ov22_0225B660.c.o
-                                           42](sub_02029CD0,func) found in global src_unk_020298BC.c.o
+                                           42](ImageClips_GetContestPhoto,func) found in global src_image_clips.c.o
                                            42](ov22_02255094,func) found in global src_overlay022_ov22_02255094.c.o
                                             43](ov22_02255634,func) found in local src_overlay022_ov22_02255094.c.o
                                             43](ov22_02255654,func) found in local src_overlay022_ov22_02255094.c.o
@@ -28620,10 +28620,10 @@
                                             43](ov22_02255860,func) found in local src_overlay022_ov22_02255094.c.o
                                            42](ov22_0225AFB0,func) found in global src_overlay022_ov22_0225AF8C.c.o
                                             43](ov22_0225B540,func) found in local src_overlay022_ov22_0225AF8C.c.o
-                                             44](sub_0202A4D8,func) found in global src_unk_020298BC.c.o
-                                             44](sub_0202A488,func) found in global src_unk_020298BC.c.o
-                                             44](sub_0202A4F0,func) found in global src_unk_020298BC.c.o
-                                             44](sub_0202A5B8,func) found in global src_unk_020298BC.c.o
+                                             44](ContestPhoto_GetPhotoMon,func) found in global src_image_clips.c.o
+                                             44](ContestPhoto_HasAccessory,func) found in global src_image_clips.c.o
+                                             44](ContestPhoto_GetAccessory,func) found in global src_image_clips.c.o
+                                             44](ContestPhoto_GetBackdrop,func) found in global src_image_clips.c.o
                                            42](ov22_0225B85C,func) found in local src_overlay022_ov22_0225B660.c.o
                                            42](ov22_0225B910,func) found in local src_overlay022_ov22_0225B660.c.o
                                            42](ov22_0225B964,func) found in local src_overlay022_ov22_0225B660.c.o
@@ -28636,33 +28636,33 @@
                                            42](ov22_0225BAD0,func) found in local src_overlay022_ov22_0225B660.c.o
                                             43](ov22_0225BB00,func) found in local src_overlay022_ov22_0225B660.c.o
                                             43](ov22_0225BC18,func) found in local src_overlay022_ov22_0225B660.c.o
-                                             44](sub_0202A5D0,func) found in global src_unk_020298BC.c.o
-                                             44](Contest_GetContestTypeMessageID,func) found in global src_unk_02094EDC.c.o
-                                              45](Contest_GetFullContestTypeMessageID,func) found in global src_unk_02094EDC.c.o
+                                             44](ContestPhoto_GetContestRank,func) found in global src_image_clips.c.o
+                                             44](Contest_GetContestTypeMessageID,func) found in global src_contest_logic.c.o
+                                              45](Contest_GetFullContestTypeMessageID,func) found in global src_contest_logic.c.o
                                              44](StringTemplate_SetContestTypeName,func) found in global src_string_template.c.o
-                                             44](Contest_GetRankMessageID,func) found in global src_unk_02094EDC.c.o
+                                             44](Contest_GetRankMessageID,func) found in global src_contest_logic.c.o
                                              44](StringTemplate_SetContestRankName,func) found in global src_string_template.c.o
-                                             44](sub_0202A544,func) found in global src_unk_020298BC.c.o
-                                              45](PhotoPokemon_GetTrainerGender,func) found in global src_unk_020298BC.c.o
-                                             44](sub_0202A524,func) found in global src_unk_020298BC.c.o
-                                             44](sub_0202A560,func) found in global src_unk_020298BC.c.o
+                                             44](ContestPhoto_GetTrainerGender,func) found in global src_image_clips.c.o
+                                              45](PhotoPokemon_GetTrainerGender,func) found in global src_image_clips.c.o
+                                             44](ContestPhoto_SetTrainerName,func) found in global src_image_clips.c.o
+                                             44](ContestPhoto_CopyToPokemon,func) found in global src_image_clips.c.o
                                            42](ov22_0225B848,func) found in local src_overlay022_ov22_0225B660.c.o
                                             43](ov22_0225561C,func) found in global src_overlay022_ov22_02255094.c.o
                                           41](ov22_02256098,func) found in global src_overlay022_ov22_02255D44.c.o
                                            42](ov22_02256F38,func) found in local src_overlay022_ov22_02255D44.c.o
-                                            43](DressUpPhoto_Init,func) found in global src_unk_020298BC.c.o
-                                            43](sub_02029FAC,func) found in global src_unk_020298BC.c.o
-                                             44](sub_02029990,func) found in local src_unk_020298BC.c.o
-                                              45](sub_020298D8,func) found in local src_unk_020298BC.c.o
+                                            43](DressUpPhoto_Init,func) found in global src_image_clips.c.o
+                                            43](DressUpPhoto_SetMonFromSprite,func) found in global src_image_clips.c.o
+                                             44](PhotoPokemon_SetFromDressUpMonSprite,func) found in local src_image_clips.c.o
+                                              45](DressUpMonSprite_GetPhotoPosition,func) found in local src_image_clips.c.o
                                                46](ov22_022591E0,func) found in global src_overlay022_ov22_02259098.c.o
-                                              45](PhotoPokemon_SetDataFromMon,func) found in local src_unk_020298BC.c.o
-                                            43](DressUpPhoto_SetTrainerNameAndGender,func) found in global src_unk_020298BC.c.o
-                                             44](PhotoPokemon_SetTrainerNameAndGender,func) found in local src_unk_020298BC.c.o
-                                            43](sub_02029FD0,func) found in global src_unk_020298BC.c.o
+                                              45](PhotoPokemon_SetDataFromMon,func) found in local src_image_clips.c.o
+                                            43](DressUpPhoto_SetTrainerNameAndGender,func) found in global src_image_clips.c.o
+                                             44](PhotoPokemon_SetTrainerNameAndGender,func) found in local src_image_clips.c.o
+                                            43](DressUpPhoto_SetAccessoryFromSprite,func) found in global src_image_clips.c.o
                                              44](SoftwareSprite_GetPriority,func) found in global src_software_sprite.c.o
-                                             44](PhotoAccessory_SetData,func) found in local src_unk_020298BC.c.o
-                                            43](sub_0202A084,func) found in global src_unk_020298BC.c.o
-                                            43](DressUpPhoto_SetLanguageAndMagic,func) found in global src_unk_020298BC.c.o
+                                             44](PhotoAccessory_SetData,func) found in local src_image_clips.c.o
+                                            43](DressUpPhoto_SetBackdrop,func) found in global src_image_clips.c.o
+                                            43](DressUpPhoto_SetLanguageAndMagic,func) found in global src_image_clips.c.o
                                            42](ov22_02256C38,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_0225A560,func) found in global src_overlay022_ov22_0225A428.c.o
                                              44](ov22_0225A7B8,func) found in local src_overlay022_ov22_0225A428.c.o
@@ -28735,7 +28735,7 @@
                                            42](ov22_0225A610,func) found in global src_overlay022_ov22_0225A428.c.o
                                             43](ov22_0225AC8C,func) found in local src_overlay022_ov22_0225A428.c.o
                                              44](ov22_0225AD5C,func) found in local src_overlay022_ov22_0225A428.c.o
-                                             44](sub_02095C60,func) found in global src_unk_02095AF0.c.o
+                                             44](sub_02095C60,func) found in global src_contest_comm.c.o
                                              44](ov22_0225ACBC,func) found in local src_overlay022_ov22_0225A428.c.o
                                               45](ov22_0225ADC0,func) found in local src_overlay022_ov22_0225A428.c.o
                                                46](ov22_0225AD68,func) found in local src_overlay022_ov22_0225A428.c.o
@@ -31190,9 +31190,9 @@
                                            42](sub_02056B70,func) found in local src_unk_02056B30.c.o
                                           41](SystemFlag_ClearPoketchHidden,func) found in global src_system_flags.c.o
                                        38](ScrCmd_RemoveAccessory,func) found in local src_scrcmd.c.o
-                                        39](FashionCase_RemoveAccessory,func) found in global src_unk_020298BC.c.o
-                                         40](NonUniqueAccessoryFlags_SetCount,func) found in local src_unk_020298BC.c.o
-                                         40](UniqueAccessoryFlags_SetCount,func) found in local src_unk_020298BC.c.o
+                                        39](FashionCase_RemoveAccessory,func) found in global src_image_clips.c.o
+                                         40](NonUniqueAccessoryFlags_SetCount,func) found in local src_image_clips.c.o
+                                         40](UniqueAccessoryFlags_SetCount,func) found in local src_image_clips.c.o
                                        38](ScrCmd_GetPartyMonLevel,func) found in global src_scrcmd_party.c.o
                                        38](ScrCmd_GetDailyRandomLevel,func) found in local src_scrcmd.c.o
                                         39](SystemVars_GetDailyRandomLevel,func) found in global src_system_vars.c.o
@@ -31219,7 +31219,7 @@
                                        38](ScrCmd_GetGBACartridgeVersion,func) found in local src_scrcmd.c.o
                                        38](ScrCmd_MessageUnown,func) found in local src_scrcmd.c.o
                                        38](ScrCmd_TryGetRandomMassageGirlAccessory,func) found in local src_scrcmd.c.o
-                                        39](FashionCase_CanFitAccessoryCount,func) found in global src_unk_020298BC.c.o
+                                        39](FashionCase_CanFitAccessoryCount,func) found in global src_image_clips.c.o
                                        38](ScrCmd_CheckHasAllLegendaryTitansInParty,func) found in local src_scrcmd.c.o
                                         39](HasAllLegendaryTitansInParty,func) found in global src_unk_0205DFC4.c.o
                                          40](titans$19658,object) found in local src_unk_0205DFC4.c.o
@@ -31331,7 +31331,7 @@
                                            42](AccessoryShop_DeleteYesNoChoice,func) found in local src_overlay007_accessory_shop.c.o
                                            42](ov7_0224CCE4,func) found in local src_overlay007_accessory_shop.c.o
                                            42](AccessoryShop_DoPurchase,func) found in local src_overlay007_accessory_shop.c.o
-                                            43](FashionCase_AddAccessory,func) found in global src_unk_020298BC.c.o
+                                            43](FashionCase_AddAccessory,func) found in global src_image_clips.c.o
                                            42](AccessoryShop_LoadSuccessfulPurchaseMsg,func) found in local src_overlay007_accessory_shop.c.o
                                            42](AccessoryShop_HasMsgBoxFinishedPrinting,func) found in local src_overlay007_accessory_shop.c.o
                                            42](AccessoryShop_Update,func) found in local src_overlay007_accessory_shop.c.o
@@ -31465,8 +31465,8 @@
                                          40](PrepCannotReceiveCosmeticMsg,func) found in local src_scrcmd_mystery_gift.c.o
                                          40](PrepReceivedCosmeticMsg,func) found in local src_scrcmd_mystery_gift.c.o
                                          40](GiveCosmetic,func) found in local src_scrcmd_mystery_gift.c.o
-                                          41](FashionCase_AddBackdrop,func) found in global src_unk_020298BC.c.o
-                                           42](BackdropFlags_GetTotalCount,func) found in local src_unk_020298BC.c.o
+                                          41](FashionCase_AddBackdrop,func) found in global src_image_clips.c.o
+                                           42](BackdropFlags_GetTotalCount,func) found in local src_image_clips.c.o
                                          40](CanReceiveCosmetic,func) found in local src_scrcmd_mystery_gift.c.o
                                          40](PrepCannotReceiveDecoGood,func) found in local src_scrcmd_mystery_gift.c.o
                                          40](PrepReceivedDecoGoodMsg,func) found in local src_scrcmd_mystery_gift.c.o
@@ -31563,10 +31563,10 @@
                                           41](TVSegment_Save_ThreeCheersForPoffinCorner,func) found in global src_tv_segment.c.o
                                           41](TVSegment_Save_StreetCornerPersonalityCheckup,func) found in global src_tv_segment.c.o
                                           41](sub_02049378,func) found in local src_scrcmd_tv_broadcast.c.o
-                                           42](ImageClips_DressUpPhotoHasData,func) found in global src_unk_020298BC.c.o
+                                           42](ImageClips_DressUpPhotoHasData,func) found in global src_image_clips.c.o
                                           41](TVSegment_Save_RightOnPhotoCorner,func) found in global src_tv_segment.c.o
-                                           42](DressUpPhoto_GetMonSpecies,func) found in global src_unk_020298BC.c.o
-                                            43](PhotoPokemon_GetSpecies,func) found in global src_unk_020298BC.c.o
+                                           42](DressUpPhoto_GetMonSpecies,func) found in global src_image_clips.c.o
+                                            43](PhotoPokemon_GetSpecies,func) found in global src_image_clips.c.o
                                           41](sub_02049368,func) found in local src_scrcmd_tv_broadcast.c.o
                                            42](TVBroadcast_GetShowcasedPokemon,func) found in global src_unk_0202E2CC.c.o
                                           41](TVSegment_Save_ContestHall,func) found in global src_tv_segment.c.o
@@ -31656,8 +31656,8 @@
                                             43](TVSegment_IsEligible_PokemonPhotoRating,func) found in local src_tv_segment.c.o
                                              44](ImageClips_CountDressUpPhotosWithData,func) found in local src_tv_segment.c.o
                                             43](TVSegment_LoadMessage_PokemonPhotoRating,func) found in local src_tv_segment.c.o
-                                             44](DressUpPhoto_GetTrainerGender,func) found in global src_unk_020298BC.c.o
-                                             44](DressUpPhoto_GetLanguage,func) found in global src_unk_020298BC.c.o
+                                             44](DressUpPhoto_GetTrainerGender,func) found in global src_image_clips.c.o
+                                             44](DressUpPhoto_GetLanguage,func) found in global src_image_clips.c.o
                                             43](TVSegment_IsEligible_RoamerNewsFlash,func) found in local src_tv_segment.c.o
                                             43](TVSegment_LoadMessage_RoamerNewsFlash,func) found in local src_tv_segment.c.o
                                             43](TVSegment_LoadMessage_RichBoyNatureCorner,func) found in local src_tv_segment.c.o
@@ -32456,7 +32456,7 @@
                                             43](PoffinBerrySelection_End,func) found in global src_applications_poffin_berry_selection_callbacks.c.o
                                            42](PoffinBerrySelection_Init,func) found in global src_applications_poffin_berry_selection_main.c.o
                                        38](ScrCmd_CheckBackdrop,func) found in local src_scrcmd.c.o
-                                        39](FashionCase_HasBackdrop,func) found in global src_unk_020298BC.c.o
+                                        39](FashionCase_HasBackdrop,func) found in global src_image_clips.c.o
                                        38](ScrCmd_AddContestBackdrop,func) found in local src_scrcmd.c.o
                                        38](ScrCmd_Unused_1D4,func) found in local src_scrcmd.c.o
                                        38](ScrCmd_CanFitAccessory,func) found in local src_scrcmd.c.o
@@ -33095,11 +33095,11 @@
                                          40](FieldTask_EnablePoketch,func) found in local src_overlay005_enable_poketch_task.c.o
                                           41](Poketch_Enable,func) found in global src_poketch.c.o
                                        38](ScrCmd_SetDressUpPhotoTitle,func) found in local src_scrcmd.c.o
-                                        39](DressUpPhoto_SetTitle,func) found in global src_unk_020298BC.c.o
+                                        39](DressUpPhoto_SetTitle,func) found in global src_image_clips.c.o
                                        38](ScrCmd_ContestPhotoHasData,func) found in local src_scrcmd.c.o
                                         39](ImageClipsSlotHasData,func) found in local src_scrcmd.c.o
-                                         40](sub_02029D2C,func) found in global src_unk_020298BC.c.o
-                                          41](sub_0202A218,func) found in global src_unk_020298BC.c.o
+                                         40](ImageClips_ContestPhotoHasData,func) found in global src_image_clips.c.o
+                                          41](ContestPhoto_HasData,func) found in global src_image_clips.c.o
                                        38](ScrCmd_DressUpPhotoHasData,func) found in local src_scrcmd.c.o
                                        38](ScrCmd_TrySaveGame,func) found in local src_scrcmd.c.o
                                         39](FieldSystem_Save,func) found in global src_overlay005_save_info_window.c.o
@@ -33152,9 +33152,9 @@
                                        38](ScrCmd_GetPartyMonGender_Unused,func) found in global src_scrcmd_party.c.o
                                        38](ScrCmd_CheckPartyPokerus,func) found in global src_scrcmd_party.c.o
                                        38](ScrCmd_LockTextSpeed,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_LockTextSpeed,func) found in global src_contest.c.o
+                                        39](Contest_LockTextSpeed,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_LockAutoScrollForLinkContests,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_LockAutoScrollForLinkContests,func) found in global src_contest.c.o
+                                        39](Contest_LockAutoScrollForLinkContests,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_ShowLinkContestRecords,func) found in global src_scrcmd_contests.c.o
                                         39](FieldTask_LinkContestRecordDisplayInit,func) found in global src_overlay006_link_contest_record_display.c.o
                                          40](FieldTask_ShowLinkContestRecords,func) found in local src_overlay006_link_contest_record_display.c.o
@@ -33164,17 +33164,17 @@
                                            42](sRecordMessageContestTypes,object) found in local src_overlay006_link_contest_record_display.c.o
                                           41](LinkContestRecordDisplay_Free,func) found in global src_overlay006_link_contest_record_display.c.o
                                        38](ScrCmd_GetShouldSkipAwardCeremony,func) found in global src_scrcmd_contests.c.o
-                                        39](sub_02094BB4,func) found in global src_contest.c.o
-                                         40](Contest_ContestantIDToContestantEntryNum,func) found in global src_unk_02094EDC.c.o
+                                        39](Contest_GetAwardCeremonyConditions,func) found in global src_contest_manager.c.o
+                                         40](Contestant_IDToEntryNum,func) found in global src_contest_logic.c.o
                                        38](ScrCmd_StartHBlank,func) found in global src_scrcmd_contests.c.o
                                        38](ScrCmd_StopHBlank,func) found in global src_scrcmd_contests.c.o
                                        38](ScrCmd_WaitForContestCameraFlashTask,func) found in global src_scrcmd_contests.c.o
                                         39](IsContestCameraFlashTaskDone,func) found in local src_scrcmd_contests.c.o
-                                         40](Contest_CameraFlashTaskDone,func) found in global src_contest.c.o
+                                         40](Contest_CameraFlashTaskDone,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_StartContestCameraFlashTask,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_StartCameraFlashTask,func) found in global src_contest.c.o
-                                         40](Contest_ContestantEntryNumToContestantID,func) found in global src_unk_02094EDC.c.o
-                                         40](sLinkMasterRankCameraFrameDelays,object) found in local src_contest.c.o
+                                        39](Contest_StartCameraFlashTask,func) found in global src_contest_manager.c.o
+                                         40](Contestant_EntryNumToID,func) found in global src_contest_logic.c.o
+                                         40](sLinkMasterRankCameraFrameDelays,object) found in local src_contest_manager.c.o
                                           41](ContestFinalScoring_Exit,func) found in global src_overlay017_ov17_0224F4D4.c.o
                                            42](ov17_0224FE50,func) found in local src_overlay017_ov17_0224F4D4.c.o
                                             43](ov17_02250D8C,func) found in global src_overlay017_ov17_02250744.c.o
@@ -33190,11 +33190,11 @@
                                            42](ov17_022507C4,func) found in global src_overlay017_ov17_02250744.c.o
                                            42](ov17_0223F1E0,func) found in global src_overlay017_ov17_0223F118.c.o
                                           41](ContestFinalScoring_Main,func) found in global src_overlay017_ov17_0224F4D4.c.o
-                                           42](Contest_GetRNGNext,func) found in global src_contest.c.o
+                                           42](Contest_GetRNGNext,func) found in global src_contest_manager.c.o
                                            42](ov17_0223F70C,func) found in global src_overlay017_ov17_0223F118.c.o
                                             43](ov17_0223F774,func) found in local src_overlay017_ov17_0223F118.c.o
                                              44](ov17_0223F744,func) found in global src_overlay017_ov17_0223F118.c.o
-                                           42](sub_02094EDC,func) found in global src_unk_02094EDC.c.o
+                                           42](Contest_IsPlayerHost,func) found in global src_contest_logic.c.o
                                            42](ov17_0224F35C,func) found in global src_overlay017_ov17_0224F18C.c.o
                                            42](ov17_0224F3D8,func) found in global src_overlay017_ov17_0224F18C.c.o
                                             43](ov17_0224F2DC,func) found in local src_overlay017_ov17_0224F18C.c.o
@@ -33218,8 +33218,8 @@
                                             43](ov17_0224FECC,func) found in local src_overlay017_ov17_0224F4D4.c.o
                                              44](ov17_02251A1C,func) found in global src_overlay017_ov17_02250744.c.o
                                               45](ov17_02251930,func) found in global src_overlay017_ov17_02250744.c.o
-                                               46](sub_02095928,func) found in global src_unk_02094EDC.c.o
-                                               46](sub_0209598C,func) found in global src_unk_02094EDC.c.o
+                                               46](Contest_CalcConditionRating,func) found in global src_contest_logic.c.o
+                                               46](Contest_CalcDressUpRating,func) found in global src_contest_logic.c.o
                                                46](ov17_02251860,func) found in local src_overlay017_ov17_02250744.c.o
                                               45](ov17_02251914,func) found in local src_overlay017_ov17_02250744.c.o
                                           41](ContestFinalScoring_Init,func) found in global src_overlay017_ov17_0224F4D4.c.o
@@ -33279,7 +33279,7 @@
                                                 47](ov17_02250968,func) found in global src_overlay017_ov17_02250744.c.o
                                                  48](ov17_022508E4,func) found in local src_overlay017_ov17_02250744.c.o
                                                   49](FormatContestAnnouncerMessage,func) found in local src_overlay017_ov17_02250744.c.o
-                                                   50](Contest_GetContestRankTitleMessageID,func) found in global src_unk_02094EDC.c.o
+                                                   50](Contest_GetContestRankTitleMessageID,func) found in global src_contest_logic.c.o
                                                 47](ov17_0225099C,func) found in global src_overlay017_ov17_02250744.c.o
                                               45](ov17_02252210,func) found in local src_overlay017_ov17_02251D6C.c.o
                                               45](ov17_022521F8,func) found in local src_overlay017_ov17_02251D6C.c.o
@@ -33311,7 +33311,7 @@
                                               45](ov17_0223F6E8,func) found in local src_overlay017_ov17_0223F118.c.o
                                            42](ov17_0224FE58,func) found in local src_overlay017_ov17_0224F4D4.c.o
                                            42](ov17_02250744,func) found in global src_overlay017_ov17_02250744.c.o
-                                            43](sub_02095484,func) found in global src_unk_02094EDC.c.o
+                                            43](Contestant_CreateMonSprite,func) found in global src_contest_logic.c.o
                                            42](ov17_0224FAFC,func) found in local src_overlay017_ov17_0224F4D4.c.o
                                            42](ov17_0224FA24,func) found in local src_overlay017_ov17_0224F4D4.c.o
                                            42](ov17_0224FAE4,func) found in local src_overlay017_ov17_0224F4D4.c.o
@@ -33337,12 +33337,12 @@
                                             43](ov17_0223D71C,func) found in local src_overlay017_ov17_0223CB1C.c.o
                                             43](ov17_0223D6B8,func) found in local src_overlay017_ov17_0223CB1C.c.o
                                             43](ov17_0223D640,func) found in local src_overlay017_ov17_0223CB1C.c.o
-                                             44](Contest_IsPracticeCompetition,func) found in global src_unk_02094EDC.c.o
+                                             44](Contest_IsPracticeCompetition,func) found in global src_contest_logic.c.o
                                             43](ov17_0223D60C,func) found in local src_overlay017_ov17_0223CB1C.c.o
                                              44](ov17_0223F334,func) found in global src_overlay017_ov17_0223F118.c.o
                                               45](ov17_02252A9C,func) found in global src_overlay017_ov17_02252A70.c.o
                                               45](ov17_02252A70,func) found in global src_overlay017_ov17_02252A70.c.o
-                                               46](sub_0202A580,func) found in global src_unk_020298BC.c.o
+                                               46](ContestPhoto_GetAccessoryID,func) found in global src_image_clips.c.o
                                              44](ov17_0223F374,func) found in global src_overlay017_ov17_0223F118.c.o
                                           41](VisualCompetitionScoring_Init,func) found in global src_overlay017_ov17_0223CB1C.c.o
                                            42](ov17_0223D390,func) found in local src_overlay017_ov17_0223CB1C.c.o
@@ -33430,8 +33430,8 @@
                                           41](VisualCompetition_Exit,func) found in global src_overlay022_ov22_02255D44.c.o
                                            42](ov22_02256FD8,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_0225764C,func) found in local src_overlay022_ov22_02255D44.c.o
-                                            43](sub_0202A284,func) found in global src_unk_020298BC.c.o
-                                            43](sub_0202A4B4,func) found in global src_unk_020298BC.c.o
+                                            43](ContestPhoto_SetMonFromSprite,func) found in global src_image_clips.c.o
+                                            43](ContestPhoto_SetTrainerNameAndGender,func) found in global src_image_clips.c.o
                                             43](ov22_02257778,func) found in local src_overlay022_ov22_02255D44.c.o
                                              44](ov22_02257658,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_0225768C,func) found in local src_overlay022_ov22_02255D44.c.o
@@ -33441,10 +33441,10 @@
                                                46](ov22_02254EDC,func) found in global src_overlay022_ov22_02254DE0.c.o
                                             43](ov22_022576FC,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_022576E8,func) found in local src_overlay022_ov22_02255D44.c.o
-                                            43](sub_0202A2A8,func) found in global src_unk_020298BC.c.o
-                                            43](sub_0202A35C,func) found in global src_unk_020298BC.c.o
-                                            43](sub_0202A378,func) found in global src_unk_020298BC.c.o
-                                            43](sub_0202A240,func) found in global src_unk_020298BC.c.o
+                                            43](ContestPhoto_SetAccessoryFromSprite,func) found in global src_image_clips.c.o
+                                            43](ContestPhoto_SetBackdrop,func) found in global src_image_clips.c.o
+                                            43](ContestPhoto_SetContestRank,func) found in global src_image_clips.c.o
+                                            43](ContestPhoto_SetMagic,func) found in global src_image_clips.c.o
                                           41](VisualCompetition_Main,func) found in global src_overlay022_ov22_02255D44.c.o
                                            42](ov22_02257104,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_022574F4,func) found in local src_overlay022_ov22_02255D44.c.o
@@ -33456,7 +33456,7 @@
                                            42](ov22_0225718C,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_02257548,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](SpriteList_SetActive,func) found in global src_sprite.c.o
-                                           42](sub_02095CA8,func) found in global src_unk_02095AF0.c.o
+                                           42](sub_02095CA8,func) found in global src_contest_comm.c.o
                                            42](ov22_0225A6C4,func) found in global src_overlay022_ov22_0225A428.c.o
                                            42](ov22_022577A0,func) found in local src_overlay022_ov22_02255D44.c.o
                                             43](ov22_0225A6CC,func) found in global src_overlay022_ov22_0225A428.c.o
@@ -33567,7 +33567,7 @@
                                              44](ov17_02246018,func) found in global src_overlay017_ov17_02245F14.c.o
                                             43](ov17_0223C068,func) found in local src_overlay017_ov17_0223B140.c.o
                                              44](ov17_022460DC,func) found in global src_overlay017_ov17_02245F14.c.o
-                                              45](sub_02095790,func) found in global src_unk_02094EDC.c.o
+                                              45](Contest_GetEffectActingMessage,func) found in global src_contest_logic.c.o
                                             43](ov17_0223C004,func) found in local src_overlay017_ov17_0223B140.c.o
                                             43](ov17_0223BFB0,func) found in local src_overlay017_ov17_0223B140.c.o
                                             43](ov17_0223BF1C,func) found in local src_overlay017_ov17_0223B140.c.o
@@ -33807,7 +33807,7 @@
                                               45](Unk_ov17_02254A90,object) found in local src_overlay017_ov17_0224F080.c.o
                                            42](ov17_02240A80,func) found in global src_overlay017_ov17_0223F7E4.c.o
                                             43](ov17_02240BF4,func) found in local src_overlay017_ov17_0223F7E4.c.o
-                                            43](Contest_LoadTwoLineContestEffectMessages,func) found in global src_unk_02094EDC.c.o
+                                            43](Contest_LoadTwoLineContestEffectMessages,func) found in global src_contest_logic.c.o
                                             43](Contest_GetJudgeName,func) found in global src_overlay017_ov17_0223F118.c.o
                                             43](ov17_02252AB0,func) found in global src_overlay017_ov17_02252AB0.c.o
                                             43](ov17_02252B48,func) found in global src_overlay017_ov17_02252AB0.c.o
@@ -33970,7 +33970,7 @@
                                                 47](ov17_0224B068,func) found in global src_overlay017_ov17_0224A0FC.c.o
                                                 47](ov17_0224BC4C,func) found in global src_overlay017_ov17_0224A0FC.c.o
                                                 47](ov17_0224E990,func) found in global src_overlay017_ov17_0224E930.c.o
-                                                 48](Contest_GetSeededRNGNext,func) found in global src_contest.c.o
+                                                 48](Contest_GetSeededRNGNext,func) found in global src_contest_manager.c.o
                                                  48](ov17_0224EBE0,func) found in local src_overlay017_ov17_0224E930.c.o
                                                   49](Unk_ov17_02254A80,object) found in local src_overlay017_ov17_0224E930.c.o
                                                  48](Unk_ov17_02254A84,object) found in local src_overlay017_ov17_0224E930.c.o
@@ -34083,124 +34083,124 @@
                                            42](ov17_0223E1FC,func) found in local src_overlay017_ov17_0223DAD0.c.o
                                             43](ov17_0223E18C,func) found in local src_overlay017_ov17_0223DAD0.c.o
                                            42](ov17_0223E09C,func) found in local src_overlay017_ov17_0223DAD0.c.o
-                                         40](SysTask_DoContestCameraFlash,func) found in local src_contest.c.o
+                                         40](SysTask_DoContestCameraFlash,func) found in local src_contest_manager.c.o
                                        38](ScrCmd_GetContestInfo,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetContestInfo,func) found in global src_contest.c.o
+                                        39](Contest_GetContestInfo,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_GetFirstTimeVictoryAccessory,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_CalcFirstTimeVictoryAccessoryReward,func) found in global src_contest.c.o
+                                        39](Contest_CalcFirstTimeVictoryAccessoryReward,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_SetRibbonName,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_SetRibbonName,func) found in global src_contest.c.o
+                                        39](Contest_SetRibbonName,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_CheckPlayerMonHasRibbon,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_CheckPlayerMonHasRibbon,func) found in global src_contest.c.o
-                                         40](CalcMonDataRibbon,func) found in global src_unk_02094EDC.c.o
+                                        39](Contest_CheckPlayerMonHasRibbon,func) found in global src_contest_manager.c.o
+                                         40](CalcMonDataRibbon,func) found in global src_contest_logic.c.o
                                        38](ScrCmd_GetContestMode,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetContestMode,func) found in global src_contest.c.o
+                                        39](Contest_GetContestMode,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_GetContestantMonContestFame,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetContestantMonContestFame,func) found in global src_contest.c.o
+                                        39](Contest_GetContestantMonContestFame,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_GetContestantObjEventGFX,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetContestantObjEventGFX,func) found in global src_contest.c.o
+                                        39](Contest_GetContestantObjEventGFX,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_GetContestRegistrationEntryNum,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetPlayerContestantEntryNum,func) found in global src_contest.c.o
+                                        39](Contest_GetPlayerContestantEntryNum,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_GetWinningContestantEntryNum,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetWinningContestantEntryNum,func) found in global src_contest.c.o
+                                        39](Contest_GetWinningContestantEntryNum,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_GetPlayerContestPlacement,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_GetPlayerContestPlacement,func) found in global src_contest.c.o
+                                        39](Contest_GetPlayerContestPlacement,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_BufferWinningContestantMonName,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_BufferWinningContestantMonName,func) found in global src_contest.c.o
-                                         40](Contest_BufferMonNickname,func) found in global src_contest.c.o
+                                        39](Contest_BufferWinningContestantMonName,func) found in global src_contest_manager.c.o
+                                         40](Contest_BufferMonNickname,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_SetTrue,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_True,func) found in global src_contest.c.o
+                                        39](Contest_True,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_BufferWinningContestantTrainerName,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_BufferWinningContestantTrainerName,func) found in global src_contest.c.o
-                                         40](Contest_BufferContestantTrainerName,func) found in global src_contest.c.o
+                                        39](Contest_BufferWinningContestantTrainerName,func) found in global src_contest_manager.c.o
+                                         40](Contest_BufferContestantTrainerName,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_BufferContestType,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_BufferContestType,func) found in global src_contest.c.o
+                                        39](Contest_BufferContestType,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_BufferContestRank,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_BufferContestRank,func) found in global src_contest.c.o
+                                        39](Contest_BufferContestRank,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_RunContestApplication,func) found in global src_scrcmd_contests.c.o
-                                        39](FieldTask_InitRunContestTask,func) found in global src_contest.c.o
-                                         40](FieldTask_RunContest,func) found in local src_contest.c.o
-                                          41](Contest_IsCommTaskDoneInternal,func) found in local src_contest.c.o
-                                          41](Contest_GetVisualCompetitionAppArgs,func) found in global src_contest.c.o
-                                           42](sub_0202A25C,func) found in global src_unk_020298BC.c.o
-                                          41](Contest_VisualCompetitionAppArgsFree,func) found in global src_contest.c.o
-                                          41](sub_020944E8,func) found in local src_contest.c.o
-                                           42](sub_0209451C,func) found in local src_contest.c.o
-                                            43](sub_02095B5C,func) found in global src_unk_02095AF0.c.o
-                                             44](sub_02029C64,func) found in global src_unk_020298BC.c.o
-                                            43](sub_02095BEC,func) found in global src_unk_02095AF0.c.o
-                                         40](FieldTask_RunPracticeCompetition,func) found in local src_contest.c.o
-                                          41](sub_02095338,func) found in global src_unk_02094EDC.c.o
-                                           42](sub_0202A3B0,func) found in global src_unk_020298BC.c.o
-                                            43](GetMonXYPositions,func) found in local src_unk_020298BC.c.o
+                                        39](FieldTask_InitRunContestTask,func) found in global src_contest_manager.c.o
+                                         40](FieldTask_RunContest,func) found in local src_contest_manager.c.o
+                                          41](Contest_IsCommTaskDoneInternal,func) found in local src_contest_manager.c.o
+                                          41](Contest_GetVisualCompetitionAppArgs,func) found in global src_contest_manager.c.o
+                                           42](ContestPhoto_Init,func) found in global src_image_clips.c.o
+                                          41](Contest_VisualCompetitionAppArgsFree,func) found in global src_contest_manager.c.o
+                                          41](Contest_StartPhotoExchangeTask,func) found in local src_contest_manager.c.o
+                                           42](SysTask_ExchangePhotos,func) found in local src_contest_manager.c.o
+                                            43](Contest_SendPhoto,func) found in global src_contest_comm.c.o
+                                             44](ContestPhoto_Size,func) found in global src_image_clips.c.o
+                                            43](Contest_SendAllPhotos,func) found in global src_contest_comm.c.o
+                                         40](FieldTask_RunPracticeCompetition,func) found in local src_contest_manager.c.o
+                                          41](Contest_InitPhotosWithoutAccessories,func) found in global src_contest_logic.c.o
+                                           42](ContestPhoto_SetMon,func) found in global src_image_clips.c.o
+                                            43](Pokemon_GetDefaultPhotoPosition,func) found in local src_image_clips.c.o
                                        38](ScrCmd_WaitForLinkContestSetup,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_SetUpLinkContest,func) found in global src_contest.c.o
+                                        39](Contest_SetUpLinkContest,func) found in global src_contest_manager.c.o
                                          40](TrainerInfo_HasNationalDex,func) found in global src_trainer_info.c.o
-                                         40](sub_020939E0,func) found in local src_contest.c.o
-                                          41](sub_02094F04,func) found in global src_unk_02094EDC.c.o
-                                          41](sub_02095380,func) found in global src_unk_02094EDC.c.o
-                                          41](sub_020951B0,func) found in global src_unk_02094EDC.c.o
-                                           42](sub_0202A3EC,func) found in global src_unk_020298BC.c.o
-                                         40](sub_02095A74,func) found in global src_unk_02094EDC.c.o
-                                         40](sub_02095AF0,func) found in global src_unk_02095AF0.c.o
-                                          41](Unk_020F58FC,object) found in local src_unk_02095AF0.c.o
-                                           42](ov6_02248DA0,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](sub_02095B04,func) found in local src_unk_02095AF0.c.o
-                                           42](ov6_02248D38,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](sub_02095B28,func) found in local src_unk_02095AF0.c.o
-                                           42](sub_02095C98,func) found in local src_unk_02095AF0.c.o
-                                           42](sub_02095C48,func) found in local src_unk_02095AF0.c.o
-                                           42](sub_02095B9C,func) found in local src_unk_02095AF0.c.o
-                                           42](sub_02095B30,func) found in local src_unk_02095AF0.c.o
-                                           42](ov6_02248CBC,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](ov6_02248C28,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](ov6_02248BC0,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](ov6_02248B30,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](ov6_02248AC8,func) found in global src_overlay006_ov6_022489E4.c.o
-                                           42](ov6_022489E4,func) found in global src_overlay006_ov6_022489E4.c.o
-                                            43](ov6_02248A94,func) found in local src_overlay006_ov6_022489E4.c.o
-                                           42](sub_02095B24,func) found in local src_unk_02095AF0.c.o
+                                         40](Contest_InitOpponents,func) found in local src_contest_manager.c.o
+                                          41](Contest_SelectOpponents,func) found in global src_contest_logic.c.o
+                                          41](Contestant_InitPokemon,func) found in global src_contest_logic.c.o
+                                          41](Contest_DressUpOpponentPhotos,func) found in global src_contest_logic.c.o
+                                           42](ContestPhoto_SetAccessory,func) found in global src_image_clips.c.o
+                                         40](Contest_GetRandomDressUpTheme,func) found in global src_contest_logic.c.o
+                                         40](Contest_InitCommCommands,func) found in global src_contest_comm.c.o
+                                          41](sContestCommCmdTable,object) found in local src_contest_comm.c.o
+                                           42](Contest_RecvContestantLinkInfo,func) found in global src_contest_link_comm.c.o
+                                           42](Contest_GetCommRecvBuffer,func) found in local src_contest_comm.c.o
+                                           42](Contest_RecvChatotCry,func) found in global src_contest_link_comm.c.o
+                                           42](sub_02095B28,func) found in local src_contest_comm.c.o
+                                           42](sub_02095C98,func) found in local src_contest_comm.c.o
+                                           42](Contest_RecvVisualCompetitionTimer,func) found in local src_contest_comm.c.o
+                                           42](Contest_RecvAllPhotos,func) found in local src_contest_comm.c.o
+                                           42](Contest_RecvPhoto,func) found in local src_contest_comm.c.o
+                                           42](Contest_RecvTrainerName,func) found in global src_contest_link_comm.c.o
+                                           42](Contest_RecvJudges,func) found in global src_contest_link_comm.c.o
+                                           42](Contest_RecvContestant,func) found in global src_contest_link_comm.c.o
+                                           42](Contest_RecvAllMons,func) found in global src_contest_link_comm.c.o
+                                           42](Contest_RecvMon,func) found in global src_contest_link_comm.c.o
+                                           42](Contest_RecvHostElectionData,func) found in global src_contest_link_comm.c.o
+                                            43](ElectHost,func) found in local src_contest_link_comm.c.o
+                                           42](sub_02095B24,func) found in local src_contest_comm.c.o
                                            42](ov17_02252D7C,func) found in global src_overlay017_ov17_02252CEC.c.o
                                            42](ov17_02252CEC,func) found in global src_overlay017_ov17_02252CEC.c.o
-                                           42](sub_02095B2C,func) found in local src_unk_02095AF0.c.o
-                                         40](sub_02093C6C,func) found in local src_contest.c.o
-                                          41](ov6_02248A64,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](ov6_02248AF0,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](ov6_02248B70,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](ov6_02248BE8,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](ov6_02248CE8,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](ov6_02248D64,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](sub_02094EB4,func) found in local src_contest.c.o
-                                          41](ov6_02248DD8,func) found in global src_overlay006_ov6_022489E4.c.o
-                                          41](ov6_02248C68,func) found in global src_overlay006_ov6_022489E4.c.o
+                                           42](Contest_Dummy,func) found in local src_contest_comm.c.o
+                                         40](SysTask_SetupLinkContest,func) found in local src_contest_manager.c.o
+                                          41](Contest_SendHostElectionData,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_SendMon,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_SendAllMons,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_SendContestant,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_SendTrainerName,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_SendChatotCry,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_GetContestantLinkInfo,func) found in local src_contest_manager.c.o
+                                          41](Contest_SendContestantLinkInfo,func) found in global src_contest_link_comm.c.o
+                                          41](Contest_SendJudges,func) found in global src_contest_link_comm.c.o
                                         39](IsContestCommTaskDone,func) found in local src_scrcmd_contests.c.o
-                                         40](Contest_IsCommTaskDone,func) found in global src_contest.c.o
+                                         40](Contest_IsCommTaskDone,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_BufferContestRegistrationEntryNumber,func) found in global src_scrcmd_contests.c.o
                                        38](ScrCmd_BufferContestantMonName,func) found in global src_scrcmd_contests.c.o
                                        38](ScrCmd_BufferContestantTrainerName,func) found in global src_scrcmd_contests.c.o
                                        38](ScrCmd_BufferJudgeName,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_BufferJudgeName,func) found in global src_contest.c.o
+                                        39](Contest_BufferJudgeName,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_EndContest,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_EndContest,func) found in global src_contest.c.o
+                                        39](Contest_EndContest,func) found in global src_contest_manager.c.o
                                          40](SystemFlag_SetContestMaster,func) found in global src_system_flags.c.o
                                          40](TVBroadcast_SetContestHallShowInfo,func) found in global src_tv_segment.c.o
                                          40](LinkContestRecords_IncrementSavaData,func) found in global src_link_contest_records.c.o
                                          40](JournalEntry_CreateEventPlacedInContest,func) found in global src_journal.c.o
-                                         40](sub_0202A390,func) found in global src_unk_020298BC.c.o
-                                        39](Contest_Free,func) found in global src_contest.c.o
-                                         40](Contest_InternalFree,func) found in local src_contest.c.o
+                                         40](ContestPhoto_Copy,func) found in global src_image_clips.c.o
+                                        39](Contest_Free,func) found in global src_contest_manager.c.o
+                                         40](Contest_InternalFree,func) found in local src_contest_manager.c.o
                                        38](ScrCmd_NewContest,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_Init,func) found in global src_contest.c.o
-                                         40](Contest_New,func) found in local src_contest.c.o
-                                         40](Contest_SetLCRNGSeed,func) found in local src_contest.c.o
-                                         40](sub_02029C88,func) found in global src_unk_020298BC.c.o
-                                         40](sub_020954F0,func) found in global src_unk_02094EDC.c.o
-                                         40](CalcMonContestFame,func) found in local src_contest.c.o
+                                        39](Contest_Init,func) found in global src_contest_manager.c.o
+                                         40](Contest_New,func) found in local src_contest_manager.c.o
+                                         40](Contest_SetLCRNGSeed,func) found in local src_contest_manager.c.o
+                                         40](ContestPhoto_New,func) found in global src_image_clips.c.o
+                                         40](Contest_SelectJudges,func) found in global src_contest_logic.c.o
+                                         40](CalcMonContestFame,func) found in local src_contest_manager.c.o
                                        38](ScrCmd_WaitForCommSyncState,func) found in global src_scrcmd_contests.c.o
                                         39](ResumeWhenContestSynced,func) found in local src_scrcmd_contests.c.o
-                                         40](Contest_IsSyncState,func) found in global src_contest.c.o
+                                         40](Contest_IsSyncState,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_StartContestCommSync,func) found in global src_scrcmd_contests.c.o
-                                        39](Contest_StartCommSync,func) found in global src_contest.c.o
+                                        39](Contest_StartCommSync,func) found in global src_contest_manager.c.o
                                        38](ScrCmd_Unused_0F7,func) found in local src_scrcmd.c.o
                                        38](ScrCmd_StartLinkBattle,func) found in local src_scrcmd.c.o
                                         39](Encounter_NewVsLink,func) found in global src_encounter.c.o
@@ -45398,209 +45398,209 @@
   020298B0 00000000 .text   $t	(src_underground.c.o)
   020298B0 0000000C .text   SaveData_GetUnderground	(src_underground.c.o)
   020298B8 00000000 .text   $d	(src_underground.c.o)
-  020298BC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  020298BC 0000001C .text   IsValidMagic	(src_unk_020298BC.c.o)
-  020298D0 00000000 .text   $d	(src_unk_020298BC.c.o)
-  020298D8 00000052 .text   sub_020298D8	(src_unk_020298BC.c.o)
-  020298D8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202992C 00000062 .text   PhotoPokemon_SetDataFromMon	(src_unk_020298BC.c.o)
-  0202992C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029990 00000030 .text   sub_02029990	(src_unk_020298BC.c.o)
-  02029990 00000000 .text   $t	(src_unk_020298BC.c.o)
-  020299C0 00000018 .text   PhotoPokemon_SetTrainerNameAndGender	(src_unk_020298BC.c.o)
-  020299C0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  020299D8 0000003E .text   PhotoPokemon_CopyToPokemonInternal	(src_unk_020298BC.c.o)
-  020299D8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029A18 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029A18 00000014 .text   PhotoAccessory_SetData	(src_unk_020298BC.c.o)
-  02029A28 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029A2C 00000044 .text   NonUniqueAccessoryFlags_SetCount	(src_unk_020298BC.c.o)
-  02029A2C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029A70 0000003E .text   NonUniqueAccessoryFlags_GetCount	(src_unk_020298BC.c.o)
-  02029A70 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029AB0 00000040 .text   UniqueAccessoryFlags_SetCount	(src_unk_020298BC.c.o)
-  02029AB0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029AF0 00000026 .text   UniqueAccessoryFlags_GetCount	(src_unk_020298BC.c.o)
-  02029AF0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029B18 00000044 .text   BackdropFlags_SetCount	(src_unk_020298BC.c.o)
-  02029B18 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029B5C 00000024 .text   BackdropFlags_GetCount	(src_unk_020298BC.c.o)
-  02029B5C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029B80 00000024 .text   BackdropFlags_GetTotalCount	(src_unk_020298BC.c.o)
-  02029B80 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029BA4 0000000C .text   Accessory_CanHaveMultiple	(src_unk_020298BC.c.o)
-  02029BA4 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029BB0 00000026 .text   FashionCase_Init	(src_unk_020298BC.c.o)
-  02029BB0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029BD8 00000022 .text   GetMonXYPositions	(src_unk_020298BC.c.o)
-  02029BD8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029BFC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029BFC 0000005C .text   ImageClips_Init	(src_unk_020298BC.c.o)
-  02029C4C 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029C58 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029C58 00000008 .text   ImageClips_SaveSize	(src_unk_020298BC.c.o)
-  02029C5C 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029C60 00000004 .text   DressUpPhoto_Size	(src_unk_020298BC.c.o)
-  02029C60 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029C64 00000004 .text   sub_02029C64	(src_unk_020298BC.c.o)
-  02029C64 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029C68 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029C68 00000020 .text   DressUpPhoto_New	(src_unk_020298BC.c.o)
-  02029C84 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029C88 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029C88 00000020 .text   sub_02029C88	(src_unk_020298BC.c.o)
-  02029CA4 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029CA8 00000026 .text   ImageClips_GetDressUpPhoto	(src_unk_020298BC.c.o)
-  02029CA8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029CD0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029CD0 00000034 .text   sub_02029CD0	(src_unk_020298BC.c.o)
-  02029D00 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029D04 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029D04 0000000C .text   ImageClips_GetFashionCase	(src_unk_020298BC.c.o)
-  02029D0C 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029D10 0000001A .text   ImageClips_DressUpPhotoHasData	(src_unk_020298BC.c.o)
-  02029D10 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029D2C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029D2C 00000024 .text   sub_02029D2C	(src_unk_020298BC.c.o)
-  02029D4C 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029D50 0000002E .text   FashionCase_CanFitAccessoryCount	(src_unk_020298BC.c.o)
-  02029D50 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029D80 00000012 .text   FashionCase_HasBackdrop	(src_unk_020298BC.c.o)
-  02029D80 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029D94 00000040 .text   FashionCase_GetAccessoryCount	(src_unk_020298BC.c.o)
-  02029D94 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029DD4 0000001C .text   FashionCase_GetBackdropCount	(src_unk_020298BC.c.o)
-  02029DD4 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029DF0 0000001C .text   FashionCase_GetTotalAccessories	(src_unk_020298BC.c.o)
-  02029DF0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029E0C 00000020 .text   FashionCase_GetTotalBackdrops	(src_unk_020298BC.c.o)
-  02029E0C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029E2C 00000072 .text   FashionCase_AddAccessory	(src_unk_020298BC.c.o)
-  02029E2C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029EA0 0000005C .text   FashionCase_RemoveAccessory	(src_unk_020298BC.c.o)
-  02029EA0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029EFC 00000036 .text   FashionCase_AddBackdrop	(src_unk_020298BC.c.o)
-  02029EFC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029F34 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029F34 00000028 .text   DressUpPhoto_HasData	(src_unk_020298BC.c.o)
-  02029F58 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029F5C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029F5C 00000028 .text   DressUpPhoto_SetLanguageAndMagic	(src_unk_020298BC.c.o)
-  02029F7C 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029F84 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029F84 00000028 .text   DressUpPhoto_Init	(src_unk_020298BC.c.o)
-  02029FA8 00000000 .text   $d	(src_unk_020298BC.c.o)
-  02029FAC 00000022 .text   sub_02029FAC	(src_unk_020298BC.c.o)
-  02029FAC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  02029FD0 000000B2 .text   sub_02029FD0	(src_unk_020298BC.c.o)
-  02029FD0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A084 0000001A .text   sub_0202A084	(src_unk_020298BC.c.o)
-  0202A084 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A0A0 0000002A .text   DressUpPhoto_SetTitle	(src_unk_020298BC.c.o)
-  0202A0A0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A0CC 00000020 .text   DressUpPhoto_Copy	(src_unk_020298BC.c.o)
-  0202A0CC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A0EC 00000022 .text   DressUpPhoto_SetTrainerNameAndGender	(src_unk_020298BC.c.o)
-  0202A0EC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A110 00000026 .text   sub_0202A110	(src_unk_020298BC.c.o)
-  0202A110 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A138 00000016 .text   DressUpPhoto_GetPhotoMon	(src_unk_020298BC.c.o)
-  0202A138 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A150 00000032 .text   sub_0202A150	(src_unk_020298BC.c.o)
-  0202A150 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A184 0000001A .text   DressUpPhoto_GetMonSpecies	(src_unk_020298BC.c.o)
-  0202A184 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A1A0 0000001E .text   DressUpPhoto_SetTrainerName	(src_unk_020298BC.c.o)
-  0202A1A0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A1C0 0000001A .text   DressUpPhoto_GetTrainerGender	(src_unk_020298BC.c.o)
-  0202A1C0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A1DC 00000018 .text   sub_0202A1DC	(src_unk_020298BC.c.o)
-  0202A1DC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A1F4 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A1F4 0000000C .text   DressUpPhoto_GetTitleWord	(src_unk_020298BC.c.o)
-  0202A1FC 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A200 00000018 .text   DressUpPhoto_GetLanguage	(src_unk_020298BC.c.o)
-  0202A200 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A218 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A218 00000028 .text   sub_0202A218	(src_unk_020298BC.c.o)
-  0202A23C 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A240 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A240 0000001C .text   sub_0202A240	(src_unk_020298BC.c.o)
-  0202A258 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A25C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A25C 00000028 .text   sub_0202A25C	(src_unk_020298BC.c.o)
-  0202A280 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A284 00000024 .text   sub_0202A284	(src_unk_020298BC.c.o)
-  0202A284 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A2A8 000000B2 .text   sub_0202A2A8	(src_unk_020298BC.c.o)
-  0202A2A8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A35C 0000001A .text   sub_0202A35C	(src_unk_020298BC.c.o)
-  0202A35C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A378 00000018 .text   sub_0202A378	(src_unk_020298BC.c.o)
-  0202A378 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A390 00000020 .text   sub_0202A390	(src_unk_020298BC.c.o)
-  0202A390 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A3B0 0000003A .text   sub_0202A3B0	(src_unk_020298BC.c.o)
-  0202A3B0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A3EC 0000009A .text   sub_0202A3EC	(src_unk_020298BC.c.o)
-  0202A3EC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A488 0000002C .text   sub_0202A488	(src_unk_020298BC.c.o)
-  0202A488 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A4B4 00000024 .text   sub_0202A4B4	(src_unk_020298BC.c.o)
-  0202A4B4 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A4D8 00000018 .text   sub_0202A4D8	(src_unk_020298BC.c.o)
-  0202A4D8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A4F0 00000032 .text   sub_0202A4F0	(src_unk_020298BC.c.o)
-  0202A4F0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A524 00000020 .text   sub_0202A524	(src_unk_020298BC.c.o)
-  0202A524 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A544 0000001C .text   sub_0202A544	(src_unk_020298BC.c.o)
-  0202A544 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A560 00000020 .text   sub_0202A560	(src_unk_020298BC.c.o)
-  0202A560 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A580 00000036 .text   sub_0202A580	(src_unk_020298BC.c.o)
-  0202A580 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A5B8 00000018 .text   sub_0202A5B8	(src_unk_020298BC.c.o)
-  0202A5B8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A5D0 00000016 .text   sub_0202A5D0	(src_unk_020298BC.c.o)
-  0202A5D0 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A5E8 00000004 .text   PhotoPokemon_GetSpecies	(src_unk_020298BC.c.o)
-  0202A5E8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A5EC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A5EC 00000010 .text   PhotoPokemon_SetTrainerName	(src_unk_020298BC.c.o)
-  0202A5F8 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A5FC 00000006 .text   PhotoPokemon_GetTrainerGender	(src_unk_020298BC.c.o)
-  0202A5FC 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A604 00000006 .text   PhotoPokemon_GetPriority	(src_unk_020298BC.c.o)
-  0202A604 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A60C 00000006 .text   PhotoPokemon_GetXPos	(src_unk_020298BC.c.o)
-  0202A60C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A614 00000006 .text   PhotoPokemon_GetYPos	(src_unk_020298BC.c.o)
-  0202A614 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A61C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A61C 00000008 .text   PhotoPokemon_CopyToPokemon	(src_unk_020298BC.c.o)
-  0202A620 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A624 00000004 .text   sub_0202A624	(src_unk_020298BC.c.o)
-  0202A624 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A628 00000004 .text   PhotoAccessory_GetXPos	(src_unk_020298BC.c.o)
-  0202A628 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A62C 00000004 .text   PhotoAccessory_GetYPos	(src_unk_020298BC.c.o)
-  0202A62C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A630 00000006 .text   PhotoAccessory_GetPriority	(src_unk_020298BC.c.o)
-  0202A630 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A638 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A638 00000070 .text   sub_0202A638	(src_unk_020298BC.c.o)
-  0202A6A4 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A6A8 000000A6 .text   sub_0202A6A8	(src_unk_020298BC.c.o)
-  0202A6A8 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A750 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A750 0000000C .text   SaveData_GetImageClips	(src_unk_020298BC.c.o)
-  0202A758 00000000 .text   $d	(src_unk_020298BC.c.o)
-  0202A75C 000000C6 .text   sub_0202A75C	(src_unk_020298BC.c.o)
-  0202A75C 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A824 00000000 .text   $t	(src_unk_020298BC.c.o)
-  0202A824 000000EC .text   sub_0202A824	(src_unk_020298BC.c.o)
-  0202A90C 00000000 .text   $d	(src_unk_020298BC.c.o)
+  020298BC 00000000 .text   $t	(src_image_clips.c.o)
+  020298BC 0000001C .text   IsValidMagic	(src_image_clips.c.o)
+  020298D0 00000000 .text   $d	(src_image_clips.c.o)
+  020298D8 00000052 .text   DressUpMonSprite_GetPhotoPosition	(src_image_clips.c.o)
+  020298D8 00000000 .text   $t	(src_image_clips.c.o)
+  0202992C 00000062 .text   PhotoPokemon_SetDataFromMon	(src_image_clips.c.o)
+  0202992C 00000000 .text   $t	(src_image_clips.c.o)
+  02029990 00000030 .text   PhotoPokemon_SetFromDressUpMonSprite	(src_image_clips.c.o)
+  02029990 00000000 .text   $t	(src_image_clips.c.o)
+  020299C0 00000018 .text   PhotoPokemon_SetTrainerNameAndGender	(src_image_clips.c.o)
+  020299C0 00000000 .text   $t	(src_image_clips.c.o)
+  020299D8 0000003E .text   PhotoPokemon_CopyToPokemonInternal	(src_image_clips.c.o)
+  020299D8 00000000 .text   $t	(src_image_clips.c.o)
+  02029A18 00000000 .text   $t	(src_image_clips.c.o)
+  02029A18 00000014 .text   PhotoAccessory_SetData	(src_image_clips.c.o)
+  02029A28 00000000 .text   $d	(src_image_clips.c.o)
+  02029A2C 00000044 .text   NonUniqueAccessoryFlags_SetCount	(src_image_clips.c.o)
+  02029A2C 00000000 .text   $t	(src_image_clips.c.o)
+  02029A70 0000003E .text   NonUniqueAccessoryFlags_GetCount	(src_image_clips.c.o)
+  02029A70 00000000 .text   $t	(src_image_clips.c.o)
+  02029AB0 00000040 .text   UniqueAccessoryFlags_SetCount	(src_image_clips.c.o)
+  02029AB0 00000000 .text   $t	(src_image_clips.c.o)
+  02029AF0 00000026 .text   UniqueAccessoryFlags_GetCount	(src_image_clips.c.o)
+  02029AF0 00000000 .text   $t	(src_image_clips.c.o)
+  02029B18 00000044 .text   BackdropFlags_SetCount	(src_image_clips.c.o)
+  02029B18 00000000 .text   $t	(src_image_clips.c.o)
+  02029B5C 00000024 .text   BackdropFlags_GetCount	(src_image_clips.c.o)
+  02029B5C 00000000 .text   $t	(src_image_clips.c.o)
+  02029B80 00000024 .text   BackdropFlags_GetTotalCount	(src_image_clips.c.o)
+  02029B80 00000000 .text   $t	(src_image_clips.c.o)
+  02029BA4 0000000C .text   Accessory_CanHaveMultiple	(src_image_clips.c.o)
+  02029BA4 00000000 .text   $t	(src_image_clips.c.o)
+  02029BB0 00000026 .text   FashionCase_Init	(src_image_clips.c.o)
+  02029BB0 00000000 .text   $t	(src_image_clips.c.o)
+  02029BD8 00000022 .text   Pokemon_GetDefaultPhotoPosition	(src_image_clips.c.o)
+  02029BD8 00000000 .text   $t	(src_image_clips.c.o)
+  02029BFC 00000000 .text   $t	(src_image_clips.c.o)
+  02029BFC 0000005C .text   ImageClips_Init	(src_image_clips.c.o)
+  02029C4C 00000000 .text   $d	(src_image_clips.c.o)
+  02029C58 00000000 .text   $t	(src_image_clips.c.o)
+  02029C58 00000008 .text   ImageClips_SaveSize	(src_image_clips.c.o)
+  02029C5C 00000000 .text   $d	(src_image_clips.c.o)
+  02029C60 00000004 .text   DressUpPhoto_Size	(src_image_clips.c.o)
+  02029C60 00000000 .text   $t	(src_image_clips.c.o)
+  02029C64 00000004 .text   ContestPhoto_Size	(src_image_clips.c.o)
+  02029C64 00000000 .text   $t	(src_image_clips.c.o)
+  02029C68 00000000 .text   $t	(src_image_clips.c.o)
+  02029C68 00000020 .text   DressUpPhoto_New	(src_image_clips.c.o)
+  02029C84 00000000 .text   $d	(src_image_clips.c.o)
+  02029C88 00000000 .text   $t	(src_image_clips.c.o)
+  02029C88 00000020 .text   ContestPhoto_New	(src_image_clips.c.o)
+  02029CA4 00000000 .text   $d	(src_image_clips.c.o)
+  02029CA8 00000026 .text   ImageClips_GetDressUpPhoto	(src_image_clips.c.o)
+  02029CA8 00000000 .text   $t	(src_image_clips.c.o)
+  02029CD0 00000000 .text   $t	(src_image_clips.c.o)
+  02029CD0 00000034 .text   ImageClips_GetContestPhoto	(src_image_clips.c.o)
+  02029D00 00000000 .text   $d	(src_image_clips.c.o)
+  02029D04 00000000 .text   $t	(src_image_clips.c.o)
+  02029D04 0000000C .text   ImageClips_GetFashionCase	(src_image_clips.c.o)
+  02029D0C 00000000 .text   $d	(src_image_clips.c.o)
+  02029D10 0000001A .text   ImageClips_DressUpPhotoHasData	(src_image_clips.c.o)
+  02029D10 00000000 .text   $t	(src_image_clips.c.o)
+  02029D2C 00000000 .text   $t	(src_image_clips.c.o)
+  02029D2C 00000024 .text   ImageClips_ContestPhotoHasData	(src_image_clips.c.o)
+  02029D4C 00000000 .text   $d	(src_image_clips.c.o)
+  02029D50 0000002E .text   FashionCase_CanFitAccessoryCount	(src_image_clips.c.o)
+  02029D50 00000000 .text   $t	(src_image_clips.c.o)
+  02029D80 00000012 .text   FashionCase_HasBackdrop	(src_image_clips.c.o)
+  02029D80 00000000 .text   $t	(src_image_clips.c.o)
+  02029D94 00000040 .text   FashionCase_GetAccessoryCount	(src_image_clips.c.o)
+  02029D94 00000000 .text   $t	(src_image_clips.c.o)
+  02029DD4 0000001C .text   FashionCase_GetBackdropCount	(src_image_clips.c.o)
+  02029DD4 00000000 .text   $t	(src_image_clips.c.o)
+  02029DF0 0000001C .text   FashionCase_GetTotalAccessories	(src_image_clips.c.o)
+  02029DF0 00000000 .text   $t	(src_image_clips.c.o)
+  02029E0C 00000020 .text   FashionCase_GetTotalBackdrops	(src_image_clips.c.o)
+  02029E0C 00000000 .text   $t	(src_image_clips.c.o)
+  02029E2C 00000072 .text   FashionCase_AddAccessory	(src_image_clips.c.o)
+  02029E2C 00000000 .text   $t	(src_image_clips.c.o)
+  02029EA0 0000005C .text   FashionCase_RemoveAccessory	(src_image_clips.c.o)
+  02029EA0 00000000 .text   $t	(src_image_clips.c.o)
+  02029EFC 00000036 .text   FashionCase_AddBackdrop	(src_image_clips.c.o)
+  02029EFC 00000000 .text   $t	(src_image_clips.c.o)
+  02029F34 00000000 .text   $t	(src_image_clips.c.o)
+  02029F34 00000028 .text   DressUpPhoto_HasData	(src_image_clips.c.o)
+  02029F58 00000000 .text   $d	(src_image_clips.c.o)
+  02029F5C 00000000 .text   $t	(src_image_clips.c.o)
+  02029F5C 00000028 .text   DressUpPhoto_SetLanguageAndMagic	(src_image_clips.c.o)
+  02029F7C 00000000 .text   $d	(src_image_clips.c.o)
+  02029F84 00000000 .text   $t	(src_image_clips.c.o)
+  02029F84 00000028 .text   DressUpPhoto_Init	(src_image_clips.c.o)
+  02029FA8 00000000 .text   $d	(src_image_clips.c.o)
+  02029FAC 00000022 .text   DressUpPhoto_SetMonFromSprite	(src_image_clips.c.o)
+  02029FAC 00000000 .text   $t	(src_image_clips.c.o)
+  02029FD0 000000B2 .text   DressUpPhoto_SetAccessoryFromSprite	(src_image_clips.c.o)
+  02029FD0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A084 0000001A .text   DressUpPhoto_SetBackdrop	(src_image_clips.c.o)
+  0202A084 00000000 .text   $t	(src_image_clips.c.o)
+  0202A0A0 0000002A .text   DressUpPhoto_SetTitle	(src_image_clips.c.o)
+  0202A0A0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A0CC 00000020 .text   DressUpPhoto_Copy	(src_image_clips.c.o)
+  0202A0CC 00000000 .text   $t	(src_image_clips.c.o)
+  0202A0EC 00000022 .text   DressUpPhoto_SetTrainerNameAndGender	(src_image_clips.c.o)
+  0202A0EC 00000000 .text   $t	(src_image_clips.c.o)
+  0202A110 00000026 .text   DressUpPhoto_HasAccessory	(src_image_clips.c.o)
+  0202A110 00000000 .text   $t	(src_image_clips.c.o)
+  0202A138 00000016 .text   DressUpPhoto_GetPhotoMon	(src_image_clips.c.o)
+  0202A138 00000000 .text   $t	(src_image_clips.c.o)
+  0202A150 00000032 .text   DressUpPhoto_GetAccessory	(src_image_clips.c.o)
+  0202A150 00000000 .text   $t	(src_image_clips.c.o)
+  0202A184 0000001A .text   DressUpPhoto_GetMonSpecies	(src_image_clips.c.o)
+  0202A184 00000000 .text   $t	(src_image_clips.c.o)
+  0202A1A0 0000001E .text   DressUpPhoto_SetTrainerName	(src_image_clips.c.o)
+  0202A1A0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A1C0 0000001A .text   DressUpPhoto_GetTrainerGender	(src_image_clips.c.o)
+  0202A1C0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A1DC 00000018 .text   DressUpPhoto_GetBackdrop	(src_image_clips.c.o)
+  0202A1DC 00000000 .text   $t	(src_image_clips.c.o)
+  0202A1F4 00000000 .text   $t	(src_image_clips.c.o)
+  0202A1F4 0000000C .text   DressUpPhoto_GetTitleWord	(src_image_clips.c.o)
+  0202A1FC 00000000 .text   $d	(src_image_clips.c.o)
+  0202A200 00000018 .text   DressUpPhoto_GetLanguage	(src_image_clips.c.o)
+  0202A200 00000000 .text   $t	(src_image_clips.c.o)
+  0202A218 00000000 .text   $t	(src_image_clips.c.o)
+  0202A218 00000028 .text   ContestPhoto_HasData	(src_image_clips.c.o)
+  0202A23C 00000000 .text   $d	(src_image_clips.c.o)
+  0202A240 00000000 .text   $t	(src_image_clips.c.o)
+  0202A240 0000001C .text   ContestPhoto_SetMagic	(src_image_clips.c.o)
+  0202A258 00000000 .text   $d	(src_image_clips.c.o)
+  0202A25C 00000000 .text   $t	(src_image_clips.c.o)
+  0202A25C 00000028 .text   ContestPhoto_Init	(src_image_clips.c.o)
+  0202A280 00000000 .text   $d	(src_image_clips.c.o)
+  0202A284 00000024 .text   ContestPhoto_SetMonFromSprite	(src_image_clips.c.o)
+  0202A284 00000000 .text   $t	(src_image_clips.c.o)
+  0202A2A8 000000B2 .text   ContestPhoto_SetAccessoryFromSprite	(src_image_clips.c.o)
+  0202A2A8 00000000 .text   $t	(src_image_clips.c.o)
+  0202A35C 0000001A .text   ContestPhoto_SetBackdrop	(src_image_clips.c.o)
+  0202A35C 00000000 .text   $t	(src_image_clips.c.o)
+  0202A378 00000018 .text   ContestPhoto_SetContestRank	(src_image_clips.c.o)
+  0202A378 00000000 .text   $t	(src_image_clips.c.o)
+  0202A390 00000020 .text   ContestPhoto_Copy	(src_image_clips.c.o)
+  0202A390 00000000 .text   $t	(src_image_clips.c.o)
+  0202A3B0 0000003A .text   ContestPhoto_SetMon	(src_image_clips.c.o)
+  0202A3B0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A3EC 0000009A .text   ContestPhoto_SetAccessory	(src_image_clips.c.o)
+  0202A3EC 00000000 .text   $t	(src_image_clips.c.o)
+  0202A488 0000002C .text   ContestPhoto_HasAccessory	(src_image_clips.c.o)
+  0202A488 00000000 .text   $t	(src_image_clips.c.o)
+  0202A4B4 00000024 .text   ContestPhoto_SetTrainerNameAndGender	(src_image_clips.c.o)
+  0202A4B4 00000000 .text   $t	(src_image_clips.c.o)
+  0202A4D8 00000018 .text   ContestPhoto_GetPhotoMon	(src_image_clips.c.o)
+  0202A4D8 00000000 .text   $t	(src_image_clips.c.o)
+  0202A4F0 00000032 .text   ContestPhoto_GetAccessory	(src_image_clips.c.o)
+  0202A4F0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A524 00000020 .text   ContestPhoto_SetTrainerName	(src_image_clips.c.o)
+  0202A524 00000000 .text   $t	(src_image_clips.c.o)
+  0202A544 0000001C .text   ContestPhoto_GetTrainerGender	(src_image_clips.c.o)
+  0202A544 00000000 .text   $t	(src_image_clips.c.o)
+  0202A560 00000020 .text   ContestPhoto_CopyToPokemon	(src_image_clips.c.o)
+  0202A560 00000000 .text   $t	(src_image_clips.c.o)
+  0202A580 00000036 .text   ContestPhoto_GetAccessoryID	(src_image_clips.c.o)
+  0202A580 00000000 .text   $t	(src_image_clips.c.o)
+  0202A5B8 00000018 .text   ContestPhoto_GetBackdrop	(src_image_clips.c.o)
+  0202A5B8 00000000 .text   $t	(src_image_clips.c.o)
+  0202A5D0 00000016 .text   ContestPhoto_GetContestRank	(src_image_clips.c.o)
+  0202A5D0 00000000 .text   $t	(src_image_clips.c.o)
+  0202A5E8 00000004 .text   PhotoPokemon_GetSpecies	(src_image_clips.c.o)
+  0202A5E8 00000000 .text   $t	(src_image_clips.c.o)
+  0202A5EC 00000000 .text   $t	(src_image_clips.c.o)
+  0202A5EC 00000010 .text   PhotoPokemon_SetTrainerName	(src_image_clips.c.o)
+  0202A5F8 00000000 .text   $d	(src_image_clips.c.o)
+  0202A5FC 00000006 .text   PhotoPokemon_GetTrainerGender	(src_image_clips.c.o)
+  0202A5FC 00000000 .text   $t	(src_image_clips.c.o)
+  0202A604 00000006 .text   PhotoPokemon_GetPriority	(src_image_clips.c.o)
+  0202A604 00000000 .text   $t	(src_image_clips.c.o)
+  0202A60C 00000006 .text   PhotoPokemon_GetXPos	(src_image_clips.c.o)
+  0202A60C 00000000 .text   $t	(src_image_clips.c.o)
+  0202A614 00000006 .text   PhotoPokemon_GetYPos	(src_image_clips.c.o)
+  0202A614 00000000 .text   $t	(src_image_clips.c.o)
+  0202A61C 00000000 .text   $t	(src_image_clips.c.o)
+  0202A61C 00000008 .text   PhotoPokemon_CopyToPokemon	(src_image_clips.c.o)
+  0202A620 00000000 .text   $d	(src_image_clips.c.o)
+  0202A624 00000004 .text   PhotoAccessory_GetAccessoryID	(src_image_clips.c.o)
+  0202A624 00000000 .text   $t	(src_image_clips.c.o)
+  0202A628 00000004 .text   PhotoAccessory_GetXPos	(src_image_clips.c.o)
+  0202A628 00000000 .text   $t	(src_image_clips.c.o)
+  0202A62C 00000004 .text   PhotoAccessory_GetYPos	(src_image_clips.c.o)
+  0202A62C 00000000 .text   $t	(src_image_clips.c.o)
+  0202A630 00000006 .text   PhotoAccessory_GetPriority	(src_image_clips.c.o)
+  0202A630 00000000 .text   $t	(src_image_clips.c.o)
+  0202A638 00000000 .text   $t	(src_image_clips.c.o)
+  0202A638 00000070 .text   ImageClips_IsNewDressUpPhoto	(src_image_clips.c.o)
+  0202A6A4 00000000 .text   $d	(src_image_clips.c.o)
+  0202A6A8 000000A6 .text   ImageClips_AddReceivedDressUpPhotos	(src_image_clips.c.o)
+  0202A6A8 00000000 .text   $t	(src_image_clips.c.o)
+  0202A750 00000000 .text   $t	(src_image_clips.c.o)
+  0202A750 0000000C .text   SaveData_GetImageClips	(src_image_clips.c.o)
+  0202A758 00000000 .text   $d	(src_image_clips.c.o)
+  0202A75C 000000C6 .text   sub_0202A75C	(src_image_clips.c.o)
+  0202A75C 00000000 .text   $t	(src_image_clips.c.o)
+  0202A824 00000000 .text   $t	(src_image_clips.c.o)
+  0202A824 000000EC .text   sub_0202A824	(src_image_clips.c.o)
+  0202A90C 00000000 .text   $d	(src_image_clips.c.o)
   0202A910 00000004 .text   Poffin_SizeOf	(src_poffin.c.o)
   0202A910 00000000 .text   $t	(src_poffin.c.o)
   0202A914 0000000E .text   Poffin_HasValidFlavor	(src_poffin.c.o)
@@ -57501,7 +57501,7 @@
   02074044 00000000 .text   $t	(src_pokemon.c.o)
   02074088 000000A0 .text   sub_02074088	(src_pokemon.c.o)
   02074088 00000000 .text   $t	(src_pokemon.c.o)
-  02074128 00000030 .text   sub_02074128	(src_pokemon.c.o)
+  02074128 00000030 .text   Pokemon_CreatePersonalityWithGenderAndNature	(src_pokemon.c.o)
   02074128 00000000 .text   $t	(src_pokemon.c.o)
   02074158 00000034 .text   Pokemon_InitAndCalcStats	(src_pokemon.c.o)
   02074158 00000000 .text   $t	(src_pokemon.c.o)
@@ -60100,229 +60100,229 @@
   020933C8 00000000 .text   $t	(src_unk_02092494.c.o)
   020933E8 00000010 .text   BoxPokemon_SetFatefulEncounterFlag	(src_unk_02092494.c.o)
   020933E8 00000000 .text   $t	(src_unk_02092494.c.o)
-  020933F8 00000000 .text   $t	(src_contest.c.o)
-  020933F8 00000050 .text   FieldTask_InitRunContestTask	(src_contest.c.o)
-  0209343C 00000000 .text   $d	(src_contest.c.o)
-  02093448 00000000 .text   $t	(src_contest.c.o)
-  02093448 000001A4 .text   FieldTask_RunContest	(src_contest.c.o)
-  020935CC 00000000 .text   $d	(src_contest.c.o)
-  020935EC 00000000 .text   $t	(src_contest.c.o)
-  020935EC 000001D8 .text   FieldTask_RunPracticeCompetition	(src_contest.c.o)
-  020937A8 00000000 .text   $d	(src_contest.c.o)
-  020937C4 00000000 .text   $t	(src_contest.c.o)
-  020937C4 00000034 .text   Contest_New	(src_contest.c.o)
-  020937F0 00000000 .text   $d	(src_contest.c.o)
-  020937F8 00000000 .text   $t	(src_contest.c.o)
-  020937F8 00000008 .text   Contest_InternalFree	(src_contest.c.o)
-  020937FC 00000000 .text   $d	(src_contest.c.o)
-  02093800 00000000 .text   $t	(src_contest.c.o)
-  02093800 000001E0 .text   Contest_Init	(src_contest.c.o)
-  020939D0 00000000 .text   $d	(src_contest.c.o)
-  020939E0 000000F4 .text   sub_020939E0	(src_contest.c.o)
-  020939E0 00000000 .text   $t	(src_contest.c.o)
-  02093AD4 00000056 .text   Contest_Free	(src_contest.c.o)
-  02093AD4 00000000 .text   $t	(src_contest.c.o)
-  02093B2C 0000008E .text   CalcMonContestFame	(src_contest.c.o)
-  02093B2C 00000000 .text   $t	(src_contest.c.o)
-  02093BBC 00000000 .text   $t	(src_contest.c.o)
-  02093BBC 00000098 .text   Contest_GetVisualCompetitionAppArgs	(src_contest.c.o)
-  02093C44 00000000 .text   $d	(src_contest.c.o)
-  02093C54 00000000 .text   $t	(src_contest.c.o)
-  02093C54 00000018 .text   Contest_VisualCompetitionAppArgsFree	(src_contest.c.o)
-  02093C68 00000000 .text   $d	(src_contest.c.o)
-  02093C6C 00000744 .text   sub_02093C6C	(src_contest.c.o)
-  02093C6C 00000000 .text   $t	(src_contest.c.o)
-  02093FB0 00000000 .text   $d	(src_contest.c.o)
-  02093FBC 00000000 .text   $t	(src_contest.c.o)
-  020942F8 00000000 .text   $d	(src_contest.c.o)
-  02094308 00000000 .text   $t	(src_contest.c.o)
-  020943A8 00000000 .text   $d	(src_contest.c.o)
-  020943B0 00000000 .text   $t	(src_contest.c.o)
-  020943B0 0000011C .text   Contest_SetUpLinkContest	(src_contest.c.o)
-  020944B4 00000000 .text   $d	(src_contest.c.o)
-  020944CC 00000000 .text   $t	(src_contest.c.o)
-  020944CC 00000008 .text   Contest_IsCommTaskDone	(src_contest.c.o)
-  020944D0 00000000 .text   $d	(src_contest.c.o)
-  020944D4 00000012 .text   Contest_IsCommTaskDoneInternal	(src_contest.c.o)
-  020944D4 00000000 .text   $t	(src_contest.c.o)
-  020944E8 00000000 .text   $t	(src_contest.c.o)
-  020944E8 00000034 .text   sub_020944E8	(src_contest.c.o)
-  02094514 00000000 .text   $d	(src_contest.c.o)
-  0209451C 00000000 .text   $t	(src_contest.c.o)
-  0209451C 00000114 .text   sub_0209451C	(src_contest.c.o)
-  02094628 00000000 .text   $d	(src_contest.c.o)
-  02094630 00000018 .text   Contest_BufferJudgeName	(src_contest.c.o)
-  02094630 00000000 .text   $t	(src_contest.c.o)
-  02094648 00000036 .text   Contest_BufferContestantTrainerName	(src_contest.c.o)
-  02094648 00000000 .text   $t	(src_contest.c.o)
-  02094680 00000022 .text   Contest_BufferMonNickname	(src_contest.c.o)
-  02094680 00000000 .text   $t	(src_contest.c.o)
-  020946A4 00000026 .text   Contest_BufferContestRank	(src_contest.c.o)
-  020946A4 00000000 .text   $t	(src_contest.c.o)
-  020946CC 00000000 .text   $t	(src_contest.c.o)
-  020946CC 00000024 .text   Contest_BufferContestType	(src_contest.c.o)
-  020946EC 00000000 .text   $d	(src_contest.c.o)
-  020946F0 00000030 .text   Contest_BufferWinningContestantTrainerName	(src_contest.c.o)
-  020946F0 00000000 .text   $t	(src_contest.c.o)
-  02094720 00000030 .text   Contest_BufferWinningContestantMonName	(src_contest.c.o)
-  02094720 00000000 .text   $t	(src_contest.c.o)
-  02094750 00000004 .text   Contest_True	(src_contest.c.o)
-  02094750 00000000 .text   $t	(src_contest.c.o)
-  02094754 00000000 .text   $t	(src_contest.c.o)
-  02094754 00000018 .text   Contest_StartCommSync	(src_contest.c.o)
-  02094768 00000000 .text   $d	(src_contest.c.o)
-  0209476C 00000000 .text   $t	(src_contest.c.o)
-  0209476C 00000024 .text   Contest_IsSyncState	(src_contest.c.o)
-  0209478C 00000000 .text   $d	(src_contest.c.o)
-  02094790 00000000 .text   $t	(src_contest.c.o)
-  02094790 00000014 .text   Contest_GetPlayerContestPlacement	(src_contest.c.o)
-  020947A0 00000000 .text   $d	(src_contest.c.o)
-  020947A4 00000022 .text   Contest_GetWinningContestantEntryNum	(src_contest.c.o)
-  020947A4 00000000 .text   $t	(src_contest.c.o)
-  020947C8 00000000 .text   $t	(src_contest.c.o)
-  020947C8 00000010 .text   Contest_GetPlayerContestantEntryNum	(src_contest.c.o)
-  020947D0 00000000 .text   $d	(src_contest.c.o)
-  020947D8 00000016 .text   Contest_GetContestantObjEventGFX	(src_contest.c.o)
-  020947D8 00000000 .text   $t	(src_contest.c.o)
-  020947F0 00000014 .text   Contest_GetContestantMonContestFame	(src_contest.c.o)
-  020947F0 00000000 .text   $t	(src_contest.c.o)
-  02094804 00000000 .text   $t	(src_contest.c.o)
-  02094804 00000024 .text   Contest_GetContestMode	(src_contest.c.o)
-  02094824 00000000 .text   $d	(src_contest.c.o)
-  02094828 00000000 .text   $t	(src_contest.c.o)
-  02094828 00000028 .text   Contest_GetContestInfo	(src_contest.c.o)
-  0209484C 00000000 .text   $d	(src_contest.c.o)
-  02094850 00000000 .text   $t	(src_contest.c.o)
-  02094850 00000010 .text   Contest_LockAutoScrollForLinkContests	(src_contest.c.o)
-  02094858 00000000 .text   $d	(src_contest.c.o)
-  02094860 00000000 .text   $t	(src_contest.c.o)
-  02094860 00000008 .text   Contest_LockTextSpeed	(src_contest.c.o)
-  02094864 00000000 .text   $d	(src_contest.c.o)
-  02094868 00000000 .text   $t	(src_contest.c.o)
-  02094868 00000030 .text   Contest_CheckPlayerMonHasRibbon	(src_contest.c.o)
-  02094894 00000000 .text   $d	(src_contest.c.o)
-  02094898 00000000 .text   $t	(src_contest.c.o)
-  02094898 0000006C .text   Contest_SetRibbonName	(src_contest.c.o)
-  02094900 00000000 .text   $d	(src_contest.c.o)
-  02094904 00000000 .text   $t	(src_contest.c.o)
-  02094904 00000154 .text   Contest_CalcFirstTimeVictoryAccessoryReward	(src_contest.c.o)
-  02094A50 00000000 .text   $d	(src_contest.c.o)
-  02094A58 00000000 .text   $t	(src_contest.c.o)
-  02094A58 000000C4 .text   Contest_StartCameraFlashTask	(src_contest.c.o)
-  02094B04 00000000 .text   $d	(src_contest.c.o)
-  02094B1C 00000000 .text   $t	(src_contest.c.o)
-  02094B1C 00000014 .text   Contest_CameraFlashTaskDone	(src_contest.c.o)
-  02094B2C 00000000 .text   $d	(src_contest.c.o)
-  02094B30 00000000 .text   $t	(src_contest.c.o)
-  02094B30 00000084 .text   SysTask_DoContestCameraFlash	(src_contest.c.o)
-  02094BAC 00000000 .text   $d	(src_contest.c.o)
-  02094BB4 00000000 .text   $t	(src_contest.c.o)
-  02094BB4 00000090 .text   sub_02094BB4	(src_contest.c.o)
-  02094C3C 00000000 .text   $d	(src_contest.c.o)
-  02094C44 00000000 .text   $t	(src_contest.c.o)
-  02094C44 00000238 .text   Contest_EndContest	(src_contest.c.o)
-  02094E60 00000000 .text   $d	(src_contest.c.o)
-  02094E7C 0000001A .text   Contest_SetLCRNGSeed	(src_contest.c.o)
-  02094E7C 00000000 .text   $t	(src_contest.c.o)
-  02094E98 00000000 .text   $t	(src_contest.c.o)
-  02094E98 00000008 .text   Contest_GetRNGNext	(src_contest.c.o)
-  02094E9C 00000000 .text   $d	(src_contest.c.o)
-  02094EA0 00000012 .text   Contest_GetSeededRNGNext	(src_contest.c.o)
-  02094EA0 00000000 .text   $t	(src_contest.c.o)
-  02094EB4 00000028 .text   sub_02094EB4	(src_contest.c.o)
-  02094EB4 00000000 .text   $t	(src_contest.c.o)
-  02094EDC 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02094EDC 00000028 .text   sub_02094EDC	(src_unk_02094EDC.c.o)
-  02094F00 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02094F04 000002AA .text   sub_02094F04	(src_unk_02094EDC.c.o)
-  02094F04 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020951B0 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020951B0 00000188 .text   sub_020951B0	(src_unk_02094EDC.c.o)
-  02095330 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02095338 00000048 .text   sub_02095338	(src_unk_02094EDC.c.o)
-  02095338 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095380 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095380 00000104 .text   sub_02095380	(src_unk_02094EDC.c.o)
-  02095480 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02095484 0000006A .text   sub_02095484	(src_unk_02094EDC.c.o)
-  02095484 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020954F0 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020954F0 00000244 .text   sub_020954F0	(src_unk_02094EDC.c.o)
-  02095730 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02095734 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095734 0000001C .text   sub_02095734	(src_unk_02094EDC.c.o)
-  0209574C 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02095750 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095750 0000002C .text   Contest_LoadTwoLineContestEffectMessages	(src_unk_02094EDC.c.o)
-  02095774 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  0209577C 00000012 .text   sub_0209577C	(src_unk_02094EDC.c.o)
-  0209577C 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095790 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095790 000000B8 .text   sub_02095790	(src_unk_02094EDC.c.o)
-  02095820 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02095848 00000040 .text   Contest_GetContestRankTitleMessageID	(src_unk_02094EDC.c.o)
-  02095848 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095888 0000002E .text   Contest_GetRankMessageID	(src_unk_02094EDC.c.o)
-  02095888 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020958B8 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020958B8 0000000C .text   Contest_GetContestTypeMessageID	(src_unk_02094EDC.c.o)
-  020958C0 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  020958C4 00000036 .text   Contest_GetFullContestTypeMessageID	(src_unk_02094EDC.c.o)
-  020958C4 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  020958FC 00000006 .text   Contest_ContestantIDToContestantEntryNum	(src_unk_02094EDC.c.o)
-  020958FC 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095904 00000006 .text   Contest_ContestantEntryNumToContestantID	(src_unk_02094EDC.c.o)
-  02095904 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  0209590C 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  0209590C 0000001C .text   Contest_IsPracticeCompetition	(src_unk_02094EDC.c.o)
-  02095924 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  02095928 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095928 00000064 .text   sub_02095928	(src_unk_02094EDC.c.o)
-  02095988 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  0209598C 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  0209598C 00000068 .text   sub_0209598C	(src_unk_02094EDC.c.o)
-  020959EC 00000000 .text   $d	(src_unk_02094EDC.c.o)
-  020959F4 0000002E .text   SetLockTextWithAutoScroll	(src_unk_02094EDC.c.o)
-  020959F4 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095A24 00000016 .text   LockTextSpeed	(src_unk_02094EDC.c.o)
-  02095A24 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095A3C 00000038 .text   CalcMonDataRibbon	(src_unk_02094EDC.c.o)
-  02095A3C 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095A74 0000007C .text   sub_02095A74	(src_unk_02094EDC.c.o)
-  02095A74 00000000 .text   $t	(src_unk_02094EDC.c.o)
-  02095AF0 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095AF0 00000014 .text   sub_02095AF0	(src_unk_02095AF0.c.o)
-  02095AFC 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095B04 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B04 00000020 .text   sub_02095B04	(src_unk_02095AF0.c.o)
-  02095B20 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095B24 00000004 .text   sub_02095B24	(src_unk_02095AF0.c.o)
-  02095B24 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B28 00000004 .text   sub_02095B28	(src_unk_02095AF0.c.o)
-  02095B28 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B2C 00000002 .text   sub_02095B2C	(src_unk_02095AF0.c.o)
-  02095B2C 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B30 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B30 0000002C .text   sub_02095B30	(src_unk_02095AF0.c.o)
-  02095B58 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095B5C 00000040 .text   sub_02095B5C	(src_unk_02095AF0.c.o)
-  02095B5C 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B9C 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095B9C 00000050 .text   sub_02095B9C	(src_unk_02095AF0.c.o)
-  02095BE8 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095BEC 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095BEC 0000005C .text   sub_02095BEC	(src_unk_02095AF0.c.o)
-  02095C44 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095C48 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095C48 00000018 .text   sub_02095C48	(src_unk_02095AF0.c.o)
-  02095C5C 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095C60 00000036 .text   sub_02095C60	(src_unk_02095AF0.c.o)
-  02095C60 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095C98 00000000 .text   $t	(src_unk_02095AF0.c.o)
-  02095C98 00000010 .text   sub_02095C98	(src_unk_02095AF0.c.o)
-  02095CA4 00000000 .text   $d	(src_unk_02095AF0.c.o)
-  02095CA8 0000002A .text   sub_02095CA8	(src_unk_02095AF0.c.o)
-  02095CA8 00000000 .text   $t	(src_unk_02095AF0.c.o)
+  020933F8 00000000 .text   $t	(src_contest_manager.c.o)
+  020933F8 00000050 .text   FieldTask_InitRunContestTask	(src_contest_manager.c.o)
+  0209343C 00000000 .text   $d	(src_contest_manager.c.o)
+  02093448 00000000 .text   $t	(src_contest_manager.c.o)
+  02093448 000001A4 .text   FieldTask_RunContest	(src_contest_manager.c.o)
+  020935CC 00000000 .text   $d	(src_contest_manager.c.o)
+  020935EC 00000000 .text   $t	(src_contest_manager.c.o)
+  020935EC 000001D8 .text   FieldTask_RunPracticeCompetition	(src_contest_manager.c.o)
+  020937A8 00000000 .text   $d	(src_contest_manager.c.o)
+  020937C4 00000000 .text   $t	(src_contest_manager.c.o)
+  020937C4 00000034 .text   Contest_New	(src_contest_manager.c.o)
+  020937F0 00000000 .text   $d	(src_contest_manager.c.o)
+  020937F8 00000000 .text   $t	(src_contest_manager.c.o)
+  020937F8 00000008 .text   Contest_InternalFree	(src_contest_manager.c.o)
+  020937FC 00000000 .text   $d	(src_contest_manager.c.o)
+  02093800 00000000 .text   $t	(src_contest_manager.c.o)
+  02093800 000001E0 .text   Contest_Init	(src_contest_manager.c.o)
+  020939D0 00000000 .text   $d	(src_contest_manager.c.o)
+  020939E0 000000F4 .text   Contest_InitOpponents	(src_contest_manager.c.o)
+  020939E0 00000000 .text   $t	(src_contest_manager.c.o)
+  02093AD4 00000056 .text   Contest_Free	(src_contest_manager.c.o)
+  02093AD4 00000000 .text   $t	(src_contest_manager.c.o)
+  02093B2C 0000008E .text   CalcMonContestFame	(src_contest_manager.c.o)
+  02093B2C 00000000 .text   $t	(src_contest_manager.c.o)
+  02093BBC 00000000 .text   $t	(src_contest_manager.c.o)
+  02093BBC 00000098 .text   Contest_GetVisualCompetitionAppArgs	(src_contest_manager.c.o)
+  02093C44 00000000 .text   $d	(src_contest_manager.c.o)
+  02093C54 00000000 .text   $t	(src_contest_manager.c.o)
+  02093C54 00000018 .text   Contest_VisualCompetitionAppArgsFree	(src_contest_manager.c.o)
+  02093C68 00000000 .text   $d	(src_contest_manager.c.o)
+  02093C6C 00000744 .text   SysTask_SetupLinkContest	(src_contest_manager.c.o)
+  02093C6C 00000000 .text   $t	(src_contest_manager.c.o)
+  02093FB0 00000000 .text   $d	(src_contest_manager.c.o)
+  02093FBC 00000000 .text   $t	(src_contest_manager.c.o)
+  020942F8 00000000 .text   $d	(src_contest_manager.c.o)
+  02094308 00000000 .text   $t	(src_contest_manager.c.o)
+  020943A8 00000000 .text   $d	(src_contest_manager.c.o)
+  020943B0 00000000 .text   $t	(src_contest_manager.c.o)
+  020943B0 0000011C .text   Contest_SetUpLinkContest	(src_contest_manager.c.o)
+  020944B4 00000000 .text   $d	(src_contest_manager.c.o)
+  020944CC 00000000 .text   $t	(src_contest_manager.c.o)
+  020944CC 00000008 .text   Contest_IsCommTaskDone	(src_contest_manager.c.o)
+  020944D0 00000000 .text   $d	(src_contest_manager.c.o)
+  020944D4 00000012 .text   Contest_IsCommTaskDoneInternal	(src_contest_manager.c.o)
+  020944D4 00000000 .text   $t	(src_contest_manager.c.o)
+  020944E8 00000000 .text   $t	(src_contest_manager.c.o)
+  020944E8 00000034 .text   Contest_StartPhotoExchangeTask	(src_contest_manager.c.o)
+  02094514 00000000 .text   $d	(src_contest_manager.c.o)
+  0209451C 00000000 .text   $t	(src_contest_manager.c.o)
+  0209451C 00000114 .text   SysTask_ExchangePhotos	(src_contest_manager.c.o)
+  02094628 00000000 .text   $d	(src_contest_manager.c.o)
+  02094630 00000018 .text   Contest_BufferJudgeName	(src_contest_manager.c.o)
+  02094630 00000000 .text   $t	(src_contest_manager.c.o)
+  02094648 00000036 .text   Contest_BufferContestantTrainerName	(src_contest_manager.c.o)
+  02094648 00000000 .text   $t	(src_contest_manager.c.o)
+  02094680 00000022 .text   Contest_BufferMonNickname	(src_contest_manager.c.o)
+  02094680 00000000 .text   $t	(src_contest_manager.c.o)
+  020946A4 00000026 .text   Contest_BufferContestRank	(src_contest_manager.c.o)
+  020946A4 00000000 .text   $t	(src_contest_manager.c.o)
+  020946CC 00000000 .text   $t	(src_contest_manager.c.o)
+  020946CC 00000024 .text   Contest_BufferContestType	(src_contest_manager.c.o)
+  020946EC 00000000 .text   $d	(src_contest_manager.c.o)
+  020946F0 00000030 .text   Contest_BufferWinningContestantTrainerName	(src_contest_manager.c.o)
+  020946F0 00000000 .text   $t	(src_contest_manager.c.o)
+  02094720 00000030 .text   Contest_BufferWinningContestantMonName	(src_contest_manager.c.o)
+  02094720 00000000 .text   $t	(src_contest_manager.c.o)
+  02094750 00000004 .text   Contest_True	(src_contest_manager.c.o)
+  02094750 00000000 .text   $t	(src_contest_manager.c.o)
+  02094754 00000000 .text   $t	(src_contest_manager.c.o)
+  02094754 00000018 .text   Contest_StartCommSync	(src_contest_manager.c.o)
+  02094768 00000000 .text   $d	(src_contest_manager.c.o)
+  0209476C 00000000 .text   $t	(src_contest_manager.c.o)
+  0209476C 00000024 .text   Contest_IsSyncState	(src_contest_manager.c.o)
+  0209478C 00000000 .text   $d	(src_contest_manager.c.o)
+  02094790 00000000 .text   $t	(src_contest_manager.c.o)
+  02094790 00000014 .text   Contest_GetPlayerContestPlacement	(src_contest_manager.c.o)
+  020947A0 00000000 .text   $d	(src_contest_manager.c.o)
+  020947A4 00000022 .text   Contest_GetWinningContestantEntryNum	(src_contest_manager.c.o)
+  020947A4 00000000 .text   $t	(src_contest_manager.c.o)
+  020947C8 00000000 .text   $t	(src_contest_manager.c.o)
+  020947C8 00000010 .text   Contest_GetPlayerContestantEntryNum	(src_contest_manager.c.o)
+  020947D0 00000000 .text   $d	(src_contest_manager.c.o)
+  020947D8 00000016 .text   Contest_GetContestantObjEventGFX	(src_contest_manager.c.o)
+  020947D8 00000000 .text   $t	(src_contest_manager.c.o)
+  020947F0 00000014 .text   Contest_GetContestantMonContestFame	(src_contest_manager.c.o)
+  020947F0 00000000 .text   $t	(src_contest_manager.c.o)
+  02094804 00000000 .text   $t	(src_contest_manager.c.o)
+  02094804 00000024 .text   Contest_GetContestMode	(src_contest_manager.c.o)
+  02094824 00000000 .text   $d	(src_contest_manager.c.o)
+  02094828 00000000 .text   $t	(src_contest_manager.c.o)
+  02094828 00000028 .text   Contest_GetContestInfo	(src_contest_manager.c.o)
+  0209484C 00000000 .text   $d	(src_contest_manager.c.o)
+  02094850 00000000 .text   $t	(src_contest_manager.c.o)
+  02094850 00000010 .text   Contest_LockAutoScrollForLinkContests	(src_contest_manager.c.o)
+  02094858 00000000 .text   $d	(src_contest_manager.c.o)
+  02094860 00000000 .text   $t	(src_contest_manager.c.o)
+  02094860 00000008 .text   Contest_LockTextSpeed	(src_contest_manager.c.o)
+  02094864 00000000 .text   $d	(src_contest_manager.c.o)
+  02094868 00000000 .text   $t	(src_contest_manager.c.o)
+  02094868 00000030 .text   Contest_CheckPlayerMonHasRibbon	(src_contest_manager.c.o)
+  02094894 00000000 .text   $d	(src_contest_manager.c.o)
+  02094898 00000000 .text   $t	(src_contest_manager.c.o)
+  02094898 0000006C .text   Contest_SetRibbonName	(src_contest_manager.c.o)
+  02094900 00000000 .text   $d	(src_contest_manager.c.o)
+  02094904 00000000 .text   $t	(src_contest_manager.c.o)
+  02094904 00000154 .text   Contest_CalcFirstTimeVictoryAccessoryReward	(src_contest_manager.c.o)
+  02094A50 00000000 .text   $d	(src_contest_manager.c.o)
+  02094A58 00000000 .text   $t	(src_contest_manager.c.o)
+  02094A58 000000C4 .text   Contest_StartCameraFlashTask	(src_contest_manager.c.o)
+  02094B04 00000000 .text   $d	(src_contest_manager.c.o)
+  02094B1C 00000000 .text   $t	(src_contest_manager.c.o)
+  02094B1C 00000014 .text   Contest_CameraFlashTaskDone	(src_contest_manager.c.o)
+  02094B2C 00000000 .text   $d	(src_contest_manager.c.o)
+  02094B30 00000000 .text   $t	(src_contest_manager.c.o)
+  02094B30 00000084 .text   SysTask_DoContestCameraFlash	(src_contest_manager.c.o)
+  02094BAC 00000000 .text   $d	(src_contest_manager.c.o)
+  02094BB4 00000000 .text   $t	(src_contest_manager.c.o)
+  02094BB4 00000090 .text   Contest_GetAwardCeremonyConditions	(src_contest_manager.c.o)
+  02094C3C 00000000 .text   $d	(src_contest_manager.c.o)
+  02094C44 00000000 .text   $t	(src_contest_manager.c.o)
+  02094C44 00000238 .text   Contest_EndContest	(src_contest_manager.c.o)
+  02094E60 00000000 .text   $d	(src_contest_manager.c.o)
+  02094E7C 0000001A .text   Contest_SetLCRNGSeed	(src_contest_manager.c.o)
+  02094E7C 00000000 .text   $t	(src_contest_manager.c.o)
+  02094E98 00000000 .text   $t	(src_contest_manager.c.o)
+  02094E98 00000008 .text   Contest_GetRNGNext	(src_contest_manager.c.o)
+  02094E9C 00000000 .text   $d	(src_contest_manager.c.o)
+  02094EA0 00000012 .text   Contest_GetSeededRNGNext	(src_contest_manager.c.o)
+  02094EA0 00000000 .text   $t	(src_contest_manager.c.o)
+  02094EB4 00000028 .text   Contest_GetContestantLinkInfo	(src_contest_manager.c.o)
+  02094EB4 00000000 .text   $t	(src_contest_manager.c.o)
+  02094EDC 00000000 .text   $t	(src_contest_logic.c.o)
+  02094EDC 00000028 .text   Contest_IsPlayerHost	(src_contest_logic.c.o)
+  02094F00 00000000 .text   $d	(src_contest_logic.c.o)
+  02094F04 000002AA .text   Contest_SelectOpponents	(src_contest_logic.c.o)
+  02094F04 00000000 .text   $t	(src_contest_logic.c.o)
+  020951B0 00000000 .text   $t	(src_contest_logic.c.o)
+  020951B0 00000188 .text   Contest_DressUpOpponentPhotos	(src_contest_logic.c.o)
+  02095330 00000000 .text   $d	(src_contest_logic.c.o)
+  02095338 00000048 .text   Contest_InitPhotosWithoutAccessories	(src_contest_logic.c.o)
+  02095338 00000000 .text   $t	(src_contest_logic.c.o)
+  02095380 00000000 .text   $t	(src_contest_logic.c.o)
+  02095380 00000104 .text   Contestant_InitPokemon	(src_contest_logic.c.o)
+  02095480 00000000 .text   $d	(src_contest_logic.c.o)
+  02095484 0000006A .text   Contestant_CreateMonSprite	(src_contest_logic.c.o)
+  02095484 00000000 .text   $t	(src_contest_logic.c.o)
+  020954F0 00000000 .text   $t	(src_contest_logic.c.o)
+  020954F0 00000244 .text   Contest_SelectJudges	(src_contest_logic.c.o)
+  02095730 00000000 .text   $d	(src_contest_logic.c.o)
+  02095734 00000000 .text   $t	(src_contest_logic.c.o)
+  02095734 0000001C .text   Contest_GetMoveEffectAppeal	(src_contest_logic.c.o)
+  0209574C 00000000 .text   $d	(src_contest_logic.c.o)
+  02095750 00000000 .text   $t	(src_contest_logic.c.o)
+  02095750 0000002C .text   Contest_LoadTwoLineContestEffectMessages	(src_contest_logic.c.o)
+  02095774 00000000 .text   $d	(src_contest_logic.c.o)
+  0209577C 00000012 .text   Contest_GetMoveEffectDescriptionMessageID	(src_contest_logic.c.o)
+  0209577C 00000000 .text   $t	(src_contest_logic.c.o)
+  02095790 00000000 .text   $t	(src_contest_logic.c.o)
+  02095790 000000B8 .text   Contest_GetEffectActingMessage	(src_contest_logic.c.o)
+  02095820 00000000 .text   $d	(src_contest_logic.c.o)
+  02095848 00000040 .text   Contest_GetContestRankTitleMessageID	(src_contest_logic.c.o)
+  02095848 00000000 .text   $t	(src_contest_logic.c.o)
+  02095888 0000002E .text   Contest_GetRankMessageID	(src_contest_logic.c.o)
+  02095888 00000000 .text   $t	(src_contest_logic.c.o)
+  020958B8 00000000 .text   $t	(src_contest_logic.c.o)
+  020958B8 0000000C .text   Contest_GetContestTypeMessageID	(src_contest_logic.c.o)
+  020958C0 00000000 .text   $d	(src_contest_logic.c.o)
+  020958C4 00000036 .text   Contest_GetFullContestTypeMessageID	(src_contest_logic.c.o)
+  020958C4 00000000 .text   $t	(src_contest_logic.c.o)
+  020958FC 00000006 .text   Contestant_IDToEntryNum	(src_contest_logic.c.o)
+  020958FC 00000000 .text   $t	(src_contest_logic.c.o)
+  02095904 00000006 .text   Contestant_EntryNumToID	(src_contest_logic.c.o)
+  02095904 00000000 .text   $t	(src_contest_logic.c.o)
+  0209590C 00000000 .text   $t	(src_contest_logic.c.o)
+  0209590C 0000001C .text   Contest_IsPracticeCompetition	(src_contest_logic.c.o)
+  02095924 00000000 .text   $d	(src_contest_logic.c.o)
+  02095928 00000000 .text   $t	(src_contest_logic.c.o)
+  02095928 00000064 .text   Contest_CalcConditionRating	(src_contest_logic.c.o)
+  02095988 00000000 .text   $d	(src_contest_logic.c.o)
+  0209598C 00000000 .text   $t	(src_contest_logic.c.o)
+  0209598C 00000068 .text   Contest_CalcDressUpRating	(src_contest_logic.c.o)
+  020959EC 00000000 .text   $d	(src_contest_logic.c.o)
+  020959F4 0000002E .text   SetLockTextWithAutoScroll	(src_contest_logic.c.o)
+  020959F4 00000000 .text   $t	(src_contest_logic.c.o)
+  02095A24 00000016 .text   LockTextSpeed	(src_contest_logic.c.o)
+  02095A24 00000000 .text   $t	(src_contest_logic.c.o)
+  02095A3C 00000038 .text   CalcMonDataRibbon	(src_contest_logic.c.o)
+  02095A3C 00000000 .text   $t	(src_contest_logic.c.o)
+  02095A74 0000007C .text   Contest_GetRandomDressUpTheme	(src_contest_logic.c.o)
+  02095A74 00000000 .text   $t	(src_contest_logic.c.o)
+  02095AF0 00000000 .text   $t	(src_contest_comm.c.o)
+  02095AF0 00000014 .text   Contest_InitCommCommands	(src_contest_comm.c.o)
+  02095AFC 00000000 .text   $d	(src_contest_comm.c.o)
+  02095B04 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B04 00000020 .text   Contest_GetCommRecvBuffer	(src_contest_comm.c.o)
+  02095B20 00000000 .text   $d	(src_contest_comm.c.o)
+  02095B24 00000004 .text   sub_02095B24	(src_contest_comm.c.o)
+  02095B24 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B28 00000004 .text   sub_02095B28	(src_contest_comm.c.o)
+  02095B28 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B2C 00000002 .text   Contest_Dummy	(src_contest_comm.c.o)
+  02095B2C 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B30 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B30 0000002C .text   Contest_RecvPhoto	(src_contest_comm.c.o)
+  02095B58 00000000 .text   $d	(src_contest_comm.c.o)
+  02095B5C 00000040 .text   Contest_SendPhoto	(src_contest_comm.c.o)
+  02095B5C 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B9C 00000000 .text   $t	(src_contest_comm.c.o)
+  02095B9C 00000050 .text   Contest_RecvAllPhotos	(src_contest_comm.c.o)
+  02095BE8 00000000 .text   $d	(src_contest_comm.c.o)
+  02095BEC 00000000 .text   $t	(src_contest_comm.c.o)
+  02095BEC 0000005C .text   Contest_SendAllPhotos	(src_contest_comm.c.o)
+  02095C44 00000000 .text   $d	(src_contest_comm.c.o)
+  02095C48 00000000 .text   $t	(src_contest_comm.c.o)
+  02095C48 00000018 .text   Contest_RecvVisualCompetitionTimer	(src_contest_comm.c.o)
+  02095C5C 00000000 .text   $d	(src_contest_comm.c.o)
+  02095C60 00000036 .text   sub_02095C60	(src_contest_comm.c.o)
+  02095C60 00000000 .text   $t	(src_contest_comm.c.o)
+  02095C98 00000000 .text   $t	(src_contest_comm.c.o)
+  02095C98 00000010 .text   sub_02095C98	(src_contest_comm.c.o)
+  02095CA4 00000000 .text   $d	(src_contest_comm.c.o)
+  02095CA8 0000002A .text   sub_02095CA8	(src_contest_comm.c.o)
+  02095CA8 00000000 .text   $t	(src_contest_comm.c.o)
   02095CD4 00000000 .text   $t	(src_applications_trade_room_comm.c.o)
   02095CD4 00000014 .text   TradeRoom_RegisterCommHandlers	(src_applications_trade_room_comm.c.o)
   02095CE0 00000000 .text   $d	(src_applications_trade_room_comm.c.o)
@@ -67404,22 +67404,22 @@
   020F556C 00000000 .rodata .rodata	(src_unk_02092494.c.o)
   020F556C 0000000C .rodata Unk_020F556C	(src_unk_02092494.c.o)
   020F5578 0000003C .rodata Unk_020F5578	(src_unk_02092494.c.o)
-  020F55B4 00000000 .rodata .rodata	(src_contest.c.o)
-  020F55B4 00000006 .rodata sNormalRankCameraFrameDelays	(src_contest.c.o)
-  020F55BC 00000008 .rodata sGreatRankCameraFrameDelays	(src_contest.c.o)
-  020F55C4 0000000A .rodata sUltraRankCameraFrameDelays	(src_contest.c.o)
-  020F55D0 0000000C .rodata sLinkMasterRankCameraFrameDelays	(src_contest.c.o)
-  020F55DC 00000010 .rodata ContestFinalScoringAppTemplate	(src_contest.c.o)
-  020F55EC 00000010 .rodata VisualCompetitionScoringAppTemplate	(src_contest.c.o)
-  020F55FC 00000010 .rodata VisualCompetitionAppTemplate	(src_contest.c.o)
-  020F560C 00000010 .rodata ActingCompetitionAppTemplate	(src_contest.c.o)
-  020F561C 00000010 .rodata DanceCompetitionAppTemplate	(src_contest.c.o)
-  020F562C 0000000F .rodata @15893	(src_unk_02094EDC.c.o)
-  020F562C 00000000 .rodata .rodata	(src_unk_02094EDC.c.o)
-  020F563C 00000050 .rodata @15872	(src_unk_02094EDC.c.o)
-  020F568C 00000270 .rodata Unk_020F568C	(src_unk_02094EDC.c.o)
-  020F58FC 00000000 .rodata .rodata	(src_unk_02095AF0.c.o)
-  020F58FC 000000C0 .rodata Unk_020F58FC	(src_unk_02095AF0.c.o)
+  020F55B4 00000000 .rodata .rodata	(src_contest_manager.c.o)
+  020F55B4 00000006 .rodata sNormalRankCameraFrameDelays	(src_contest_manager.c.o)
+  020F55BC 00000008 .rodata sGreatRankCameraFrameDelays	(src_contest_manager.c.o)
+  020F55C4 0000000A .rodata sUltraRankCameraFrameDelays	(src_contest_manager.c.o)
+  020F55D0 0000000C .rodata sLinkMasterRankCameraFrameDelays	(src_contest_manager.c.o)
+  020F55DC 00000010 .rodata ContestFinalScoringAppTemplate	(src_contest_manager.c.o)
+  020F55EC 00000010 .rodata VisualCompetitionScoringAppTemplate	(src_contest_manager.c.o)
+  020F55FC 00000010 .rodata VisualCompetitionAppTemplate	(src_contest_manager.c.o)
+  020F560C 00000010 .rodata ActingCompetitionAppTemplate	(src_contest_manager.c.o)
+  020F561C 00000010 .rodata DanceCompetitionAppTemplate	(src_contest_manager.c.o)
+  020F562C 0000000F .rodata @15890	(src_contest_logic.c.o)
+  020F562C 00000000 .rodata .rodata	(src_contest_logic.c.o)
+  020F563C 00000050 .rodata @15869	(src_contest_logic.c.o)
+  020F568C 00000270 .rodata sContestEffects	(src_contest_logic.c.o)
+  020F58FC 00000000 .rodata .rodata	(src_contest_comm.c.o)
+  020F58FC 000000C0 .rodata sContestCommCmdTable	(src_contest_comm.c.o)
   020F59BC 00000000 .rodata .rodata	(src_applications_trade_room_comm.c.o)
   020F59BC 00000084 .rodata sTradeRoomCommHandlers	(src_applications_trade_room_comm.c.o)
   020F5A40 00000000 .rodata .rodata	(src_unk_02095E98.c.o)
@@ -80335,52 +80335,52 @@
   0224899C 00000000 .text   $t	(src_overlay006_ov6_02248948.c.o)
   0224899C 00000048 .text   ov6_0224899C	(src_overlay006_ov6_02248948.c.o)
   022489DC 00000000 .text   $d	(src_overlay006_ov6_02248948.c.o)
-  022489E4 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  022489E4 00000080 .text   ov6_022489E4	(src_overlay006_ov6_022489E4.c.o)
-  02248A5C 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248A64 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248A64 00000030 .text   ov6_02248A64	(src_overlay006_ov6_022489E4.c.o)
-  02248A90 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248A94 00000032 .text   ov6_02248A94	(src_overlay006_ov6_022489E4.c.o)
-  02248A94 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248AC8 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248AC8 00000028 .text   ov6_02248AC8	(src_overlay006_ov6_022489E4.c.o)
-  02248AEC 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248AF0 00000040 .text   ov6_02248AF0	(src_overlay006_ov6_022489E4.c.o)
-  02248AF0 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248B30 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248B30 00000040 .text   ov6_02248B30	(src_overlay006_ov6_022489E4.c.o)
-  02248B6C 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248B70 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248B70 00000050 .text   ov6_02248B70	(src_overlay006_ov6_022489E4.c.o)
-  02248BBC 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248BC0 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248BC0 00000028 .text   ov6_02248BC0	(src_overlay006_ov6_022489E4.c.o)
-  02248BE4 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248BE8 0000003E .text   ov6_02248BE8	(src_overlay006_ov6_022489E4.c.o)
-  02248BE8 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248C28 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248C28 00000040 .text   ov6_02248C28	(src_overlay006_ov6_022489E4.c.o)
-  02248C60 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248C68 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248C68 00000054 .text   ov6_02248C68	(src_overlay006_ov6_022489E4.c.o)
-  02248CB8 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248CBC 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248CBC 0000002C .text   ov6_02248CBC	(src_overlay006_ov6_022489E4.c.o)
-  02248CE4 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248CE8 00000050 .text   ov6_02248CE8	(src_overlay006_ov6_022489E4.c.o)
-  02248CE8 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248D38 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248D38 0000002C .text   ov6_02248D38	(src_overlay006_ov6_022489E4.c.o)
-  02248D60 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248D64 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248D64 0000003C .text   ov6_02248D64	(src_overlay006_ov6_022489E4.c.o)
-  02248D9C 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248DA0 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
-  02248DA0 00000038 .text   ov6_02248DA0	(src_overlay006_ov6_022489E4.c.o)
-  02248DD4 00000000 .text   $d	(src_overlay006_ov6_022489E4.c.o)
-  02248DD8 0000003A .text   ov6_02248DD8	(src_overlay006_ov6_022489E4.c.o)
-  02248DD8 00000000 .text   $t	(src_overlay006_ov6_022489E4.c.o)
+  022489E4 00000000 .text   $t	(src_contest_link_comm.c.o)
+  022489E4 00000080 .text   Contest_RecvHostElectionData	(src_contest_link_comm.c.o)
+  02248A5C 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248A64 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248A64 00000030 .text   Contest_SendHostElectionData	(src_contest_link_comm.c.o)
+  02248A90 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248A94 00000032 .text   ElectHost	(src_contest_link_comm.c.o)
+  02248A94 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248AC8 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248AC8 00000028 .text   Contest_RecvMon	(src_contest_link_comm.c.o)
+  02248AEC 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248AF0 00000040 .text   Contest_SendMon	(src_contest_link_comm.c.o)
+  02248AF0 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248B30 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248B30 00000040 .text   Contest_RecvAllMons	(src_contest_link_comm.c.o)
+  02248B6C 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248B70 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248B70 00000050 .text   Contest_SendAllMons	(src_contest_link_comm.c.o)
+  02248BBC 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248BC0 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248BC0 00000028 .text   Contest_RecvContestant	(src_contest_link_comm.c.o)
+  02248BE4 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248BE8 0000003E .text   Contest_SendContestant	(src_contest_link_comm.c.o)
+  02248BE8 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248C28 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248C28 00000040 .text   Contest_RecvJudges	(src_contest_link_comm.c.o)
+  02248C60 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248C68 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248C68 00000054 .text   Contest_SendJudges	(src_contest_link_comm.c.o)
+  02248CB8 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248CBC 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248CBC 0000002C .text   Contest_RecvTrainerName	(src_contest_link_comm.c.o)
+  02248CE4 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248CE8 00000050 .text   Contest_SendTrainerName	(src_contest_link_comm.c.o)
+  02248CE8 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248D38 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248D38 0000002C .text   Contest_RecvChatotCry	(src_contest_link_comm.c.o)
+  02248D60 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248D64 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248D64 0000003C .text   Contest_SendChatotCry	(src_contest_link_comm.c.o)
+  02248D9C 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248DA0 00000000 .text   $t	(src_contest_link_comm.c.o)
+  02248DA0 00000038 .text   Contest_RecvContestantLinkInfo	(src_contest_link_comm.c.o)
+  02248DD4 00000000 .text   $d	(src_contest_link_comm.c.o)
+  02248DD8 0000003A .text   Contest_SendContestantLinkInfo	(src_contest_link_comm.c.o)
+  02248DD8 00000000 .text   $t	(src_contest_link_comm.c.o)
   02248E14 00000000 .rodata .rodata	(src_overlay006_ov6_0223E140.c.o)
   02248E14 0000000C .rodata @20619	(src_overlay006_ov6_0223E140.c.o)
   02248E20 0000000C .rodata @20611	(src_overlay006_ov6_0223E140.c.o)
