@@ -18407,16 +18407,16 @@
                                                                     67](CalcTextureDataSize,func) found in local src_billboard_vram_transfer.c.o
                                                                    66](@13075,object) found in local src_overlay005_texture_resource_manager.c.o
                                                                  64](DynamicMapFeatures_Init,func) found in global src_dynamic_map_features.c.o
-                                                                 64](ov5_021EE7C0,func) found in global src_overlay005_ov5_021EE75C.c.o
+                                                                 64](BicycleSlope_StartTask,func) found in global src_overlay005_bicycle_slope.c.o
                                                                   65](ov5_021D1B6C,func) found in global src_overlay005_ov5_021D1A94.c.o
                                                                    66](ov5_021D1B24,func) found in local src_overlay005_ov5_021D1A94.c.o
                                                                     67](FieldSystem_IsRunningFieldMapInner,func) found in global src_field_system.c.o
                                                                    66](ov5_021D1B48,func) found in local src_overlay005_ov5_021D1A94.c.o
-                                                                  65](Unk_ov5_021FF4F0,object) found in local src_overlay005_ov5_021EE75C.c.o
-                                                                   66](ov5_021EE768,func) found in local src_overlay005_ov5_021EE75C.c.o
+                                                                  65](sBicycleSlopeTaskDescriptor,object) found in local src_overlay005_bicycle_slope.c.o
+                                                                   66](BicycleSlope_Update,func) found in local src_overlay005_bicycle_slope.c.o
                                                                     67](TileBehavior_IsBikeSlopeBottom,func) found in global src_map_tile_behavior.c.o
                                                                     67](TileBehavior_IsBikeSlopeTop,func) found in global src_map_tile_behavior.c.o
-                                                                    67](ov5_021D4D78,func) found in global src_overlay005_ov5_021D431C.c.o
+                                                                    67](FieldSystem_PlayBicycleSlopeAnimation,func) found in global src_overlay005_ov5_021D431C.c.o
                                                                      68](TerrainCollisionHitbox_Init,func) found in global src_terrain_collision_manager.c.o
                                                                      68](FieldSystem_FindCollidingLoadedMapPropByModelIDs,func) found in global src_terrain_collision_manager.c.o
                                                                       69](LandDataManager_GetLoadedMapPropManager,func) found in global src_overlay005_land_data.c.o
@@ -18430,8 +18430,8 @@
                                                                      68](MapPropAnimation_SetAnimationPaused,func) found in global src_overlay005_map_prop_animation.c.o
                                                                      68](MapPropAnimation_StartLoop,func) found in global src_overlay005_map_prop_animation.c.o
                                                                      68](.rodata,section) found in local src_overlay005_ov5_021D431C.c.o
-                                                                   66](ov5_021EE764,func) found in local src_overlay005_ov5_021EE75C.c.o
-                                                                   66](ov5_021EE75C,func) found in local src_overlay005_ov5_021EE75C.c.o
+                                                                   66](BicycleSlope_Destroy,func) found in local src_overlay005_bicycle_slope.c.o
+                                                                   66](BicycleSlope_Init,func) found in local src_overlay005_bicycle_slope.c.o
                                                                  64](fieldmap,func) found in local src_overlay005_fieldmap.c.o
                                                                   65](BillboardList_ResetRedraw,func) found in global src_billboard.c.o
                                                                 63](ov5_021D5F24,func) found in global src_overlay005_ov5_021D5EB8.c.o
@@ -74585,7 +74585,7 @@
   021D4D68 00000010 .text   FieldSystem_UnloadAnimation	(src_overlay005_ov5_021D431C.c.o)
   021D4D74 00000000 .text   $d	(src_overlay005_ov5_021D431C.c.o)
   021D4D78 00000000 .text   $t	(src_overlay005_ov5_021D431C.c.o)
-  021D4D78 00000088 .text   ov5_021D4D78	(src_overlay005_ov5_021D431C.c.o)
+  021D4D78 00000088 .text   FieldSystem_PlayBicycleSlopeAnimation	(src_overlay005_ov5_021D431C.c.o)
   021D4DFC 00000000 .text   $d	(src_overlay005_ov5_021D431C.c.o)
   021D4E00 00000010 .text   ov5_021D4E00	(src_overlay005_ov5_021D431C.c.o)
   021D4E00 00000000 .text   $t	(src_overlay005_ov5_021D431C.c.o)
@@ -77137,15 +77137,15 @@
   021EE684 00000000 .text   $d	(src_overlay005_ov5_021ECE40.c.o)
   021EE698 000000C2 .text   ov5_021EE698	(src_overlay005_ov5_021ECE40.c.o)
   021EE698 00000000 .text   $t	(src_overlay005_ov5_021ECE40.c.o)
-  021EE75C 00000008 .text   ov5_021EE75C	(src_overlay005_ov5_021EE75C.c.o)
-  021EE75C 00000000 .text   $t	(src_overlay005_ov5_021EE75C.c.o)
-  021EE764 00000002 .text   ov5_021EE764	(src_overlay005_ov5_021EE75C.c.o)
-  021EE764 00000000 .text   $t	(src_overlay005_ov5_021EE75C.c.o)
-  021EE768 00000056 .text   ov5_021EE768	(src_overlay005_ov5_021EE75C.c.o)
-  021EE768 00000000 .text   $t	(src_overlay005_ov5_021EE75C.c.o)
-  021EE7C0 00000000 .text   $t	(src_overlay005_ov5_021EE75C.c.o)
-  021EE7C0 00000014 .text   ov5_021EE7C0	(src_overlay005_ov5_021EE75C.c.o)
-  021EE7CC 00000000 .text   $d	(src_overlay005_ov5_021EE75C.c.o)
+  021EE75C 00000008 .text   BicycleSlope_Init	(src_overlay005_bicycle_slope.c.o)
+  021EE75C 00000000 .text   $t	(src_overlay005_bicycle_slope.c.o)
+  021EE764 00000002 .text   BicycleSlope_Destroy	(src_overlay005_bicycle_slope.c.o)
+  021EE764 00000000 .text   $t	(src_overlay005_bicycle_slope.c.o)
+  021EE768 00000056 .text   BicycleSlope_Update	(src_overlay005_bicycle_slope.c.o)
+  021EE768 00000000 .text   $t	(src_overlay005_bicycle_slope.c.o)
+  021EE7C0 00000000 .text   $t	(src_overlay005_bicycle_slope.c.o)
+  021EE7C0 00000014 .text   BicycleSlope_StartTask	(src_overlay005_bicycle_slope.c.o)
+  021EE7CC 00000000 .text   $d	(src_overlay005_bicycle_slope.c.o)
   021EE7D4 000000AC .text   CalcSizeFactor	(src_overlay005_size_contest.c.o)
   021EE7D4 00000000 .text   $t	(src_overlay005_size_contest.c.o)
   021EE880 00000000 .text   $t	(src_overlay005_size_contest.c.o)
@@ -78874,8 +78874,8 @@
   021FF4C0 00000010 .rodata Unk_ov5_021FF4C0	(src_overlay005_ov5_021ECE40.c.o)
   021FF4D0 00000010 .rodata Unk_ov5_021FF4D0	(src_overlay005_ov5_021ECE40.c.o)
   021FF4E0 00000010 .rodata Unk_ov5_021FF4E0	(src_overlay005_ov5_021ECE40.c.o)
-  021FF4F0 00000000 .rodata .rodata	(src_overlay005_ov5_021EE75C.c.o)
-  021FF4F0 00000018 .rodata Unk_ov5_021FF4F0	(src_overlay005_ov5_021EE75C.c.o)
+  021FF4F0 00000000 .rodata .rodata	(src_overlay005_bicycle_slope.c.o)
+  021FF4F0 00000018 .rodata sBicycleSlopeTaskDescriptor	(src_overlay005_bicycle_slope.c.o)
   021FF508 00000000 .rodata .rodata	(src_overlay005_size_contest.c.o)
   021FF508 00000080 .rodata sUniformToNormalIntervals	(src_overlay005_size_contest.c.o)
   021FF588 00000000 .rodata .rodata	(src_overlay005_area_data.c.o)
