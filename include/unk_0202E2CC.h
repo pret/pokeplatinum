@@ -3,7 +3,6 @@
 
 #include "struct_decls/tv_broadcast.h"
 #include "struct_defs/struct_0202E7E4.h"
-#include "struct_defs/struct_0202E7F0.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
@@ -12,6 +11,7 @@
 #include "struct_defs/struct_0202E834.h"
 #include "struct_defs/tv.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
+#include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
 int TVBroadcast_SaveSize(void);
 void TVBroadcast_Init(TVBroadcast *broadcast);
@@ -40,7 +40,7 @@ BOOL sub_0202E7C0(int param0);
 int sub_0202E7D0(int param0);
 TVSegment_ContestHall_ShowcasedPokemon *TVBroadcast_GetShowcasedPokemon(TVBroadcast *broadcast);
 UnkStruct_0202E7E4 *sub_0202E7E4(TVBroadcast *broadcast);
-UnkStruct_0202E7F0 *sub_0202E7F0(TVBroadcast *broadcast);
+TVSegment_PoffinCooking_PoffinData *TVBroadcast_GetPoffinData(TVBroadcast *broadcast);
 UnkStruct_0202E7FC *sub_0202E7FC(TVBroadcast *broadcast);
 UnkStruct_0202E808 *TVBroadcast_GetSafariGameData(TVBroadcast *broadcast);
 UnkStruct_0202E810 *sub_0202E810(TVBroadcast *broadcast);

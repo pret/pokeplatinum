@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_POFFIN_BERRY_SELECTION_H
 #define POKEPLATINUM_POFFIN_BERRY_SELECTION_H
 
+#include "constants/items.h"
+
 #include "bag.h"
 #include "game_options.h"
 #include "journal.h"
@@ -35,7 +37,7 @@ typedef struct PoffinBerrySelectionContext {
     Bag *bag;
     Options *options;
     JournalEntry *journalEntry;
-    BOOL unk_20;
+    BOOL isOnline;
     BOOL voiceChat;
 } PoffinBerrySelectionContext;
 
@@ -44,7 +46,7 @@ typedef struct PoffinBerrySelectionData {
     u16 unk_04;
     u16 isInGroup : 8; // yes, it needs to be as such to match
     u16 unused2 : 8;
-    int item;
+    enum Item item;
     BagCursor *bagCursor;
     PoffinBerrySelectionContext *ctx;
     int subState;
@@ -52,7 +54,7 @@ typedef struct PoffinBerrySelectionData {
     ApplicationManager *appMan;
     BOOL unk_20;
     s16 unk_24;
-    u8 unk_26;
+    u8 isOnline;
     u8 voiceChat;
 } PoffinBerrySelectionData;
 

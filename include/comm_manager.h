@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_COMM_MANAGER_H
 #define POKEPLATINUM_COMM_MANAGER_H
 
+#include "constants/communication/comm_type.h"
+
 #include "overlay065/struct_ov65_0222F6EC.h"
 
 #include "battle_regulation.h"

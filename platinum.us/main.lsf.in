@@ -1329,16 +1329,16 @@ Overlay poffin_berry_selection
 	Object src/applications/poffin_berry_selection/callbacks.c
 }
 
-Overlay overlay83
+Overlay poffin_cooking
 {
 	After poffin_berry_selection
-	Object src/overlay083/ov83_0223B5A0.c
-	Object src/overlay083/ov83_0223C958.c
-	Object src/overlay083/ov83_0223D144.c
-	Object src/overlay083/ov83_0223D150.c
-	Object src/overlay083/ov83_0223D4CC.c
-	Object src/overlay083/ov83_0223D6A8.c
-	Object src/overlay083/ov83_0223F7F4.c
+	Object src/applications/poffin_cooking/main.c
+	Object src/applications/poffin_cooking/ov83_0223C958.c
+	Object src/applications/poffin_cooking/ov83_0223D144.c
+	Object src/applications/poffin_cooking/ov83_0223D150.c
+	Object src/applications/poffin_cooking/ov83_0223D4CC.c
+	Object src/applications/poffin_cooking/ov83_0223D6A8.c
+	Object src/applications/poffin_cooking/ov83_0223F7F4.c
 }
 
 Overlay bag

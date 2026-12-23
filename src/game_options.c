@@ -117,7 +117,7 @@ void Options_SetButtonMode(Options *options, enum OptionsButtonMode mode)
     options->buttonMode = mode;
 }
 
-int Options_Frame(const Options *options)
+enum OptionsFrame Options_Frame(const Options *options)
 {
     return options->frame;
 }
