@@ -1511,11 +1511,11 @@ Overlay spear_pillar_cutscene
 Overlay overlay101
 {
 	After main
-	Object src/overlay101/ov101_021D0D80.c
-	Object src/overlay101/ov101_021D1A28.c
-	Object src/overlay101/ov101_021D59AC.c
-	Object src/overlay101/ov101_021D7E48.c
-	Object src/overlay101/ov101_021D94D8.c
+	Object src/overlay101/slots_minigame_app.c
+	Object src/overlay101/slots_minigame_play.c
+	Object src/overlay101/slots_minigame_play_animations.c
+	Object src/overlay101/slots_minigame_sprite_resource_manager.c
+	Object src/overlay101/slots_minigame_tables.c
 }
 
 Overlay diploma
