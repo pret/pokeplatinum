@@ -182,7 +182,7 @@ static const u8 *const sButtonAnimData[] = {
     sButtonSpringBackAnimData
 };
 
-static const int sTrainerAppearanceNarcIndices[16] = {
+static const int sTrainerAppearanceNarcIndices[TRAINER_APPEARANCE_COUNT] = {
     [TRAINER_APPEARANCE_SCHOOL_KID_M] = school_kid_m_NCGR,
     [TRAINER_APPEARANCE_BUG_CATCHER] = bug_catcher_NCGR,
     [TRAINER_APPEARANCE_ACE_TRAINER_M] = ace_trainer_m_NCGR,

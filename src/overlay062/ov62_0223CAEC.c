@@ -249,7 +249,7 @@ static void ov62_0223CF2C(UnkStruct_0208C06C *param0)
         v2 += (Unk_ov62_02248EA0[v3][2] * Unk_ov62_02248EA0[v3][3]);
         Window_FillTilemap(v1, 0x0);
 
-        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, 80 + v3);
+        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_SwitchRankings + v3);
         v4 = ov62_0223429C(v1, v5);
 
         Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v5, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -301,7 +301,7 @@ static void ov62_0223D004(UnkStruct_0208C06C *param0)
 
         Window_FillTilemap(v1, 0x0);
 
-        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, 67);
+        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_Dummy67);
         v4 = 0;
 
         Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v5, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -457,8 +457,8 @@ static void ov62_0223D160(UnkStruct_0208C06C *a0)
     String_Free(r7);
     Window_FillTilemap(&r4->unk_24[1], 0);
     r7 = (r4->unk_1C == 0)
-        ? MessageLoader_GetNewString(r5->unk_14.unk_34, r4->unk_14 + 0x52)
-        : MessageLoader_GetNewString(r5->unk_14.unk_34, 0x5b);
+        ? MessageLoader_GetNewString(r5->unk_14.unk_34, VsRecorder_Text_TeamTrainerType + r4->unk_14)
+        : MessageLoader_GetNewString(r5->unk_14.unk_34, VsRecorder_Text_LastWeeksResults);
     Text_AddPrinterWithParamsAndColor(&r4->unk_24[1], 0, r7, 0, 0, 0xff, 0x000f0d00, 0);
     Window_ScheduleCopyToVRAM(&r4->unk_24[1]);
     String_Free(r7);
@@ -467,20 +467,20 @@ static void ov62_0223D160(UnkStruct_0208C06C *a0)
     switch (r4->unk_14) {
     case 0:
         int sp20 = sub_02030CDC(r5->unk_88C[0]);
-        r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, 0x55);
+        r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00085);
         sp1c = MessageLoader_GetNewString(r4->unk_744, ov62_02232234(sp20, 4));
         StringTemplate_SetString(r6, 0, sp1c, 0, 1, GAME_LANGUAGE);
         break;
     case 1:
         int sp24 = sub_02030CCC(r5->unk_88C[0]);
-        r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, 0x56);
+        r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00086);
         sp1c = String_Init(0xff, HEAP_ID_102);
         StringTemplate_SetMonthName(r6, 0, sp24);
         break;
     case 2:
         int sp10 = sub_02030BBC(r5->unk_88C[0]);
         int sp28 = sub_02030BEC(r5->unk_88C[0]);
-        r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, 0x57);
+        r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00087);
         if (sp28) {
             sp10 = 0x1ee;
         }
@@ -490,7 +490,7 @@ static void ov62_0223D160(UnkStruct_0208C06C *a0)
             MessageLoader_GetSpeciesName(sp10, HEAP_ID_102, sp2c);
             String_CopyChars(sp1c, sp2c);
         } else {
-            sp1c = MessageLoader_GetNewString(r5->unk_14.unk_34, 0x15);
+            sp1c = MessageLoader_GetNewString(r5->unk_14.unk_34, VsRecorder_Text_Unspecified);
         }
         StringTemplate_SetString(r6, 0, sp1c, 0, 1, GAME_LANGUAGE);
         break;
@@ -694,7 +694,7 @@ static BOOL ov62_0223D744(UnkStruct_0208C06C *param0)
         ov62_02234358(param0, param0->unk_6F0, 128, 96);
         sub_0208B9E0(param0->unk_6F0, 1);
         sub_0208BA08(param0->unk_6F0, 24, 24);
-        ov62_02231AAC(param0, 279);
+        ov62_02231AAC(param0, VsRecorder_Text_ReceivingRankingData);
         Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
         param0->unk_08++;
         break;
@@ -755,7 +755,7 @@ static BOOL ov62_0223D744(UnkStruct_0208C06C *param0)
 
             if (v2) {
                 ov62_022348B8(param0, 5, 0, 0);
-                param0->unk_14.unk_4F0.unk_0C = 300;
+                param0->unk_14.unk_4F0.unk_0C = VsRecorder_Text_ThereIsNoRankingData;
                 sub_0208B9E0(param0->unk_6F0, 0);
                 param0->unk_08 = 5;
             } else {
