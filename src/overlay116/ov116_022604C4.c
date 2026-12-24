@@ -516,7 +516,7 @@ int ov116_02260CF4(ApplicationManager *appMan, int *param1)
         if (v1 == 0) {
             if (ov116_022617C4(v0) == 1) {
                 if (ov116_02262A74(v0->unk_00) == 0) {
-                    Sound_StopEffect(1393, 0);
+                    Sound_StopEffect(SEQ_SE_PL_HAND_sseq, 0);
                     CommSys_SendData(23, NULL, 0);
                 }
             }
@@ -526,8 +526,8 @@ int ov116_02260CF4(ApplicationManager *appMan, int *param1)
         break;
     case 11:
         v1 = 1;
-        Sound_StopEffect(1395, 0);
-        Sound_StopEffect(1393, 0);
+        Sound_StopEffect(SEQ_SE_PL_140_2_2_sseq, 0);
+        Sound_StopEffect(SEQ_SE_PL_HAND_sseq, 0);
         ov114_0225CBB0(v0->unk_7C);
         ov116_0226178C(v0, v1, 12, param1);
         break;
