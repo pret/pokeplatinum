@@ -12,7 +12,7 @@
 #include "spl.h"
 #include "unk_0202419C.h"
 
-typedef struct UnkStruct_ov77_021D6CFC_t {
+typedef struct OpeningCutscene_SpriteParticleManager_t {
     PokemonSpriteManager *unk_00;
     PokemonSprite *unk_04[3];
     BOOL unk_10;
@@ -21,14 +21,14 @@ typedef struct UnkStruct_ov77_021D6CFC_t {
     int unk_1C[3];
     u8 unk_28;
     u8 unk_29;
-} UnkStruct_ov77_021D6CFC;
+} OpeningCutscene_SpriteParticleManager;
 
 typedef struct {
     int unk_00;
     int unk_04;
 } UnkStruct_ov77_021D7958;
 
-typedef BOOL (*UnkFuncPtr_ov77_021D7940)(UnkStruct_ov77_021D6CFC *, const u8);
+typedef BOOL (*UnkFuncPtr_ov77_021D7940)(OpeningCutscene_SpriteParticleManager *, const u8);
 
 typedef struct {
     UnkFuncPtr_ov77_021D7940 unk_00;
@@ -37,12 +37,12 @@ typedef struct {
 
 static void ov77_021D725C(void);
 static void ov77_021D7268(SPLEmitter *param0);
-static BOOL ov77_021D7004(UnkStruct_ov77_021D6CFC *param0, const u8 param1);
-static BOOL ov77_021D7074(UnkStruct_ov77_021D6CFC *param0, const u8 param1);
-static BOOL ov77_021D70CC(UnkStruct_ov77_021D6CFC *param0, const u8 param1);
-static BOOL ov77_021D713C(UnkStruct_ov77_021D6CFC *param0, const u8 param1);
-static BOOL ov77_021D7194(UnkStruct_ov77_021D6CFC *param0, const u8 param1);
-static BOOL ov77_021D7204(UnkStruct_ov77_021D6CFC *param0, const u8 param1);
+static BOOL ov77_021D7004(OpeningCutscene_SpriteParticleManager *param0, const u8 param1);
+static BOOL ov77_021D7074(OpeningCutscene_SpriteParticleManager *param0, const u8 param1);
+static BOOL ov77_021D70CC(OpeningCutscene_SpriteParticleManager *param0, const u8 param1);
+static BOOL ov77_021D713C(OpeningCutscene_SpriteParticleManager *param0, const u8 param1);
+static BOOL ov77_021D7194(OpeningCutscene_SpriteParticleManager *param0, const u8 param1);
+static BOOL ov77_021D7204(OpeningCutscene_SpriteParticleManager *param0, const u8 param1);
 
 static const UnkStruct_ov77_021D7958 Unk_ov77_021D7958[3] = {
     { 0x5C, 0xC0 },
@@ -83,18 +83,18 @@ static u32 ov77_021D6C94(u32 param0, BOOL param1)
     return v1;
 }
 
-const int ov77_021D6CB8(void)
+const int OpeningCutscene_GetSpriteParticleManagerSize(void)
 {
-    return sizeof(UnkStruct_ov77_021D6CFC);
+    return sizeof(OpeningCutscene_SpriteParticleManager);
 }
 
-ParticleSystem *ov77_021D6CBC(UnkStruct_ov77_021D6CFC *param0)
+ParticleSystem *ov77_021D6CBC(OpeningCutscene_SpriteParticleManager *param0)
 {
     GF_ASSERT(param0 != NULL && param0->unk_18 != NULL);
     return param0->unk_18;
 }
 
-SPLEmitter *ov77_021D6CD0(UnkStruct_ov77_021D6CFC *param0, int param1)
+SPLEmitter *ov77_021D6CD0(OpeningCutscene_SpriteParticleManager *param0, int param1)
 {
     GF_ASSERT(param0 != NULL && param0->unk_18 != NULL);
 
@@ -102,7 +102,7 @@ SPLEmitter *ov77_021D6CD0(UnkStruct_ov77_021D6CFC *param0, int param1)
     return ParticleSystem_CreateEmitterWithCallback(param0->unk_18, param1, NULL, NULL);
 }
 
-void ov77_021D6CFC(UnkStruct_ov77_021D6CFC *param0)
+void ov77_021D6CFC(OpeningCutscene_SpriteParticleManager *param0)
 {
     u8 v0;
     PokemonSpriteTemplate v1;
@@ -135,7 +135,7 @@ void ov77_021D6CFC(UnkStruct_ov77_021D6CFC *param0)
         }
     }
 
-    param0->unk_00 = PokemonSpriteManager_New(HEAP_ID_76);
+    param0->unk_00 = PokemonSpriteManager_New(HEAP_ID_OPENING);
 
     for (v0 = 0; v0 < 3; v0++) {
         BuildPokemonSpriteTemplate(&v1, v5[v0], 0, 2, 0, 0, 0);
@@ -147,31 +147,31 @@ void ov77_021D6CFC(UnkStruct_ov77_021D6CFC *param0)
 
     ParticleSystem_ZeroAll();
 
-    param0->unk_14 = Heap_Alloc(HEAP_ID_76, 0x4800);
-    param0->unk_18 = ParticleSystem_New(ov77_021D6C70, ov77_021D6C94, param0->unk_14, 0x4800, 1, HEAP_ID_76);
+    param0->unk_14 = Heap_Alloc(HEAP_ID_OPENING, 0x4800);
+    param0->unk_18 = ParticleSystem_New(ov77_021D6C70, ov77_021D6C94, param0->unk_14, 0x4800, 1, HEAP_ID_OPENING);
     camera = ParticleSystem_GetCamera(param0->unk_18);
 
     Camera_SetClipping(FX32_ONE, FX32_ONE * 900, camera);
 
-    v3 = ParticleSystem_LoadResourceFromNARC(NARC_INDEX_PARTICLEDATA__PARTICLEDATA, 4, HEAP_ID_76);
+    v3 = ParticleSystem_LoadResourceFromNARC(NARC_INDEX_PARTICLEDATA__PARTICLEDATA, 4, HEAP_ID_OPENING);
     ParticleSystem_SetResource(param0->unk_18, v3, (1 << 1) | (1 << 3), 1);
 }
 
-void ov77_021D6E28(UnkStruct_ov77_021D6CFC *param0)
+void ov77_021D6E28(OpeningCutscene_SpriteParticleManager *param0)
 {
     ParticleSystem_Free(param0->unk_18);
     Heap_Free(param0->unk_14);
     PokemonSpriteManager_Free(param0->unk_00);
 }
 
-void ov77_021D6E40(UnkStruct_ov77_021D6CFC *param0)
+void ov77_021D6E40(OpeningCutscene_SpriteParticleManager *param0)
 {
     if (param0 != NULL) {
         PokemonSpriteManager_UpdateCharAndPltt(param0->unk_00);
     }
 }
 
-void ov77_021D6E50(UnkStruct_ov77_021D6CFC *param0)
+void ov77_021D6E50(OpeningCutscene_SpriteParticleManager *param0)
 {
     if (param0 != NULL) {
         NNS_G3dGeFlushBuffer();
@@ -195,7 +195,7 @@ static const int Unk_ov77_021D7970[3][3] = {
     { 0x0, 0x1, 0x2 }
 };
 
-BOOL ov77_021D6E78(UnkStruct_ov77_021D6CFC *param0, const u8 param1, const int param2)
+BOOL ov77_021D6E78(OpeningCutscene_SpriteParticleManager *param0, const u8 param1, const int param2)
 {
     u8 *v0 = &param0->unk_28;
 
@@ -245,7 +245,7 @@ BOOL ov77_021D6E78(UnkStruct_ov77_021D6CFC *param0, const u8 param1, const int p
     return 0;
 }
 
-static BOOL ov77_021D7004(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
+static BOOL ov77_021D7004(OpeningCutscene_SpriteParticleManager *param0, const u8 param1)
 {
     PokemonSprite *v0 = param0->unk_04[param1];
 
@@ -266,7 +266,7 @@ static BOOL ov77_021D7004(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
     return 0;
 }
 
-static BOOL ov77_021D7074(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
+static BOOL ov77_021D7074(OpeningCutscene_SpriteParticleManager *param0, const u8 param1)
 {
     PokemonSprite *v0 = param0->unk_04[param1];
 
@@ -284,7 +284,7 @@ static BOOL ov77_021D7074(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
     return 0;
 }
 
-static BOOL ov77_021D70CC(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
+static BOOL ov77_021D70CC(OpeningCutscene_SpriteParticleManager *param0, const u8 param1)
 {
     PokemonSprite *v0 = param0->unk_04[param1];
 
@@ -305,7 +305,7 @@ static BOOL ov77_021D70CC(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
     return 0;
 }
 
-static BOOL ov77_021D713C(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
+static BOOL ov77_021D713C(OpeningCutscene_SpriteParticleManager *param0, const u8 param1)
 {
     PokemonSprite *v0 = param0->unk_04[param1];
 
@@ -323,7 +323,7 @@ static BOOL ov77_021D713C(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
     return 0;
 }
 
-static BOOL ov77_021D7194(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
+static BOOL ov77_021D7194(OpeningCutscene_SpriteParticleManager *param0, const u8 param1)
 {
     PokemonSprite *v0 = param0->unk_04[param1];
 
@@ -344,7 +344,7 @@ static BOOL ov77_021D7194(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
     return 0;
 }
 
-static BOOL ov77_021D7204(UnkStruct_ov77_021D6CFC *param0, const u8 param1)
+static BOOL ov77_021D7204(OpeningCutscene_SpriteParticleManager *param0, const u8 param1)
 {
     PokemonSprite *v0 = param0->unk_04[param1];
 
