@@ -1,4 +1,4 @@
-#include "overlay005/ov5_021D5BC0.h"
+#include "overlay005/field_bottom_screen.h"
 
 #include <nitro.h>
 #include <string.h>
@@ -21,20 +21,20 @@ typedef struct BottomScreenHandlers {
     // clang-format on
 } BottomScreenHandlers;
 
-static void ov5_021D5C4C(FieldSystem *fieldSystem);
-static void ov5_021D5C54(FieldSystem *fieldSystem);
-static void ov5_021D5C5C(FieldSystem *fieldSystem);
-static void ov5_021D5C78(FieldSystem *fieldSystem);
-static void ov5_021D5C80(FieldSystem *fieldSystem);
-static void ov5_021D5C88(FieldSystem *fieldSystem);
-static BOOL ov5_021D5CA0(FieldSystem *fieldSystem);
-static BOOL ov5_021D5CAC(FieldSystem *fieldSystem);
-static BOOL ov5_021D5CA8(FieldSystem *fieldSystem);
+static void BottomScreenHandler_InitPoketch(FieldSystem *fieldSystem);
+static void BottomScreenHandler_InitUnderground(FieldSystem *fieldSystem);
+static void BottomScreenHandler_InitUnionRoom(FieldSystem *fieldSystem);
+static void BottomScreenHandler_EndPoketch(FieldSystem *fieldSystem);
+static void BottomScreenHandler_EndUnderground(FieldSystem *fieldSystem);
+static void BottomScreenHandler_EndUnionRoom(FieldSystem *fieldSystem);
+static BOOL BottomScreenHandler_IsPoketchDone(FieldSystem *fieldSystem);
+static BOOL BottomScreenHandler_IsUndergroundDone(FieldSystem *fieldSystem);
+static BOOL BottomScreenHandler_IsUnionRoomDone(FieldSystem *fieldSystem);
 
 static const BottomScreenHandlers sBottomScreenHandlers[] = {
-    { ov5_021D5C4C, NULL, ov5_021D5C78, ov5_021D5CA0 },
-    { ov5_021D5C54, NULL, ov5_021D5C80, ov5_021D5CAC },
-    { ov5_021D5C5C, NULL, ov5_021D5C88, ov5_021D5CA8 },
+    { BottomScreenHandler_InitPoketch, NULL, BottomScreenHandler_EndPoketch, BottomScreenHandler_IsPoketchDone },
+    { BottomScreenHandler_InitUnderground, NULL, BottomScreenHandler_EndUnderground, BottomScreenHandler_IsUndergroundDone },
+    { BottomScreenHandler_InitUnionRoom, NULL, BottomScreenHandler_EndUnionRoom, BottomScreenHandler_IsUnionRoomDone },
     { FieldSystem_InitPoketchUnavailableScreen, NULL, FieldSystem_EndPoketchUnavailableScreen, FieldSystem_IsPoketchUnavailableScreenDone }
 };
 
@@ -43,7 +43,7 @@ static int FieldSystem_GetBottomScreenIndex(FieldSystem *fieldSystem)
     int fieldBottomScreen = fieldSystem->bottomScreen;
 
     GF_ASSERT(fieldBottomScreen != 0);
-    GF_ASSERT(fieldBottomScreen < 5);
+    GF_ASSERT(fieldBottomScreen < FIELD_BOTTOM_SCREEN_NONE);
 
     return fieldBottomScreen - 1;
 }
@@ -62,7 +62,7 @@ BOOL FieldSystem_IsBottomScreenRunningDummy(FieldSystem *fieldSystem)
     isRunningDummyFn = sBottomScreenHandlers[FieldSystem_GetBottomScreenIndex(fieldSystem)].isRunningDummyFn;
 
     if (isRunningDummyFn == NULL) {
-        return 1;
+        return TRUE;
     }
 
     return isRunningDummyFn(fieldSystem);
@@ -78,49 +78,49 @@ BOOL FieldSystem_IsBottomScreenDone(FieldSystem *fieldSystem)
     return sBottomScreenHandlers[FieldSystem_GetBottomScreenIndex(fieldSystem)].isDoneFn(fieldSystem);
 }
 
-static void ov5_021D5C4C(FieldSystem *fieldSystem)
+static void BottomScreenHandler_InitPoketch(FieldSystem *fieldSystem)
 {
     FieldSystem_InitPoketchScreen(fieldSystem);
 }
 
-static void ov5_021D5C54(FieldSystem *fieldSystem)
+static void BottomScreenHandler_InitUnderground(FieldSystem *fieldSystem)
 {
     FieldCommManager_UnpauseUndergroundResources();
 }
 
-static void ov5_021D5C5C(FieldSystem *fieldSystem)
+static void BottomScreenHandler_InitUnionRoom(FieldSystem *fieldSystem)
 {
-    Overlay_LoadByID(FS_OVERLAY_ID(overlay56), 2);
+    Overlay_LoadByID(FS_OVERLAY_ID(overlay56), OVERLAY_LOAD_ASYNC);
     fieldSystem->unk_84 = ov56_02256410(fieldSystem);
 }
 
-static void ov5_021D5C78(FieldSystem *fieldSystem)
+static void BottomScreenHandler_EndPoketch(FieldSystem *fieldSystem)
 {
     FieldSystem_EndPoketchScreen(fieldSystem);
 }
 
-static void ov5_021D5C80(FieldSystem *fieldSystem)
+static void BottomScreenHandler_EndUnderground(FieldSystem *fieldSystem)
 {
     FieldCommManager_PauseUndergroundResources();
 }
 
-static void ov5_021D5C88(FieldSystem *fieldSystem)
+static void BottomScreenHandler_EndUnionRoom(FieldSystem *fieldSystem)
 {
     ov56_02256468(fieldSystem->unk_84);
     Overlay_UnloadByID(FS_OVERLAY_ID(overlay56));
 }
 
-static BOOL ov5_021D5CA0(FieldSystem *fieldSystem)
+static BOOL BottomScreenHandler_IsPoketchDone(FieldSystem *fieldSystem)
 {
     return FieldSystem_IsPoketchScreenDone(fieldSystem);
 }
 
-static BOOL ov5_021D5CA8(FieldSystem *fieldSystem)
+static BOOL BottomScreenHandler_IsUnionRoomDone(FieldSystem *fieldSystem)
 {
-    return 1;
+    return TRUE;
 }
 
-static BOOL ov5_021D5CAC(FieldSystem *fieldSystem)
+static BOOL BottomScreenHandler_IsUndergroundDone(FieldSystem *fieldSystem)
 {
-    return 1;
+    return TRUE;
 }
