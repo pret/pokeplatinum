@@ -17319,11 +17319,11 @@
                                                                 63](FieldSystem_EndBottomScreen,func) found in global src_overlay005_ov5_021D5BC0.c.o
                                                                  64](FieldSystem_GetBottomScreenIndex,func) found in local src_overlay005_ov5_021D5BC0.c.o
                                                                  64](sBottomScreenHandlers,object) found in local src_overlay005_ov5_021D5BC0.c.o
-                                                                  65](ov5_021EA854,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                  65](FieldSystem_IsPoketchUnavailableScreenDone,func) found in global src_overlay005_field_poketch.c.o
                                                                    66](PoketchUnavailableScreen_IsDone,func) found in global src_applications_poketch_unavailable_graphics.c.o
-                                                                  65](ov5_021EA848,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                  65](FieldSystem_EndPoketchUnavailableScreen,func) found in global src_overlay005_field_poketch.c.o
                                                                    66](PoketchUnavailableScreen_Exit,func) found in global src_applications_poketch_unavailable_graphics.c.o
-                                                                  65](ov5_021EA830,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                  65](FieldSystem_InitPoketchUnavailableScreen,func) found in global src_overlay005_field_poketch.c.o
                                                                    66](PoketchUnavailableScreen_Init,func) found in global src_applications_poketch_unavailable_graphics.c.o
                                                                     67](template$13077,object) found in local src_applications_poketch_unavailable_graphics.c.o
                                                                   65](ov5_021D5CA8,func) found in local src_overlay005_ov5_021D5BC0.c.o
@@ -17455,16 +17455,16 @@
                                                                       69](Traps_InitRadarSpriteResources,func) found in local src_underground_traps.c.o
                                                                      68](Mining_Dummy2,func) found in global src_underground_mining.c.o
                                                                   65](ov5_021D5CA0,func) found in local src_overlay005_ov5_021D5BC0.c.o
-                                                                   66](ov5_021EA7CC,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                   66](FieldSystem_IsPoketchScreenDone,func) found in global src_overlay005_field_poketch.c.o
                                                                     67](Poketch_IsEnabled,func) found in global src_poketch.c.o
                                                                     67](SystemFlag_CheckPoketchHidden,func) found in global src_system_flags.c.o
                                                                     67](PoketchSystem_IsSystemShutdown,func) found in global src_applications_poketch_poketch_system.c.o
                                                                   65](ov5_021D5C78,func) found in local src_overlay005_ov5_021D5BC0.c.o
-                                                                   66](ov5_021EA790,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                   66](FieldSystem_EndPoketchScreen,func) found in global src_overlay005_field_poketch.c.o
                                                                     67](PoketchSystem_StartShutdown,func) found in global src_applications_poketch_poketch_system.c.o
                                                                      68](PoketchSystem_SetState,func) found in local src_applications_poketch_poketch_system.c.o
                                                                   65](ov5_021D5C4C,func) found in local src_overlay005_ov5_021D5BC0.c.o
-                                                                   66](ov5_021EA728,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                   66](FieldSystem_InitPoketchScreen,func) found in global src_overlay005_field_poketch.c.o
                                                                     67](RenderOam_GetScreenOam,func) found in global src_render_oam.c.o
                                                                     67](PoketchSystem_Create,func) found in global src_applications_poketch_poketch_system.c.o
                                                                      68](PoketchSystem_InitInternal,func) found in local src_applications_poketch_poketch_system.c.o
@@ -17555,7 +17555,7 @@
                                                                  64](LandDataManager_GetOffsetTileX,func) found in global src_overlay005_land_data.c.o
                                                                  64](LandDataManager_GetOffsetTileZ,func) found in global src_overlay005_land_data.c.o
                                                                  64](OverworldMapHistory_Push,func) found in global src_overworld_map_history.c.o
-                                                                63](FieldSystem_SendPoketchEvent,func) found in global src_overlay005_ov5_021EA714.c.o
+                                                                63](FieldSystem_SendPoketchEvent,func) found in global src_overlay005_field_poketch.c.o
                                                                  64](PoketchSystem_SendEvent,func) found in global src_applications_poketch_poketch_system.c.o
                                                                 63](FieldMap_ChangeZone,func) found in local src_overlay005_fieldmap.c.o
                                                                  64](FieldMap_InDistortionWorld,func) found in local src_overlay005_fieldmap.c.o
@@ -76510,25 +76510,25 @@
   021EA6F0 00000000 .text   $d	(src_overlay005_land_data.c.o)
   021EA6F4 0000001E .text   LandDataManager_DistortionWorldUpdateTrackedTargetValues	(src_overlay005_land_data.c.o)
   021EA6F4 00000000 .text   $t	(src_overlay005_land_data.c.o)
-  021EA714 00000014 .text   FieldSystem_SendPoketchEvent	(src_overlay005_ov5_021EA714.c.o)
-  021EA714 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA728 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA728 00000068 .text   ov5_021EA728	(src_overlay005_ov5_021EA714.c.o)
-  021EA788 00000000 .text   $d	(src_overlay005_ov5_021EA714.c.o)
-  021EA790 0000003A .text   ov5_021EA790	(src_overlay005_ov5_021EA714.c.o)
-  021EA790 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA7CC 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA7CC 00000064 .text   ov5_021EA7CC	(src_overlay005_ov5_021EA714.c.o)
-  021EA828 00000000 .text   $d	(src_overlay005_ov5_021EA714.c.o)
-  021EA830 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA830 00000018 .text   ov5_021EA830	(src_overlay005_ov5_021EA714.c.o)
-  021EA844 00000000 .text   $d	(src_overlay005_ov5_021EA714.c.o)
-  021EA848 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA848 0000000C .text   ov5_021EA848	(src_overlay005_ov5_021EA714.c.o)
-  021EA850 00000000 .text   $d	(src_overlay005_ov5_021EA714.c.o)
-  021EA854 00000000 .text   $t	(src_overlay005_ov5_021EA714.c.o)
-  021EA854 00000020 .text   ov5_021EA854	(src_overlay005_ov5_021EA714.c.o)
-  021EA870 00000000 .text   $d	(src_overlay005_ov5_021EA714.c.o)
+  021EA714 00000014 .text   FieldSystem_SendPoketchEvent	(src_overlay005_field_poketch.c.o)
+  021EA714 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA728 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA728 00000068 .text   FieldSystem_InitPoketchScreen	(src_overlay005_field_poketch.c.o)
+  021EA788 00000000 .text   $d	(src_overlay005_field_poketch.c.o)
+  021EA790 0000003A .text   FieldSystem_EndPoketchScreen	(src_overlay005_field_poketch.c.o)
+  021EA790 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA7CC 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA7CC 00000064 .text   FieldSystem_IsPoketchScreenDone	(src_overlay005_field_poketch.c.o)
+  021EA828 00000000 .text   $d	(src_overlay005_field_poketch.c.o)
+  021EA830 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA830 00000018 .text   FieldSystem_InitPoketchUnavailableScreen	(src_overlay005_field_poketch.c.o)
+  021EA844 00000000 .text   $d	(src_overlay005_field_poketch.c.o)
+  021EA848 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA848 0000000C .text   FieldSystem_EndPoketchUnavailableScreen	(src_overlay005_field_poketch.c.o)
+  021EA850 00000000 .text   $d	(src_overlay005_field_poketch.c.o)
+  021EA854 00000000 .text   $t	(src_overlay005_field_poketch.c.o)
+  021EA854 00000020 .text   FieldSystem_IsPoketchUnavailableScreenDone	(src_overlay005_field_poketch.c.o)
+  021EA870 00000000 .text   $d	(src_overlay005_field_poketch.c.o)
   021EA874 00000000 .text   $t	(src_overlay005_ov5_021EA874.c.o)
   021EA874 0000007C .text   ov5_021EA874	(src_overlay005_ov5_021EA874.c.o)
   021EA8E8 00000000 .text   $d	(src_overlay005_ov5_021EA874.c.o)
