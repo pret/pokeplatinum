@@ -3,7 +3,7 @@
 
 u16 CommLocal_MaxMachines(u16 commType);
 u16 sub_02032698(u16 commType);
-BOOL sub_020326C4(int commType);
+BOOL CommLocal_IsUnionRoomGroup(int commType);
 BOOL CommLocal_IsWifiGroup(int commType);
 BOOL sub_0203272C(int commType);
 BOOL sub_02032740(int commType);

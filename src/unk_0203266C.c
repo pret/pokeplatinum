@@ -98,7 +98,7 @@ u16 sub_02032698(u16 commType)
     return v0[commType];
 }
 
-BOOL sub_020326C4(int commType)
+BOOL CommLocal_IsUnionRoomGroup(int commType)
 {
     switch (commType) {
     case COMM_TYPE_UNION_APP:

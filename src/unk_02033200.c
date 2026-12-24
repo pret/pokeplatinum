@@ -127,7 +127,7 @@ static void sub_0203330C(WMBssDesc *param0)
 
     if (commType == COMM_TYPE_POKETCH) {
         (void)0;
-    } else if (sub_020326C4(v1->commType) && sub_020326C4(commType)) {
+    } else if (CommLocal_IsUnionRoomGroup(v1->commType) && CommLocal_IsUnionRoomGroup(commType)) {
         (void)0;
     } else if (v1->unk_54 && v1->commType == COMM_TYPE_UNDERGROUND) {
         return;
@@ -539,7 +539,7 @@ BOOL sub_020339E8(u16 param0)
         int commType = CommManager_GetCommType();
         sCommServerClient->unk_1514 = sCommServerClient->unk_188[param0].channel;
 
-        if (sub_020326C4(commType)) {
+        if (CommLocal_IsUnionRoomGroup(commType)) {
             WirelessManager_ConnectClientAuto(1, sCommServerClient->unk_188[param0].bssid, 0);
         } else {
             WirelessManager_ConnectClient(1, &sCommServerClient->unk_188[param0]);
