@@ -1,4 +1,4 @@
-#include "overlay005/ov5_021EA714.h"
+#include "overlay005/field_poketch.h"
 
 #include <nitro.h>
 #include <string.h>
@@ -23,73 +23,70 @@ void FieldSystem_SendPoketchEvent(FieldSystem *fieldSystem, enum PoketchEventID 
     }
 }
 
-void ov5_021EA728(FieldSystem *fieldSystem)
+void FieldSystem_InitPoketchScreen(FieldSystem *fieldSystem)
 {
     Poketch *poketch = SaveData_GetPoketch(fieldSystem->saveData);
     VarsFlags *varsFlags = SaveData_GetVarsFlags(fieldSystem->saveData);
 
-    if (Poketch_IsEnabled(poketch)
-        && (SystemFlag_CheckPoketchHidden(varsFlags) == 0)) {
-        Overlay_LoadByID(FS_OVERLAY_ID(poketch), 2);
-        PoketchSystem_Create(fieldSystem, &fieldSystem->unk_04->poketchSys, fieldSystem->saveData, fieldSystem->bgConfig, RenderOam_GetScreenOam(1));
+    if (Poketch_IsEnabled(poketch) && !SystemFlag_CheckPoketchHidden(varsFlags)) {
+        Overlay_LoadByID(FS_OVERLAY_ID(poketch), OVERLAY_LOAD_ASYNC);
+        PoketchSystem_Create(fieldSystem, &fieldSystem->unk_04->poketchSys, fieldSystem->saveData, fieldSystem->bgConfig, RenderOam_GetScreenOam(DS_SCREEN_SUB));
     } else {
-        Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), 2);
+        Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), OVERLAY_LOAD_ASYNC);
         PoketchUnavailableScreen_Init(fieldSystem->bgConfig);
     }
 }
 
-void ov5_021EA790(FieldSystem *fieldSystem)
+void FieldSystem_EndPoketchScreen(FieldSystem *fieldSystem)
 {
     Poketch *poketch = SaveData_GetPoketch(fieldSystem->saveData);
     VarsFlags *varsFlags = SaveData_GetVarsFlags(fieldSystem->saveData);
 
-    if (Poketch_IsEnabled(poketch)
-        && (SystemFlag_CheckPoketchHidden(varsFlags) == 0)) {
+    if (Poketch_IsEnabled(poketch) && !SystemFlag_CheckPoketchHidden(varsFlags)) {
         PoketchSystem_StartShutdown(fieldSystem->unk_04->poketchSys);
     } else {
         PoketchUnavailableScreen_Exit(fieldSystem->bgConfig);
     }
 }
 
-u8 ov5_021EA7CC(FieldSystem *fieldSystem)
+BOOL FieldSystem_IsPoketchScreenDone(FieldSystem *fieldSystem)
 {
     Poketch *poketch = SaveData_GetPoketch(fieldSystem->saveData);
     VarsFlags *varsFlags = SaveData_GetVarsFlags(fieldSystem->saveData);
 
-    if (Poketch_IsEnabled(poketch)
-        && (SystemFlag_CheckPoketchHidden(varsFlags) == 0)) {
+    if (Poketch_IsEnabled(poketch) && !SystemFlag_CheckPoketchHidden(varsFlags)) {
         if (PoketchSystem_IsSystemShutdown(fieldSystem->unk_04->poketchSys)) {
             fieldSystem->unk_04->poketchSys = NULL;
             Overlay_UnloadByID(FS_OVERLAY_ID(poketch));
-            return 1;
+            return TRUE;
         }
     } else {
         if (PoketchUnavailableScreen_IsDone(fieldSystem->bgConfig)) {
             Overlay_UnloadByID(FS_OVERLAY_ID(poketch_unavailable));
-            return 1;
+            return TRUE;
         }
     }
 
-    return 0;
+    return FALSE;
 }
 
-void ov5_021EA830(FieldSystem *fieldSystem)
+void FieldSystem_InitPoketchUnavailableScreen(FieldSystem *fieldSystem)
 {
-    Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), 2);
+    Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), OVERLAY_LOAD_ASYNC);
     PoketchUnavailableScreen_Init(fieldSystem->bgConfig);
 }
 
-void ov5_021EA848(FieldSystem *fieldSystem)
+void FieldSystem_EndPoketchUnavailableScreen(FieldSystem *fieldSystem)
 {
     PoketchUnavailableScreen_Exit(fieldSystem->bgConfig);
 }
 
-BOOL ov5_021EA854(FieldSystem *fieldSystem)
+BOOL FieldSystem_IsPoketchUnavailableScreenDone(FieldSystem *fieldSystem)
 {
     if (PoketchUnavailableScreen_IsDone(fieldSystem->bgConfig)) {
         Overlay_UnloadByID(FS_OVERLAY_ID(poketch_unavailable));
-        return 1;
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
