@@ -61,14 +61,14 @@ void GTSAvatar_Init(GTSApplicationState *appState, int gender)
 
     appState->avatarSprites[0] = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->avatarSprites[0], 1);
+    Sprite_SetAnimateFlag(appState->avatarSprites[0], TRUE);
     Sprite_SetAnim(appState->avatarSprites[0], 3 + gender * 7);
     Sprite_SetDrawFlag(appState->avatarSprites[0], TRUE);
 
     for (int i = 0; i < GTS_MAX_SEARCH_RESULTS; i++) {
         appState->avatarSprites[i + 1] = SpriteList_AddAffine(&template);
 
-        Sprite_SetAnimateFlag(appState->avatarSprites[i + 1], 1);
+        Sprite_SetAnimateFlag(appState->avatarSprites[i + 1], TRUE);
         Sprite_SetAnim(appState->avatarSprites[i + 1], 14 + i * 4);
         Sprite_SetDrawFlag(appState->avatarSprites[i + 1], FALSE);
 

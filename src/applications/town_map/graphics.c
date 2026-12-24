@@ -1022,7 +1022,7 @@ static void Task_SwitchBottomScreenToZoomedMap(SysTask *sysTask, void *_appData)
     switch (graphicsMan->taskState) {
     case 0:
         Sprite_SetDrawFlag(graphicsMan->zoomBtnShockwave, TRUE);
-        Sprite_SetAnimateFlag(graphicsMan->zoomBtnShockwave, 1);
+        Sprite_SetAnimateFlag(graphicsMan->zoomBtnShockwave, TRUE);
         Sprite_SetAnimFrame(graphicsMan->zoomBtnShockwave, 1);
         Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
         graphicsMan->taskState++;

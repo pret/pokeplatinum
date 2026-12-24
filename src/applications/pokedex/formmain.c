@@ -576,7 +576,7 @@ static void AnimateSprites(FormDisplayBox *formDisplayBox, FormMainGraphics *for
     formDisplayBox->arrowSprite = SpriteList_Add(&spriteListTemplate);
 
     Sprite_SetAnim(formDisplayBox->arrowSprite, 1);
-    Sprite_SetAnimateFlag(formDisplayBox->arrowSprite, 1);
+    Sprite_SetAnimateFlag(formDisplayBox->arrowSprite, TRUE);
     Sprite_SetExplicitPriority(formDisplayBox->arrowSprite, 0);
 
     if (formMainData->numFormsSeen <= 1) {

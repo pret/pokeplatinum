@@ -1396,7 +1396,7 @@ static void TradeRoom_CreateSprites(TradeRoom *tradeRoom)
         aslTemplate.position.x = FX32_ONE * sSlotScreenPositions[i][0];
         aslTemplate.position.y = FX32_ONE * sSlotScreenPositions[i][1];
         tradeRoom->cursorSprites[i] = SpriteList_AddAffine(&aslTemplate);
-        Sprite_SetAnimateFlag(tradeRoom->cursorSprites[i], 1);
+        Sprite_SetAnimateFlag(tradeRoom->cursorSprites[i], TRUE);
         TradeRoom_MoveCursorSprite(tradeRoom->selectedSlot[i], tradeRoom->cursorSprites[i], i);
         Sprite_SetPriority(tradeRoom->cursorSprites[i], 100);
         Sprite_SetDrawFlag(tradeRoom->cursorSprites[i], FALSE);
@@ -1406,7 +1406,7 @@ static void TradeRoom_CreateSprites(TradeRoom *tradeRoom)
         aslTemplate.position.x = FX32_ONE * (sSlotScreenPositions[i][0] + 16);
         aslTemplate.position.y = FX32_ONE * (sSlotScreenPositions[i][1] - 6);
         tradeRoom->iconSprites[i] = SpriteList_AddAffine(&aslTemplate);
-        Sprite_SetAnimateFlag(tradeRoom->iconSprites[i], 1);
+        Sprite_SetAnimateFlag(tradeRoom->iconSprites[i], TRUE);
         Sprite_SetAnim(tradeRoom->iconSprites[i], 5 + i);
         Sprite_SetPriority(tradeRoom->iconSprites[i], 5);
         Sprite_SetDrawFlag(tradeRoom->iconSprites[i], FALSE);
@@ -1433,7 +1433,7 @@ static void TradeRoom_CreateSprites(TradeRoom *tradeRoom)
     aslTemplate.position.x = FX32_ONE * (128 - 4 * 8);
     aslTemplate.position.y = FX32_ONE * (8 * 8 + 2);
     tradeRoom->convergeIndicatorSprite = SpriteList_AddAffine(&aslTemplate);
-    Sprite_SetAnimateFlag(tradeRoom->convergeIndicatorSprite, 1);
+    Sprite_SetAnimateFlag(tradeRoom->convergeIndicatorSprite, TRUE);
     Sprite_SetAnim(tradeRoom->convergeIndicatorSprite, 20);
     Sprite_SetDrawFlag(tradeRoom->convergeIndicatorSprite, FALSE);
 
@@ -1444,7 +1444,7 @@ static void TradeRoom_CreateSprites(TradeRoom *tradeRoom)
         aslTemplate.vramType = NNS_G2D_VRAM_TYPE_2DSUB;
         tradeRoom->detailCardSprites[i] = SpriteList_AddAffine(&aslTemplate);
         Sprite_SetDrawFlag(tradeRoom->detailCardSprites[i], FALSE);
-        Sprite_SetAnimateFlag(tradeRoom->detailCardSprites[i], 0);
+        Sprite_SetAnimateFlag(tradeRoom->detailCardSprites[i], FALSE);
         Sprite_SetAnim(tradeRoom->detailCardSprites[i], sDetailCardSpriteLayout[i][2]);
     }
 }
@@ -1506,7 +1506,7 @@ static void TradeRoom_PlayTouchedMonCry(TradeRoom *tradeRoom)
             Sound_PlayPokemonCry(species, form);
         }
 
-        Sprite_SetAnimateFlag(tradeRoom->detailCardSprites[touchedRectIndex], 1);
+        Sprite_SetAnimateFlag(tradeRoom->detailCardSprites[touchedRectIndex], TRUE);
         Sprite_SetAnim(tradeRoom->detailCardSprites[touchedRectIndex], 4 + touchedRectIndex);
     }
 }

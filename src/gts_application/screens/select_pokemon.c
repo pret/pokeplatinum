@@ -337,7 +337,7 @@ static void GTSSelectMon_InitSprites(GTSApplicationState *appState)
 
     appState->cursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->cursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->cursorSprite, TRUE);
     Sprite_SetAnim(appState->cursorSprite, 4);
 
     if ((appState->partySlotIndex == 31) || ((appState->partySlotIndex >= 0) && (appState->partySlotIndex <= 5))) {
@@ -385,7 +385,7 @@ static void GTSSelectMon_InitSprites(GTSApplicationState *appState)
 
         appState->boxArrowSprites[i] = SpriteList_AddAffine(&template);
 
-        Sprite_SetAnimateFlag(appState->boxArrowSprites[i], 1);
+        Sprite_SetAnimateFlag(appState->boxArrowSprites[i], TRUE);
         Sprite_SetAnim(appState->boxArrowSprites[i], 38 + i);
         Sprite_SetExplicitPriority(appState->boxArrowSprites[i], 1);
     }

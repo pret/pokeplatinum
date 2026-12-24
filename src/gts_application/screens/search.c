@@ -280,7 +280,7 @@ static void GTSSearch_InitSprites(GTSApplicationState *appState)
 
     appState->cursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->cursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->cursorSprite, TRUE);
     Sprite_SetAnim(appState->cursorSprite, 0);
     Sprite_SetExplicitPriority(appState->cursorSprite, 1);
     NetworkIcon_Init();

@@ -685,7 +685,7 @@ static void ov65_02235A94(UnkStruct_ov65_022358CC *param0, u32 param1)
 
     Sprite_SetDrawFlag(param0->unk_1A0.unk_34, FALSE);
     Sprite_SetDrawFlag(param0->unk_1A0.unk_38, FALSE);
-    Sprite_SetAnimateFlag(param0->unk_1A0.unk_34, 1);
+    Sprite_SetAnimateFlag(param0->unk_1A0.unk_34, TRUE);
     Sprite_SetAnim(param0->unk_1A0.unk_38, 1);
 }
 

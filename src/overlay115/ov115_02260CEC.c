@@ -1286,7 +1286,7 @@ static void ov115_022615B0(UnkStruct_ov115_022615B0 *param0, AffineSpriteListTem
 
         Sprite_SetAnim(param0->unk_00[v0], 2);
         Sprite_SetDrawFlag(param0->unk_00[v0], FALSE);
-        Sprite_SetAnimateFlag(param0->unk_00[v0], 1);
+        Sprite_SetAnimateFlag(param0->unk_00[v0], TRUE);
         Sprite_SetAnimSpeed(param0->unk_00[v0], FX32_CONST(1.5));
 
         param0->unk_0C[v0] = 0;
