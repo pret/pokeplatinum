@@ -387,7 +387,7 @@ static void ov17_0224D41C(SysTask *param0, void *param1)
 
     switch (v0->unk_10) {
     case 0:
-        Sound_StopBGM(1135, 30);
+        Sound_StopBGM(CONTEST_DRESSING_ROOM_sseq, 30);
         v0->unk_10++;
         break;
     case 1:
