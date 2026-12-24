@@ -296,7 +296,7 @@ static void ov116_02260A2C(UnkStruct_ov116_02262A8C *param0, u32 param1, u32 par
             MTX_MultVec43(&v6, &param0->unk_308[0].unk_1B0, &param0->unk_1FB0);
         }
 
-        if (Sound_IsEffectPlaying(1394) == 0) {
+        if (!Sound_IsEffectPlaying(SEQ_SE_PL_KIRAKIRA_sseq)) {
             Sound_PlayEffect(SEQ_SE_PL_KIRAKIRA_sseq);
         }
 
