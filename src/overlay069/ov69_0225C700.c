@@ -2601,7 +2601,7 @@ static void ov69_0225E960(UnkStruct_ov69_0225EB60 *param0, UnkStruct_ov69_0225D3
 
         param0->unk_3C[v0] = SpriteList_Add(&v3);
 
-        Sprite_SetAnimateFlag(param0->unk_3C[v0], 1);
+        Sprite_SetAnimateFlag(param0->unk_3C[v0], TRUE);
         Sprite_SetAnimSpeed(param0->unk_3C[v0], FX32_ONE);
     }
 

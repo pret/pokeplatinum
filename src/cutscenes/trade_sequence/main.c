@@ -596,7 +596,7 @@ Sprite *TradeSequence_AddSprite(TradeSequenceData *sequenceData, SpriteResources
     sprite = SpriteList_Add(&template);
 
     if (sprite) {
-        Sprite_SetAnimateFlag(sprite, 1);
+        Sprite_SetAnimateFlag(sprite, TRUE);
         Sprite_SetAnimSpeed(sprite, FX32_ONE);
     }
 

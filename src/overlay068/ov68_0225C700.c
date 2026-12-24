@@ -868,7 +868,7 @@ static void ov68_0225D0F8(UnkStruct_ov68_0225D0F8 *param0)
 
 static void ov68_0225D11C(UnkStruct_ov68_0225D0F8 *param0)
 {
-    Sprite_SetAnimateFlag(param0->unk_14, 1);
+    Sprite_SetAnimateFlag(param0->unk_14, TRUE);
 }
 
 static void ov68_0225D128(UnkStruct_ov68_0225D128 *param0, UnkStruct_ov68_0225C91C *param1, SaveData *saveData, enum HeapID heapID)

@@ -961,7 +961,7 @@ BOOL ov17_0224AD70(UnkStruct_ov17_0224DF54 *param0, int param1, int param2)
 
     ManagedSprite_SetAnim(v0, param2);
     ManagedSprite_SetPositionXYWithSubscreenOffset(v0, v5, v6, (256 * FX32_ONE));
-    Sprite_SetAnimateFlag(v0->sprite, 1);
+    Sprite_SetAnimateFlag(v0->sprite, TRUE);
     Sprite_TickFrame(v0->sprite);
 
     v1 = Contest_GetRNGNext(param0->unk_00);

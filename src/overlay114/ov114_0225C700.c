@@ -1944,7 +1944,7 @@ static void ov114_0225DAC0(UnkStruct_ov114_0225DAC0 *param0, u32 param1, u32 par
         Sprite_SetAnim(param0->unk_10, v1);
         Sprite_SetExplicitPaletteOffset(param0->unk_10, param5);
         Sprite_SetDrawFlag(param0->unk_10, FALSE);
-        Sprite_SetAnimateFlag(param0->unk_10, 1);
+        Sprite_SetAnimateFlag(param0->unk_10, TRUE);
     }
 
     {
@@ -1996,7 +1996,7 @@ static void ov114_0225DD0C(UnkStruct_ov114_0225DAC0 *param0, u32 param1)
 {
     Sprite_SetDrawFlag(param0->unk_14, TRUE);
     Sprite_SetAnim(param0->unk_14, 4 + param1);
-    Sprite_SetAnimateFlag(param0->unk_14, 1);
+    Sprite_SetAnimateFlag(param0->unk_14, TRUE);
 }
 
 static void ov114_0225DD2C(UnkStruct_ov114_0225DAC0 *param0, UnkStruct_ov114_0225D084 *param1, u32 param2, s16 param3, s16 param4, u32 param5)
@@ -3896,7 +3896,7 @@ static void ov114_0225FF54(SysTask *param0, void *param1)
         v1 = ov114_0225FAB8(&v0->unk_34);
 
         if (v1 == 1) {
-            Sprite_SetAnimateFlag(v0->unk_30, 1);
+            Sprite_SetAnimateFlag(v0->unk_30, TRUE);
             v0->unk_04++;
             v0->unk_06 = 0;
         }
