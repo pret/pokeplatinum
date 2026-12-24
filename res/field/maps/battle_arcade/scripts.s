@@ -3,6 +3,7 @@
 #include "res/text/bank/menu_entries.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_arcade_functions.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleArcade_SingleAttendant
@@ -186,7 +187,7 @@ BattleArcade_LaunchWiFiToJoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleArcade_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 32, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_32, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleArcade_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleArcade_ErrorJoiningGroup
     GoTo BattleArcade_StartMultiChallenge
@@ -206,7 +207,7 @@ BattleArcade_LaunchWiFiToBecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleArcade_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 32, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_32, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleArcade_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleArcade_ErrorBecomingLeader
     GoTo BattleArcade_StartMultiChallenge

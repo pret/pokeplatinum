@@ -57,7 +57,7 @@ static void sub_02033550(BOOL param0);
 static void sub_02033578(void);
 static void sub_02033AA8(void);
 static BOOL sub_02034014(u8 *param0);
-static u16 sub_02033F0C(u16 param0);
+static u16 sub_02033F0C(u16 commType);
 static void sub_0203330C(WMBssDesc *param0);
 static void WirelessDriver_InitCallback(void *param0, WVRResult param1);
 static int sub_02033DDC(void);
@@ -120,22 +120,22 @@ static BOOL sub_020332E4(const u8 *param0, const u8 *param1, int param2)
 static void sub_0203330C(WMBssDesc *param0)
 {
     UnkStruct_0203330C *v1;
-    int v2 = CommManager_GetCommType();
+    int commType = CommManager_GetCommType();
     int v3 = CommManager_GetContestRegulation();
 
     v1 = (UnkStruct_0203330C *)param0->gameInfo.userGameInfo;
 
-    if (v2 == 14) {
+    if (commType == COMM_TYPE_POKETCH) {
         (void)0;
-    } else if (sub_020326C4(v1->unk_04) && sub_020326C4(v2)) {
+    } else if (sub_020326C4(v1->commType) && sub_020326C4(commType)) {
         (void)0;
-    } else if (v1->unk_54 && v1->unk_04 == 10) {
+    } else if (v1->unk_54 && v1->commType == COMM_TYPE_UNDERGROUND) {
         return;
-    } else if (v1->unk_04 != v2) {
+    } else if (v1->commType != commType) {
         return;
     }
 
-    if (v2 != 14 && v1->unk_05 != v3) {
+    if (commType != COMM_TYPE_POKETCH && v1->unk_05 != v3) {
         return;
     }
 
@@ -536,10 +536,10 @@ BOOL sub_020339E8(u16 param0)
     }
 
     if (WirelessManager_GetState() == 1) {
-        int v0 = CommManager_GetCommType();
+        int commType = CommManager_GetCommType();
         sCommServerClient->unk_1514 = sCommServerClient->unk_188[param0].channel;
 
-        if (sub_020326C4(v0)) {
+        if (sub_020326C4(commType)) {
             WirelessManager_ConnectClientAuto(1, sCommServerClient->unk_188[param0].bssid, 0);
         } else {
             WirelessManager_ConnectClient(1, &sCommServerClient->unk_188[param0]);
@@ -572,11 +572,11 @@ void sub_02033A5C(void)
 
 static void sub_02033AA8(void)
 {
-    int v4 = CommManager_GetCommType();
+    int commType = CommManager_GetCommType();
 
     TrainerInfo *v1 = sub_02033F9C();
 
-    if (v4 != 15) {
+    if (commType != COMM_TYPE_MYSTERY_GIFT) {
         UnkStruct_0203330C *v2 = (UnkStruct_0203330C *)sCommServerClient->unk_150C;
 
         GF_ASSERT(32 >= BattleRegulation_Size());
@@ -587,7 +587,7 @@ static void sub_02033AA8(void)
         MI_CpuCopy8(sCommServerClient->unk_1500, v2->unk_30, BattleRegulation_Size());
 
         v2->unk_00 = TrainerInfo_ID(v1);
-        v2->unk_04 = CommManager_GetCommType();
+        v2->commType = CommManager_GetCommType();
         v2->unk_05 = CommManager_GetContestRegulation();
 
         MI_CpuCopy8(&sCommServerClient->unk_14EC, &v2->unk_08, sizeof(EasyChatSentence));
@@ -597,7 +597,7 @@ static void sub_02033AA8(void)
         UnkStruct_02034168 *v3 = (UnkStruct_02034168 *)sCommServerClient->unk_150C;
 
         v3->unk_00 = TrainerInfo_ID(v1);
-        v3->unk_04 = CommManager_GetCommType();
+        v3->commType = CommManager_GetCommType();
         v3->unk_05 = CommManager_GetContestRegulation();
 
         MI_CpuCopy8(sCommServerClient->unk_00, v3->unk_08, 84);
@@ -815,17 +815,17 @@ void sub_02033ED4(BOOL param0)
     }
 }
 
-u16 sub_02033F0C(u16 param0)
+u16 sub_02033F0C(u16 commType)
 {
     u16 v0 = WM_GetDispersionBeaconPeriod();
 
-    GF_ASSERT(param0 < 37);
+    GF_ASSERT(commType < COMM_TYPE_COUNT);
 
-    if (10 == param0) {
+    if (commType == COMM_TYPE_UNDERGROUND) {
         return v0 / 4;
     }
 
-    if (9 == param0 || 13 == param0) {
+    if (commType == COMM_TYPE_UNION || commType == COMM_TYPE_DRAW) {
         return v0 / 4;
     }
 
@@ -923,7 +923,7 @@ void sub_020340FC(void)
     WirelessManager_SetGameInfo(sCommServerClient->unk_150C, MATH_MAX(sizeof(UnkStruct_02034168), sizeof(UnkStruct_0203330C)), sCommServerClient->unk_1504, Unk_021C07B8);
 }
 
-int sub_02034120(int param0)
+int sub_02034120(int commType)
 {
     int i, v1 = 0;
 
@@ -931,7 +931,7 @@ int sub_02034120(int param0)
         UnkStruct_0203330C *v2 = sub_02033F6C(i);
 
         if (v2) {
-            if (v2->unk_04 == param0) {
+            if (v2->commType == commType) {
                 v1 += v2->unk_06;
             }
         }

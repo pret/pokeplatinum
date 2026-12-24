@@ -21,17 +21,23 @@
 #define COMM_TYPE_PARTY                 17
 #define COMM_TYPE_UNION_APP             18
 #define COMM_TYPE_SINGLE_BATTLE_WIFI    19
-
-#define COMM_TYPE_LOGIN_WIFI 23
-#define COMM_TYPE_24         24
-#define COMM_TYPE_25         25
-#define COMM_TYPE_SPIN_TRADE 26
-
-#define COMM_TYPE_POFFIN_WIFI 29
-
-#define COMM_TYPE_WIFI_PLAZA    33
-#define COMM_TYPE_FRONTIER_WIFI 34
-#define COMM_TYPE_CLUB_WIFI     35
-#define COMM_TYPE_EMAIL_WIFI    36
+#define COMM_TYPE_20                    20
+#define COMM_TYPE_21                    21
+#define COMM_TYPE_22                    22
+#define COMM_TYPE_LOGIN_WIFI            23
+#define COMM_TYPE_24                    24
+#define COMM_TYPE_25                    25
+#define COMM_TYPE_SPIN_TRADE            26
+#define COMM_TYPE_27                    27
+#define COMM_TYPE_28                    28
+#define COMM_TYPE_POFFIN_WIFI           29
+#define COMM_TYPE_30                    30
+#define COMM_TYPE_31                    31
+#define COMM_TYPE_32                    32
+#define COMM_TYPE_WIFI_PLAZA            33
+#define COMM_TYPE_FRONTIER_WIFI         34
+#define COMM_TYPE_CLUB_WIFI             35
+#define COMM_TYPE_EMAIL_WIFI            36
+#define COMM_TYPE_COUNT                 37
 
 #endif

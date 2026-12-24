@@ -180,7 +180,7 @@ static BOOL CommSys_Init(BOOL shouldAlloc, int maxPacketSize)
         sCommunicationSystem->recvBufferRingServer = Heap_Alloc(HEAP_ID_COMMUNICATION, sCommunicationSystem->allocSize);
         sCommunicationSystem->unk_488 = Heap_Alloc(HEAP_ID_COMMUNICATION, sCommunicationSystem->allocSize);
 
-        if (CommManager_GetCommType() == 10) {
+        if (CommManager_GetCommType() == COMM_TYPE_UNDERGROUND) {
             CommQueueMan_Init(&sCommunicationSystem->commQueueManSend, 100, &sCommunicationSystem->sendRing);
             CommQueueMan_Init(&sCommunicationSystem->commQueueManSendServer, 800, &sCommunicationSystem->sendRingServer);
         } else {
@@ -1315,7 +1315,7 @@ BOOL CommSys_SendDataHuge(int cmd, const void *data, int size)
         return TRUE;
     }
 
-    if (CommManager_GetCommType() == 10) {
+    if (CommManager_GetCommType() == COMM_TYPE_UNDERGROUND) {
         sub_020363BC();
     }
 
@@ -1332,7 +1332,7 @@ BOOL CommSys_SendData(int cmd, const void *data, int size)
         return TRUE;
     }
 
-    if (CommManager_GetCommType() == 10) {
+    if (CommManager_GetCommType() == COMM_TYPE_UNDERGROUND) {
         sub_020363BC();
     }
 
@@ -1358,7 +1358,7 @@ BOOL CommSys_SendDataHugeServer(int cmd, const void *data, int size)
         return TRUE;
     }
 
-    if (CommManager_GetCommType() == 10) {
+    if (CommManager_GetCommType() == COMM_TYPE_UNDERGROUND) {
         sub_020363BC();
     }
 
@@ -1385,7 +1385,7 @@ BOOL CommSys_SendDataServer(int cmd, const void *data, int size)
         return TRUE;
     }
 
-    if (CommManager_GetCommType() == 10) {
+    if (CommManager_GetCommType() == COMM_TYPE_UNDERGROUND) {
         sub_020363BC();
     }
 
@@ -1776,9 +1776,9 @@ BOOL CommSys_CheckError(void)
     return CommServerClient_CheckError();
 }
 
-u16 sub_02036128(u16 param0)
+u16 sub_02036128(u16 commType)
 {
-    if (CommLocal_MaxMachines(param0) >= 5) {
+    if (CommLocal_MaxMachines(commType) >= 5) {
         return 12;
     }
 
@@ -1789,14 +1789,14 @@ u16 sub_02036128(u16 param0)
     return 38;
 }
 
-int CommType_MaxPlayers(int param0)
+int CommType_MaxPlayers(int commType)
 {
-    return CommLocal_MaxMachines(param0) + 1;
+    return CommLocal_MaxMachines(commType) + 1;
 }
 
-int CommType_MinPlayers(int param0)
+int CommType_MinPlayers(int commType)
 {
-    return sub_02032698(param0) + 1;
+    return sub_02032698(commType) + 1;
 }
 
 void CommSys_SetAlone(BOOL param0)

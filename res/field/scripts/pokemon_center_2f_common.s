@@ -2,6 +2,7 @@
 #include "res/text/bank/pokemon_center_2f_common.h"
 #include "res/text/bank/menu_entries.h"
 #include "constants/map_object.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry PokemonCenter2FCommon_OnResume
@@ -126,7 +127,7 @@ PokemonCenter2FCommon_Exit:
     End
 
 PokemonCenter2FCommon_SingleBattle:
-    SetVar VAR_0x8004, 1
+    SetVar VAR_0x8004, COMM_TYPE_SINGLE_BATTLE
     GoTo PokemonCenter2FCommon_SingleDoubleBattle
 
 PokemonCenter2FCommon_Unused:
@@ -134,7 +135,7 @@ PokemonCenter2FCommon_Unused:
     End
 
 PokemonCenter2FCommon_DoubleBattle:
-    SetVar VAR_0x8004, 2
+    SetVar VAR_0x8004, COMM_TYPE_DOUBLE_BATTLE
     CountPartyNonEggs VAR_RESULT
     GoToIfLt VAR_RESULT, 2, PokemonCenter2FCommon_NeedTwoPokemonDoubleBattle
     GoTo PokemonCenter2FCommon_SingleDoubleBattle
@@ -147,7 +148,7 @@ PokemonCenter2FCommon_NeedTwoPokemonDoubleBattle:
     End
 
 PokemonCenter2FCommon_MixBattle:
-    SetVar VAR_0x8004, 3
+    SetVar VAR_0x8004, COMM_TYPE_MIX_BATTLE
     CountPartyNonEggs VAR_RESULT
     GoToIfLt VAR_RESULT, 3, PokemonCenter2FCommon_NeedThreePokemonMixBattle
     GoTo PokemonCenter2FCommon_SelectedValidBattleMode
@@ -160,7 +161,7 @@ PokemonCenter2FCommon_NeedThreePokemonMixBattle:
     End
 
 PokemonCenter2FCommon_MultiBattle:
-    SetVar VAR_0x8004, 4
+    SetVar VAR_0x8004, COMM_TYPE_MULTI_BATTLE_1
     CountPartyNonEggs VAR_RESULT
     GoToIfLt VAR_RESULT, 3, PokemonCenter2FCommon_NeedThreePokemonMultiBattle
     GoTo PokemonCenter2FCommon_SelectedValidBattleMode
@@ -218,10 +219,10 @@ PokemonCenter2FCommon_HealPartySaveBeforeBattle:
     End
 
 PokemonCenter2FCommon_DecideLeader:
-    CallIfEq VAR_0x8004, 1, PokemonCenter2FCommon_DecideWhichOfTwoBecomesLeader
-    CallIfEq VAR_0x8004, 2, PokemonCenter2FCommon_DecideWhichOfTwoBecomesLeader
-    CallIfEq VAR_0x8004, 3, PokemonCenter2FCommon_DecideWhichOfTwoBecomesLeader
-    CallIfEq VAR_0x8004, 4, PokemonCenter2FCommon_DecideWhichOfFourBecomesLeader
+    CallIfEq VAR_0x8004, COMM_TYPE_SINGLE_BATTLE, PokemonCenter2FCommon_DecideWhichOfTwoBecomesLeader
+    CallIfEq VAR_0x8004, COMM_TYPE_DOUBLE_BATTLE, PokemonCenter2FCommon_DecideWhichOfTwoBecomesLeader
+    CallIfEq VAR_0x8004, COMM_TYPE_MIX_BATTLE, PokemonCenter2FCommon_DecideWhichOfTwoBecomesLeader
+    CallIfEq VAR_0x8004, COMM_TYPE_MULTI_BATTLE_1, PokemonCenter2FCommon_DecideWhichOfFourBecomesLeader
     InitGlobalTextMenu 30, 1, 0, VAR_RESULT
     SetMenuXOriginToRight
     AddMenuEntryImm MenuEntries_Text_JoinGroup, 0
@@ -327,7 +328,7 @@ PokemonCenter2FCommon_EnterColosseum:
     ApplyMovement LOCALID_PLAYER, PokemonCenter2FCommon_Movement_PlayerEnterDoor
     WaitMovement
     Call PokemonCenter2FCommon_DoorCloseAnimation
-    GoToIfEq VAR_0x8004, 4, PokemonCenter2FCommon_WarpColosseum4P
+    GoToIfEq VAR_0x8004, COMM_TYPE_MULTI_BATTLE_1, PokemonCenter2FCommon_WarpColosseum4P
     GetCurNetID VAR_RESULT
     AddVar VAR_RESULT, 7
     WarpToColosseum MAP_HEADER_COMMUNICATION_CLUB_COLOSSEUM_2P, 0, VAR_RESULT, 11, 0
@@ -403,7 +404,7 @@ PokemonCenter2FCommon_UnionRoomInfo:
     End
 
 PokemonCenter2FCommon_TryEnterUnionRoom:
-    SetVar VAR_0x8004, 9
+    SetVar VAR_0x8004, COMM_TYPE_UNION
     HealParty
     Message PokemonCenter2FCommon_Text_CommsWillBeLaunched
     ShowYesNoMenu VAR_RESULT

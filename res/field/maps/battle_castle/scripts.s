@@ -3,6 +3,7 @@
 #include "res/text/bank/menu_entries.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_castle_functions.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleCastle_SingleAttendant
@@ -183,7 +184,7 @@ BattleCastle_LaunchWiFiToJoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleCastle_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 31, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_31, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleCastle_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleCastle_ErrorJoiningGroup
     GoTo BattleCastle_StartMultiChallenge
@@ -203,7 +204,7 @@ BattleCastle_LaunchWiFiToBecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleCastle_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 31, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_31, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleCastle_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleCastle_ErrorBecomingLeader
     GoTo BattleCastle_StartMultiChallenge

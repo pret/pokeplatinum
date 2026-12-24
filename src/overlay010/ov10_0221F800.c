@@ -2368,7 +2368,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
         Heap_Free(opponentName1);
     } else {
         switch (CommManager_GetCommType()) {
-        case 1:
+        case COMM_TYPE_SINGLE_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2377,7 +2377,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventSingleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 2:
+        case COMM_TYPE_DOUBLE_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2386,7 +2386,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventDoubleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 3:
+        case COMM_TYPE_MIX_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2395,7 +2395,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventMixSingleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 4:
+        case COMM_TYPE_MULTI_BATTLE_1:
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
             opponentName2 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
