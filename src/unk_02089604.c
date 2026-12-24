@@ -368,11 +368,11 @@ void sub_02089C20(UnkStruct_02089688 *param0)
         if (v2 == 10) {
             sub_02089FFC(param0);
 
-            Sound_PlayEffect(1509);
+            Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
         } else if (v2 == 11) {
             sub_02089F80(param0);
 
-            Sound_PlayEffect(1506);
+            Sound_PlayEffect(SEQ_SE_DP_PIRORIRO_sseq);
         } else {
             if (param0->unk_2D4 == 0) {
                 return;
@@ -406,12 +406,12 @@ void sub_02089C20(UnkStruct_02089688 *param0)
                     param0->unk_3AC.unk_00 = 2;
                     param0->unk_3AC.unk_04 = v3;
                 }
-                Sound_PlayEffect(1509);
+                Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
             }
         }
     } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
         sub_02089FFC(param0);
-        Sound_PlayEffect(1509);
+        Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
     } else if (gSystem.pressedKeysRepeatable & PAD_BUTTON_L) {
         int v6 = param0->unk_214[0].unk_00;
 
@@ -430,7 +430,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             param0->unk_3AC.unk_04 = param0->unk_00[v6].unk_04;
             param0->unk_3AC.unk_08 = 1;
         }
-        Sound_PlayEffect(1504);
+        Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
     } else if (gSystem.pressedKeysRepeatable & PAD_BUTTON_R) {
         int v7 = param0->unk_214[0].unk_00;
 
@@ -448,11 +448,11 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             param0->unk_3AC.unk_00 = 1;
             param0->unk_3AC.unk_04 = param0->unk_00[v7].unk_04;
         }
-        Sound_PlayEffect(1504);
+        Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
     }
 
     if (v1 == TRUE) {
-        Sound_PlayEffect(1504);
+        Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
 
         v2 = Unk_020F2EC8[param0->unk_214[1].unk_14.unk_02][param0->unk_214[1].unk_14.unk_00];
         sub_0208AB2C(param0, v2);
