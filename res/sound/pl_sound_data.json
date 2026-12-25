@@ -3066,7 +3066,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_POKE",
-			"fileName":	"BATTLE_WILD_POKEMON.sseq",
+			"fileName":	"SEQ_BATTLE_WILD_POKEMON.sseq",
 			"name":	"SEQ_BATTLE_WILD_POKEMON",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	88,
@@ -3075,7 +3075,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_GYM",
-			"fileName":	"BATTLE_GYM_LEADER.sseq",
+			"fileName":	"SEQ_BATTLE_GYM_LEADER.sseq",
 			"name":	"SEQ_BATTLE_GYM_LEADER",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	88,
@@ -3084,7 +3084,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_DPOKE1",
-			"fileName":	"BATTLE_LAKE_GUARDIAN.sseq",
+			"fileName":	"SEQ_BATTLE_LAKE_GUARDIAN.sseq",
 			"name":	"SEQ_BATTLE_LAKE_GUARDIAN",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	78,
@@ -3093,7 +3093,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_TRAIN",
-			"fileName":	"BATTLE_TRAINER.sseq",
+			"fileName":	"SEQ_BATTLE_TRAINER.sseq",
 			"name":	"SEQ_BATTLE_TRAINER",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	88,
@@ -3102,7 +3102,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_AKAGI",
-			"fileName":	"BATTLE_CYRUS.sseq",
+			"fileName":	"SEQ_BATTLE_CYRUS.sseq",
 			"name":	"SEQ_BATTLE_CYRUS",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	90,
@@ -3111,7 +3111,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_DPOKE2",
-			"fileName":	"BATTLE_DIALGA_PALKIA.sseq",
+			"fileName":	"SEQ_BATTLE_DIALGA_PALKIA.sseq",
 			"name":	"SEQ_BATTLE_DIALGA_PALKIA",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	90,
@@ -3120,7 +3120,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_CHANP",
-			"fileName":	"BATTLE_CHAMPION.sseq",
+			"fileName":	"SEQ_BATTLE_CHAMPION.sseq",
 			"name":	"SEQ_BATTLE_CHAMPION",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	90,
@@ -3129,7 +3129,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_GINGA",
-			"fileName":	"BATTLE_GALACTIC_GRUNT.sseq",
+			"fileName":	"SEQ_BATTLE_GALACTIC_GRUNT.sseq",
 			"name":	"SEQ_BATTLE_GALACTIC_GRUNT",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	90,
@@ -3138,7 +3138,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_RIVAL",
-			"fileName":	"BATTLE_RIVAL.sseq",
+			"fileName":	"SEQ_BATTLE_RIVAL.sseq",
 			"name":	"SEQ_BATTLE_RIVAL",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	88,
@@ -3147,7 +3147,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_SECRET1",
-			"fileName":	"BATTLE_ARCEUS.sseq",
+			"fileName":	"SEQ_BATTLE_ARCEUS.sseq",
 			"name":	"SEQ_BATTLE_ARCEUS",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	92,
@@ -3156,7 +3156,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_SECRET2",
-			"fileName":	"BATTLE_LEGENDARY.sseq",
+			"fileName":	"SEQ_BATTLE_LEGENDARY.sseq",
 			"name":	"SEQ_BATTLE_LEGENDARY",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	92,
@@ -3165,7 +3165,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINPOKE",
-			"fileName":	"VICTORY_WILD_POKEMON.sseq",
+			"fileName":	"SEQ_VICTORY_WILD_POKEMON.sseq",
 			"name":	"SEQ_VICTORY_WILD_POKEMON",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	114,
@@ -3174,7 +3174,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINTRAIN",
-			"fileName":	"VICTORY_TRAINER.sseq",
+			"fileName":	"SEQ_VICTORY_TRAINER.sseq",
 			"name":	"SEQ_VICTORY_TRAINER",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	118,
@@ -3183,7 +3183,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINTGYM",
-			"fileName":	"VICTORY_GYM_LEADER.sseq",
+			"fileName":	"SEQ_VICTORY_GYM_LEADER.sseq",
 			"name":	"SEQ_VICTORY_GYM_LEADER",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	120,
@@ -3192,7 +3192,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINCHAMP",
-			"fileName":	"VICTORY_CHAMPION.sseq",
+			"fileName":	"SEQ_VICTORY_CHAMPION.sseq",
 			"name":	"SEQ_VICTORY_CHAMPION",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	105,
@@ -3201,7 +3201,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINGINGA",
-			"fileName":	"VICTORY_GALACTIC_GRUNT.sseq",
+			"fileName":	"SEQ_VICTORY_GALACTIC_GRUNT.sseq",
 			"name":	"SEQ_VICTORY_GALACTIC_GRUNT",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	100,
@@ -3210,7 +3210,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINAKAGI",
-			"fileName":	"VICTORY_CYRUS.sseq",
+			"fileName":	"SEQ_VICTORY_CYRUS.sseq",
 			"name":	"SEQ_VICTORY_CYRUS",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	100,
@@ -3219,7 +3219,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_WINTENNO",
-			"fileName":	"VICTORY_ELITE_FOUR.sseq",
+			"fileName":	"SEQ_VICTORY_ELITE_FOUR.sseq",
 			"name":	"SEQ_VICTORY_ELITE_FOUR",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	90,
@@ -3228,7 +3228,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_GINGA3",
-			"fileName":	"BATTLE_GALACTIC_CMDR.sseq",
+			"fileName":	"SEQ_BATTLE_GALACTIC_CMDR.sseq",
 			"name":	"SEQ_BATTLE_GALACTIC_CMDR",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	90,
@@ -3237,7 +3237,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_CON_TEST",
-			"fileName":	"CONTEST_DRESSING_ROOM.sseq",
+			"fileName":	"SEQ_CONTEST_DRESSING_ROOM.sseq",
 			"name":	"SEQ_CONTEST_DRESSING_ROOM",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	110,
@@ -3246,7 +3246,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_BA_TENNO",
-			"fileName":	"BATTLE_ELITE_FOUR.sseq",
+			"fileName":	"SEQ_BATTLE_ELITE_FOUR.sseq",
 			"name":	"SEQ_BATTLE_ELITE_FOUR",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	94,
@@ -3831,7 +3831,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_PL_BA_GIRA",
-			"fileName":	"BATTLE_GIRATINA.sseq",
+			"fileName":	"SEQ_BATTLE_GIRATINA.sseq",
 			"name":	"SEQ_BATTLE_GIRATINA",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	105,
@@ -3840,7 +3840,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_PL_BA_BRAIN",
-			"fileName":	"BATTLE_FRONTIER_BRAIN.sseq",
+			"fileName":	"SEQ_BATTLE_FRONTIER_BRAIN.sseq",
 			"name":	"SEQ_BATTLE_FRONTIER_BRAIN",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	120,
@@ -3849,7 +3849,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_PL_WINBRAIN",
-			"fileName":	"VICTORY_FRONTIER_BRAIN.sseq",
+			"fileName":	"SEQ_VICTORY_FRONTIER_BRAIN.sseq",
 			"name":	"SEQ_VICTORY_FRONTIER_BRAIN",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	108,
@@ -3858,7 +3858,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_PL_BA_REGI",
-			"fileName":	"BATTLE_REGI_TRIO.sseq",
+			"fileName":	"SEQ_BATTLE_REGI_TRIO.sseq",
 			"name":	"SEQ_BATTLE_REGI_TRIO",
 			"bank":	"BANK_BGM_BATTLE",
 			"volume":	105,
@@ -3975,7 +3975,7 @@
 			"player":	"PLAYER_BGM"
 		}, {
 			"symbol":	"SEQ_PL_DMY10",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_PL_DMY10",
 			"bank":	"BANK_BGM_DEMO01",
 			"volume":	127,
@@ -4617,7 +4617,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_DUMMY01",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_DUMMY01",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	125,
@@ -4824,7 +4824,7 @@
 			"player":	"PLAYER_SE_4"
 		}, {
 			"symbol":	"SEQ_DUMMY02",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_DUMMY02",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	127,
@@ -5661,7 +5661,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_SELECT",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_CONFIRM",
 			"bank":	"BANK_BASIC",
 			"volume":	52,
@@ -5679,7 +5679,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY1",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY1",
 			"bank":	"BANK_BASIC",
 			"volume":	88,
@@ -5688,7 +5688,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY2",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY2",
 			"bank":	"BANK_BASIC",
 			"volume":	110,
@@ -5886,7 +5886,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_SELECT_SLOT",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_SELECT_SLOT",
 			"bank":	"BANK_BASIC",
 			"volume":	72,
@@ -6075,7 +6075,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY3",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY3",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	110,
@@ -6156,7 +6156,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY4",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY4",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	100,
@@ -6273,7 +6273,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_UG_005",
-			"fileName":	"SE_DP_VS_SEEKER_BEEP.sseq",
+			"fileName":	"SEQ_SE_DP_VS_SEEKER_BEEP.sseq",
 			"name":	"SEQ_SE_DP_VS_SEEKER_BEEP",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	60,
@@ -6399,7 +6399,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY5",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY5",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	120,
@@ -6885,7 +6885,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY6",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY6",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	65,
@@ -6894,7 +6894,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY7",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY7",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	90,
@@ -7191,7 +7191,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY8",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY8",
 			"bank":	"BANK_SE_ZUKAN",
 			"volume":	110,
@@ -7200,7 +7200,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY9",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY9",
 			"bank":	"BANK_SE_FIELD",
 			"volume":	89,
@@ -7209,7 +7209,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY10",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY10",
 			"bank":	"BANK_SE_ZUKAN",
 			"volume":	100,
@@ -7245,7 +7245,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY11",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY11",
 			"bank":	"BANK_SE_ZUKAN",
 			"volume":	120,
@@ -7254,7 +7254,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY12",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY12",
 			"bank":	"BANK_SE_ZUKAN",
 			"volume":	120,
@@ -7263,7 +7263,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY13",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY13",
 			"bank":	"BANK_SE_ZUKAN",
 			"volume":	120,
@@ -7344,7 +7344,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY14",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY14",
 			"bank":	"BANK_SE_TRCARD",
 			"volume":	110,
@@ -7353,7 +7353,7 @@
 			"player":	"PLAYER_SE_2"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY15",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY15",
 			"bank":	"BANK_SE_TRCARD",
 			"volume":	100,
@@ -8298,7 +8298,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY16",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY16",
 			"bank":	"BANK_SE_BATTLE",
 			"volume":	90,
@@ -8307,7 +8307,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_DUMMY17",
-			"fileName":	"SE_CONFIRM.sseq",
+			"fileName":	"SEQ_SE_CONFIRM.sseq",
 			"name":	"SEQ_SE_DP_DUMMY17",
 			"bank":	"BANK_SE_BATTLE",
 			"volume":	90,
@@ -8442,7 +8442,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_TB_START",
-			"fileName":	"SE_PARTY_GAUGE_ARROW_IN.sseq",
+			"fileName":	"SEQ_SE_PARTY_GAUGE_ARROW_IN.sseq",
 			"name":	"SEQ_SE_PARTY_GAUGE_ARROW_IN",
 			"bank":	"BANK_SE_BATTLE",
 			"volume":	120,
@@ -8451,7 +8451,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_TB_KON",
-			"fileName":	"SE_PARTY_GAUGE_BALL_IN.sseq",
+			"fileName":	"SEQ_SE_PARTY_GAUGE_BALL_IN.sseq",
 			"name":	"SEQ_SE_PARTY_GAUGE_BALL_IN",
 			"bank":	"BANK_SE_BATTLE",
 			"volume":	120,
@@ -8460,7 +8460,7 @@
 			"player":	"PLAYER_SE_1"
 		}, {
 			"symbol":	"SEQ_SE_DP_TB_KARA",
-			"fileName":	"SE_PARTY_GAUGE_BALL_EMPTY.sseq",
+			"fileName":	"SEQ_SE_PARTY_GAUGE_BALL_EMPTY.sseq",
 			"name":	"SEQ_SE_PARTY_GAUGE_BALL_EMPTY",
 			"bank":	"BANK_SE_BATTLE",
 			"volume":	127,
