@@ -7,13 +7,13 @@
 #include "constants/species.h"
 
 #include "struct_defs/battle_recording.h"
+#include "struct_defs/recorded_pokemon.h"
 #include "struct_defs/struct_0202F298.h"
 #include "struct_defs/struct_0202F298_sub1.h"
 #include "struct_defs/struct_0202F41C.h"
 #include "struct_defs/struct_0202FAA8.h"
 #include "struct_defs/struct_0202FD30.h"
 #include "struct_defs/struct_02030A80.h"
-#include "struct_defs/struct_02078B40.h"
 
 #include "savedata/save_table.h"
 
@@ -261,7 +261,7 @@ void sub_0202F4C0(int param0, int *param1, int *param2)
 static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const UnkStruct_0202F298 *param2, int param3, int param4)
 {
     int v0, v1, v2, v3, v4, v5, v6;
-    const UnkStruct_02078B40 *v7;
+    const RecordedPokemon *v7;
     const u8 v8[2][4] = {
         { 0, 2, 3, 1 },
         { 3, 1, 0, 2 },
@@ -388,7 +388,7 @@ static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecord
 
     {
         int v3, v4, v5;
-        const UnkStruct_02078B40 *v6;
+        const RecordedPokemon *v6;
 
         for (v3 = 0; v3 < 4; v3++) {
             for (v4 = 0; v4 < 6; v4++) {
@@ -403,7 +403,7 @@ static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecord
                 }
 
                 for (v5 = 0; v5 < 4; v5++) {
-                    if (v6->unk_1C[v5] > 467) {
+                    if (v6->moves[v5] > 467) {
                         return 0;
                     }
                 }
@@ -592,7 +592,7 @@ static void sub_0202FCE8(const Party *party, UnkStruct_0202FD30 *param1)
 
     for (v0 = 0; v0 < param1->unk_02; v0++) {
         v1 = Party_GetPokemonBySlotIndex(party, v0);
-        sub_02078B40(v1, &param1->unk_04[v0]);
+        Pokemon_ToRecordedPokemon(v1, &param1->unk_04[v0]);
     }
 }
 
@@ -607,7 +607,7 @@ static void sub_0202FD30(UnkStruct_0202FD30 *param0, Party *party)
     Party_InitWithCapacity(party, param0->unk_00);
 
     for (v0 = 0; v0 < param0->unk_02; v0++) {
-        sub_02078E0C(&param0->unk_04[v0], v1);
+        Pokemon_FromRecordedPokemon(&param0->unk_04[v0], v1);
         Pokemon_SetValue(v1, MON_DATA_BALL_CAPSULE_ID, &v2);
         Party_AddPokemon(party, v1);
     }

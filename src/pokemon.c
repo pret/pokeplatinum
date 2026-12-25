@@ -21,10 +21,10 @@
 #include "generated/species_data_params.h"
 
 #include "struct_defs/chatot_cry.h"
+#include "struct_defs/recorded_pokemon.h"
 #include "struct_defs/seal_case.h"
 #include "struct_defs/species_sprite_data.h"
 #include "struct_defs/sprite_animation_frame.h"
-#include "struct_defs/struct_02078B40.h"
 
 #include "ball_seal_info.h"
 #include "charcode_util.h"
@@ -5205,7 +5205,7 @@ BOOL Pokemon_SetBallSeal(int param0, Pokemon *mon, enum HeapID heapID)
     return TRUE;
 }
 
-void sub_02078B40(Pokemon *mon, UnkStruct_02078B40 *param1)
+void Pokemon_ToRecordedPokemon(Pokemon *mon, RecordedPokemon *recMon)
 {
     if (mon->box.partyDecrypted == FALSE) {
         Pokemon_DecryptData(&mon->party, sizeof(PartyPokemon), mon->box.personality);
@@ -5219,63 +5219,63 @@ void sub_02078B40(Pokemon *mon, UnkStruct_02078B40 *param1)
     PokemonDataBlockC *monDataBlockC = BoxPokemon_GetDataBlock(boxMon, boxMon->personality, DATA_BLOCK_C);
     PokemonDataBlockD *monDataBlockD = BoxPokemon_GetDataBlock(boxMon, boxMon->personality, DATA_BLOCK_D);
 
-    param1->personality = boxMon->personality;
-    param1->partyDecrypted = FALSE;
-    param1->boxDecrypted = FALSE;
-    param1->checksumFailed = boxMon->checksumFailed;
-    param1->species = monDataBlockA->species;
-    param1->heldItem = monDataBlockA->heldItem;
-    param1->otID = monDataBlockA->otID;
-    param1->exp = monDataBlockA->exp;
-    param1->friendship = monDataBlockA->friendship;
-    param1->ability = monDataBlockA->ability;
-    param1->hpEV = monDataBlockA->hpEV;
-    param1->atkEV = monDataBlockA->atkEV;
-    param1->defEV = monDataBlockA->defEV;
-    param1->speedEV = monDataBlockA->speedEV;
-    param1->spAtkEV = monDataBlockA->spAtkEV;
-    param1->spDefEV = monDataBlockA->spDefEV;
-    param1->originLanguage = monDataBlockA->originLanguage;
+    recMon->personality = boxMon->personality;
+    recMon->partyDecrypted = FALSE;
+    recMon->boxDecrypted = FALSE;
+    recMon->checksumFailed = boxMon->checksumFailed;
+    recMon->species = monDataBlockA->species;
+    recMon->heldItem = monDataBlockA->heldItem;
+    recMon->otID = monDataBlockA->otID;
+    recMon->exp = monDataBlockA->exp;
+    recMon->friendship = monDataBlockA->friendship;
+    recMon->ability = monDataBlockA->ability;
+    recMon->hpEV = monDataBlockA->hpEV;
+    recMon->atkEV = monDataBlockA->atkEV;
+    recMon->defEV = monDataBlockA->defEV;
+    recMon->speedEV = monDataBlockA->speedEV;
+    recMon->spAtkEV = monDataBlockA->spAtkEV;
+    recMon->spDefEV = monDataBlockA->spDefEV;
+    recMon->originLanguage = monDataBlockA->originLanguage;
 
     int i;
-    for (i = 0; i < 4; i++) {
-        param1->unk_1C[i] = monDataBlockB->moves[i];
-        param1->unk_24[i] = monDataBlockB->moveCurrentPPs[i];
-        param1->unk_28[i] = monDataBlockB->movePPUps[i];
+    for (i = 0; i < LEARNED_MOVES_MAX; i++) {
+        recMon->moves[i] = monDataBlockB->moves[i];
+        recMon->moveCurrentPPs[i] = monDataBlockB->moveCurrentPPs[i];
+        recMon->movePPUps[i] = monDataBlockB->movePPUps[i];
     }
 
-    param1->hpIV = monDataBlockB->hpIV;
-    param1->atkIV = monDataBlockB->atkIV;
-    param1->defIV = monDataBlockB->defIV;
-    param1->speedIV = monDataBlockB->speedIV;
-    param1->spAtkIV = monDataBlockB->spAtkIV;
-    param1->spDefIV = monDataBlockB->spDefIV;
-    param1->isEgg = monDataBlockB->isEgg;
-    param1->unk_2C_31 = monDataBlockB->hasNickname;
-    param1->fatefulEncounter = monDataBlockB->fatefulEncounter;
-    param1->gender = monDataBlockB->gender;
-    param1->form = monDataBlockB->form;
+    recMon->hpIV = monDataBlockB->hpIV;
+    recMon->atkIV = monDataBlockB->atkIV;
+    recMon->defIV = monDataBlockB->defIV;
+    recMon->speedIV = monDataBlockB->speedIV;
+    recMon->spAtkIV = monDataBlockB->spAtkIV;
+    recMon->spDefIV = monDataBlockB->spDefIV;
+    recMon->isEgg = monDataBlockB->isEgg;
+    recMon->hasNickname = monDataBlockB->hasNickname;
+    recMon->fatefulEncounter = monDataBlockB->fatefulEncounter;
+    recMon->gender = monDataBlockB->gender;
+    recMon->form = monDataBlockB->form;
 
-    for (i = 0; i < 10 + 1; i++) {
-        param1->unk_32[i] = monDataBlockC->nickname[i];
+    for (i = 0; i < MON_NAME_LEN + 1; i++) {
+        recMon->nickname[i] = monDataBlockC->nickname[i];
     }
 
-    for (i = 0; i < 7 + 1; i++) {
-        param1->unk_48[i] = monDataBlockD->otName[i];
+    for (i = 0; i < TRAINER_NAME_LEN + 1; i++) {
+        recMon->otName[i] = monDataBlockD->otName[i];
     }
 
-    param1->pokeball = monDataBlockD->pokeball;
+    recMon->pokeball = monDataBlockD->pokeball;
 
-    param1->unk_5C = mon->party.status;
-    param1->level = mon->party.level;
-    param1->unk_61 = mon->party.ballCapsuleID;
-    param1->unk_62 = mon->party.hp;
-    param1->unk_64 = mon->party.maxHP;
-    param1->unk_66 = mon->party.attack;
-    param1->unk_68 = mon->party.defense;
-    param1->unk_6A = mon->party.speed;
-    param1->unk_6C = mon->party.spAtk;
-    param1->unk_6E = mon->party.spDef;
+    recMon->status = mon->party.status;
+    recMon->level = mon->party.level;
+    recMon->ballCapsuleID = mon->party.ballCapsuleID;
+    recMon->hp = mon->party.hp;
+    recMon->maxHP = mon->party.maxHP;
+    recMon->attack = mon->party.attack;
+    recMon->defense = mon->party.defense;
+    recMon->speed = mon->party.speed;
+    recMon->spAtk = mon->party.spAtk;
+    recMon->spDef = mon->party.spDef;
 
     if (mon->box.partyDecrypted == FALSE) {
         Pokemon_EncryptData(&mon->party, sizeof(PartyPokemon), mon->box.personality);
@@ -5283,75 +5283,75 @@ void sub_02078B40(Pokemon *mon, UnkStruct_02078B40 *param1)
     }
 }
 
-void sub_02078E0C(UnkStruct_02078B40 *param0, Pokemon *mon)
+void Pokemon_FromRecordedPokemon(RecordedPokemon *recMon, Pokemon *mon)
 {
     MI_CpuClearFast(mon, sizeof(Pokemon));
 
     BoxPokemon *boxMon = Pokemon_GetBoxPokemon(mon);
 
-    PokemonDataBlockA *monDataBlockA = BoxPokemon_GetDataBlock(boxMon, param0->personality, DATA_BLOCK_A);
-    PokemonDataBlockB *monDataBlockB = BoxPokemon_GetDataBlock(boxMon, param0->personality, DATA_BLOCK_B);
-    PokemonDataBlockC *monDataBlockC = BoxPokemon_GetDataBlock(boxMon, param0->personality, DATA_BLOCK_C);
-    PokemonDataBlockD *monDataBlockD = BoxPokemon_GetDataBlock(boxMon, param0->personality, DATA_BLOCK_D);
+    PokemonDataBlockA *monDataBlockA = BoxPokemon_GetDataBlock(boxMon, recMon->personality, DATA_BLOCK_A);
+    PokemonDataBlockB *monDataBlockB = BoxPokemon_GetDataBlock(boxMon, recMon->personality, DATA_BLOCK_B);
+    PokemonDataBlockC *monDataBlockC = BoxPokemon_GetDataBlock(boxMon, recMon->personality, DATA_BLOCK_C);
+    PokemonDataBlockD *monDataBlockD = BoxPokemon_GetDataBlock(boxMon, recMon->personality, DATA_BLOCK_D);
 
-    boxMon->personality = param0->personality;
+    boxMon->personality = recMon->personality;
     boxMon->partyDecrypted = FALSE;
     boxMon->boxDecrypted = FALSE;
-    boxMon->checksumFailed = param0->checksumFailed;
+    boxMon->checksumFailed = recMon->checksumFailed;
 
-    monDataBlockA->species = param0->species;
-    monDataBlockA->heldItem = param0->heldItem;
-    monDataBlockA->otID = param0->otID;
-    monDataBlockA->exp = param0->exp;
-    monDataBlockA->friendship = param0->friendship;
-    monDataBlockA->ability = param0->ability;
-    monDataBlockA->hpEV = param0->hpEV;
-    monDataBlockA->atkEV = param0->atkEV;
-    monDataBlockA->defEV = param0->defEV;
-    monDataBlockA->speedEV = param0->speedEV;
-    monDataBlockA->spAtkEV = param0->spAtkEV;
-    monDataBlockA->spDefEV = param0->spDefEV;
-    monDataBlockA->originLanguage = param0->originLanguage;
+    monDataBlockA->species = recMon->species;
+    monDataBlockA->heldItem = recMon->heldItem;
+    monDataBlockA->otID = recMon->otID;
+    monDataBlockA->exp = recMon->exp;
+    monDataBlockA->friendship = recMon->friendship;
+    monDataBlockA->ability = recMon->ability;
+    monDataBlockA->hpEV = recMon->hpEV;
+    monDataBlockA->atkEV = recMon->atkEV;
+    monDataBlockA->defEV = recMon->defEV;
+    monDataBlockA->speedEV = recMon->speedEV;
+    monDataBlockA->spAtkEV = recMon->spAtkEV;
+    monDataBlockA->spDefEV = recMon->spDefEV;
+    monDataBlockA->originLanguage = recMon->originLanguage;
 
     int i;
-    for (i = 0; i < 4; i++) {
-        monDataBlockB->moves[i] = param0->unk_1C[i];
-        monDataBlockB->moveCurrentPPs[i] = param0->unk_24[i];
-        monDataBlockB->movePPUps[i] = param0->unk_28[i];
+    for (i = 0; i < LEARNED_MOVES_MAX; i++) {
+        monDataBlockB->moves[i] = recMon->moves[i];
+        monDataBlockB->moveCurrentPPs[i] = recMon->moveCurrentPPs[i];
+        monDataBlockB->movePPUps[i] = recMon->movePPUps[i];
     }
 
-    monDataBlockB->hpIV = param0->hpIV;
-    monDataBlockB->atkIV = param0->atkIV;
-    monDataBlockB->defIV = param0->defIV;
-    monDataBlockB->speedIV = param0->speedIV;
-    monDataBlockB->spAtkIV = param0->spAtkIV;
-    monDataBlockB->spDefIV = param0->spDefIV;
-    monDataBlockB->isEgg = param0->isEgg;
-    monDataBlockB->hasNickname = param0->unk_2C_31;
-    monDataBlockB->fatefulEncounter = param0->fatefulEncounter;
-    monDataBlockB->gender = param0->gender;
-    monDataBlockB->form = param0->form;
+    monDataBlockB->hpIV = recMon->hpIV;
+    monDataBlockB->atkIV = recMon->atkIV;
+    monDataBlockB->defIV = recMon->defIV;
+    monDataBlockB->speedIV = recMon->speedIV;
+    monDataBlockB->spAtkIV = recMon->spAtkIV;
+    monDataBlockB->spDefIV = recMon->spDefIV;
+    monDataBlockB->isEgg = recMon->isEgg;
+    monDataBlockB->hasNickname = recMon->hasNickname;
+    monDataBlockB->fatefulEncounter = recMon->fatefulEncounter;
+    monDataBlockB->gender = recMon->gender;
+    monDataBlockB->form = recMon->form;
 
-    for (i = 0; i < 10 + 1; i++) {
-        monDataBlockC->nickname[i] = param0->unk_32[i];
+    for (i = 0; i < MON_NAME_LEN + 1; i++) {
+        monDataBlockC->nickname[i] = recMon->nickname[i];
     }
 
-    for (i = 0; i < 7 + 1; i++) {
-        monDataBlockD->otName[i] = param0->unk_48[i];
+    for (i = 0; i < TRAINER_NAME_LEN + 1; i++) {
+        monDataBlockD->otName[i] = recMon->otName[i];
     }
 
-    monDataBlockD->pokeball = param0->pokeball;
+    monDataBlockD->pokeball = recMon->pokeball;
 
-    mon->party.status = param0->unk_5C;
-    mon->party.level = param0->level;
-    mon->party.ballCapsuleID = param0->unk_61;
-    mon->party.hp = param0->unk_62;
-    mon->party.maxHP = param0->unk_64;
-    mon->party.attack = param0->unk_66;
-    mon->party.defense = param0->unk_68;
-    mon->party.speed = param0->unk_6A;
-    mon->party.spAtk = param0->unk_6C;
-    mon->party.spDef = param0->unk_6E;
+    mon->party.status = recMon->status;
+    mon->party.level = recMon->level;
+    mon->party.ballCapsuleID = recMon->ballCapsuleID;
+    mon->party.hp = recMon->hp;
+    mon->party.maxHP = recMon->maxHP;
+    mon->party.attack = recMon->attack;
+    mon->party.defense = recMon->defense;
+    mon->party.speed = recMon->speed;
+    mon->party.spAtk = recMon->spAtk;
+    mon->party.spDef = recMon->spDef;
 
     Pokemon_EncryptData(&mon->party, sizeof(PartyPokemon), mon->box.personality);
     mon->box.checksum = Pokemon_GetDataChecksum(&mon->box.dataBlocks, sizeof(PokemonDataBlock) * 4);
