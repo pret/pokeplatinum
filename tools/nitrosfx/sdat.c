@@ -19,8 +19,9 @@ char *jsonStrings[] = {
 struct InfoStream {
     struct InfoStream *next;
     uint32_t size;
-    char *name;
+    char *symbol;
     char *fname;
+    char *name;
     void *info;
 };
 
@@ -31,15 +32,16 @@ struct InfoPackage {
     uint32_t size;
 };
 
-static void PackInfo(struct InfoPackage *package, void *info, const uint32_t size, char *name, char *fname)
+static void PackInfo(struct InfoPackage *package, void *info, const uint32_t size, char *symbol, char *fname, char *name)
 {
     struct InfoStream *stream = malloc(sizeof(struct InfoStream));
     if (stream == NULL) FATAL_ERROR("Failed to allocate memory for stream\n");
     stream->next = NULL;
     stream->info = info;
     stream->size = size;
-    stream->name = name;
+    stream->symbol = symbol;
     stream->fname = fname;
+    stream->name = name;
 
     package->size += size;
 
@@ -194,24 +196,24 @@ enum DataTypes {
     NUM_DATATYPES
 };
 
-static uint16_t GetJsonIndex_U16(cJSON *infoArray, char *name)
+static uint16_t GetJsonIndex_U16(cJSON *infoArray, char *symbol)
 {
     uint16_t i = 0;
     for (cJSON *item = cJSON_GetArrayItem(infoArray, 0); item != NULL; item = item->next)
     {
-        if (strcmp(name, cJSON_GetObjectItemCaseSensitive(item, "name")->valuestring) == 0)
+        if (strcmp(symbol, cJSON_GetObjectItemCaseSensitive(item, "symbol")->valuestring) == 0)
         {
             return i;
         }
         i++;
     }
-    FATAL_ERROR("%s not present in %s\n", name, infoArray->string);
+    FATAL_ERROR("%s not present in %s\n", symbol, infoArray->string);
     return i;
 }
 
-static short GetJsonIndex_S16(cJSON *infoArray, char *name)
+static short GetJsonIndex_S16(cJSON *infoArray, char *symbol)
 {
-    if (strcmp(name, "") == 0)
+    if (strcmp(symbol, "") == 0)
     {
         return 0xFFFF;
     }
@@ -219,23 +221,23 @@ static short GetJsonIndex_S16(cJSON *infoArray, char *name)
     short i = 0;
     for (cJSON *item = cJSON_GetArrayItem(infoArray, 0); item != NULL; item = item->next)
     {
-        if (strcmp(name, cJSON_GetObjectItemCaseSensitive(item, "name")->valuestring) == 0)
+        if (strcmp(symbol, cJSON_GetObjectItemCaseSensitive(item, "symbol")->valuestring) == 0)
         {
             return i;
         }
         i++;
     }
-    FATAL_ERROR("%s not present in %s\n", name, infoArray->string);
+    FATAL_ERROR("%s not present in %s\n", symbol, infoArray->string);
     return i;
 }
 
-static char *GetInfoName(struct InfoPackage *package, uint32_t index)
+static char *GetInfoSymbol(struct InfoPackage *package, uint32_t index)
 {
     if (package->count == 0 || index >= package->count) return NULL;
 
     struct InfoStream *info = package->head;
     for (int i = 0; i < index; i++) info = info->next;
-    return info->name;
+    return info->symbol;
 }
 
 static inline bool is_wordchar(int c) {
@@ -304,12 +306,12 @@ static size_t name_nhits(struct InfoPackage *pack, char *s, size_t max_i) {
     return count;
 }
 
-static size_t fname_nhits(struct InfoPackage *pack, char *s, size_t max_i) {
+static size_t symbol_nhits(struct InfoPackage *pack, char *s, size_t max_i) {
     size_t count = 0;
     struct InfoStream *j = pack->head;
     for (size_t i = 0; i < max_i; i++) {
         if (j == NULL) break;
-        if ((j->fname != NULL) && (strcmp(j->fname, s) == 0)) count++;
+        if ((j->symbol != NULL) && (strcmp(j->symbol, s) == 0)) count++;
         j = j->next;
     }
 
@@ -318,7 +320,7 @@ static size_t fname_nhits(struct InfoPackage *pack, char *s, size_t max_i) {
 
 enum Naix {
     NAIX_NONE = 0,
-    NAIX_FNAME,
+    NAIX_NAME,
     NAIX_SYMB,
 };
 
@@ -357,13 +359,13 @@ static void WriteNaix(const char *fname, struct InfoPackage **files, enum Naix n
             if (j->size) {
                 size_t nhits = 0;
                 char *defn = NULL;
-                if (naix == NAIX_FNAME) {
-                    nhits = fname_nhits(files[d], j->fname, i);
-                    defn = guardify_nhits(j->fname, strlen(j->fname), nhits);
-                }
-                else if (naix == NAIX_SYMB) {
+                if (naix == NAIX_NAME) {
                     nhits = name_nhits(files[d], j->name, i);
                     defn = guardify_nhits(j->name, strlen(j->name), nhits);
+                }
+                else if (naix == NAIX_SYMB) {
+                    nhits = symbol_nhits(files[d], j->symbol, i);
+                    defn = guardify_nhits(j->symbol, strlen(j->symbol), nhits);
                 }
                 if (defn == NULL) { free(defn); goto erralloc; }
 
@@ -410,7 +412,7 @@ void ConvertPathToSdat(int argc, char **argv)
         }
         else if (strcmp(argv[i], "-naix") == 0)
         {
-            naix = NAIX_FNAME;
+            naix = NAIX_NAME;
         }
         else if (strcmp(argv[i], "-snaix") == 0)
         {
@@ -455,19 +457,20 @@ void ConvertPathToSdat(int argc, char **argv)
     {
         for (cJSON *jFile = cJSON_GetArrayItem(jsonFields[i], 0); jFile != NULL; jFile = jFile->next)
         {
-            cJSON *name = cJSON_GetObjectItemCaseSensitive(jFile, "name");
-            if (strcmp("", name->valuestring) == 0)
+            cJSON *symbol = cJSON_GetObjectItemCaseSensitive(jFile, "symbol");
+            if (strcmp("", symbol->valuestring) == 0)
             {
-                PackInfo(infoPackages[i], NULL, 0, name->valuestring, NULL);
+                PackInfo(infoPackages[i], NULL, 0, symbol->valuestring, NULL, NULL);
                 symbSize[i] += 4;
             }
             else
             {
+                cJSON *name = cJSON_GetObjectItemCaseSensitive(jFile, "name");
                 char *fName;
                 char *inFPath;
                 uint32_t inputFileSize;
                 uint8_t *inputFile;
-                symbSize[i] += 5 + strlen(name->valuestring);
+                symbSize[i] += 5 + strlen(symbol->valuestring);
                 switch (i)
                 {
                     case SEQ:
@@ -488,7 +491,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         sseqInfo->playerPriority = cJSON_GetObjectItemCaseSensitive(jFile, "playerPriority")->valueint;
                         sseqInfo->playerID = GetJsonIndex_U16(jsonFields[PLAYER], cJSON_GetObjectItemCaseSensitive(jFile, "player")->valuestring);
                         sseqInfo->padding = 0;
-                        PackInfo(infoPackages[i], sseqInfo, sizeof(struct SseqInfo), name->valuestring, fName);
+                        PackInfo(infoPackages[i], sseqInfo, sizeof(struct SseqInfo), symbol->valuestring, fName, name->valuestring);
                         break;
                     case SEQARC:
                         fName = cJSON_GetObjectItemCaseSensitive(jFile, "fileName")->valuestring;
@@ -502,7 +505,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         struct SsarInfo *ssarInfo = malloc(sizeof(struct SsarInfo));
                         if (ssarInfo == NULL) FATAL_ERROR("Failed to allocate memory for ssarInfo\n");
                         ssarInfo->fileID = PackFile(filePackage, inputFile, inputFileSize, inFPath);
-                        PackInfo(infoPackages[i], ssarInfo, sizeof(struct SsarInfo), name->valuestring, fName);
+                        PackInfo(infoPackages[i], ssarInfo, sizeof(struct SsarInfo), symbol->valuestring, fName, name->valuestring);
                         break;
                     case BANK:
                         fName = cJSON_GetObjectItemCaseSensitive(jFile, "fileName")->valuestring;
@@ -521,7 +524,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         sbnkInfo->swar1 = GetJsonIndex_S16(jsonFields[WAVARC], cJSON_GetArrayItem(wa, 1)->valuestring);
                         sbnkInfo->swar2 = GetJsonIndex_S16(jsonFields[WAVARC], cJSON_GetArrayItem(wa, 2)->valuestring);
                         sbnkInfo->swar3 = GetJsonIndex_S16(jsonFields[WAVARC], cJSON_GetArrayItem(wa, 3)->valuestring);
-                        PackInfo(infoPackages[i], sbnkInfo, sizeof(struct SbnkInfo), name->valuestring, fName);
+                        PackInfo(infoPackages[i], sbnkInfo, sizeof(struct SbnkInfo), symbol->valuestring, fName, name->valuestring);
                         break;
                     case WAVARC:
                         fName = cJSON_GetObjectItemCaseSensitive(jFile, "fileName")->valuestring;
@@ -535,7 +538,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         struct SwarInfo *swarInfo = malloc(sizeof(struct SwarInfo));
                         if (swarInfo == NULL) FATAL_ERROR("Failed to allocate memory for swarInfo\n");
                         swarInfo->fileID = PackFile(filePackage, inputFile, inputFileSize, inFPath);
-                        PackInfo(infoPackages[i], swarInfo, sizeof(struct SwarInfo), name->valuestring, fName);
+                        PackInfo(infoPackages[i], swarInfo, sizeof(struct SwarInfo), symbol->valuestring, fName, name->valuestring);
                         break;
                     case PLAYER:
                         struct PlayerInfo *playerInfo = malloc(sizeof(struct PlayerInfo));
@@ -543,7 +546,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         playerInfo->maxSseq = cJSON_GetObjectItemCaseSensitive(jFile, "maxSequences")->valueint;
                         playerInfo->channels = cJSON_GetObjectItemCaseSensitive(jFile, "channels")->valueint;
                         playerInfo->heapSize = cJSON_GetObjectItemCaseSensitive(jFile, "heapSize")->valueint;
-                        PackInfo(infoPackages[i], playerInfo, sizeof(struct PlayerInfo), name->valuestring, name->valuestring);
+                        PackInfo(infoPackages[i], playerInfo, sizeof(struct PlayerInfo), symbol->valuestring, symbol->valuestring, name->valuestring);
                         break;
                     case GROUP:
                         struct GroupInfo *groupInfo = malloc(sizeof(struct GroupInfo));
@@ -573,7 +576,7 @@ void ConvertPathToSdat(int argc, char **argv)
                             groupInfo->groupEntry[subgroupI].entryID = cJSON_GetObjectItemCaseSensitive(subGroup, "entryID")->valueint;
                             subgroupI++;
                         }
-                        PackInfo(infoPackages[i], groupInfo, 4 + sizeof(struct GroupEntry) * groupInfo->count, name->valuestring, name->valuestring);
+                        PackInfo(infoPackages[i], groupInfo, 4 + sizeof(struct GroupEntry) * groupInfo->count, symbol->valuestring, symbol->valuestring, name->valuestring);
                         break;
                     case STRMPLAYER: // TODO
                         struct StreamPlayerInfo *streamPlayerInfo = malloc(sizeof(struct StreamPlayerInfo));
@@ -585,7 +588,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         streamPlayerInfo->padding1 = 0;
                         streamPlayerInfo->padding2 = 0;
                         streamPlayerInfo->padding3 = 0;
-                        PackInfo(infoPackages[i], streamPlayerInfo, sizeof(struct StreamPlayerInfo), name->valuestring, name->valuestring);
+                        PackInfo(infoPackages[i], streamPlayerInfo, sizeof(struct StreamPlayerInfo), symbol->valuestring, symbol->valuestring, name->valuestring);
                         break;
                     case STRM: // TODO
                         struct StreamInfo *streamInfo = malloc(sizeof(struct StreamInfo));
@@ -596,7 +599,7 @@ void ConvertPathToSdat(int argc, char **argv)
                         streamInfo->streamPlayerID = 0;
                         streamInfo->padding0 = 0;
                         streamInfo->padding1 = 0;
-                        PackInfo(infoPackages[i], streamInfo, sizeof(struct StreamInfo), name->valuestring, name->valuestring);
+                        PackInfo(infoPackages[i], streamInfo, sizeof(struct StreamInfo), symbol->valuestring, symbol->valuestring, name->valuestring);
                         break;
                 }
             }
@@ -686,14 +689,14 @@ void ConvertPathToSdat(int argc, char **argv)
             fwrite(u32Buffer, 1, 4, outFile);
             for (struct InfoStream *j = infoPackages[i]->head; j != NULL; j = j->next)
             {
-                if (strcmp(j->name, "") == 0)
+                if (strcmp(j->symbol, "") == 0)
                 {
                     WriteU32_LE(u32Buffer, 0);
                 }
                 else
                 {
                     WriteU32_LE(u32Buffer, offset);
-                    offset += strlen(j->name) + 1;
+                    offset += strlen(j->symbol) + 1;
                 }
                 fwrite(u32Buffer, 1, 4, outFile);
             }
@@ -703,9 +706,9 @@ void ConvertPathToSdat(int argc, char **argv)
         {
             for (struct InfoStream *j = infoPackages[i]->head; j != NULL; j = j->next)
             {
-                if (strcmp(j->name, "") != 0)
+                if (strcmp(j->symbol, "") != 0)
                 {
-                    fwrite(j->name, 1, strlen(j->name) + 1, outFile);
+                    fwrite(j->symbol, 1, strlen(j->symbol) + 1, outFile);
                 }
             }
         }
@@ -740,7 +743,7 @@ void ConvertPathToSdat(int argc, char **argv)
         int dataIndex = 0;
         for (struct InfoStream *j = infoPackages[i]->head; j != NULL; j = j->next)
         {
-            if (strcmp(j->name, "") == 0)
+            if (strcmp(j->symbol, "") == 0)
             {
                 WriteU32_LE(u32Buffer, 0);
             }
@@ -754,7 +757,7 @@ void ConvertPathToSdat(int argc, char **argv)
         }
         for (struct InfoStream *j = infoPackages[i]->head; j != NULL; j = j->next)
         {
-            if (strcmp(j->name, "") != 0)
+            if (strcmp(j->symbol, "") != 0)
             {
                 if (i == GROUP)
                 {
@@ -876,7 +879,7 @@ void ConvertSdatToPath(int argc, char **argv)
         for (uint32_t j = 0; j < count; j++)
         {
             // Storing info address in size
-            PackInfo(infoPackages[i], NULL, ReadU32_LE(sdatFile + offset), NULL, NULL);
+            PackInfo(infoPackages[i], NULL, ReadU32_LE(sdatFile + offset), NULL, NULL, NULL);
             offset += 4;
         }
         for (struct InfoStream *j = infoPackages[i]->head; j != NULL; j = j->next)
@@ -999,7 +1002,7 @@ void ConvertSdatToPath(int argc, char **argv)
                     char *buffer = malloc(30); // arbitrary size
                     if (buffer == NULL) FATAL_ERROR("Failed to allocate memory for info buffer\n");
                     strcpy(buffer, (char*)sdatFile + offset);
-                    j->name = buffer;
+                    j->symbol = buffer;
                     offset += strlen(buffer) + 1;
 
                     if (i < PLAYER) // only first 4 have files
@@ -1008,7 +1011,7 @@ void ConvertSdatToPath(int argc, char **argv)
                         uint32_t fileID = *((uint32_t*)j->info);
                         if (fileNames[fileID] == NULL)
                         {
-                            fileNames[fileID] = j->name;
+                            fileNames[fileID] = j->symbol;
                         }
                     }
                 }
@@ -1078,17 +1081,17 @@ void ConvertSdatToPath(int argc, char **argv)
             cJSON *item = cJSON_CreateObject();
             if (j->size)
             {
-                cJSON_AddStringToObject(item, "name", j->name);
+                cJSON_AddStringToObject(item, "symbol", j->symbol);
                 switch (i)
                 {
                     case SEQ:
                         struct SseqInfo *sseqInfo = j->info;
                         cJSON_AddStringToObject(item, "fileName", fileNames[sseqInfo->fileID]);
-                        cJSON_AddStringToObject(item, "bank", GetInfoName(infoPackages[BANK], sseqInfo->bankID));
+                        cJSON_AddStringToObject(item, "bank", GetInfoSymbol(infoPackages[BANK], sseqInfo->bankID));
                         cJSON_AddNumberToObject(item, "volume", sseqInfo->volume);
                         cJSON_AddNumberToObject(item, "channelPriority", sseqInfo->channelPriority);
                         cJSON_AddNumberToObject(item, "playerPriority", sseqInfo->playerPriority);
-                        cJSON_AddStringToObject(item, "player", GetInfoName(infoPackages[PLAYER], sseqInfo->playerID));
+                        cJSON_AddStringToObject(item, "player", GetInfoSymbol(infoPackages[PLAYER], sseqInfo->playerID));
                         break;
                     case SEQARC:
                         struct SsarInfo *ssarInfo = j->info;
@@ -1098,22 +1101,22 @@ void ConvertSdatToPath(int argc, char **argv)
                         struct SbnkInfo *sbnkInfo = j->info;
                         cJSON_AddStringToObject(item, "fileName", fileNames[sbnkInfo->fileID]);
                         char *swarNames[4] = {"", "", "", ""};
-                        char *swarName = GetInfoName(infoPackages[WAVARC], sbnkInfo->swar0);
+                        char *swarName = GetInfoSymbol(infoPackages[WAVARC], sbnkInfo->swar0);
                         if (swarName != NULL)
                         {
                             swarNames[0] = swarName;
                         }
-                        swarName = GetInfoName(infoPackages[WAVARC], sbnkInfo->swar1);
+                        swarName = GetInfoSymbol(infoPackages[WAVARC], sbnkInfo->swar1);
                         if (swarName != NULL)
                         {
                             swarNames[1] = swarName;
                         }
-                        swarName = GetInfoName(infoPackages[WAVARC], sbnkInfo->swar2);
+                        swarName = GetInfoSymbol(infoPackages[WAVARC], sbnkInfo->swar2);
                         if (swarName != NULL)
                         {
                             swarNames[2] = swarName;
                         }
-                        swarName = GetInfoName(infoPackages[WAVARC], sbnkInfo->swar3);
+                        swarName = GetInfoSymbol(infoPackages[WAVARC], sbnkInfo->swar3);
                         if (swarName != NULL)
                         {
                             swarNames[3] = swarName;
@@ -1154,14 +1157,14 @@ void ConvertSdatToPath(int argc, char **argv)
                         cJSON_AddStringToObject(item, "fileName", fileNames[streamInfo->fileID]);
                         cJSON_AddNumberToObject(item, "volume", streamInfo->volume);
                         cJSON_AddNumberToObject(item, "priority", streamInfo->priority);
-                        cJSON_AddStringToObject(item, "streamPlayer", GetInfoName(infoPackages[STRMPLAYER], streamInfo->streamPlayerID));
+                        cJSON_AddStringToObject(item, "streamPlayer", GetInfoSymbol(infoPackages[STRMPLAYER], streamInfo->streamPlayerID));
                         break;
                 }
                 free(j->info);
             }
             else
             {
-                cJSON_AddStringToObject(item, "name", "");
+                cJSON_AddStringToObject(item, "symbol", "");
             }
             cJSON_AddItemToArray(dataType, item);
         }
