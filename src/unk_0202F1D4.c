@@ -7,12 +7,12 @@
 #include "constants/species.h"
 
 #include "struct_defs/battle_recording.h"
+#include "struct_defs/recorded_party.h"
 #include "struct_defs/recorded_pokemon.h"
 #include "struct_defs/struct_0202F298.h"
 #include "struct_defs/struct_0202F298_sub1.h"
 #include "struct_defs/struct_0202F41C.h"
 #include "struct_defs/struct_0202FAA8.h"
-#include "struct_defs/struct_0202FD30.h"
 #include "struct_defs/struct_02030A80.h"
 
 #include "savedata/save_table.h"
@@ -34,8 +34,8 @@
 
 BattleRecording *gBattleRecording = NULL;
 
-static void sub_0202FCE8(const Party *param0, UnkStruct_0202FD30 *param1);
-static void sub_0202FD30(UnkStruct_0202FD30 *param0, Party *param1);
+static void Party_ToRecordedParty(const Party *party, RecordedParty *recParty);
+static void RecordedParty_ToParty(RecordedParty *recParty, Party *party);
 static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording);
 static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecording);
 static void sub_0202F860(void *param0, u32 param1, u32 param2);
@@ -301,7 +301,7 @@ static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const U
         }
 
         for (v1 = 0; v1 < v3; v1++) {
-            v7 = &(param2->unk_1150[v5].unk_04[v1]);
+            v7 = &(param2->unk_1150[v5].mons[v1]);
 
             if ((v7->isEgg == 0) && (v7->checksumFailed == 0)) {
                 param1->unk_00[v4] = v7->species;
@@ -392,7 +392,7 @@ static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecord
 
         for (v3 = 0; v3 < 4; v3++) {
             for (v4 = 0; v4 < 6; v4++) {
-                v6 = &(v0->unk_1150[v3].unk_04[v4]);
+                v6 = &(v0->unk_1150[v3].mons[v4]);
 
                 if (v6->species > MAX_SPECIES) {
                     return 0;
@@ -488,7 +488,7 @@ void sub_0202F8AC(FieldBattleDTO *param0)
     }
 
     for (v0 = 0; v0 < 4; v0++) {
-        sub_0202FCE8(param0->parties[v0], &v1->unk_1150[v0]);
+        Party_ToRecordedParty(param0->parties[v0], &v1->unk_1150[v0]);
         TrainerInfo_Copy(param0->trainerInfo[v0], &v1->unk_1B68[v0]);
 
         v2->unk_14C[v0] = Sound_GetChatterActivationParameter(param0->chatotCries[v0]);
@@ -566,7 +566,7 @@ void sub_0202FAFC(FieldBattleDTO *dto, SaveData *saveData)
         dto->systemVersion[i] = v1->unk_00.unk_114[i];
         dto->linkPlayerPositions[i] = v1->unk_00.unk_134[i];
 
-        sub_0202FD30(&v1->unk_1150[i], dto->parties[i]);
+        RecordedParty_ToParty(&v1->unk_1150[i], dto->parties[i]);
         TrainerInfo_Copy(&v1->unk_1B68[i], dto->trainerInfo[i]);
 
         dto->recordedChatter[i] = v1->unk_00.unk_14C[i];
@@ -580,39 +580,33 @@ void sub_0202FAFC(FieldBattleDTO *dto, SaveData *saveData)
     }
 }
 
-static void sub_0202FCE8(const Party *party, UnkStruct_0202FD30 *param1)
+static void Party_ToRecordedParty(const Party *party, RecordedParty *recParty)
 {
-    int v0;
-    Pokemon *v1;
+    MI_CpuClear8(recParty, sizeof(RecordedParty));
 
-    MI_CpuClear8(param1, sizeof(UnkStruct_0202FD30));
+    recParty->capacity = Party_GetCapacity(party);
+    recParty->count = Party_GetCurrentCount(party);
 
-    param1->unk_00 = Party_GetCapacity(party);
-    param1->unk_02 = Party_GetCurrentCount(party);
-
-    for (v0 = 0; v0 < param1->unk_02; v0++) {
-        v1 = Party_GetPokemonBySlotIndex(party, v0);
-        Pokemon_ToRecordedPokemon(v1, &param1->unk_04[v0]);
+    for (int i = 0; i < recParty->count; i++) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
+        Pokemon_ToRecordedPokemon(mon, &recParty->mons[i]);
     }
 }
 
-static void sub_0202FD30(UnkStruct_0202FD30 *param0, Party *party)
+static void RecordedParty_ToParty(RecordedParty *recParty, Party *party)
 {
-    int v0;
-    Pokemon *v1;
-    u8 v2 = 0;
+    u8 zero = 0;
+    Pokemon *mon = Pokemon_New(HEAP_ID_FIELD2);
 
-    v1 = Pokemon_New(HEAP_ID_FIELD2);
+    Party_InitWithCapacity(party, recParty->capacity);
 
-    Party_InitWithCapacity(party, param0->unk_00);
-
-    for (v0 = 0; v0 < param0->unk_02; v0++) {
-        Pokemon_FromRecordedPokemon(&param0->unk_04[v0], v1);
-        Pokemon_SetValue(v1, MON_DATA_BALL_CAPSULE_ID, &v2);
-        Party_AddPokemon(party, v1);
+    for (int i = 0; i < recParty->count; i++) {
+        Pokemon_FromRecordedPokemon(&recParty->mons[i], mon);
+        Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE_ID, &zero);
+        Party_AddPokemon(party, mon);
     }
 
-    Heap_Free(v1);
+    Heap_Free(mon);
 }
 
 UnkStruct_0202F41C *sub_0202FD88(enum HeapID heapID)
