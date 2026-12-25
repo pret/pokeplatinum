@@ -7,12 +7,12 @@
 #include "constants/species.h"
 
 #include "struct_defs/battle_recording.h"
+#include "struct_defs/recorded_battle_context.h"
 #include "struct_defs/recorded_party.h"
 #include "struct_defs/recorded_pokemon.h"
 #include "struct_defs/struct_0202F298.h"
 #include "struct_defs/struct_0202F298_sub1.h"
 #include "struct_defs/struct_0202F41C.h"
-#include "struct_defs/struct_0202FAA8.h"
 #include "struct_defs/struct_02030A80.h"
 
 #include "savedata/save_table.h"
@@ -273,24 +273,24 @@ static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const U
 
     v4 = 0;
 
-    if (param2->unk_00.unk_00 & 0x4) {
-        if (param2->unk_00.unk_00 & 0x80) {
-            v6 = param2->unk_00.unk_144 * 2;
+    if (param2->unk_00.battleType & BATTLE_TYPE_LINK) {
+        if (param2->unk_00.battleType & BATTLE_TYPE_FRONTIER) {
+            v6 = param2->unk_00.networkID * 2;
         } else {
-            v6 = param2->unk_00.unk_144;
+            v6 = param2->unk_00.networkID;
         }
     } else {
         v6 = 0;
     }
 
     for (v0 = 0; v0 < v2; v0++) {
-        if ((param2->unk_00.unk_00 & 0x8) && ((param2->unk_00.unk_00 & 0x80) == 0)) {
+        if ((param2->unk_00.battleType & BATTLE_TYPE_2vs2) && ((param2->unk_00.battleType & BATTLE_TYPE_FRONTIER) == 0)) {
             for (v5 = 0; v5 < v2; v5++) {
-                if (param2->unk_00.unk_134[v5] == v8[param2->unk_00.unk_134[v6] & 1][v0]) {
+                if (param2->unk_00.linkPlayerPositions[v5] == v8[param2->unk_00.linkPlayerPositions[v6] & 1][v0]) {
                     break;
                 }
             }
-        } else if ((param2->unk_00.unk_00 & 0x8) && (param2->unk_00.unk_00 & 0x80)) {
+        } else if ((param2->unk_00.battleType & BATTLE_TYPE_2vs2) && (param2->unk_00.battleType & BATTLE_TYPE_FRONTIER)) {
             v5 = v9[v0];
         } else {
             v5 = v0;
@@ -439,11 +439,11 @@ u8 sub_0202F884(int param0, int param1)
     return gBattleRecording->unk_E8.unk_150.unk_00[param0][param1];
 }
 
-void sub_0202F8AC(FieldBattleDTO *param0)
+void sub_0202F8AC(FieldBattleDTO *dto)
 {
-    int v0;
+    int i;
     UnkStruct_0202F298 *v1;
-    UnkStruct_0202FAA8 *v2;
+    RecordedBattleContext *v2;
 
     if (gBattleRecording == NULL) {
         return;
@@ -452,55 +452,55 @@ void sub_0202F8AC(FieldBattleDTO *param0)
     v1 = &gBattleRecording->unk_E8;
     v2 = &v1->unk_00;
 
-    v2->unk_00 = param0->battleType;
-    v2->unk_04 = param0->resultMask;
-    v2->unk_E8 = param0->background;
-    v2->unk_EC = param0->terrain;
-    v2->unk_F0 = param0->mapLabelTextID;
-    v2->unk_F4 = param0->mapHeaderID;
-    v2->unk_F8 = param0->timeOfDay;
-    v2->unk_FC = param0->mapEvolutionMethod;
-    v2->unk_100 = param0->visitedContestHall;
-    v2->unk_104 = param0->metBebe;
-    v2->unk_108 = param0->caughtBattlerIdx;
-    v2->unk_10C = param0->fieldWeather;
-    v2->unk_110 = param0->leveledUpMonsMask;
-    v2->unk_124 = param0->battleStatusMask;
-    v2->unk_128 = param0->countSafariBalls;
-    v2->unk_12C = param0->rulesetMask;
-    v2->unk_130 = param0->seed;
-    v2->unk_144 = param0->networkID;
-    v2->unk_146 = param0->dummy18B;
-    v2->unk_148 = param0->totalTurnsElapsed;
+    v2->battleType = dto->battleType;
+    v2->resultMask = dto->resultMask;
+    v2->background = dto->background;
+    v2->terrain = dto->terrain;
+    v2->mapLabelTextID = dto->mapLabelTextID;
+    v2->mapHeaderID = dto->mapHeaderID;
+    v2->timeOfDay = dto->timeOfDay;
+    v2->mapEvolutionMethod = dto->mapEvolutionMethod;
+    v2->visitedContestHall = dto->visitedContestHall;
+    v2->metBebe = dto->metBebe;
+    v2->caughtBattlerIdx = dto->caughtBattlerIdx;
+    v2->fieldWeather = dto->fieldWeather;
+    v2->leveledUpMonsMask = dto->leveledUpMonsMask;
+    v2->battleStatusMask = dto->battleStatusMask;
+    v2->countSafariBalls = dto->countSafariBalls;
+    v2->rulesetMask = dto->rulesetMask;
+    v2->seed = dto->seed;
+    v2->networkID = dto->networkID;
+    v2->unk_146 = dto->dummy18B;
+    v2->totalTurnsElapsed = dto->totalTurnsElapsed;
 
-    for (v0 = 0; v0 < 4; v0++) {
-        v2->unk_08[v0] = param0->trainerIDs[v0];
-        v2->unk_18[v0] = param0->trainer[v0];
+    for (i = 0; i < MAX_BATTLERS; i++) {
+        v2->trainerIDs[i] = dto->trainerIDs[i];
+        v2->trainer[i] = dto->trainer[i];
 
-        if (param0->systemVersion[v0] == 0) {
-            v2->unk_114[v0] = 0x140;
+        if (dto->systemVersion[i] == 0) {
+            v2->systemVersion[i] = 0x140;
         } else {
-            v2->unk_114[v0] = param0->systemVersion[v0];
+            v2->systemVersion[i] = dto->systemVersion[i];
         }
 
-        v2->unk_134[v0] = param0->linkPlayerPositions[v0];
-        v2->unk_14C[v0] = param0->recordedChatter[v0];
+        v2->linkPlayerPositions[i] = dto->linkPlayerPositions[i];
+        v2->recordedChatter[i] = dto->recordedChatter[i];
     }
 
-    for (v0 = 0; v0 < 4; v0++) {
-        Party_ToRecordedParty(param0->parties[v0], &v1->unk_1150[v0]);
-        TrainerInfo_Copy(param0->trainerInfo[v0], &v1->unk_1B68[v0]);
+    for (i = 0; i < MAX_BATTLERS; i++) {
+        Party_ToRecordedParty(dto->parties[i], &v1->unk_1150[i]);
+        TrainerInfo_Copy(dto->trainerInfo[i], &v1->unk_1B68[i]);
 
-        v2->unk_14C[v0] = Sound_GetChatterActivationParameter(param0->chatotCries[v0]);
+        v2->recordedChatter[i] = Sound_GetChatterActivationParameter(dto->chatotCries[i]);
     }
 
-    Options_Copy(param0->options, &v1->unk_1BE8);
+    Options_Copy(dto->options, &v1->unk_1BE8);
 }
 
 void sub_0202FAA8(int param0, u32 param1)
 {
     UnkStruct_0202F298 *v0;
-    UnkStruct_0202FAA8 *v1;
+    RecordedBattleContext *v1;
 
     if (gBattleRecording == NULL) {
         return;
@@ -509,14 +509,14 @@ void sub_0202FAA8(int param0, u32 param1)
     v0 = &gBattleRecording->unk_E8;
     v1 = &v0->unk_00;
 
-    v1->unk_114[param0] = param1;
+    v1->systemVersion[param0] = param1;
 }
 
 BOOL sub_0202FAC0(void)
 {
     int v0;
     UnkStruct_0202F298 *v1;
-    UnkStruct_0202FAA8 *v2;
+    RecordedBattleContext *v2;
 
     if (gBattleRecording == NULL) {
         return 1;
@@ -526,7 +526,7 @@ BOOL sub_0202FAC0(void)
     v2 = &v1->unk_00;
 
     for (v0 = 0; v0 < 4; v0++) {
-        if (v2->unk_114[v0] > 0x140) {
+        if (v2->systemVersion[v0] > 0x140) {
             return 0;
         }
     }
@@ -539,37 +539,37 @@ void sub_0202FAFC(FieldBattleDTO *dto, SaveData *saveData)
     int i;
     UnkStruct_0202F298 *v1 = &gBattleRecording->unk_E8;
 
-    dto->battleType = v1->unk_00.unk_00;
-    dto->background = v1->unk_00.unk_E8;
-    dto->terrain = v1->unk_00.unk_EC;
-    dto->mapLabelTextID = v1->unk_00.unk_F0;
-    dto->mapHeaderID = v1->unk_00.unk_F4;
-    dto->timeOfDay = v1->unk_00.unk_F8;
-    dto->mapEvolutionMethod = v1->unk_00.unk_FC;
-    dto->visitedContestHall = v1->unk_00.unk_100;
-    dto->metBebe = v1->unk_00.unk_104;
-    dto->caughtBattlerIdx = v1->unk_00.unk_108;
-    dto->fieldWeather = v1->unk_00.unk_10C;
-    dto->battleStatusMask = v1->unk_00.unk_124 | BATTLE_STATUS_RECORDING;
-    dto->countSafariBalls = v1->unk_00.unk_128;
-    dto->rulesetMask = v1->unk_00.unk_12C;
-    dto->seed = v1->unk_00.unk_130;
-    dto->networkID = v1->unk_00.unk_144;
+    dto->battleType = v1->unk_00.battleType;
+    dto->background = v1->unk_00.background;
+    dto->terrain = v1->unk_00.terrain;
+    dto->mapLabelTextID = v1->unk_00.mapLabelTextID;
+    dto->mapHeaderID = v1->unk_00.mapHeaderID;
+    dto->timeOfDay = v1->unk_00.timeOfDay;
+    dto->mapEvolutionMethod = v1->unk_00.mapEvolutionMethod;
+    dto->visitedContestHall = v1->unk_00.visitedContestHall;
+    dto->metBebe = v1->unk_00.metBebe;
+    dto->caughtBattlerIdx = v1->unk_00.caughtBattlerIdx;
+    dto->fieldWeather = v1->unk_00.fieldWeather;
+    dto->battleStatusMask = v1->unk_00.battleStatusMask | BATTLE_STATUS_RECORDING;
+    dto->countSafariBalls = v1->unk_00.countSafariBalls;
+    dto->rulesetMask = v1->unk_00.rulesetMask;
+    dto->seed = v1->unk_00.seed;
+    dto->networkID = v1->unk_00.networkID;
     dto->resultMask = BATTLE_IN_PROGRESS;
     dto->leveledUpMonsMask = 0;
 
     Pokedex_Copy(SaveData_GetPokedex(saveData), dto->pokedex);
 
     for (i = 0; i < 4; i++) {
-        dto->trainerIDs[i] = v1->unk_00.unk_08[i];
-        dto->trainer[i] = v1->unk_00.unk_18[i];
-        dto->systemVersion[i] = v1->unk_00.unk_114[i];
-        dto->linkPlayerPositions[i] = v1->unk_00.unk_134[i];
+        dto->trainerIDs[i] = v1->unk_00.trainerIDs[i];
+        dto->trainer[i] = v1->unk_00.trainer[i];
+        dto->systemVersion[i] = v1->unk_00.systemVersion[i];
+        dto->linkPlayerPositions[i] = v1->unk_00.linkPlayerPositions[i];
 
         RecordedParty_ToParty(&v1->unk_1150[i], dto->parties[i]);
         TrainerInfo_Copy(&v1->unk_1B68[i], dto->trainerInfo[i]);
 
-        dto->recordedChatter[i] = v1->unk_00.unk_14C[i];
+        dto->recordedChatter[i] = v1->unk_00.recordedChatter[i];
     }
 
     Options_Copy(SaveData_GetOptions(saveData), dto->options);
