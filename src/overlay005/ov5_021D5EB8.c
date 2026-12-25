@@ -2102,7 +2102,7 @@ static void ov5_021D7658(SysTask *param0, void *param1)
 
         v2->unk_B4[0] = 0;
 
-        ov5_021DB4B8(v0, SEQ_SE_DP_T_AME_sseq);
+        ov5_021DB4B8(v0, SEQ_SE_DP_T_AME);
         v0->unk_BA2 = 1;
         break;
     case 1:
@@ -2129,7 +2129,7 @@ static void ov5_021D7658(SysTask *param0, void *param1)
         }
 
         ov5_021D7568(v0, ov5_021D78A4, 20, 10, 1, ov5_021D7960);
-        ov5_021DB4B8(v0, SEQ_SE_DP_T_AME_sseq);
+        ov5_021DB4B8(v0, SEQ_SE_DP_T_AME);
         v0->unk_BA2 = 3;
         break;
     case 3:
@@ -3874,7 +3874,7 @@ static void ov5_021D9984(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 
     param1->unk_B4[1] = 0;
     param1->unk_B4[2] = 0;
 
-    ov5_021DB4B8(param0, SEQ_SE_DP_T_OOAME_sseq);
+    ov5_021DB4B8(param0, SEQ_SE_DP_T_OOAME);
 }
 
 static BOOL ov5_021D9A0C(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 *param1)
@@ -3911,7 +3911,7 @@ static void ov5_021D9A58(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 
     param1->unk_B4[2] = 0;
 
     ov5_021D7568(param0, ov5_021DA0A8, 20, 5, 1, ov5_021DA1A8);
-    ov5_021DB4B8(param0, SEQ_SE_DP_T_OOAME_sseq);
+    ov5_021DB4B8(param0, SEQ_SE_DP_T_OOAME);
 }
 
 static void ov5_021D9AEC(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 *param1)

@@ -584,7 +584,7 @@ BOOL ov5_021D4858(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, cons
 
         if (v10 && IsScreenFadeDone()) {
             MapPropOneShotAnimationManager_UnloadAnimation(fieldSystem->mapPropAnimMan, fieldSystem->mapPropOneShotAnimMan, 2);
-            Sound_StopEffect(SEQ_SE_DP_ESUKA_sseq, 0);
+            Sound_StopEffect(SEQ_SE_DP_ESUKA, 0);
             return 1;
         }
     } break;
@@ -686,7 +686,7 @@ BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, cons
         if (v9 && IsScreenFadeDone()) {
             MapPropOneShotAnimationManager_UnloadAnimation(fieldSystem->mapPropAnimMan, fieldSystem->mapPropOneShotAnimMan, 2);
 
-            Sound_StopEffect(SEQ_SE_DP_ESUKA_sseq, 0);
+            Sound_StopEffect(SEQ_SE_DP_ESUKA, 0);
             return 1;
         }
     } break;

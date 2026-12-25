@@ -545,7 +545,7 @@ static int GTSSearch_WaitForSearchResults(GTSApplicationState *appState)
         case GTS_RESULT_6_FOUND:
         case GTS_RESULT_7_FOUND:
             appState->searchResultCount = errCode;
-            Sound_StopEffect(SEQ_SE_DP_Z_SEARCH_sseq, 0);
+            Sound_StopEffect(SEQ_SE_DP_Z_SEARCH, 0);
             GTSAvatar_ShowSearchResults(appState, errCode, 1);
             appState->currentScreenInstruction = GTS_SEARCH_SHOW_RESULTS_MESSAGE;
             break;

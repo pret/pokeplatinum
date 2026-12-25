@@ -1054,7 +1054,7 @@ static int ov59_021D1E0C(UnkStruct_020961E8 *param0, int param1)
     }
 
     if (sub_02038EDC(param0->unk_08->saveData, 2, &param0->unk_404)) {
-        Sound_StopEffect(SEQ_SE_DP_F209_sseq, 8);
+        Sound_StopEffect(SEQ_SE_DP_F209, 8);
         ov59_021D2628(param0, 13, 0);
         ov59_021D19B0(param0, 29);
         Sprite_SetAnim(param0->unk_28C[0], 0);

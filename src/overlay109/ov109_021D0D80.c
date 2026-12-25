@@ -3033,10 +3033,10 @@ static void ov109_021D3600(SysTask *param0, void *param1)
     case 0:
         if (v0->unk_0C < 4) {
             int v1[4] = {
-                SEQ_SE_DP_DECIDE_sseq,
-                SEQ_SE_DP_DECIDE_sseq,
-                SEQ_SE_DP_DECIDE_sseq,
-                SEQ_SE_DP_CON_016_sseq,
+                SEQ_SE_DP_DECIDE,
+                SEQ_SE_DP_DECIDE,
+                SEQ_SE_DP_DECIDE,
+                SEQ_SE_DP_CON_016,
             };
 
             v0->unk_04--;
