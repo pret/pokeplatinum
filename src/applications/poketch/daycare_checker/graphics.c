@@ -293,7 +293,7 @@ static void Task_ReloadDaycareState(SysTask *task, void *taskMan)
         graphics->mosaicProgress = 0;
         graphics->mosaicSize = 10;
         TriggerMosaicUpdate(graphics);
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI12_sseq);
+        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI12);
         PoketchTask_IncrementState(taskMan);
         break;
     case 1:

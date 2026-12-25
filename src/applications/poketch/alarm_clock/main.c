@@ -254,7 +254,7 @@ static BOOL State_EditingAlarm(PoketchAlarmClock *appData)
 
         if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH && appData->pressedButton == BUTTON_EDIT_ALARM) {
             appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
             break;
         }
 
@@ -320,7 +320,7 @@ static BOOL State_AlarmSet(PoketchAlarmClock *appData)
         }
 
         if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH && appData->pressedButton == BUTTON_SET_ALARM) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
             break;
         }
 

@@ -263,7 +263,7 @@ _0330:
     BufferNumber 1, VAR_0x8008
     BufferPlayerName 0
     Message BattleTowerBattleRoom_Text_ReceiveBP
-    PlayFanfare SEQ_PL_POINTGET3_sseq
+    PlayFanfare SEQ_PL_POINTGET3
     WaitFanfare
     Return
 
@@ -282,7 +282,7 @@ _0360:
 
 _0374:
     Message BattleTowerBattleRoom_Text_HealPokemon
-    PlayFanfare SEQ_ASA_sseq
+    PlayFanfare SEQ_ASA
     WaitFanfare
     HealParty
     Return
@@ -463,7 +463,7 @@ _0667:
     Return
 
 _069A:
-    PlaySoundEffect SEQ_SE_DP_SAVE_sseq
+    PlaySoundEffect SEQ_SE_DP_SAVE
     BufferPlayerName 0
     Message BattleTowerBattleRoom_Text_BattleSaved
     Return
@@ -492,8 +492,8 @@ _06D3:
     ShowSavingIcon
     FrontierScrCmd_72 VAR_0x8008
     HideSavingIcon
-    PlaySoundEffect SEQ_SE_DP_SAVE_sseq
-    WaitSoundEffect SEQ_SE_DP_SAVE_sseq
+    PlaySoundEffect SEQ_SE_DP_SAVE
+    WaitSoundEffect SEQ_SE_DP_SAVE
     FadeScreenOut
     CloseMessage
     FreeBattleRecording

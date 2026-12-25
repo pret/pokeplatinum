@@ -731,7 +731,7 @@ static void HandleJumpAction(FriendshipCheckerGraphics *graphics, const Friendsh
     case 0:
         VEC_Set(&monSprite->velocity, 0, 0, 0);
         ShowShadowSprite(graphics, slot);
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010);
         monSprite->jumpStarted++;
     case 1:
         monSprite->jumpProgress += 8;

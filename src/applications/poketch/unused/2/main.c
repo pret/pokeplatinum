@@ -178,10 +178,10 @@ static BOOL State_UpdateApp(PoketchUnusedApp2 *appData)
             if (appData->data.buttonUnlocked[appData->pressedButton]) {
                 appData->data.pressedButtonID = appData->pressedButton;
                 PoketchUnusedApp2Graphics_StartTask(appData->graphics, 2);
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
                 appData->subState++;
             } else {
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
             }
         }
         break;

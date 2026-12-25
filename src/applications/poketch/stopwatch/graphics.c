@@ -360,7 +360,7 @@ static void Task_HandleTimerTransition(SysTask *task, void *taskMan)
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010);
     EndTask(taskMan);
 }
 
@@ -407,7 +407,7 @@ static void Task_HandleBeginButtonBlinking(SysTask *task, void *taskMan)
         PoketchTask_IncrementState(taskMan);
     case 1:
         if (UpdateBlinkState(blinkManager, 6)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010);
             UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
             Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
         }
@@ -436,7 +436,7 @@ static void Task_HandleSpeedUpButtonBlinking(SysTask *task, void *taskMan)
         PoketchTask_IncrementState(taskMan);
     case 1:
         if (UpdateBlinkState(blinkManager, 3)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010);
             UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
             Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
         }
@@ -462,7 +462,7 @@ static void Task_BeginExplosion(SysTask *task, void *taskMan)
         PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 15);
         UpdateButtonTiles(graphics->bgConfig, BUTTON_EXPLODING_PRESSED);
         Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_006_sseq);
+        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_006);
         PoketchTask_IncrementState(taskMan);
     case 1:
         if (++(blinkManager->frameCount) > 2) {

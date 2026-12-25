@@ -169,7 +169,7 @@ static void Task_TossCoin(SysTask *task, void *taskMan)
 
     switch (PoketchTask_GetState(taskMan)) {
     case 0:
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI09_sseq);
+        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI09);
         PoketchAnimation_UpdateAnimationIdx(graphics->sprite, ANIM_INDEX_SPINNING);
         graphics->coinY = FX32_CONST(COIN_REST_POSITION_Y);
         graphics->coinSpeed = sInitalSpeed;
@@ -188,10 +188,10 @@ static void Task_TossCoin(SysTask *task, void *taskMan)
             graphics->coinSpeed = -((graphics->coinSpeed * 56) / 100);
 
             if (graphics->coinSpeed < FX32_CONST(-2)) {
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10);
                 graphics->coinY = FX32_CONST(COIN_REST_POSITION_Y);
             } else {
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10);
                 PoketchAnimation_UpdateAnimationIdx(graphics->sprite, coin->isHeads ? ANIM_INDEX_HEADS : ANIM_INDEX_TAILS);
                 graphics->coinY = FX32_CONST(COIN_REST_POSITION_Y);
                 PoketchTask_IncrementState(taskMan);

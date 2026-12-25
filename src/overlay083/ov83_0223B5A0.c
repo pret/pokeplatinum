@@ -130,7 +130,7 @@ int ov83_0223B5B0(ApplicationManager *appMan, int *param1)
 
     SetVBlankCallback(ov83_0223B5A0, v0);
     DisableHBlank();
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_12, SEQ_KINOMI1_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_12, SEQ_KINOMI1, 1);
 
     return 1;
 }
@@ -411,9 +411,9 @@ static int ov83_0223B9EC(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
 
             if (param1->unk_3BC != (v3 + 1) / 3) {
                 if (v3 < 10) {
-                    Sound_PlayEffect(SEQ_SE_DP_NM10_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_NM10);
                 } else {
-                    Sound_PlayEffect(SEQ_SE_DP_NM10_2_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_NM10_2);
                 }
 
                 param1->unk_3BC = (v3 + 1) / 3;
@@ -531,7 +531,7 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
         Sound_StopEffect(1723, 0);
         Sound_StopEffect(1727, 0);
         Sound_StopEffect(1729, 0);
-        Sound_PlayEffect(SEQ_SE_DP_NM13_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_NM13);
 
         ov83_0223E484(&param1->unk_608, 0, 0);
         ov83_0223E484(&param1->unk_608, 1, 0);
@@ -657,7 +657,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
 
         if (param1->unk_1C < 0) {
             ov83_0223EC4C(&param1->unk_6A0, 1);
-            Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM14);
             (*param2)++;
             param1->unk_1C = (30 * 1);
         }
@@ -668,7 +668,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *param0, UnkStruct_ov83_0223B7
         if (param1->unk_1C < 0) {
             ov83_0223EC4C(&param1->unk_6A0, 2);
             ov83_0223F784(&param1->unk_1478);
-            Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM14);
             (*param2)++;
             param1->unk_1C = (30 * 20);
         }
@@ -920,14 +920,14 @@ static void ov83_0223C558(UnkStruct_ov83_0223B784 *param0)
                 ov83_0223F3A0(&param0->unk_AEC, 1);
                 param0->unk_328 = 1;
                 ov83_0223F3D0(&param0->unk_AEC, 3);
-                Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             }
         } else {
             if (param0->unk_328 != 2) {
                 ov83_0223F3A0(&param0->unk_AEC, 3);
                 param0->unk_328 = 2;
                 ov83_0223F3D0(&param0->unk_AEC, 1);
-                Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             }
         }
     }
@@ -1012,12 +1012,12 @@ static void ov83_0223C758(UnkStruct_ov83_0223B784 *param0)
         if (v0->unk_11 == 0) {
             ov83_0223F3A0(&param0->unk_AEC, 0);
             ov83_0223F3D0(&param0->unk_AEC, 2);
-            Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             param0->unk_324 = 1;
         } else {
             ov83_0223F3A0(&param0->unk_AEC, 2);
             ov83_0223F3D0(&param0->unk_AEC, 0);
-            Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             param0->unk_324 = 2;
         }
     }
@@ -1045,7 +1045,7 @@ static void ov83_0223C7FC(UnkStruct_ov83_0223B784 *param0)
 
     if (v0->unk_0F == 1) {
         ov83_0223F544(&param0->unk_B6C, v1, v2);
-        Sound_PlayEffect(SEQ_SE_DP_NM11_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_NM11);
     }
 }
 

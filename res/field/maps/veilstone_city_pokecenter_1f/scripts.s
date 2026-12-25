@@ -14,7 +14,7 @@ VeilstoneCityPokecenter1F_Nurse:
     End
 
 VeilstoneCityPokecenter1F_Socialite:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     BufferTMHMMoveName 0, ITEM_HM03

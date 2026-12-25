@@ -219,6 +219,6 @@ ListMenu *TradeRoom_NewFriendListMenu(StringList *strList, int friendCount, Wind
 static void TradeRoom_PlayCursorMoveSound(ListMenu *listMenu, u32 unused, u8 onInit)
 {
     if (onInit == 0) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }

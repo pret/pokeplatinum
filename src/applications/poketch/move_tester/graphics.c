@@ -290,7 +290,7 @@ static void Task_ButtonPressed(SysTask *task, void *taskMan)
     u32 animIdx = (moveTesterData->lastButtonPressed & 1) ? 3 : 1;
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[moveTesterData->lastButtonPressed], animIdx);
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
     EndTask(taskMan);
 }
 

@@ -46,7 +46,7 @@ _0014:
 
 _0039:
     HealParty
-    PlayBGM SEQ_BF_TOWWER_sseq
+    PlayBGM SEQ_BF_TOWWER
     InitWFCFacilitySelector
     WaitTime 1, VAR_0x8008
     CallWFCFacilitySelectorFunction WFCFS_FUNC_INIT_COMM_MANAGER, 0, 0, VAR_0x8008
@@ -423,8 +423,8 @@ _0766:
     ShowSavingIcon
     FrontierScrCmd_73 VAR_0x8008
     HideSavingIcon
-    PlaySoundEffect SEQ_SE_DP_SAVE_sseq
-    WaitSoundEffect SEQ_SE_DP_SAVE_sseq
+    PlaySoundEffect SEQ_SE_DP_SAVE
+    WaitSoundEffect SEQ_SE_DP_SAVE
     MessageNoSkip WFCFacilitySelector_Text_GoodLuck
     WaitTime 10, VAR_0x8008
     ClearReceivedTempDataAllPlayers
@@ -474,28 +474,28 @@ _0858:
 
 _0879:
     FreeWFCFacilitySelector
-    PlayBGM SEQ_PL_BF_FACTORY_sseq
+    PlayBGM SEQ_PL_BF_FACTORY
     Call _08C9
     ChangeScript FRONTIER_SCENE_FACTORY_CORRIDOR, 0
     End
 
 _088D:
     FreeWFCFacilitySelector
-    PlayBGM SEQ_PL_BF_STAGE_sseq
+    PlayBGM SEQ_PL_BF_STAGE
     Call _08C9
     ChangeScript FRONTIER_SCENE_HALL_CORRIDOR, 0
     End
 
 _08A1:
     FreeWFCFacilitySelector
-    PlayBGM SEQ_PL_BF_CASTLE02_sseq
+    PlayBGM SEQ_PL_BF_CASTLE02
     Call _08C9
     ChangeScript FRONTIER_SCENE_CASTLE_CORRIDOR, 0
     End
 
 _08B5:
     FreeWFCFacilitySelector
-    PlayBGM SEQ_PL_BF_ROULETTE_sseq
+    PlayBGM SEQ_PL_BF_ROULETTE
     Call _08C9
     ChangeScript FRONTIER_SCENE_ARCADE_CORRIDOR, 0
     End
@@ -525,7 +525,7 @@ _08DD:
     ClearReceivedTempDataAllPlayers
     FrontierScrCmd_22 _000C
     FrontierScrCmd_24 _0014
-    PlayBGM SEQ_BF_TOWWER_sseq
+    PlayBGM SEQ_BF_TOWWER
     FadeScreenIn
     BufferPartnerName 0
     Message WFCFacilitySelector_Text_PlayAgain

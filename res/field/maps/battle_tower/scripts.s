@@ -113,7 +113,7 @@ BattleTower_SetVarsResumeChallenge:
     Return
 
 BattleTower_Teala:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     SetVar VAR_MAP_LOCAL_0x01, 0
@@ -176,7 +176,7 @@ BattleTower_GiveTrophy:
 
 BattleTower_SingleAttendant:
     LockAll
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     SetBattleTowerNull
     Message BattleTower_Text_WelcomeToSingleDoubleBattleRooms
     GoTo BattleTower_AskTakeChallenge
@@ -438,8 +438,8 @@ BattleTower_TrySaveGame:
     ShowSavingIcon
     TrySaveGame VAR_RESULT
     HideSavingIcon
-    PlaySE SEQ_SE_DP_SAVE_sseq
-    WaitSE SEQ_SE_DP_SAVE_sseq
+    PlaySE SEQ_SE_DP_SAVE
+    WaitSE SEQ_SE_DP_SAVE
     Return
 
 BattleTower_WarpToElevator:
@@ -491,7 +491,7 @@ BattleTower_ResetBattleTowerVars:
 
 BattleTower_WiFiAttendant:
     LockAll
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     SetBattleTowerNull
     CallBattleTowerFunction BT_FUNC_UNK_12, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, 1, BattleTower_AskSendPreviousResults
@@ -658,7 +658,7 @@ BattleTower_PlayerFaceEast:
 
 BattleTower_MultiAttendant:
     LockAll
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     SetBattleTowerNull
     Message BattleTower_Text_WelcomeToMultiBattleRooms
     GoTo BattleTower_AskTakeMultiChallenge
@@ -908,7 +908,7 @@ BattleTower_SaveAndEnd:
 
 BattleTower_RibbonsFor50WinStreak:
     Message BattleTower_Text_WonRibbonsFor50WinStreak
-    PlayFanfare SEQ_FANFA1_sseq
+    PlayFanfare SEQ_FANFA1
     WaitFanfare
     Return
 
@@ -927,7 +927,7 @@ _0F7E:
 _0FD6:
     Message BattleTower_Text_BeatenAllSevenTrainers
     Message BattleTower_Text_WonRibbonsFor50WinStreak
-    PlayFanfare SEQ_FANFA1_sseq
+    PlayFanfare SEQ_FANFA1
     WaitFanfare
     GoTo BattleTower_SaveGameClearCommunication
     End
@@ -957,7 +957,7 @@ _102B:
 _1048:
     BufferNumber 0, VAR_MAP_LOCAL_0x00
     Message BattleTower_Text_RibbonsForAchievingRank
-    PlayFanfare SEQ_FANFA1_sseq
+    PlayFanfare SEQ_FANFA1
     WaitFanfare
     GoTo _11F5
     End
@@ -971,7 +971,7 @@ _105E:
 _107B:
     BufferNumber 0, VAR_MAP_LOCAL_0x00
     Message BattleTower_Text_AwardRibbonToParticipatingPokemon
-    PlayFanfare SEQ_FANFA1_sseq
+    PlayFanfare SEQ_FANFA1
     WaitFanfare
     GoTo _11F5
     End
@@ -1006,7 +1006,7 @@ _10F5:
     CallBattleTowerFunction BT_FUNC_GIVE_SINGLES_RIBBON, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, 0, _10BC
     Message BattleTower_Text_RibbonsForDefeatingTycoon
-    PlayFanfare SEQ_FANFA1_sseq
+    PlayFanfare SEQ_FANFA1
     WaitFanfare
     GoTo _10BC
     End
@@ -1015,7 +1015,7 @@ _1135:
     Message BattleTower_Text_CommemorativePrint
     BufferPlayerName 0
     Message BattleTower_Text_SilverPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_TOWER_PRINT_STATE, 2
     Return
@@ -1024,7 +1024,7 @@ _114C:
     Message BattleTower_Text_CommemorativePrint
     BufferPlayerName 0
     Message BattleTower_Text_GoldPrintAdded
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     WaitFanfare
     SetVar VAR_BATTLE_TOWER_PRINT_STATE, 4
     CallCommonScript CommonScript_CheckObtainedAllGoldPrints
@@ -1119,7 +1119,7 @@ BattleTower_Movement_PlayerFaceEast:
     EndMovement
 
 BattleTower_MachineSoloResults: // Unused, leftover from DP
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     SetVar VAR_0x8000, FALSE
     SetVar VAR_0x8001, TOWER_RECORDS_RESULTS_SOLO
@@ -1127,7 +1127,7 @@ BattleTower_MachineSoloResults: // Unused, leftover from DP
     End
 
 BattleTower_MachineMultiResults: // Unused, leftover from DP
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     SetVar VAR_0x8000, FALSE
     SetVar VAR_0x8001, TOWER_RECORDS_RESULTS_MULTI
@@ -1135,7 +1135,7 @@ BattleTower_MachineMultiResults: // Unused, leftover from DP
     End
 
 BattleTower_MachineWiFiResults:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     SetVar VAR_0x8000, FALSE
     SetVar VAR_0x8001, TOWER_RECORDS_RESULTS_WIFI
@@ -1143,7 +1143,7 @@ BattleTower_MachineWiFiResults:
     End
 
 BattleTower_MachineWiFiLeaders:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     BattleTower_CheckHasMatchListData VAR_RESULT
     GoToIfEq VAR_RESULT, 0, BattleTower_NoDataYet
@@ -1211,7 +1211,7 @@ BattleTower_GriseousOrbCouldNotBeRemoved:
     End
 
 BattleTower_StatsJudge:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CallIfUnset FLAG_TALKED_TO_STATS_JUDGE, BattleTower_JudgeExplanation
