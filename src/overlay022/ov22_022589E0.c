@@ -154,7 +154,7 @@ static void ov22_02258A48(UnkStruct_ov22_02258A48 *param0)
     }
 
     if (v0->unk_10) {
-        int v7 = 1515;
+        int v7 = SEQ_SE_DP_BOX02_sseq;
 
         switch (v0->unk_10->unk_04) {
         case 0:
@@ -165,7 +165,7 @@ static void ov22_02258A48(UnkStruct_ov22_02258A48 *param0)
             param0->unk_08 = ov22_02258B78;
             param0->unk_0C = ov22_02258B74;
             ov22_02258E5C(param0);
-            v7 = 1662;
+            v7 = SEQ_SE_DP_SYARAAN_sseq;
             break;
         case 3:
             param0->unk_08 = ov22_02258D7C;

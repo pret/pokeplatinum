@@ -781,7 +781,7 @@ static void ov17_02252858(SysTask *param0, void *param1)
             }
         }
 
-        Sound_StopEffect(1786, 0);
+        Sound_StopEffect(SEQ_SE_DP_CON_033_sseq, 0);
         v0->unk_10++;
         break;
     case 5:

@@ -600,7 +600,7 @@ int VisualCompetition_Main(ApplicationManager *appMan, int *param1)
         }
         break;
     case 19:
-        if (Sound_IsEffectPlaying(1664) == 1) {
+        if (Sound_IsEffectPlaying(SEQ_SE_DP_MAZYO_sseq) == TRUE) {
             break;
         }
 

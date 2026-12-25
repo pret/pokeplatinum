@@ -328,12 +328,12 @@ static BOOL ov62_0223E22C(UnkStruct_0208C06C *param0)
         ov62_02231B8C(param0);
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             ov62_022348B8(param0, 8, v1->unk_0C, v1->unk_04);
             param0->unk_08++;
             v0->unk_1FC0 = 0;
         } else {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             param0->unk_08 = 0xFF;
             v0->unk_1FC0 = 1;
             param0->unk_878 = &param0->unk_8B4.unk_3904[param0->unk_14.unk_48C.unk_38.unk_00];
@@ -466,11 +466,11 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
         }
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
 
             param0->unk_08++;
         } else {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
             param0->unk_08++;
         }
@@ -1077,11 +1077,11 @@ static BOOL ov62_0223F348(UnkStruct_0208C06C *param0)
         ov62_02231B8C(param0);
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             ov62_022348B8(param0, 7, v1->unk_0C, v1->unk_04);
             param0->unk_08++;
         } else {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
 
             if (param0->unk_8B4.unk_3900 == 0) {
