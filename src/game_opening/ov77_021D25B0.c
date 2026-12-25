@@ -1836,7 +1836,7 @@ static BOOL ov77_021D4230(UnkStruct_ov77_021D2E9C *param0, UnkStruct_ov77_021D37
             ov77_021D6CD0(param1->unk_1C, 11);
             G2_SetBlendAlpha(0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3, 0, 0);
             param1->unk_25D = 1;
-            ov77_021D6050(param1->unk_14, 1);
+            ov77_021D6050(param1->unk_14, TRUE);
             (*v0)++;
         }
         break;

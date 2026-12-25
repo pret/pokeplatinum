@@ -646,7 +646,7 @@ static void ov109_021D4518(UnkStruct_ov109_021D5140 *param0)
 
             param0->unk_29C[v0 + 1] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_29C[v0 + 1], 1);
+            Sprite_SetAnimateFlag(param0->unk_29C[v0 + 1], TRUE);
             Sprite_SetAnim(param0->unk_29C[v0 + 1], 27 + (v0 - 1) * 2);
             Sprite_SetDrawFlag(param0->unk_29C[v0 + 1], FALSE);
         }
@@ -1062,7 +1062,7 @@ static int ov109_021D4D20(UnkStruct_ov109_021D5140 *param0, int param1)
     }
 
     if (sub_02038EDC(param0->unk_0C->unk_14.saveData, 2, &param0->unk_414)) {
-        Sound_StopEffect(1624, 8);
+        Sound_StopEffect(SEQ_SE_DP_F209_sseq, 8);
         ov109_021D55A8(param0, 13, 0);
         ov109_021D48EC(param0, 29);
 

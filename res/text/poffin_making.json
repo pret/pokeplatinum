@@ -2,119 +2,119 @@
   "key": 357,
   "messages": [
     {
-      "id": "pl_msg_00000464_00000",
+      "id": "PoffinCooking_Text_CommunicatingPleaseStandBy",
       "en_US": "Communicating. Please stand by..."
     },
     {
-      "id": "pl_msg_00000464_00001",
+      "id": "PoffinCooking_Text_TheItemWentIn",
       "en_US": "The {STRVAR_1 8, 0, 0} went in!"
     },
     {
-      "id": "pl_msg_00000464_00002",
+      "id": "PoffinCooking_Text_PlayerName",
       "en_US": "{STRVAR_1 3, 0, 0}"
     },
     {
-      "id": "pl_msg_00000464_00003",
+      "id": "PoffinCooking_Text_ItllBurnStirIt",
       "en_US": "It’ll burn! Stir it!"
     },
     {
-      "id": "pl_msg_00000464_00004",
+      "id": "PoffinCooking_Text_TooFastOverflow",
       "en_US": "Too fast! Overflow!"
     },
     {
-      "id": "pl_msg_00000464_00005",
+      "id": "PoffinCooking_Text_ItllBurnHurry",
       "en_US": "It’ll burn! Hurry!"
     },
     {
-      "id": "pl_msg_00000464_00006",
+      "id": "PoffinCooking_Text_SlowDownALittle",
       "en_US": "Slow down a little!"
     },
     {
-      "id": "pl_msg_00000464_00007",
+      "id": "PoffinCooking_Text_QuickQuick",
       "en_US": "Quick! Quick!"
     },
     {
-      "id": "pl_msg_00000464_00008",
+      "id": "PoffinCooking_Text_Dummy8",
       "garbage": 4
     },
     {
-      "id": "pl_msg_00000464_00009",
+      "id": "PoffinCooking_Text_ResultsTitle",
       "en_US": "RESULTS"
     },
     {
-      "id": "pl_msg_00000464_00010",
+      "id": "PoffinCooking_Text_Time",
       "en_US": "Time"
     },
     {
-      "id": "pl_msg_00000464_00011",
+      "id": "PoffinCooking_Text_TimeTotal",
       "en_US": "{STRVAR_1 51, 0, 0}:{STRVAR_1 51, 1, 0}:{STRVAR_1 51, 2, 0}"
     },
     {
-      "id": "pl_msg_00000464_00012",
+      "id": "PoffinCooking_Text_Overflowed",
       "en_US": "Overflowed"
     },
     {
-      "id": "pl_msg_00000464_00013",
+      "id": "PoffinCooking_Text_TotalSingle",
       "en_US": "{STRVAR_1 53, 0, 0} time"
     },
     {
-      "id": "pl_msg_00000464_00014",
+      "id": "PoffinCooking_Text_Burned",
       "en_US": "Burned"
     },
     {
-      "id": "pl_msg_00000464_00015",
+      "id": "PoffinCooking_Text_TotalMultiple",
       "en_US": "{STRVAR_1 53, 0, 0} times"
     },
     {
-      "id": "pl_msg_00000464_00016",
+      "id": "PoffinCooking_Text_PoffinsMade",
       "en_US": "Poffins made:"
     },
     {
-      "id": "pl_msg_00000464_00017",
+      "id": "PoffinCooking_Text_PoffinsMadeTotal",
       "en_US": "{STRVAR_1 9, 3, 0} Lv. {STRVAR_1 51, 1, 0} x {STRVAR_1 51, 2, 0}"
     },
     {
-      "id": "pl_msg_00000464_00018",
+      "id": "PoffinCooking_Text_Dummy18",
       "garbage": 6
     },
     {
-      "id": "pl_msg_00000464_00019",
+      "id": "PoffinCooking_Text_Dummy19",
       "garbage": 7
     },
     {
-      "id": "pl_msg_00000464_00020",
+      "id": "PoffinCooking_Text_PlayerPutAwayThePoffinsInTheCase",
       "en_US": [
         "{STRVAR_1 3, 0, 0} put away the\n",
         "{STRVAR_1 9, 3, 0}(s) in the case."
       ]
     },
     {
-      "id": "pl_msg_00000464_00021",
+      "id": "PoffinCooking_Text_WouldYouLikeToKeepCookingPoffins",
       "en_US": [
         "Would you like to keep cooking\n",
         "Poffins?"
       ]
     },
     {
-      "id": "pl_msg_00000464_00022",
+      "id": "PoffinCooking_Text_SomeoneHasDroppedOut",
       "en_US": [
         "Someone has dropped out.\n",
         "Cooking will be canceled."
       ]
     },
     {
-      "id": "pl_msg_00000464_00023",
+      "id": "PoffinCooking_Text_PleaseChooseBerryFromBag",
       "en_US": [
         "Please choose the Berry you want to\n",
         "cook from your Bag."
       ]
     },
     {
-      "id": "pl_msg_00000464_00024",
+      "id": "PoffinCooking_Text_ThePoffinCaseIsFull",
       "en_US": "The Poffin Case is full."
     },
     {
-      "id": "pl_msg_00000464_00025",
+      "id": "PoffinCooking_Text_ThereIsntABerryToCook",
       "en_US": "There isn’t a Berry to cook."
     }
   ]

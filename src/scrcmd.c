@@ -32,12 +32,12 @@
 #include "struct_decls/tv_broadcast.h"
 #include "struct_defs/battle_tower.h"
 #include "struct_defs/choose_starter_data.h"
+#include "struct_defs/contest_photo.h"
 #include "struct_defs/daycare.h"
 #include "struct_defs/dress_up_photo.h"
 #include "struct_defs/image_clips.h"
 #include "struct_defs/seal_case.h"
 #include "struct_defs/special_encounter.h"
-#include "struct_defs/struct_02029C88.h"
 #include "struct_defs/struct_02041DC8.h"
 
 #include "applications/capsule_menu/main.h"
@@ -120,6 +120,7 @@
 #include "great_marsh_lookout.h"
 #include "hall_of_fame_entries.h"
 #include "heap.h"
+#include "image_clips.h"
 #include "inlines.h"
 #include "intro_message_screen.h"
 #include "item_use_pokemon.h"
@@ -200,7 +201,6 @@
 #include "tv_segment.h"
 #include "underground.h"
 #include "union_room.h"
-#include "unk_020298BC.h"
 #include "unk_02033200.h"
 #include "unk_020363E8.h"
 #include "unk_02038FFC.h"
@@ -2939,7 +2939,7 @@ static BOOL ImageClipsSlotHasData(FieldSystem *fieldSystem, int param1, int slot
             return FALSE;
         }
     } else {
-        if (!sub_02029D2C(imageClips, slot)) {
+        if (!ImageClips_ContestPhotoHasData(imageClips, slot)) {
             return FALSE;
         }
     }
@@ -3242,7 +3242,7 @@ static BOOL ScrCmd_OpenPoffinCooking(ScriptContext *ctx)
     void **poffinBerrySelectionCtx = FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_PARTY_MANAGEMENT_DATA);
 
     u8 isInGroup = ScriptContext_ReadHalfWord(ctx);
-    *poffinBerrySelectionCtx = PoffinBerrySelectionContext_Create(ctx->fieldSystem, isInGroup, HEAP_ID_FIELD2);
+    *poffinBerrySelectionCtx = PoffinBerrySelectionContext_NewLocal(ctx->fieldSystem, isInGroup, HEAP_ID_FIELD2);
 
     ScriptContext_Pause(ctx, sub_02041CC8);
     return TRUE;
@@ -6207,7 +6207,7 @@ static BOOL ScrCmd_GivePoffin(ScriptContext *ctx)
 
     u8 smoothness = ScriptContext_GetVar(ctx);
     Poffin *poffin = Poffin_New(HEAP_ID_FIELD1);
-    int poffinFlavor = Poffin_MakePoffin(poffin, flavors, smoothness, FALSE);
+    enum PoffinType poffinType = Poffin_MakePoffin(poffin, flavors, smoothness, FALSE);
     PoffinCase *poffinCase = SaveData_GetPoffinCase(ctx->fieldSystem->saveData);
     u16 slotId = PoffinCase_AddPoffin(poffinCase, poffin);
 
@@ -6216,7 +6216,7 @@ static BOOL ScrCmd_GivePoffin(ScriptContext *ctx)
     if (slotId == POFFIN_NONE) {
         *destVar = POFFIN_NONE;
     } else {
-        *destVar = poffinFlavor;
+        *destVar = poffinType;
     }
 
     return FALSE;

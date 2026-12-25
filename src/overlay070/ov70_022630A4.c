@@ -887,7 +887,7 @@ static BOOL ov70_02263414(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DE
         ov70_02262E88(param0, 21);
         break;
     case 18:
-        if (!((Sound_IsEffectPlaying(1448) == 0) && (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)))) {
+        if (!(!Sound_IsEffectPlaying(SEQ_SE_PL_EFF03_4_sseq) && (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)))) {
             break;
         }
 

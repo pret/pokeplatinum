@@ -271,7 +271,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (14 * 8);
         param0->unk_250[0] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[0], 0);
+        Sprite_SetAnimateFlag(param0->unk_250[0], FALSE);
         Sprite_SetDrawFlag(param0->unk_250[0], FALSE);
 
         ov77_021D54E8(1, param0, 0, &v2, &param0->unk_294[2], 1, NNS_G2D_VRAM_TYPE_2DSUB);
@@ -280,7 +280,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (14 * 8) + (192 << FX32_SHIFT);
         param0->unk_250[1] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[1], 0);
+        Sprite_SetAnimateFlag(param0->unk_250[1], FALSE);
         Sprite_SetDrawFlag(param0->unk_250[1], FALSE);
 
         ov77_021D54E8(2, param0, 0, &v2, &param0->unk_294[1], 1, NNS_G2D_VRAM_TYPE_2DMAIN);
@@ -289,7 +289,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (14 * 8);
         param0->unk_250[2] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[2], 0);
+        Sprite_SetAnimateFlag(param0->unk_250[2], FALSE);
         Sprite_SetDrawFlag(param0->unk_250[2], FALSE);
 
         ov77_021D54E8(3, param0, 0, &v2, &v1, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
@@ -298,7 +298,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (14 * 8);
         param0->unk_250[3] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[3], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[3], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[3], FALSE);
 
         ov77_021D54E8(6, param0, 0, &v2, &v1, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
@@ -307,7 +307,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (14 * 8);
         param0->unk_250[10] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[10], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[10], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[10], FALSE);
 
         ov77_021D54E8(7, param0, 1, &v2, &v1, 0, NNS_G2D_VRAM_TYPE_2DMAIN);
@@ -316,7 +316,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (12 * 8);
         param0->unk_250[11] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[11], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[11], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[11], FALSE);
         Sprite_SetAffineOverwriteMode(param0->unk_250[11], 1);
 
@@ -326,7 +326,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (12 * 8) + (192 << FX32_SHIFT);
         param0->unk_250[12] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[12], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[12], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[12], FALSE);
         Sprite_SetAffineOverwriteMode(param0->unk_250[12], 1);
 
@@ -336,12 +336,12 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (0xd * 8);
         param0->unk_250[13] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[13], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[13], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[13], FALSE);
 
         param0->unk_250[14] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[14], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[14], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[14], FALSE);
 
         ov77_021D54E8(10, param0, 3, &v2, &v1, 0, NNS_G2D_VRAM_TYPE_2DSUB);
@@ -350,12 +350,12 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
         v2.position.y = FX32_ONE * (0xd * 8) + (192 << FX32_SHIFT);
         param0->unk_250[15] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[15], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[15], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[15], FALSE);
 
         param0->unk_250[16] = SpriteList_AddAffine(&v2);
 
-        Sprite_SetAnimateFlag(param0->unk_250[16], 1);
+        Sprite_SetAnimateFlag(param0->unk_250[16], TRUE);
         Sprite_SetDrawFlag(param0->unk_250[16], FALSE);
 
         for (v0 = 0; v0 < 6; v0++) {
@@ -365,7 +365,7 @@ void ov77_021D5C3C(UnkStruct_ov77_021D5564 *param0)
             v2.position.y = FX32_ONE * v5[v0];
             param0->unk_250[v3[v0]] = SpriteList_AddAffine(&v2);
 
-            Sprite_SetAnimateFlag(param0->unk_250[v3[v0]], 1);
+            Sprite_SetAnimateFlag(param0->unk_250[v3[v0]], TRUE);
             Sprite_SetDrawFlag(param0->unk_250[v3[v0]], FALSE);
         }
     }
@@ -384,7 +384,7 @@ void ov77_021D5FB4(UnkStruct_ov77_021D5564 *param0, UnkStruct_ov77_021D6734 *par
         for (v0 = 0; v0 < 16; v0++) {
             v3 = ov77_021D6794(param1, v0);
             (*v3) = SpriteList_AddAffine(&v2);
-            Sprite_SetAnimateFlag(*v3, 0);
+            Sprite_SetAnimateFlag(*v3, FALSE);
             Sprite_SetDrawFlag(*v3, FALSE);
         }
     }
@@ -415,11 +415,11 @@ void ov77_021D603C(UnkStruct_ov77_021D5564 *param0, const u8 param1, const u8 pa
     Sprite_SetDrawFlag(param0->unk_250[param1], param2);
 }
 
-void ov77_021D6050(UnkStruct_ov77_021D5564 *param0, const u8 param1)
+void ov77_021D6050(UnkStruct_ov77_021D5564 *param0, const u8 animate)
 {
-    Sprite_SetAnimateFlag(param0->unk_250[0], param1);
-    Sprite_SetAnimateFlag(param0->unk_250[2], param1);
-    Sprite_SetAnimateFlag(param0->unk_250[1], param1);
+    Sprite_SetAnimateFlag(param0->unk_250[0], animate);
+    Sprite_SetAnimateFlag(param0->unk_250[2], animate);
+    Sprite_SetAnimateFlag(param0->unk_250[1], animate);
 }
 
 void ov77_021D607C(UnkStruct_ov77_021D5564 *param0)

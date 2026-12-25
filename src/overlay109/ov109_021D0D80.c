@@ -3032,7 +3032,12 @@ static void ov109_021D3600(SysTask *param0, void *param1)
     switch (v0->unk_00) {
     case 0:
         if (v0->unk_0C < 4) {
-            int v1[4] = { 1501, 1501, 1501, 1603 };
+            int v1[4] = {
+                SEQ_SE_DP_DECIDE_sseq,
+                SEQ_SE_DP_DECIDE_sseq,
+                SEQ_SE_DP_DECIDE_sseq,
+                SEQ_SE_DP_CON_016_sseq,
+            };
 
             v0->unk_04--;
 

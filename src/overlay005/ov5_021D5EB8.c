@@ -79,7 +79,7 @@ typedef struct {
     VecFx32 unk_B8C;
     void *unk_B98;
     BOOL unk_B9C;
-    u16 unk_BA0;
+    u16 seqID;
     u16 unk_BA2;
     u16 unk_BA4;
     u16 unk_BA6;
@@ -231,7 +231,7 @@ typedef struct {
 static void ov5_021D5FE4(SysTask *param0, void *param1);
 static void ov5_021D60B4(SysTask *param0, void *param1);
 static int ov5_021D6178(int param0, int param1);
-static void ov5_021DB4B8(UnkStruct_ov5_021DB4B8 *param0, int param1);
+static void ov5_021DB4B8(UnkStruct_ov5_021DB4B8 *param0, int seqID);
 static void ov5_021DB4E4(UnkStruct_ov5_021DB4B8 *param0);
 static void ov5_021D64E4(int param0, int param1);
 static void ov5_021D64FC(UnkStruct_ov5_021D64FC *param0, int param1, int param2, int param3);
@@ -2102,7 +2102,7 @@ static void ov5_021D7658(SysTask *param0, void *param1)
 
         v2->unk_B4[0] = 0;
 
-        ov5_021DB4B8(v0, 1593);
+        ov5_021DB4B8(v0, SEQ_SE_DP_T_AME_sseq);
         v0->unk_BA2 = 1;
         break;
     case 1:
@@ -2129,7 +2129,7 @@ static void ov5_021D7658(SysTask *param0, void *param1)
         }
 
         ov5_021D7568(v0, ov5_021D78A4, 20, 10, 1, ov5_021D7960);
-        ov5_021DB4B8(v0, 1593);
+        ov5_021DB4B8(v0, SEQ_SE_DP_T_AME_sseq);
         v0->unk_BA2 = 3;
         break;
     case 3:
@@ -3874,7 +3874,7 @@ static void ov5_021D9984(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 
     param1->unk_B4[1] = 0;
     param1->unk_B4[2] = 0;
 
-    ov5_021DB4B8(param0, 1595);
+    ov5_021DB4B8(param0, SEQ_SE_DP_T_OOAME_sseq);
 }
 
 static BOOL ov5_021D9A0C(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 *param1)
@@ -3911,7 +3911,7 @@ static void ov5_021D9A58(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 
     param1->unk_B4[2] = 0;
 
     ov5_021D7568(param0, ov5_021DA0A8, 20, 5, 1, ov5_021DA1A8);
-    ov5_021DB4B8(param0, 1595);
+    ov5_021DB4B8(param0, SEQ_SE_DP_T_OOAME_sseq);
 }
 
 static void ov5_021D9AEC(UnkStruct_ov5_021DB4B8 *param0, UnkStruct_ov5_021D9984 *param1)
@@ -5276,18 +5276,18 @@ static void ov5_021DB48C(SysTask *param0, void *param1)
     ov5_021D9DFC(v0, v1, 1, 19311, (GX_RGB(1, 1, 1)), 0, 0);
 }
 
-static void ov5_021DB4B8(UnkStruct_ov5_021DB4B8 *param0, int param1)
+static void ov5_021DB4B8(UnkStruct_ov5_021DB4B8 *param0, int seqID)
 {
     GF_ASSERT(param0->unk_B9C == 0);
     param0->unk_B9C = 1;
-    param0->unk_BA0 = param1;
+    param0->seqID = seqID;
 
-    Sound_PlayEffect(param1);
+    Sound_PlayEffect(seqID);
 }
 
 static void ov5_021DB4E4(UnkStruct_ov5_021DB4B8 *param0)
 {
-    Sound_StopEffect(param0->unk_BA0, 0);
+    Sound_StopEffect(param0->seqID, 0);
     param0->unk_B9C = 0;
 }
 

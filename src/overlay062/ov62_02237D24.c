@@ -33,6 +33,7 @@
 #include "graphics.h"
 #include "gx_layers.h"
 #include "heap.h"
+#include "image_clips.h"
 #include "message.h"
 #include "palette.h"
 #include "pokedex.h"
@@ -46,7 +47,6 @@
 #include "touch_screen_actions.h"
 #include "unk_02012744.h"
 #include "unk_0202419C.h"
-#include "unk_020298BC.h"
 #include "unk_02030A80.h"
 #include "unk_0208B284.h"
 #include "vram_transfer.h"
@@ -425,11 +425,11 @@ static BOOL ov62_022380B0(UnkStruct_0208C06C *param0)
         ov62_02231B8C(param0);
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             ov62_022348B8(param0, 0, v1->unk_0C, v1->unk_04);
             param0->unk_08++;
         } else {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             ov62_02233704(param0, 47);
             Sound_PlayEffect(SEQ_SE_PL_BREC12);
 
@@ -854,14 +854,14 @@ static BOOL ov62_02238B70(UnkStruct_0208C06C *param0)
         ov62_02231B8C(param0);
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
             ov62_022348B8(param0, 1, v1->unk_0C, v1->unk_04);
             v0->unk_2E4 = 0;
             param0->unk_0C = 0;
             sub_0208B9E0(param0->unk_6F0, 0);
             ov62_0222FB60(param0, 3);
         } else {
-            Sound_StopEffect(1381, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             Sound_PlayEffect(SEQ_SE_PL_BREC12);
             param0->unk_08++;
         }

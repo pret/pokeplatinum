@@ -449,7 +449,7 @@ static BOOL VsSeeker_ExecuteTask(FieldTask *taskMan)
         }
         break;
     case VS_SEEKER_STATE_WAIT_FOR_VS_SEEKER_SFX:
-        if (Sound_IsEffectPlaying(SEQ_SE_DP_VS_SEEKER_BEEP) == FALSE) {
+        if (!Sound_IsEffectPlaying(SEQ_SE_DP_VS_SEEKER_BEEP)) {
             FieldSystem_EndVsSeekerTask(vsSeeker->playerStateTask);
             VsSeekerSystem_SetState(vsSeeker, VS_SEEKER_STATE_DONE);
         }

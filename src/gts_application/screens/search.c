@@ -280,7 +280,7 @@ static void GTSSearch_InitSprites(GTSApplicationState *appState)
 
     appState->cursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->cursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->cursorSprite, TRUE);
     Sprite_SetAnim(appState->cursorSprite, 0);
     Sprite_SetExplicitPriority(appState->cursorSprite, 1);
     NetworkIcon_Init();
@@ -545,7 +545,7 @@ static int GTSSearch_WaitForSearchResults(GTSApplicationState *appState)
         case GTS_RESULT_6_FOUND:
         case GTS_RESULT_7_FOUND:
             appState->searchResultCount = errCode;
-            Sound_StopEffect(1535, 0);
+            Sound_StopEffect(SEQ_SE_DP_Z_SEARCH_sseq, 0);
             GTSAvatar_ShowSearchResults(appState, errCode, 1);
             appState->currentScreenInstruction = GTS_SEARCH_SHOW_RESULTS_MESSAGE;
             break;

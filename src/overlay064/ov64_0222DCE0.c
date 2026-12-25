@@ -1182,7 +1182,7 @@ static void ov64_0222E9A4(UnkStruct_ov64_0222E21C *param0, enum HeapID heapID)
 
         param0->unk_270[v1] = SpriteList_AddAffine(&v0[v1]);
 
-        Sprite_SetAnimateFlag(param0->unk_270[v1], 1);
+        Sprite_SetAnimateFlag(param0->unk_270[v1], TRUE);
         Sprite_SetDrawFlag(param0->unk_270[v1], FALSE);
         Sprite_SetAnim(param0->unk_270[v1], v1);
     }
@@ -2284,7 +2284,7 @@ static void ov64_0222FF5C(UnkStruct_ov64_0222F0C4 *param0)
 
     param0->unk_108 = 0;
 
-    Sprite_SetAnimateFlag(param0->unk_104, 1);
+    Sprite_SetAnimateFlag(param0->unk_104, TRUE);
 
     v1 = param0->unk_04;
 
@@ -2325,7 +2325,7 @@ static void ov64_02230044(UnkStruct_ov64_0222F0C4 *param0)
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
 
     Sprite_SetDrawFlag(param0->unk_104, FALSE);
-    Sprite_SetAnimateFlag(param0->unk_104, 0);
+    Sprite_SetAnimateFlag(param0->unk_104, FALSE);
 }
 
 static void ov64_02230074(UnkStruct_ov64_02230074 *param0, UnkStruct_ov64_0222E21C *param1, const UnkStruct_ov64_0223221C *param2, u32 param3, u32 param4)

@@ -1640,7 +1640,7 @@ static void ov70_0225EC20(UnkStruct_ov70_0225EC20 *param0, UnkStruct_ov70_0225E4
         param0->unk_50[v2] = SpriteList_Add(&v1);
 
         Sprite_SetAnim(param0->unk_50[v2], v2);
-        Sprite_SetAnimateFlag(param0->unk_50[v2], 1);
+        Sprite_SetAnimateFlag(param0->unk_50[v2], TRUE);
         Sprite_SetDrawFlag(param0->unk_50[v2], FALSE);
     }
 

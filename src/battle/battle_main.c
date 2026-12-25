@@ -1573,7 +1573,7 @@ static void SysTask_UpdateRedHPSound(SysTask *task, void *inBattleSys)
     if (BattleSystem_GetRedHPSoundFlag(battleSys)) {
         int delay = BattleSystem_GetRedHPSoundEffectDelay(battleSys);
 
-        if (Sound_IsEffectPlaying(SEQ_SE_DP_HINSI) == FALSE) {
+        if (!Sound_IsEffectPlaying(SEQ_SE_DP_HINSI)) {
             if (--delay == 0) {
                 Sound_PlayEffect(SEQ_SE_DP_HINSI);
                 BattleSystem_SetRedHPSoundEffectDelay(battleSys, 4);

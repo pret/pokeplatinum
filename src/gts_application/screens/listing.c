@@ -236,7 +236,7 @@ static void GTSListing_InitSprites(GTSApplicationState *appState)
 
     appState->listingCursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->listingCursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->listingCursorSprite, TRUE);
     Sprite_SetAnim(appState->listingCursorSprite, 37);
     NetworkIcon_Init();
 }

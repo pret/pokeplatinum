@@ -120,7 +120,7 @@ BOOL ScrCmd_WaitSE(ScriptContext *ctx)
 
 static BOOL ScriptContext_IsFanfareFinished(ScriptContext *ctx)
 {
-    return Sound_IsEffectPlaying(ctx->data[0]) == FALSE;
+    return !Sound_IsEffectPlaying(ctx->data[0]);
 }
 
 BOOL ScrCmd_PlayCry(ScriptContext *ctx)
