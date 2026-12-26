@@ -224,7 +224,7 @@ static void Task_ShowIntroScreen(SysTask *task, void *taskMan)
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_CONNECTED], TRUE);
 
     PrintIntroMessage(graphics);
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
     EndTask(taskMan);
 }
 
@@ -239,7 +239,7 @@ static void Task_Searching(SysTask *task, void *taskMan)
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_WIFI_BARS], 1);
 
     PrintSearchingMessage(graphics);
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
     EndTask(taskMan);
 }
 
@@ -253,7 +253,7 @@ static void Task_ShowUnusableError(SysTask *task, void *taskMan)
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_CONNECTED], TRUE);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_ERROR_BUBBLE], 2);
     PrintUnusableError(graphics);
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
     EndTask(taskMan);
 }
 
@@ -267,7 +267,7 @@ static void Task_ShowDontMoveError(SysTask *task, void *taskMan)
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_CONNECTED], TRUE);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_ERROR_BUBBLE], 2);
     PrintDontMoveError(graphics);
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
     EndTask(taskMan);
 }
 
@@ -283,7 +283,7 @@ static void Task_ShowResults(SysTask *task, void *taskMan)
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_CONNECTED], 0);
 
     PrintSearchResults(graphics, results);
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
     EndTask(taskMan);
 }
 

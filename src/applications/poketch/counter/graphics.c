@@ -179,7 +179,7 @@ static void Task_UpdateButtonSprite(SysTask *task, void *taskMan)
 
     switch (graphics->counterData->buttonPosition) {
     case COUNTER_BUTTON_PRESSED:
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010);
         PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 1);
         break;
     case COUNTER_BUTTON_UNPRESSED:

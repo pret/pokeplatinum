@@ -228,7 +228,7 @@ static BOOL State_UpdateApp(PoketchMatchupChecker *appData)
                     PoketchMatchupCheckerGraphics_StartTask(appData->graphics, MATCHUP_CHECKER_GRAPHICS_PRESS_BUTTON);
                     appData->subState = 2;
                 } else {
-                    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+                    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
                 }
                 break;
             }

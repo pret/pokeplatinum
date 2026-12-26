@@ -1353,7 +1353,7 @@ static BOOL FrontierScrCmd_6E(FrontierScriptContext *ctx)
     MI_CpuClear8(dto, sizeof(FieldBattleDTO));
 
     sub_0202F298(fieldData->saveData, HEAP_ID_FIELD2, &v0, dto, 0);
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, BATTLE_TRAINER_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, SEQ_BATTLE_TRAINER, 1);
     BattleFrontier_RunSubApp(ctx->scriptMan->frontier, &gBattleApplicationTemplate, dto, 1, NULL);
 
     return TRUE;
@@ -2153,7 +2153,7 @@ static BOOL FrontierScrCmd_3F(FrontierScriptContext *ctx)
     fieldData = BattleFrontier_GetFieldData(ctx->scriptMan->frontier);
     ctx->data[0] = FrontierScriptContext_GetVar(ctx);
 
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, BATTLE_TRAINER_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, SEQ_BATTLE_TRAINER, 1);
 
     v1 = Heap_Alloc(HEAP_ID_FIELD2, sizeof(UnkStruct_ov104_02231148));
     v1->unk_14 = BattleFrontier_GetFacilityStruct(ctx->scriptMan->frontier);
@@ -2389,7 +2389,7 @@ static BOOL FrontierScrCmd_PlayFrontierBrainEncounterEffect(FrontierScriptContex
 
     ov104_0223D554(graphics, &v2, &v3);
     BattleFrontier_PlayFrontierBrainEncounterEffect(facility, graphics->bgConfig, graphics->spriteSystem, graphics->spriteMan, graphics->plttData, &ctx->data[0], v2, v3);
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, BATTLE_FRONTIER_BRAIN_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, SEQ_BATTLE_FRONTIER_BRAIN, 1);
     FrontierScriptContext_Pause(ctx, WaitForFrontierBrainEncounterEffectFinished);
 
     return TRUE;

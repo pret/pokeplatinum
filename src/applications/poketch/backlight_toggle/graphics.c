@@ -149,7 +149,7 @@ static void Task_UpdateSwitch(SysTask *task, void *taskMan)
     BacklightToggleGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const BacklightData *backlight = PoketchTask_GetConstTaskData(taskMan);
 
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
 
     if (backlight->isOn) {
         PoketchAnimation_UpdateAnimationIdx(graphics->animation, 0);

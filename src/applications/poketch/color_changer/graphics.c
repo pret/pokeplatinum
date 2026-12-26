@@ -149,7 +149,7 @@ static void Task_UpdateColor(SysTask *task, void *taskMan)
     ColorChangerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const ColorChangerData *colorData = PoketchTask_GetConstTaskData(taskMan);
 
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
     PoketchGraphics_LoadActivePalette(0, 0);
     PoketchAnimation_SetSpritePosition(graphics->sprite, (COLOR_SLIDER_LEFT_X + (COLOR_SLIDER_WIDTH * colorData->color)) << FX32_SHIFT, FX32_CONST(COLOR_SLIDER_Y));
     EndTask(taskMan);

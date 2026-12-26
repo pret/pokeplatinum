@@ -547,7 +547,7 @@ AmitySquare_EastReceptionist:
     End
 
 AmitySquare_Receptionist:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     BufferPartyMonNickname 0, VAR_FOLLOWER_MON_PARTY_ID
@@ -906,7 +906,7 @@ AmitySquare_PrepareShowFollower:
     End
 
 AmitySquare_FollowerMon:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     BufferPartyMonNickname 0, VAR_FOLLOWER_MON_PARTY_ID
@@ -916,7 +916,7 @@ AmitySquare_FollowerMon:
     End
 
 AmitySquare_GiftMan:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfSet FLAG_DAILY_RECEIVED_AMITY_SQUARE_MAN_GIFT, AmitySquare_GiftMan_ReceivedGift
@@ -935,7 +935,7 @@ AmitySquare_GiftMan_ItemGift:
     GoToIfCannotFitItem LOCAL_VAR_ITEM_OR_ACCESSORY_ID, LOCAL_VAR_ITEM_OR_ACCESSORY_COUNT, VAR_RESULT, AmitySquare_GiftMan_CannotFitItem
     BufferPlayerName 0
     BufferItemNamePlural 1, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare SEQ_FANFA4
     Message AmitySquare_Text_PlayerReceivedItem
     WaitFanfare
     AddItem LOCAL_VAR_ITEM_OR_ACCESSORY_ID, LOCAL_VAR_ITEM_OR_ACCESSORY_COUNT, VAR_RESULT
@@ -1122,7 +1122,7 @@ AmitySquare_DoWarp:
     ScrCmd_338
     ApplyMovement LOCALID_FOLLOWER_MON, AmitySquare_Movement_FollowerMonFaceSouthSetInvisible
     WaitMovement
-    PlaySE SEQ_SE_DP_GYURU_sseq
+    PlaySE SEQ_SE_DP_GYURU
     CallIfEq VAR_0x8003, 1, AmitySquare_SetPositionsWarp1
     CallIfEq VAR_0x8003, 2, AmitySquare_SetPositionsWarp2
     CallIfEq VAR_0x8003, 3, AmitySquare_SetPositionsWarp3

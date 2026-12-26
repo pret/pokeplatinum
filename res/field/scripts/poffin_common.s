@@ -8,7 +8,7 @@
     End
 
 PoffinCommon_PokefanF:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     Message PoffinCommon_Text_HereYouMayCookPoffins
@@ -52,7 +52,7 @@ PoffinCommon_FadeOut:
 
 PoffinCommon_ReturnToFieldFadeIn:
     ReturnToField
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     FadeScreenIn

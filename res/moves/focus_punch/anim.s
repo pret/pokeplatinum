@@ -6,7 +6,7 @@ L_0:
 
 L_1:
     LoadParticleResource 0, focus_punch_spa
-    PlaySoundEffectL SEQ_SE_DP_W082_sseq
+    PlaySoundEffectL SEQ_SE_DP_W082
     CreateEmitter 0, 2, EMITTER_CB_SET_POS_TO_ATTACKER
     WaitForAllEmitters
     UnloadParticleSystem 0
@@ -19,7 +19,7 @@ L_2:
     CreateEmitter 0, 5, EMITTER_CB_SET_POS_TO_DEFENDER
     CreateEmitter 0, 1, EMITTER_CB_SET_POS_TO_DEFENDER
     CreateEmitter 0, 0, EMITTER_CB_SET_POS_TO_DEFENDER
-    PlaySoundEffectR SEQ_SE_DP_W025B_sseq
+    PlaySoundEffectR SEQ_SE_DP_W025B
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
     SwitchBg MOVE_BG_FOCUS_PUNCH, BATTLE_BG_SWITCH_MODE_FADE

@@ -399,7 +399,7 @@ static void BoxGraphics_ScreenFadeBothToBlackLogIn(SysTask *unused, void *param)
 
     switch (header->state) {
     case BOX_GRAPHICS_TASK_START:
-        Sound_PlayEffect(SEQ_SE_DP_PC_LOGIN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_PC_LOGIN);
         G2_SetBlendAlpha(GX_BLEND_PLANEMASK_NONE, GX_BLEND_ALL, 0x6, 0xa);
         StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 8, 1, HEAP_ID_BOX_GRAPHICS);
         header->state++;
@@ -478,7 +478,7 @@ static void BoxGraphics_ChangeToNewBox(SysTask *unused, void *param)
 
         BoxView_Show(&boxGraphics->box, &boxApp->customization, boxChangeDirection, TRUE);
         BoxView_StartScroll(&boxGraphics->box, &boxApp->customization, boxChangeDirection);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         header->state++;
     case CHANGE_BOX_STATE_WAIT_SWITCH_DONE:
         if (BoxView_IsScrollDone(&boxGraphics->box) == 0) {
@@ -507,7 +507,7 @@ static void BoxGraphics_MoveCursor(SysTask *unused, void *param)
 
     switch (header->state) {
     case BOX_GRAPHICS_TASK_START:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         BoxCursorGraphics_StartMove(&(boxGraphics->cursorGraphics));
         BoxItemIconGraphics_UpdatePreviewIcon(boxGraphics->itemIconGraphics);
         header->state++;
@@ -960,7 +960,7 @@ static void BoxGraphics_UpdateMenuCursor(SysTask *unused, void *param)
     BoxGraphics *boxGraphics = header->boxGraphics;
     const BoxApplication *boxApp = boxGraphics->boxApp;
 
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
     BoxMenuGraphics_DrawMenuCursor(&(boxGraphics->menuGraphics), &(boxApp->boxMenu));
     BoxGraphicsTaskHeader_Free(header);
 }
@@ -971,7 +971,7 @@ static void BoxGraphics_UpdateMenuMarkings(SysTask *unused, void *param)
     BoxGraphics *boxGraphics = header->boxGraphics;
     const BoxApplication *boxApp = boxGraphics->boxApp;
 
-    Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_DECIDE);
     BoxMenuGraphics_UpdateMarkings(&(boxGraphics->menuGraphics), &(boxApp->boxMenu));
     BoxGraphicsTaskHeader_Free(header);
 }
@@ -1002,7 +1002,7 @@ static void BoxGraphics_ScrollBoxSelectionPopup(SysTask *unused, void *param)
 
     switch (header->state) {
     case BOX_GRAPHICS_TASK_START:
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         BoxPopupGraphics_ScrollBoxSelection(&(boxGraphics->popupGraphics));
         header->state++;
         break;
@@ -1056,7 +1056,7 @@ static void BoxGraphics_PressBoxButton(SysTask *unused, void *param)
 
     switch (header->state) {
     case PRESS_BOX_BUTTON_STATE_START:
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         BoxCursorGraphics_StartButtonPressAnimation(&(boxGraphics->cursorGraphics));
         header->state++;
         break;
@@ -1098,7 +1098,7 @@ static void BoxGraphics_OpenPartyPopup(SysTask *unused, void *param)
 
     switch (header->state) {
     case BOX_GRAPHICS_TASK_START:
-        Sound_PlayEffect(SEQ_SE_DP_OPEN7_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_OPEN7);
         BoxCursorGraphics_RaisePriority(&(boxGraphics->cursorGraphics));
         BoxPartyGraphics_Open(&(boxGraphics->partyGraphics));
         header->state++;
@@ -1128,7 +1128,7 @@ static void BoxGraphics_ClosePartyPopup(SysTask *unused, void *param)
 
         header->state++;
     case CLOSE_PARTY_POPUP_STATE_CLOSE:
-        Sound_PlayEffect(SEQ_SE_DP_CLOSE7_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_CLOSE7);
         BoxPartyGraphics_Close(&(boxGraphics->partyGraphics));
         header->state++;
         break;
@@ -1363,7 +1363,7 @@ static void BoxGraphics_ScreenFadeBothToBlackLogOff(SysTask *unused, void *param
 
     switch (header->state) {
     case BOX_GRAPHICS_TASK_START:
-        Sound_PlayEffect(SEQ_SE_DP_PC_LOGOFF_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_PC_LOGOFF);
         StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, HEAP_ID_BOX_GRAPHICS);
         header->state++;
         break;

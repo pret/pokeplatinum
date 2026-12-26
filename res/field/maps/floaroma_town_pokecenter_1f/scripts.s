@@ -23,7 +23,7 @@ FloaromaTownPokecenter1F_BattleGirl:
     End
 
 FloaromaTownPokecenter1F_AceTrainerF:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfGe VAR_VALLEY_WINDWORKS_TEAM_GALACTIC_STATE, 2, FloaromaTownPokecenter1F_LongWayToEternaCity

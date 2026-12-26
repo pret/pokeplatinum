@@ -446,7 +446,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
         }
 
         WiFiEarth_FreeListMenu(wifiEarth);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (choice) {
         default:
@@ -503,7 +503,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
         }
 
         WiFiEarth_FreeListMenu(wifiEarth);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         if (country != MENU_CANCEL) {
             country = GeonetLocations_GetLocationList(0)[country];
@@ -547,7 +547,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
         }
 
         WiFiEarth_FreeListMenu(wifiEarth);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         if (region != MENU_CANCEL) {
             u32 countryIndex = GeonetLocations_GetIndexFromCountry(wifiEarth->country2);
@@ -628,7 +628,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
 
         if (JOY_NEW(PAD_BUTTON_B) || (wifiEarth->touchKeys & PAD_BUTTON_B)) {
             Window_EraseStandardFrame(&wifiEarth->exitButtonWindow, 0);
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             Window_FillRectWithColor(&wifiEarth->messageWindow, 15, 0, 0, 27 * 8, 4 * 8);
 
             if (wifiEarth->country1 == Country_Text_None) {
@@ -644,7 +644,7 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
                 WiFiEarth_ShowNearestMarker(wifiEarth);
 
                 if (wifiEarth->inspectMode == TRUE) {
-                    Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_DECIDE);
                 }
                 break;
             }
@@ -670,9 +670,9 @@ BOOL WiFiEarth_Main(ApplicationManager *appMan, int *state)
                 *state = WIFI_EARTH_STATE_ZOOM_TRANSITION;
 
                 if (wifiEarth->zoomMode == WIFI_EARTH_ZOOM_OUT) {
-                    Sound_PlayEffect(SEQ_SE_PL_TIMER03_sseq_1);
+                    Sound_PlayEffect(SEQ_SE_PL_FTIMER03);
                 } else {
-                    Sound_PlayEffect(SEQ_SE_PL_TIMER03_sseq_1);
+                    Sound_PlayEffect(SEQ_SE_PL_FTIMER03);
                 }
             }
         }
@@ -1039,7 +1039,7 @@ static BOOL WiFiEarth_ShowMessage(WiFiEarthData *wifiEarth, u32 entryId, BOOL au
 static void WiFiEarth_SetCursorPos(ListMenu *listMenu, u32 unused, u8 mute)
 {
     if (mute == 0) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }
 

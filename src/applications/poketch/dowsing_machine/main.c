@@ -167,7 +167,7 @@ static BOOL State_UpdateApp(PoketchDowsingMachine *appData)
     case 0:
         if (CheckScreenTapped(appData, &x, &y)) {
             FindNearbyHiddenItems(appData, x, y);
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009);
             PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING);
             appData->subState = 1;
         }
@@ -198,7 +198,7 @@ static BOOL State_UpdateApp(PoketchDowsingMachine *appData)
         break;
     case 3:
         if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009);
             PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING);
             appData->subState = 1;
         }

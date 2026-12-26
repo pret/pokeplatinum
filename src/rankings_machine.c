@@ -347,7 +347,7 @@ static int RankingsMachine_HandleRecordsListInput(RankingsMachineManager *machin
     s32 input = ListMenu_ProcessInput(machineMan->listMenu);
 
     if (JOY_NEW(PAD_BUTTON_B)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         RankingsMachine_RemoveRecordsList(machineMan);
         return STATE_FREE;
     }
@@ -356,7 +356,7 @@ static int RankingsMachine_HandleRecordsListInput(RankingsMachineManager *machin
         return STATE_HANDLE_RECORDS_LIST_INPUT;
     }
 
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
 
     switch (input) {
     case MENU_NOTHING_CHOSEN:
@@ -383,13 +383,13 @@ static int RankingsMachine_StateShowRankingList(RankingsMachineManager *machineM
 static int RankingsMachine_HandleRankingListInput(RankingsMachineManager *machineMan)
 {
     if (JOY_NEW(PAD_BUTTON_B | PAD_BUTTON_A)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         RankingsMachine_RemoveRankingList(machineMan);
         return STATE_PRINT_RECORD_TITLES;
     }
 
     if (JOY_NEW(PAD_BUTTON_SELECT)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         RankingsMachine_PrepareForDeletingRecord(machineMan);
         return STATE_HANDLE_DELETE_RANKINGS_INPUT;
     }
@@ -400,13 +400,13 @@ static int RankingsMachine_HandleRankingListInput(RankingsMachineManager *machin
 static int RankingsMachine_HandleDeleteRankingInput(RankingsMachineManager *machineMan)
 {
     if (JOY_NEW(PAD_BUTTON_B)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         RankingsMachine_PrintRecordExplanation(machineMan);
         return STATE_HANDLE_RANKINGS_LIST_INPUT;
     }
 
     if (JOY_NEW(PAD_BUTTON_A)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         machineMan->deleteState = 0;
         machineMan->rankingToDelete = &(machineMan->machineRankings[machineMan->selectedRecordID].rankingsInfo[machineMan->rankingIDs[machineMan->cursorPos]]);
 
@@ -419,7 +419,7 @@ static int RankingsMachine_HandleDeleteRankingInput(RankingsMachineManager *mach
 
     if (JOY_NEW(PAD_KEY_UP)) {
         if (machineMan->cursorPos > 0) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             --machineMan->cursorPos;
             ManagedSprite_SetPositionXY(machineMan->managedSprites[MANAGED_SPRITE_CURSOR], 126, 16 + 16 * machineMan->cursorPos);
         }
@@ -427,7 +427,7 @@ static int RankingsMachine_HandleDeleteRankingInput(RankingsMachineManager *mach
 
     if (JOY_NEW(PAD_KEY_DOWN)) {
         if (machineMan->cursorPos < machineMan->lastRankingID - 1) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             ++machineMan->cursorPos;
             ManagedSprite_SetPositionXY(machineMan->managedSprites[MANAGED_SPRITE_CURSOR], 126, 16 + 16 * machineMan->cursorPos);
         }
@@ -498,7 +498,7 @@ static int RankingsMachine_CantDeleteOwnRanking(RankingsMachineManager *machineM
 {
     switch (machineMan->deleteState) {
     case 0:
-        Sound_PlayEffect(SEQ_SE_DP_CUSTOM06_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_CUSTOM06);
         Window_FillTilemap(&machineMan->msgBoxWindow, PIXEL_FILL(15));
         machineMan->printerID = Text_AddPrinterWithParamsAndColor(&machineMan->msgBoxWindow, FONT_MESSAGE, machineMan->text.deleteInstructions[2], 0, 0, machineMan->textDelay, TEXT_COLOR(1, 2, 15), NULL);
         ManagedSprite_SetExplicitPalette(machineMan->managedSprites[MANAGED_SPRITE_CURSOR], 2);
@@ -516,7 +516,7 @@ static int RankingsMachine_CantDeleteOwnRanking(RankingsMachineManager *machineM
             break;
         }
 
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         RankingsMachine_PrintDeleteInstruction(machineMan);
         ManagedSprite_SetExplicitPalette(machineMan->managedSprites[MANAGED_SPRITE_CURSOR], 1);
         machineMan->deleteState = 0;
@@ -805,7 +805,7 @@ static void RankingsMachine_SetCursorPos(ListMenu *listMenu, u32 unused, u8 mute
     RankingsMachineManager *machineMan = (RankingsMachineManager *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
 
     if (mute == 0) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     ListMenu_GetListAndCursorPos(listMenu, &listPos, &cursorPos);

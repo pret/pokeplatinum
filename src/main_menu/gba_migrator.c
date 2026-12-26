@@ -1788,7 +1788,7 @@ static BOOL ov97_02235590(GBAMigrator *migrator, int param1)
         migrator->unk_490.unk_44 = param1;
         ov97_02233DD0(migrator, &migrator->unk_490, 0x8 | 0x10);
         migrator->messageEntryID = -1;
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     } else {
         if (param1) {
             if (Text_IsPrinterActive(migrator->unk_490.unk_48) == 0) {
@@ -1798,7 +1798,7 @@ static BOOL ov97_02235590(GBAMigrator *migrator, int param1)
         } else {
             if (gSystem.touchPressed || gSystem.pressedKeys) {
                 RenderControlFlags_SetSpeedUpOnTouch(FALSE);
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 return TRUE;
             }
         }
@@ -1829,7 +1829,7 @@ static int GBAMigrator_Init(ApplicationManager *appMan, int *state)
     migrator->unk_12668 = String_Init(256, HEAP_ID_MIGRATE_FROM_GBA);
     migrator->unk_1266C = String_Init(256, HEAP_ID_MIGRATE_FROM_GBA);
 
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_9, SEQ_PRESENT_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_9, SEQ_PRESENT, 1);
 
     if (OS_IsTickAvailable() == 0) {
         OS_InitTick();
@@ -2048,7 +2048,7 @@ static int GBAMigrator_Main(ApplicationManager *appMan, int *state)
                     }
 
                     ov97_022343A8(migrator);
-                    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                    Sound_PlayEffect(SEQ_SE_CONFIRM);
                     break;
                 case (GBA_MAX_MONS_PER_BOX + 2):
                     if (++migrator->currentBox == GBA_MAX_PC_BOXES) {
@@ -2056,11 +2056,11 @@ static int GBAMigrator_Main(ApplicationManager *appMan, int *state)
                     }
 
                     ov97_022343A8(migrator);
-                    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                    Sound_PlayEffect(SEQ_SE_CONFIRM);
                     break;
                 case (GBA_MAX_MONS_PER_BOX + 0):
                     ov97_02234CF4(migrator, FADE_TYPE_BRIGHTNESS_OUT, 24, state);
-                    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                    Sound_PlayEffect(SEQ_SE_CONFIRM);
                     break;
                 }
             }
@@ -2105,7 +2105,7 @@ static int GBAMigrator_Main(ApplicationManager *appMan, int *state)
         ov97_02233DD0(migrator, &migrator->unk_490, 0);
         ov97_02235310(migrator);
 
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         *state = GBA_MIGRATOR_STATE_19;
     } break;
     case GBA_MIGRATOR_STATE_19:
@@ -2136,7 +2136,7 @@ static int GBAMigrator_Main(ApplicationManager *appMan, int *state)
 
         if (v2 != 10) {
             DestroyWaitDial(migrator->unk_E8F0.unk_08);
-            Sound_PlayEffect(SEQ_SE_DP_SAVE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_SAVE);
 
             if (v2 == 11) {
                 migrator->unk_490.messageEntryID = MigrateFromGBA_Text_SafelyMigratedToPlatinum;
@@ -2152,7 +2152,7 @@ static int GBAMigrator_Main(ApplicationManager *appMan, int *state)
     case GBA_MIGRATOR_STATE_22:
         if (gSystem.touchPressed || gSystem.pressedKeys) {
             ov97_02234CF4(migrator, FADE_TYPE_BRIGHTNESS_OUT, 24, state);
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
         break;
     case GBA_MIGRATOR_STATE_FADE_OUT_TO_SELECTED_MON:
