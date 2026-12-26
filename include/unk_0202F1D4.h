@@ -16,7 +16,7 @@ BOOL BattleRecording_Exists(void);
 BattleRecording *BattleRecording_Get(void);
 void *sub_0202F27C(void);
 BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *resultCode, FieldBattleDTO *dto, int recNum);
-BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *param2, int param3);
+BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *resultCode, int recNum);
 int sub_0202F3AC(SaveData *saveData, BattleRecording *recording, int recNum, u16 *param3);
 int sub_0202F41C(SaveData *saveData, int param1, int param2, int recNum, u16 *param4, u16 *param5);
 void sub_0202F4C0(int param0, int *param1, int *param2);

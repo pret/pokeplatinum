@@ -35,7 +35,7 @@ BattleRecording *gBattleRecording = NULL;
 
 static void Party_ToRecordedParty(const Party *party, RecordedParty *recParty);
 static void RecordedParty_ToParty(RecordedParty *recParty, Party *party);
-static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording);
+static BOOL BattleRecording_IsDataUninitialized(SaveData *saveData, BattleRecording *battleRecording);
 static BOOL BattleRecording_IsDataValid(SaveData *saveData, const BattleRecording *battleRecording);
 static void sub_0202F860(void *param0, u32 param1, u32 param2);
 static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const RecordedBattle *param2, int param3, int param4);
@@ -115,7 +115,7 @@ BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *resultCode, Field
 
     sub_0202F860(recBattle, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), recBattle->unk_1BEC.checksum + ((recBattle->unk_1BEC.checksum ^ 0xffff) << 16));
 
-    if (sub_0202F75C(saveData, gBattleRecording) == TRUE) {
+    if (BattleRecording_IsDataUninitialized(saveData, gBattleRecording) == TRUE) {
         *resultCode = LOAD_RESULT_EMPTY;
         return TRUE;
     }
@@ -133,11 +133,11 @@ BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *resultCode, Field
     return TRUE;
 }
 
-BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *resultCode, int param3)
+BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *resultCode, int recNum)
 {
     RecordedBattle *v0;
     UnkStruct_0202F41C *v1;
-    BattleRecording *recording = SaveData_GetBattleRecording(saveData, heapID, resultCode, param3);
+    BattleRecording *recording = SaveData_GetBattleRecording(saveData, heapID, resultCode, recNum);
 
     if (*resultCode != LOAD_RESULT_OK) {
         *resultCode = LOAD_RESULT_ERROR;
@@ -150,7 +150,7 @@ BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *resultCode, int p
 
     sub_0202F860(v0, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.checksum + ((v0->unk_1BEC.checksum ^ 0xffff) << 16));
 
-    if (sub_0202F75C(saveData, recording) == TRUE) {
+    if (BattleRecording_IsDataUninitialized(saveData, recording) == TRUE) {
         *resultCode = LOAD_RESULT_EMPTY;
         Heap_Free(recording);
         return FALSE;
@@ -347,7 +347,7 @@ static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const R
     param1->unk_26 = param3;
 }
 
-static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording)
+static BOOL BattleRecording_IsDataUninitialized(SaveData *saveData, BattleRecording *battleRecording)
 {
     RecordedBattle *recBattle = &battleRecording->unk_E8;
     UnkStruct_0202F41C *v1 = &battleRecording->unk_84;

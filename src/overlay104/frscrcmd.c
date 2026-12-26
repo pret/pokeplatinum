@@ -1365,11 +1365,11 @@ static BOOL FrontierScrCmd_FreeBattleRecording(FrontierScriptContext *ctx)
 
 static BOOL FrontierScrCmd_70(FrontierScriptContext *ctx)
 {
-    int v0;
+    int resultCode;
     FieldFrontierDTO *fieldData = BattleFrontier_GetFieldData(ctx->scriptMan->frontier);
     u16 *v2 = FrontierScriptContext_TryGetVarPointer(ctx);
 
-    *v2 = sub_0202F330(fieldData->saveData, HEAP_ID_FIELD2, &v0, 0);
+    *v2 = sub_0202F330(fieldData->saveData, HEAP_ID_FIELD2, &resultCode, 0);
     return FALSE;
 }
 
