@@ -81,9 +81,10 @@ void sub_02030AA0(UnkStruct_02030A80 *param0, SaveData *saveData)
 
 String *sub_02030B94(const UnkStruct_02030A80 *param0, enum HeapID heapID)
 {
-    String *name = String_Init((TRAINER_NAME_LEN * sizeof(charcode_t)) + 1, heapID);
+    const u32 len = (TRAINER_NAME_LEN * sizeof(charcode_t)) + 1;
+    String *name = String_Init(len, heapID);
 
-    String_CopyNumChars(name, param0->unk_00, (TRAINER_NAME_LEN * sizeof(charcode_t)) + 1);
+    String_CopyNumChars(name, param0->unk_00, len);
     return name;
 }
 
