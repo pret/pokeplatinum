@@ -130,10 +130,10 @@ static void sub_02072EB8(UnkStruct_02072EB8 *param0, u8 param1);
 static void sub_02072ED0(UnkStruct_02072EB8 *param0, u8 param1, enum HeapID heapID);
 static void sub_02072F04(UnkStruct_02072EB8 *param0, u8 param1);
 static void sub_020729B4(UnkStruct_02072334 *param0);
-static void sub_02072BBC(ListMenu *param0, u32 param1, u8 param2);
-static void sub_02072C0C(ListMenu *param0, u32 param1, u8 param2);
+static void sub_02072BBC(ListMenu *param0, MenuSelection param1, u8 param2);
+static void sub_02072C0C(ListMenu *param0, MenuSelection param1, u8 param2);
 static void sub_02072C98(UnkStruct_02072334 *param0, u8 param1, u8 param2);
-static void sub_02072DA4(ListMenu *param0, u32 param1, u8 param2);
+static void sub_02072DA4(ListMenu *param0, MenuSelection param1, u8 param2);
 static void sub_02072DB8(UnkStruct_02072334 *param0);
 static void sub_02072E4C(UnkStruct_02072334 *param0);
 static void sub_02072F30(UnkStruct_02072334 *param0, SaveData *saveData, enum HeapID heapID);
@@ -722,7 +722,7 @@ static void sub_020729B4(UnkStruct_02072334 *param0)
     param0->unk_13B_0 = 0;
 }
 
-static void sub_02072BBC(ListMenu *param0, u32 param1, u8 param2)
+static void sub_02072BBC(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     UnkStruct_02072334 *v0 = (UnkStruct_02072334 *)ListMenu_GetAttribute(param0, 19);
 
@@ -737,7 +737,7 @@ static void sub_02072BBC(ListMenu *param0, u32 param1, u8 param2)
     }
 }
 
-static void sub_02072C0C(ListMenu *param0, u32 param1, u8 param2)
+static void sub_02072C0C(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     u16 v0, v1, v2;
     UnkStruct_02072334 *v3 = (UnkStruct_02072334 *)ListMenu_GetAttribute(param0, 19);
@@ -802,7 +802,7 @@ static void sub_02072C98(UnkStruct_02072334 *param0, u8 param1, u8 param2)
     param0->unk_13B_0 = 1;
 }
 
-static void sub_02072DA4(ListMenu *param0, u32 param1, u8 param2)
+static void sub_02072DA4(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (!param2) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);

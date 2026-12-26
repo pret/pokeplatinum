@@ -69,7 +69,7 @@ static void AccessoryShop_DeleteDescBox(AccessoryShopDescBox *descBox);
 static void AccessoryShop_UpdateDescBox(AccessoryShopDescBox *descBox, u32 berryId, u32 totalAmount, u32 inBagAmount);
 static void AccessoryShop_ShowItemList(AccessoryShopItemList *itemList, BgConfig *bgConfig, enum HeapID heapID, const AccessoryShopItem *items, u32 maxItems, MessageLoader *msgLoader, void *param6, AccessoryShopUpdateFunc updateFunc, SpriteList *spriteList);
 static void AccessoryShop_DeleteItemList(AccessoryShopItemList *itemList);
-static u32 AccessoryShop_SelectItemListMenu(AccessoryShopItemList *itemList);
+static MenuSelection AccessoryShop_SelectItemListMenu(AccessoryShopItemList *itemList);
 static void AccessoryShop_UpdateItemListMenu(AccessoryShopItemList *itemList);
 static void AccessoryShop_HideScrollArrows(AccessoryShopItemList *itemList);
 static void AccessoryShop_LoadScrollArrowGfx(SpriteResourcesHeader *scrollArrowResource, AccessoryShopItemList *itemList, enum HeapID heapID);
@@ -77,7 +77,7 @@ static void AccessoryShop_UnloadScrollArrowGfx(AccessoryShopItemList *itemList);
 static void AccessoryShop_UpdateScrollArrowsVisibility(AccessoryShopItemList *itemList);
 static void AccessoryShop_ShowYesNoChoice(AccessoryShopYesNoChoice *yesNoChoice, BgConfig *bgConfig, enum HeapID heapID);
 static void AccessoryShop_DeleteYesNoChoice(AccessoryShopYesNoChoice *yesNoChoice);
-static u32 AccessoryShop_SelectYesNoChoice(AccessoryShopYesNoChoice *yesNoChoice);
+static MenuSelection AccessoryShop_SelectYesNoChoice(AccessoryShopYesNoChoice *yesNoChoice);
 static void AccessoryShop_SetDataPointers(AccessoryShopDataPtrs *dataPtr, AccessoryShopDescBox *descBox, const AccessoryShopItem *items, Bag *bag, enum HeapID heapID, BgConfig *bgConfig);
 static void AccessoryShop_Update(void *ptr, u32 cursorPos);
 static BOOL AccessoryShop_HasAllAccessories(const FashionCase *fashionCase, const AccessoryShopItem *items, u32 maxItems);
@@ -119,7 +119,7 @@ void AccessoryShop_Free(AccessoryShop *shop)
 BOOL AccessoryShop_Main(AccessoryShop *shop)
 {
     String *string;
-    u32 input;
+    MenuSelection input;
 
     switch (shop->state) {
     case ACCESSORY_SHOP_STATE_LOAD_GREET_MSG:
@@ -577,10 +577,10 @@ static void AccessoryShop_DeleteItemList(AccessoryShopItemList *itemList)
     itemList->active = TRUE; // a mistake?
 }
 
-static u32 AccessoryShop_SelectItemListMenu(AccessoryShopItemList *itemList)
+static MenuSelection AccessoryShop_SelectItemListMenu(AccessoryShopItemList *itemList)
 {
     u16 cursorPos;
-    u32 input = ListMenu_ProcessInput(itemList->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(itemList->listMenu);
 
     if (input == MENU_NOTHING_CHOSEN) {
         ListMenu_CalcTrueCursorPos(itemList->listMenu, &cursorPos);
@@ -712,7 +712,7 @@ static void AccessoryShop_DeleteYesNoChoice(AccessoryShopYesNoChoice *yesNoChoic
     yesNoChoice->active = FALSE;
 }
 
-static u32 AccessoryShop_SelectYesNoChoice(AccessoryShopYesNoChoice *yesNoChoice)
+static MenuSelection AccessoryShop_SelectYesNoChoice(AccessoryShopYesNoChoice *yesNoChoice)
 {
     return Menu_ProcessInputAndHandleExit(yesNoChoice->menu, yesNoChoice->heapID);
 }

@@ -841,7 +841,7 @@ static int ov109_021D4950(UnkStruct_ov109_021D5140 *param0, int param1)
 static int ov109_021D4980(UnkStruct_ov109_021D5140 *param0, int param1)
 {
     int v0;
-    u32 v1;
+    MenuSelection v1;
 
     if (CommSys_CurNetId()) {
         if (param0->unk_10->unk_28) {
@@ -966,7 +966,7 @@ static int ov109_021D4B64(UnkStruct_ov109_021D5140 *param0, int param1)
 static int ov109_021D4B94(UnkStruct_ov109_021D5140 *param0, int param1)
 {
     int v0;
-    u32 v1;
+    MenuSelection v1;
 
     if ((ov109_021D548C() != param0->unk_10->unk_2C) || (param0->unk_10->unk_30 != 0)) {
         if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
@@ -1120,7 +1120,7 @@ static int ov109_021D4DF8(UnkStruct_ov109_021D5140 *param0, int param1)
 
 static int ov109_021D4E28(UnkStruct_ov109_021D5140 *param0, int param1)
 {
-    int v0;
+    MenuSelection v0;
 
     if ((param0->unk_10->unk_2C != ov109_021D548C()) || (param0->unk_10->unk_30 != 0)) {
         if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {

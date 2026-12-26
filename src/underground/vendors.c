@@ -298,7 +298,7 @@ static void *UndergroundVendors_InitVendorOptionsMenu(UndergroundMenu *menu)
     return menu;
 }
 
-static void UndergroundVendors_PrintItemDescriptionAndBuyPrice(ListMenu *listMenu, u32 index, u8 onInit)
+static void UndergroundVendors_PrintItemDescriptionAndBuyPrice(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
 
@@ -330,7 +330,7 @@ static void UndergroundVendors_PrintItemDescriptionAndBuyPrice(ListMenu *listMen
     }
 }
 
-static void UndergroundVendors_PrintItemDescriptionAndSellPrice(ListMenu *listMenu, u32 index, u8 onInit)
+static void UndergroundVendors_PrintItemDescriptionAndSellPrice(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     MATHRandContext16 rand;
     UndergroundMenu *menu = (UndergroundMenu *)ListMenu_GetAttribute(listMenu, LIST_MENU_PARENT);
@@ -625,7 +625,7 @@ static int UndergroundVendors_FindVendorAtCoordinates(int x, int z, int *outInde
 static void UndergroundVendors_ShopMenuTask(SysTask *sysTask, void *data)
 {
     UndergroundMenu *menu = data;
-    u32 input;
+    MenuSelection input;
     u16 listPos, cursorPos, prevPos;
 
     switch (menu->state) {

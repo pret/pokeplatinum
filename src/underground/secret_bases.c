@@ -910,7 +910,7 @@ static void SecretBases_ExitBasePromptTask(SysTask *sysTask, void *data)
 {
     BaseTransitionContext *ctx = data;
     FieldSystem *fieldSystem = ctx->fieldSystem;
-    int input;
+    MenuSelection input;
     BOOL canceled = FALSE;
 
     switch (ctx->state) {
@@ -1860,7 +1860,7 @@ static void SecretBases_DiggerDrillTask(SysTask *sysTask, void *data)
         }
         break;
     case DRILL_STATE_CONFIRM:
-        u32 input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
+        MenuSelection input = Menu_ProcessInputAndHandleExit(ctx->menu, HEAP_ID_FIELD1);
 
         if (input == MENU_YES) {
             ctx->state = DRILL_STATE_REMOVE_DRILL;
