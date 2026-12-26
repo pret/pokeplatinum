@@ -8,7 +8,6 @@
 #include "constants/narc.h"
 #include "constants/string.h"
 
-#include "struct_decls/struct_0202F298_decl.h"
 #include "struct_decls/struct_0202F41C_decl.h"
 #include "struct_defs/struct_02030A80.h"
 #include "struct_defs/struct_0208B878.h"
@@ -1709,7 +1708,7 @@ void ov62_0223371C(UnkStruct_0208C06C *param0)
     {
         UnkStruct_02030A80 *v1 = (UnkStruct_02030A80 *)(&param0->unk_8B4.unk_00->unk_00);
         UnkStruct_0202F41C *v2 = (UnkStruct_0202F41C *)(&param0->unk_8B4.unk_00->unk_80);
-        UnkStruct_0202F298 *v3 = (UnkStruct_0202F298 *)(&param0->unk_8B4.unk_00->unk_E4);
+        RecordedBattle *v3 = (RecordedBattle *)(&param0->unk_8B4.unk_00->unk_E4);
         sub_0202FE20(v1, v2, v3, NULL, param0->saveData);
     }
 }

@@ -10,7 +10,6 @@
 #include "struct_defs/recorded_battle_context.h"
 #include "struct_defs/recorded_party.h"
 #include "struct_defs/recorded_pokemon.h"
-#include "struct_defs/struct_0202F298.h"
 #include "struct_defs/struct_0202F298_sub1.h"
 #include "struct_defs/struct_0202F41C.h"
 #include "struct_defs/struct_02030A80.h"
@@ -39,7 +38,7 @@ static void RecordedParty_ToParty(RecordedParty *recParty, Party *party);
 static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording);
 static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecording);
 static void sub_0202F860(void *param0, u32 param1, u32 param2);
-static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const UnkStruct_0202F298 *param2, int param3, int param4);
+static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const RecordedBattle *param2, int param3, int param4);
 
 int BattleRecording_SaveSize(void)
 {
@@ -96,7 +95,7 @@ void *sub_0202F27C(void)
 
 BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *param2, FieldBattleDTO *param3, int param4)
 {
-    UnkStruct_0202F298 *v0;
+    RecordedBattle *v0;
     UnkStruct_0202F41C *v1;
 
     if (gBattleRecording) {
@@ -114,7 +113,7 @@ BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *param2, FieldBatt
     v0 = &gBattleRecording->unk_E8;
     v1 = &gBattleRecording->unk_84;
 
-    sub_0202F860(v0, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.unk_00 + ((v0->unk_1BEC.unk_00 ^ 0xffff) << 16));
+    sub_0202F860(v0, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.unk_00 + ((v0->unk_1BEC.unk_00 ^ 0xffff) << 16));
 
     if (sub_0202F75C(saveData, gBattleRecording) == 1) {
         *param2 = 0;
@@ -136,7 +135,7 @@ BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *param2, FieldBatt
 
 BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *param2, int param3)
 {
-    UnkStruct_0202F298 *v0;
+    RecordedBattle *v0;
     UnkStruct_0202F41C *v1;
     BattleRecording *v2 = SaveData_GetBattleRecording(saveData, heapID, param2, param3);
 
@@ -149,7 +148,7 @@ BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *param2, int param
     v0 = &v2->unk_E8;
     v1 = &v2->unk_84;
 
-    sub_0202F860(v0, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.unk_00 + ((v0->unk_1BEC.unk_00 ^ 0xffff) << 16));
+    sub_0202F860(v0, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.unk_00 + ((v0->unk_1BEC.unk_00 ^ 0xffff) << 16));
 
     if (sub_0202F75C(saveData, v2) == 1) {
         *param2 = 0;
@@ -205,7 +204,7 @@ int sub_0202F3AC(SaveData *saveData, BattleRecording *param1, int param2, u16 *p
 int sub_0202F41C(SaveData *saveData, int param1, int param2, int param3, u16 *param4, u16 *param5)
 {
     UnkStruct_0202F41C *v0;
-    UnkStruct_0202F298 *v1;
+    RecordedBattle *v1;
     int v2;
 
     switch (*param4) {
@@ -223,9 +222,9 @@ int sub_0202F41C(SaveData *saveData, int param1, int param2, int param3, u16 *pa
         v0->unk_48 = 0xe281;
         v0->unk_60.unk_00 = SaveData_CalculateChecksum(saveData, v0, sizeof(UnkStruct_0202F41C) - (sizeof(UnkStruct_0202F298_sub1)) - (sizeof(u64)));
         v1->unk_1BEA = 0xe281;
-        v1->unk_1BEC.unk_00 = SaveData_CalculateChecksum(saveData, v1, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)));
+        v1->unk_1BEC.unk_00 = SaveData_CalculateChecksum(saveData, v1, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)));
 
-        sub_0202F858(v1, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), v1->unk_1BEC.unk_00 + ((v1->unk_1BEC.unk_00 ^ 0xffff) << 16));
+        sub_0202F858(v1, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), v1->unk_1BEC.unk_00 + ((v1->unk_1BEC.unk_00 ^ 0xffff) << 16));
 
         *param5 = 0;
         (*param4)++;
@@ -258,7 +257,7 @@ void sub_0202F4C0(int param0, int *param1, int *param2)
     }
 }
 
-static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const UnkStruct_0202F298 *param2, int param3, int param4)
+static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const RecordedBattle *param2, int param3, int param4)
 {
     int v0, v1, v2, v3, v4, v5, v6;
     const RecordedPokemon *v7;
@@ -350,7 +349,7 @@ static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const U
 
 static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording)
 {
-    UnkStruct_0202F298 *v0 = &battleRecording->unk_E8;
+    RecordedBattle *v0 = &battleRecording->unk_E8;
     UnkStruct_0202F41C *v1 = &battleRecording->unk_84;
 
     if (SaveData_MiscSaveBlock_InitFlag(saveData) == 0) {
@@ -366,7 +365,7 @@ static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording)
 
 static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecording)
 {
-    const UnkStruct_0202F298 *v0 = &battleRecording->unk_E8;
+    const RecordedBattle *v0 = &battleRecording->unk_E8;
     const UnkStruct_0202F41C *v1 = &battleRecording->unk_84;
     u16 v2;
 
@@ -380,7 +379,7 @@ static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecord
         return 0;
     }
 
-    v2 = SaveData_CalculateChecksum(saveData, v0, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)));
+    v2 = SaveData_CalculateChecksum(saveData, v0, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)));
 
     if (v2 != v0->unk_1BEC.unk_00) {
         return 0;
@@ -442,7 +441,7 @@ u8 sub_0202F884(int param0, int param1)
 void sub_0202F8AC(FieldBattleDTO *dto)
 {
     int i;
-    UnkStruct_0202F298 *v1;
+    RecordedBattle *v1;
     RecordedBattleContext *v2;
 
     if (gBattleRecording == NULL) {
@@ -499,7 +498,7 @@ void sub_0202F8AC(FieldBattleDTO *dto)
 
 void sub_0202FAA8(int param0, u32 param1)
 {
-    UnkStruct_0202F298 *v0;
+    RecordedBattle *v0;
     RecordedBattleContext *v1;
 
     if (gBattleRecording == NULL) {
@@ -515,7 +514,7 @@ void sub_0202FAA8(int param0, u32 param1)
 BOOL sub_0202FAC0(void)
 {
     int v0;
-    UnkStruct_0202F298 *v1;
+    RecordedBattle *v1;
     RecordedBattleContext *v2;
 
     if (gBattleRecording == NULL) {
@@ -537,7 +536,7 @@ BOOL sub_0202FAC0(void)
 void sub_0202FAFC(FieldBattleDTO *dto, SaveData *saveData)
 {
     int i;
-    UnkStruct_0202F298 *v1 = &gBattleRecording->unk_E8;
+    RecordedBattle *v1 = &gBattleRecording->unk_E8;
 
     dto->battleType = v1->unk_00.battleType;
     dto->background = v1->unk_00.background;
@@ -645,15 +644,15 @@ UnkStruct_0202F41C *sub_0202FE04(void)
     return &gBattleRecording->unk_84;
 }
 
-void sub_0202FE20(UnkStruct_02030A80 *param0, UnkStruct_0202F41C *param1, UnkStruct_0202F298 *param2, FieldBattleDTO *param3, SaveData *saveData)
+void sub_0202FE20(UnkStruct_02030A80 *param0, UnkStruct_0202F41C *param1, RecordedBattle *param2, FieldBattleDTO *param3, SaveData *saveData)
 {
     GF_ASSERT(gBattleRecording != NULL);
 
     MI_CpuCopy8(param1, &gBattleRecording->unk_84, sizeof(UnkStruct_0202F41C));
-    MI_CpuCopy8(param2, &gBattleRecording->unk_E8, sizeof(UnkStruct_0202F298));
+    MI_CpuCopy8(param2, &gBattleRecording->unk_E8, sizeof(RecordedBattle));
     MI_CpuCopy8(param0, &gBattleRecording->unk_04, sizeof(UnkStruct_02030A80));
 
-    sub_0202F860(&gBattleRecording->unk_E8, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), gBattleRecording->unk_E8.unk_1BEC.unk_00 + ((gBattleRecording->unk_E8.unk_1BEC.unk_00 ^ 0xffff) << 16));
+    sub_0202F860(&gBattleRecording->unk_E8, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), gBattleRecording->unk_E8.unk_1BEC.unk_00 + ((gBattleRecording->unk_E8.unk_1BEC.unk_00 ^ 0xffff) << 16));
 
     if (param3 != NULL) {
         sub_0202FAFC(param3, saveData);
