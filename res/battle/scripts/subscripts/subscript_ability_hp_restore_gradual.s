@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+AbilityHPRestoreGradual:
     // {0} restored HP using its {1}!
     PrintMessage BattleStrings_Text_PokemonRestoredHPUsingItsAbility_Ally, TAG_NICKNAME_ABILITY, BTLSCR_MSG_TEMP, BTLSCR_MSG_BATTLER_TEMP
     Wait 

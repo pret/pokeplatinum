@@ -2,6 +2,8 @@
     .set ASM_BATTLE_SCRIPT_INC, 1
 
 #include "constants/battle.h"
+#include "constants/battle/battle_script.h"
+#include "constants/forms.h"
 #include "constants/items.h"
 #include "constants/species.h"
 #include "generated/abilities.h"

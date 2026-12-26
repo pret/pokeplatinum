@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+AttackMessageAndAnimation:
     PrintAttackMessage 
     Wait 
     PlayMoveAnimation BTLSCR_ATTACKER

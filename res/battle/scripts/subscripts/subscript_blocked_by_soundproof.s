@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+BlockedBySoundproof:
     PrintAttackMessage 
     Wait 
     WaitButtonABTime 15

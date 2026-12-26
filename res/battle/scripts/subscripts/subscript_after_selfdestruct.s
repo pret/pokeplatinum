@@ -1,6 +1,6 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+AfterSelfdestruct:
     Call BATTLE_SUBSCRIPT_FAINT_MON
     End 

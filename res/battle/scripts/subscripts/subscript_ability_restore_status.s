@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+AbilityRestoreStatus:
     UpdateMonData OPCODE_SET, BTLSCR_MSG_TEMP, BATTLEMON_STATUS, MON_CONDITION_NONE
     UpdateMonData OPCODE_FLAG_OFF, BTLSCR_MSG_TEMP, BATTLEMON_VOLATILE_STATUS, VOLATILE_CONDITION_NIGHTMARE
     // {0}’s {1} cured its {2} status!
