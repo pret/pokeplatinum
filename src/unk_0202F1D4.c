@@ -7,13 +7,12 @@
 #include "constants/species.h"
 
 #include "struct_defs/battle_recording.h"
-#include "struct_defs/struct_0202F298.h"
+#include "struct_defs/recorded_battle_context.h"
+#include "struct_defs/recorded_party.h"
+#include "struct_defs/recorded_pokemon.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0202F298_sub1.h"
 #include "struct_defs/struct_0202F41C.h"
-#include "struct_defs/struct_0202FAA8.h"
-#include "struct_defs/struct_0202FD30.h"
-#include "struct_defs/struct_02030A80.h"
-#include "struct_defs/struct_02078B40.h"
 
 #include "savedata/save_table.h"
 
@@ -34,12 +33,12 @@
 
 BattleRecording *gBattleRecording = NULL;
 
-static void sub_0202FCE8(const Party *param0, UnkStruct_0202FD30 *param1);
-static void sub_0202FD30(UnkStruct_0202FD30 *param0, Party *param1);
-static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording);
-static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecording);
+static void Party_ToRecordedParty(const Party *party, RecordedParty *recParty);
+static void RecordedParty_ToParty(RecordedParty *recParty, Party *party);
+static BOOL BattleRecording_IsDataUninitialized(SaveData *saveData, BattleRecording *battleRecording);
+static BOOL BattleRecording_IsDataValid(SaveData *saveData, const BattleRecording *battleRecording);
 static void sub_0202F860(void *param0, u32 param1, u32 param2);
-static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const UnkStruct_0202F298 *param2, int param3, int param4);
+static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const RecordedBattle *param2, int param3, int param4);
 
 int BattleRecording_SaveSize(void)
 {
@@ -94,9 +93,9 @@ void *sub_0202F27C(void)
     return &v0[sizeof(u32)];
 }
 
-BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *param2, FieldBattleDTO *param3, int param4)
+BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *resultCode, FieldBattleDTO *dto, int recNum)
 {
-    UnkStruct_0202F298 *v0;
+    RecordedBattle *recBattle;
     UnkStruct_0202F41C *v1;
 
     if (gBattleRecording) {
@@ -104,108 +103,108 @@ BOOL sub_0202F298(SaveData *saveData, enum HeapID heapID, int *param2, FieldBatt
         gBattleRecording = NULL;
     }
 
-    gBattleRecording = SaveData_GetBattleRecording(saveData, heapID, param2, param4);
+    gBattleRecording = SaveData_GetBattleRecording(saveData, heapID, resultCode, recNum);
 
-    if (*param2 != 1) {
-        *param2 = 3;
-        return 1;
+    if (*resultCode != LOAD_RESULT_OK) {
+        *resultCode = LOAD_RESULT_ERROR;
+        return TRUE;
     }
 
-    v0 = &gBattleRecording->unk_E8;
+    recBattle = &gBattleRecording->unk_E8;
     v1 = &gBattleRecording->unk_84;
 
-    sub_0202F860(v0, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.unk_00 + ((v0->unk_1BEC.unk_00 ^ 0xffff) << 16));
+    sub_0202F860(recBattle, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), recBattle->unk_1BEC.checksum + ((recBattle->unk_1BEC.checksum ^ 0xffff) << 16));
 
-    if (sub_0202F75C(saveData, gBattleRecording) == 1) {
-        *param2 = 0;
-        return 1;
+    if (BattleRecording_IsDataUninitialized(saveData, gBattleRecording) == TRUE) {
+        *resultCode = LOAD_RESULT_EMPTY;
+        return TRUE;
     }
 
-    if (sub_0202F794(saveData, gBattleRecording) == 0) {
-        *param2 = 2;
-        return 1;
+    if (!BattleRecording_IsDataValid(saveData, gBattleRecording)) {
+        *resultCode = LOAD_RESULT_CORRUPT;
+        return TRUE;
     }
 
-    if (param3) {
-        sub_0202FAFC(param3, saveData);
+    if (dto != NULL) {
+        sub_0202FAFC(dto, saveData);
     }
 
-    *param2 = 1;
-    return 1;
+    *resultCode = LOAD_RESULT_OK;
+    return TRUE;
 }
 
-BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *param2, int param3)
+BOOL sub_0202F330(SaveData *saveData, enum HeapID heapID, int *resultCode, int recNum)
 {
-    UnkStruct_0202F298 *v0;
+    RecordedBattle *v0;
     UnkStruct_0202F41C *v1;
-    BattleRecording *v2 = SaveData_GetBattleRecording(saveData, heapID, param2, param3);
+    BattleRecording *recording = SaveData_GetBattleRecording(saveData, heapID, resultCode, recNum);
 
-    if (*param2 != 1) {
-        *param2 = 3;
-        Heap_Free(v2);
-        return 0;
+    if (*resultCode != LOAD_RESULT_OK) {
+        *resultCode = LOAD_RESULT_ERROR;
+        Heap_Free(recording);
+        return FALSE;
     }
 
-    v0 = &v2->unk_E8;
-    v1 = &v2->unk_84;
+    v0 = &recording->unk_E8;
+    v1 = &recording->unk_84;
 
-    sub_0202F860(v0, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.unk_00 + ((v0->unk_1BEC.unk_00 ^ 0xffff) << 16));
+    sub_0202F860(v0, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), v0->unk_1BEC.checksum + ((v0->unk_1BEC.checksum ^ 0xffff) << 16));
 
-    if (sub_0202F75C(saveData, v2) == 1) {
-        *param2 = 0;
-        Heap_Free(v2);
-        return 0;
+    if (BattleRecording_IsDataUninitialized(saveData, recording) == TRUE) {
+        *resultCode = LOAD_RESULT_EMPTY;
+        Heap_Free(recording);
+        return FALSE;
     }
 
-    if (sub_0202F794(saveData, v2) == 0) {
-        *param2 = 2;
-        Heap_Free(v2);
-        return 0;
+    if (!BattleRecording_IsDataValid(saveData, recording)) {
+        *resultCode = LOAD_RESULT_CORRUPT;
+        Heap_Free(recording);
+        return FALSE;
     }
 
-    *param2 = 1;
-    Heap_Free(v2);
-    return 1;
+    *resultCode = LOAD_RESULT_OK;
+    Heap_Free(recording);
+    return TRUE;
 }
 
-int sub_0202F3AC(SaveData *saveData, BattleRecording *param1, int param2, u16 *param3)
+int sub_0202F3AC(SaveData *saveData, BattleRecording *recording, int recNum, u16 *param3)
 {
-    int v0;
+    int result;
 
     switch (*param3) {
     case 0:
         ResetLock(RESET_LOCK_0x8);
-        InitHeapCanary(11);
+        InitHeapCanary(HEAP_ID_FIELD2);
 
-        v0 = SaveData_SaveBattleRecording(saveData, param1, param2);
+        result = SaveData_SaveBattleRecording(saveData, recording, recNum);
 
-        if (v0 == 2) {
+        if (result == SAVE_RESULT_OK) {
             SaveData_SaveStateInit(saveData, 2);
             (*param3)++;
             return 0;
         }
 
         ResetUnlock(RESET_LOCK_0x8);
-        return v0;
+        return result;
     case 1:
-        v0 = SaveData_SaveStateMain(saveData);
+        result = SaveData_SaveStateMain(saveData);
 
-        if ((v0 == 2) || (v0 == 3)) {
+        if (result == SAVE_RESULT_OK || result == SAVE_RESULT_CORRUPT) {
             (*param3) = 0;
             FreeHeapCanary();
             ResetUnlock(RESET_LOCK_0x8);
         }
 
-        return v0;
+        return result;
     }
 
     return 0;
 }
 
-int sub_0202F41C(SaveData *saveData, int param1, int param2, int param3, u16 *param4, u16 *param5)
+int sub_0202F41C(SaveData *saveData, int param1, int param2, int recNum, u16 *param4, u16 *param5)
 {
     UnkStruct_0202F41C *v0;
-    UnkStruct_0202F298 *v1;
+    RecordedBattle *recBattle;
     int v2;
 
     switch (*param4) {
@@ -216,22 +215,22 @@ int sub_0202F41C(SaveData *saveData, int param1, int param2, int param3, u16 *pa
         }
 
         v0 = &gBattleRecording->unk_84;
-        v1 = &gBattleRecording->unk_E8;
+        recBattle = &gBattleRecording->unk_E8;
 
-        sub_0202F510(saveData, v0, v1, param1, param2);
+        sub_0202F510(saveData, v0, recBattle, param1, param2);
 
-        v0->unk_48 = 0xe281;
-        v0->unk_60.unk_00 = SaveData_CalculateChecksum(saveData, v0, sizeof(UnkStruct_0202F41C) - (sizeof(UnkStruct_0202F298_sub1)) - (sizeof(u64)));
-        v1->unk_1BEA = 0xe281;
-        v1->unk_1BEC.unk_00 = SaveData_CalculateChecksum(saveData, v1, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)));
+        v0->magic = BATTLE_RECORDING_MAGIC;
+        v0->unk_60.checksum = SaveData_CalculateChecksum(saveData, v0, sizeof(UnkStruct_0202F41C) - (sizeof(UnkStruct_0202F298_sub1)) - (sizeof(u64)));
+        recBattle->magic = BATTLE_RECORDING_MAGIC;
+        recBattle->unk_1BEC.checksum = SaveData_CalculateChecksum(saveData, recBattle, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)));
 
-        sub_0202F858(v1, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), v1->unk_1BEC.unk_00 + ((v1->unk_1BEC.unk_00 ^ 0xffff) << 16));
+        sub_0202F858(recBattle, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), recBattle->unk_1BEC.checksum + ((recBattle->unk_1BEC.checksum ^ 0xffff) << 16));
 
         *param5 = 0;
         (*param4)++;
         break;
     case 1:
-        v2 = sub_0202F3AC(saveData, gBattleRecording, param3, param5);
+        v2 = sub_0202F3AC(saveData, gBattleRecording, recNum, param5);
         return v2;
     }
 
@@ -258,10 +257,10 @@ void sub_0202F4C0(int param0, int *param1, int *param2)
     }
 }
 
-static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const UnkStruct_0202F298 *param2, int param3, int param4)
+static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const RecordedBattle *recBattle, int param3, int param4)
 {
-    int v0, v1, v2, v3, v4, v5, v6;
-    const UnkStruct_02078B40 *v7;
+    int v2, v3, v4, v5, v6;
+    const RecordedPokemon *recMon;
     const u8 v8[2][4] = {
         { 0, 2, 3, 1 },
         { 3, 1, 0, 2 },
@@ -273,39 +272,39 @@ static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const U
 
     v4 = 0;
 
-    if (param2->unk_00.unk_00 & 0x4) {
-        if (param2->unk_00.unk_00 & 0x80) {
-            v6 = param2->unk_00.unk_144 * 2;
+    if (recBattle->context.battleType & BATTLE_TYPE_LINK) {
+        if (recBattle->context.battleType & BATTLE_TYPE_FRONTIER) {
+            v6 = recBattle->context.networkID * 2;
         } else {
-            v6 = param2->unk_00.unk_144;
+            v6 = recBattle->context.networkID;
         }
     } else {
         v6 = 0;
     }
 
-    for (v0 = 0; v0 < v2; v0++) {
-        if ((param2->unk_00.unk_00 & 0x8) && ((param2->unk_00.unk_00 & 0x80) == 0)) {
+    for (int i = 0; i < v2; i++) {
+        if ((recBattle->context.battleType & BATTLE_TYPE_2vs2) && ((recBattle->context.battleType & BATTLE_TYPE_FRONTIER) == 0)) {
             for (v5 = 0; v5 < v2; v5++) {
-                if (param2->unk_00.unk_134[v5] == v8[param2->unk_00.unk_134[v6] & 1][v0]) {
+                if (recBattle->context.linkPlayerPositions[v5] == v8[recBattle->context.linkPlayerPositions[v6] & 1][i]) {
                     break;
                 }
             }
-        } else if ((param2->unk_00.unk_00 & 0x8) && (param2->unk_00.unk_00 & 0x80)) {
-            v5 = v9[v0];
+        } else if ((recBattle->context.battleType & BATTLE_TYPE_2vs2) && (recBattle->context.battleType & BATTLE_TYPE_FRONTIER)) {
+            v5 = v9[i];
         } else {
-            v5 = v0;
+            v5 = i;
 
             if (v6 & 1) {
                 v5 ^= 1;
             }
         }
 
-        for (v1 = 0; v1 < v3; v1++) {
-            v7 = &(param2->unk_1150[v5].unk_04[v1]);
+        for (int j = 0; j < v3; j++) {
+            recMon = &(recBattle->parties[v5].mons[j]);
 
-            if ((v7->isEgg == 0) && (v7->checksumFailed == 0)) {
-                param1->unk_00[v4] = v7->species;
-                param1->unk_18[v4] = v7->form;
+            if (!recMon->isEgg && !recMon->checksumFailed) {
+                param1->unk_00[v4] = recMon->species;
+                param1->unk_18[v4] = recMon->form;
             }
 
             v4++;
@@ -348,70 +347,65 @@ static void sub_0202F510(SaveData *saveData, UnkStruct_0202F41C *param1, const U
     param1->unk_26 = param3;
 }
 
-static BOOL sub_0202F75C(SaveData *saveData, BattleRecording *battleRecording)
+static BOOL BattleRecording_IsDataUninitialized(SaveData *saveData, BattleRecording *battleRecording)
 {
-    UnkStruct_0202F298 *v0 = &battleRecording->unk_E8;
+    RecordedBattle *recBattle = &battleRecording->unk_E8;
     UnkStruct_0202F41C *v1 = &battleRecording->unk_84;
 
-    if (SaveData_MiscSaveBlock_InitFlag(saveData) == 0) {
-        return 1;
+    if (!SaveData_MiscSaveBlock_InitFlag(saveData)) {
+        return TRUE;
     }
 
-    if ((v0->unk_1BEA != 0xe281) || (v1->unk_48 != 0xe281)) {
-        return 1;
+    if (recBattle->magic != BATTLE_RECORDING_MAGIC || v1->magic != BATTLE_RECORDING_MAGIC) {
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-static BOOL sub_0202F794(SaveData *saveData, const BattleRecording *battleRecording)
+static BOOL BattleRecording_IsDataValid(SaveData *saveData, const BattleRecording *battleRecording)
 {
-    const UnkStruct_0202F298 *v0 = &battleRecording->unk_E8;
+    const RecordedBattle *recBattle = &battleRecording->unk_E8;
     const UnkStruct_0202F41C *v1 = &battleRecording->unk_84;
     u16 v2;
 
-    if ((v0->unk_1BEA != 0xe281) || (v1->unk_48 != 0xe281)) {
-        return 0;
+    if (recBattle->magic != BATTLE_RECORDING_MAGIC || v1->magic != BATTLE_RECORDING_MAGIC) {
+        return FALSE;
     }
 
     v2 = SaveData_CalculateChecksum(saveData, v1, sizeof(UnkStruct_0202F41C) - (sizeof(UnkStruct_0202F298_sub1)) - (sizeof(u64)));
 
-    if (v2 != v1->unk_60.unk_00) {
-        return 0;
+    if (v2 != v1->unk_60.checksum) {
+        return FALSE;
     }
 
-    v2 = SaveData_CalculateChecksum(saveData, v0, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)));
+    v2 = SaveData_CalculateChecksum(saveData, recBattle, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)));
 
-    if (v2 != v0->unk_1BEC.unk_00) {
-        return 0;
+    if (v2 != recBattle->unk_1BEC.checksum) {
+        return FALSE;
     }
 
-    {
-        int v3, v4, v5;
-        const UnkStruct_02078B40 *v6;
+    for (int i = 0; i < MAX_BATTLERS; i++) {
+        for (int j = 0; j < MAX_PARTY_SIZE; j++) {
+            const RecordedPokemon *recMon = &(recBattle->parties[i].mons[j]);
 
-        for (v3 = 0; v3 < 4; v3++) {
-            for (v4 = 0; v4 < 6; v4++) {
-                v6 = &(v0->unk_1150[v3].unk_04[v4]);
+            if (recMon->species > MAX_SPECIES) {
+                return FALSE;
+            }
 
-                if (v6->species > MAX_SPECIES) {
-                    return 0;
-                }
+            if (recMon->heldItem > MAX_ITEMS - 1) {
+                return FALSE;
+            }
 
-                if (v6->heldItem > 467) {
-                    return 0;
-                }
-
-                for (v5 = 0; v5 < 4; v5++) {
-                    if (v6->unk_1C[v5] > 467) {
-                        return 0;
-                    }
+            for (int k = 0; k < LEARNED_MOVES_MAX; k++) {
+                if (recMon->moves[k] > MAX_MOVES - 1) {
+                    return FALSE;
                 }
             }
         }
     }
 
-    return 1;
+    return TRUE;
 }
 
 void sub_0202F858(void *param0, u32 param1, u32 param2)
@@ -439,180 +433,166 @@ u8 sub_0202F884(int param0, int param1)
     return gBattleRecording->unk_E8.unk_150.unk_00[param0][param1];
 }
 
-void sub_0202F8AC(FieldBattleDTO *param0)
+void RecordedBattleContext_SaveFromFieldBattleDTO(FieldBattleDTO *dto)
 {
-    int v0;
-    UnkStruct_0202F298 *v1;
-    UnkStruct_0202FAA8 *v2;
-
     if (gBattleRecording == NULL) {
         return;
     }
 
-    v1 = &gBattleRecording->unk_E8;
-    v2 = &v1->unk_00;
+    RecordedBattle *battle = &gBattleRecording->unk_E8;
+    RecordedBattleContext *ctx = &battle->context;
 
-    v2->unk_00 = param0->battleType;
-    v2->unk_04 = param0->resultMask;
-    v2->unk_E8 = param0->background;
-    v2->unk_EC = param0->terrain;
-    v2->unk_F0 = param0->mapLabelTextID;
-    v2->unk_F4 = param0->mapHeaderID;
-    v2->unk_F8 = param0->timeOfDay;
-    v2->unk_FC = param0->mapEvolutionMethod;
-    v2->unk_100 = param0->visitedContestHall;
-    v2->unk_104 = param0->metBebe;
-    v2->unk_108 = param0->caughtBattlerIdx;
-    v2->unk_10C = param0->fieldWeather;
-    v2->unk_110 = param0->leveledUpMonsMask;
-    v2->unk_124 = param0->battleStatusMask;
-    v2->unk_128 = param0->countSafariBalls;
-    v2->unk_12C = param0->rulesetMask;
-    v2->unk_130 = param0->seed;
-    v2->unk_144 = param0->networkID;
-    v2->unk_146 = param0->dummy18B;
-    v2->unk_148 = param0->totalTurnsElapsed;
+    ctx->battleType = dto->battleType;
+    ctx->resultMask = dto->resultMask;
+    ctx->background = dto->background;
+    ctx->terrain = dto->terrain;
+    ctx->mapLabelTextID = dto->mapLabelTextID;
+    ctx->mapHeaderID = dto->mapHeaderID;
+    ctx->timeOfDay = dto->timeOfDay;
+    ctx->mapEvolutionMethod = dto->mapEvolutionMethod;
+    ctx->visitedContestHall = dto->visitedContestHall;
+    ctx->metBebe = dto->metBebe;
+    ctx->caughtBattlerIdx = dto->caughtBattlerIdx;
+    ctx->fieldWeather = dto->fieldWeather;
+    ctx->leveledUpMonsMask = dto->leveledUpMonsMask;
+    ctx->battleStatusMask = dto->battleStatusMask;
+    ctx->countSafariBalls = dto->countSafariBalls;
+    ctx->rulesetMask = dto->rulesetMask;
+    ctx->seed = dto->seed;
+    ctx->networkID = dto->networkID;
+    ctx->unk_146 = dto->dummy18B;
+    ctx->totalTurnsElapsed = dto->totalTurnsElapsed;
 
-    for (v0 = 0; v0 < 4; v0++) {
-        v2->unk_08[v0] = param0->trainerIDs[v0];
-        v2->unk_18[v0] = param0->trainer[v0];
+    for (int i = 0; i < MAX_BATTLERS; i++) {
+        ctx->trainerIDs[i] = dto->trainerIDs[i];
+        ctx->trainer[i] = dto->trainer[i];
 
-        if (param0->systemVersion[v0] == 0) {
-            v2->unk_114[v0] = 0x140;
+        if (dto->systemVersion[i] == 0) {
+            ctx->systemVersion[i] = 0x140;
         } else {
-            v2->unk_114[v0] = param0->systemVersion[v0];
+            ctx->systemVersion[i] = dto->systemVersion[i];
         }
 
-        v2->unk_134[v0] = param0->linkPlayerPositions[v0];
-        v2->unk_14C[v0] = param0->recordedChatter[v0];
+        ctx->linkPlayerPositions[i] = dto->linkPlayerPositions[i];
+        ctx->recordedChatter[i] = dto->recordedChatter[i];
     }
 
-    for (v0 = 0; v0 < 4; v0++) {
-        sub_0202FCE8(param0->parties[v0], &v1->unk_1150[v0]);
-        TrainerInfo_Copy(param0->trainerInfo[v0], &v1->unk_1B68[v0]);
+    for (int i = 0; i < MAX_BATTLERS; i++) {
+        Party_ToRecordedParty(dto->parties[i], &battle->parties[i]);
+        TrainerInfo_Copy(dto->trainerInfo[i], &battle->trainerInfo[i]);
 
-        v2->unk_14C[v0] = Sound_GetChatterActivationParameter(param0->chatotCries[v0]);
+        ctx->recordedChatter[i] = Sound_GetChatterActivationParameter(dto->chatotCries[i]);
     }
 
-    Options_Copy(param0->options, &v1->unk_1BE8);
+    Options_Copy(dto->options, &battle->options);
 }
 
 void sub_0202FAA8(int param0, u32 param1)
 {
-    UnkStruct_0202F298 *v0;
-    UnkStruct_0202FAA8 *v1;
+    RecordedBattle *battle;
+    RecordedBattleContext *ctx;
 
     if (gBattleRecording == NULL) {
         return;
     }
 
-    v0 = &gBattleRecording->unk_E8;
-    v1 = &v0->unk_00;
+    battle = &gBattleRecording->unk_E8;
+    ctx = &battle->context;
 
-    v1->unk_114[param0] = param1;
+    ctx->systemVersion[param0] = param1;
 }
 
 BOOL sub_0202FAC0(void)
 {
-    int v0;
-    UnkStruct_0202F298 *v1;
-    UnkStruct_0202FAA8 *v2;
-
     if (gBattleRecording == NULL) {
-        return 1;
+        return TRUE;
     }
 
-    v1 = &gBattleRecording->unk_E8;
-    v2 = &v1->unk_00;
+    RecordedBattle *battle = &gBattleRecording->unk_E8;
+    RecordedBattleContext *ctx = &battle->context;
 
-    for (v0 = 0; v0 < 4; v0++) {
-        if (v2->unk_114[v0] > 0x140) {
-            return 0;
+    for (int i = 0; i < MAX_BATTLERS; i++) {
+        if (ctx->systemVersion[i] > 0x140) {
+            return FALSE;
         }
     }
 
-    return 1;
+    return TRUE;
 }
 
 void sub_0202FAFC(FieldBattleDTO *dto, SaveData *saveData)
 {
     int i;
-    UnkStruct_0202F298 *v1 = &gBattleRecording->unk_E8;
+    RecordedBattle *recBattle = &gBattleRecording->unk_E8;
 
-    dto->battleType = v1->unk_00.unk_00;
-    dto->background = v1->unk_00.unk_E8;
-    dto->terrain = v1->unk_00.unk_EC;
-    dto->mapLabelTextID = v1->unk_00.unk_F0;
-    dto->mapHeaderID = v1->unk_00.unk_F4;
-    dto->timeOfDay = v1->unk_00.unk_F8;
-    dto->mapEvolutionMethod = v1->unk_00.unk_FC;
-    dto->visitedContestHall = v1->unk_00.unk_100;
-    dto->metBebe = v1->unk_00.unk_104;
-    dto->caughtBattlerIdx = v1->unk_00.unk_108;
-    dto->fieldWeather = v1->unk_00.unk_10C;
-    dto->battleStatusMask = v1->unk_00.unk_124 | BATTLE_STATUS_RECORDING;
-    dto->countSafariBalls = v1->unk_00.unk_128;
-    dto->rulesetMask = v1->unk_00.unk_12C;
-    dto->seed = v1->unk_00.unk_130;
-    dto->networkID = v1->unk_00.unk_144;
+    dto->battleType = recBattle->context.battleType;
+    dto->background = recBattle->context.background;
+    dto->terrain = recBattle->context.terrain;
+    dto->mapLabelTextID = recBattle->context.mapLabelTextID;
+    dto->mapHeaderID = recBattle->context.mapHeaderID;
+    dto->timeOfDay = recBattle->context.timeOfDay;
+    dto->mapEvolutionMethod = recBattle->context.mapEvolutionMethod;
+    dto->visitedContestHall = recBattle->context.visitedContestHall;
+    dto->metBebe = recBattle->context.metBebe;
+    dto->caughtBattlerIdx = recBattle->context.caughtBattlerIdx;
+    dto->fieldWeather = recBattle->context.fieldWeather;
+    dto->battleStatusMask = recBattle->context.battleStatusMask | BATTLE_STATUS_RECORDING;
+    dto->countSafariBalls = recBattle->context.countSafariBalls;
+    dto->rulesetMask = recBattle->context.rulesetMask;
+    dto->seed = recBattle->context.seed;
+    dto->networkID = recBattle->context.networkID;
     dto->resultMask = BATTLE_IN_PROGRESS;
     dto->leveledUpMonsMask = 0;
 
     Pokedex_Copy(SaveData_GetPokedex(saveData), dto->pokedex);
 
-    for (i = 0; i < 4; i++) {
-        dto->trainerIDs[i] = v1->unk_00.unk_08[i];
-        dto->trainer[i] = v1->unk_00.unk_18[i];
-        dto->systemVersion[i] = v1->unk_00.unk_114[i];
-        dto->linkPlayerPositions[i] = v1->unk_00.unk_134[i];
+    for (i = 0; i < MAX_BATTLERS; i++) {
+        dto->trainerIDs[i] = recBattle->context.trainerIDs[i];
+        dto->trainer[i] = recBattle->context.trainer[i];
+        dto->systemVersion[i] = recBattle->context.systemVersion[i];
+        dto->linkPlayerPositions[i] = recBattle->context.linkPlayerPositions[i];
 
-        sub_0202FD30(&v1->unk_1150[i], dto->parties[i]);
-        TrainerInfo_Copy(&v1->unk_1B68[i], dto->trainerInfo[i]);
+        RecordedParty_ToParty(&recBattle->parties[i], dto->parties[i]);
+        TrainerInfo_Copy(&recBattle->trainerInfo[i], dto->trainerInfo[i]);
 
-        dto->recordedChatter[i] = v1->unk_00.unk_14C[i];
+        dto->recordedChatter[i] = recBattle->context.recordedChatter[i];
     }
 
     Options_Copy(SaveData_GetOptions(saveData), dto->options);
-    dto->options->frame = v1->unk_1BE8.frame;
+    dto->options->frame = recBattle->options.frame;
 
-    if (dto->options->frame >= 20) {
-        dto->options->frame = 0;
+    if (dto->options->frame >= OPTION_FRAMES_COUNT) {
+        dto->options->frame = OPTIONS_FRAME_1;
     }
 }
 
-static void sub_0202FCE8(const Party *party, UnkStruct_0202FD30 *param1)
+static void Party_ToRecordedParty(const Party *party, RecordedParty *recParty)
 {
-    int v0;
-    Pokemon *v1;
+    MI_CpuClear8(recParty, sizeof(RecordedParty));
 
-    MI_CpuClear8(param1, sizeof(UnkStruct_0202FD30));
+    recParty->capacity = Party_GetCapacity(party);
+    recParty->count = Party_GetCurrentCount(party);
 
-    param1->unk_00 = Party_GetCapacity(party);
-    param1->unk_02 = Party_GetCurrentCount(party);
-
-    for (v0 = 0; v0 < param1->unk_02; v0++) {
-        v1 = Party_GetPokemonBySlotIndex(party, v0);
-        sub_02078B40(v1, &param1->unk_04[v0]);
+    for (int i = 0; i < recParty->count; i++) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
+        Pokemon_ToRecordedPokemon(mon, &recParty->mons[i]);
     }
 }
 
-static void sub_0202FD30(UnkStruct_0202FD30 *param0, Party *party)
+static void RecordedParty_ToParty(RecordedParty *recParty, Party *party)
 {
-    int v0;
-    Pokemon *v1;
-    u8 v2 = 0;
+    u8 zero = 0;
+    Pokemon *mon = Pokemon_New(HEAP_ID_FIELD2);
 
-    v1 = Pokemon_New(HEAP_ID_FIELD2);
+    Party_InitWithCapacity(party, recParty->capacity);
 
-    Party_InitWithCapacity(party, param0->unk_00);
-
-    for (v0 = 0; v0 < param0->unk_02; v0++) {
-        sub_02078E0C(&param0->unk_04[v0], v1);
-        Pokemon_SetValue(v1, MON_DATA_BALL_CAPSULE_ID, &v2);
-        Party_AddPokemon(party, v1);
+    for (int i = 0; i < recParty->count; i++) {
+        Pokemon_FromRecordedPokemon(&recParty->mons[i], mon);
+        Pokemon_SetValue(mon, MON_DATA_BALL_CAPSULE_ID, &zero);
+        Party_AddPokemon(party, mon);
     }
 
-    Heap_Free(v1);
+    Heap_Free(mon);
 }
 
 UnkStruct_0202F41C *sub_0202FD88(enum HeapID heapID)
@@ -627,19 +607,19 @@ UnkStruct_0202F41C *sub_0202FD88(enum HeapID heapID)
     return v0;
 }
 
-UnkStruct_02030A80 *sub_0202FDB8(enum HeapID heapID)
+RecordedTrainerProfile *sub_0202FDB8(enum HeapID heapID)
 {
-    UnkStruct_02030A80 *v0;
+    RecordedTrainerProfile *v0;
 
     GF_ASSERT(gBattleRecording != NULL);
 
-    v0 = Heap_Alloc(heapID, sizeof(UnkStruct_02030A80));
-    MI_CpuCopy32(&gBattleRecording->unk_04, v0, sizeof(UnkStruct_02030A80));
+    v0 = Heap_Alloc(heapID, sizeof(RecordedTrainerProfile));
+    MI_CpuCopy32(&gBattleRecording->unk_04, v0, sizeof(RecordedTrainerProfile));
 
     return v0;
 }
 
-UnkStruct_02030A80 *sub_0202FDE8(void)
+RecordedTrainerProfile *sub_0202FDE8(void)
 {
     GF_ASSERT(gBattleRecording != NULL);
     return &gBattleRecording->unk_04;
@@ -651,18 +631,18 @@ UnkStruct_0202F41C *sub_0202FE04(void)
     return &gBattleRecording->unk_84;
 }
 
-void sub_0202FE20(UnkStruct_02030A80 *param0, UnkStruct_0202F41C *param1, UnkStruct_0202F298 *param2, FieldBattleDTO *param3, SaveData *saveData)
+void sub_0202FE20(RecordedTrainerProfile *param0, UnkStruct_0202F41C *param1, RecordedBattle *recBattle, FieldBattleDTO *dto, SaveData *saveData)
 {
     GF_ASSERT(gBattleRecording != NULL);
 
     MI_CpuCopy8(param1, &gBattleRecording->unk_84, sizeof(UnkStruct_0202F41C));
-    MI_CpuCopy8(param2, &gBattleRecording->unk_E8, sizeof(UnkStruct_0202F298));
-    MI_CpuCopy8(param0, &gBattleRecording->unk_04, sizeof(UnkStruct_02030A80));
+    MI_CpuCopy8(recBattle, &gBattleRecording->unk_E8, sizeof(RecordedBattle));
+    MI_CpuCopy8(param0, &gBattleRecording->unk_04, sizeof(RecordedTrainerProfile));
 
-    sub_0202F860(&gBattleRecording->unk_E8, sizeof(UnkStruct_0202F298) - (sizeof(UnkStruct_0202F298_sub1)), gBattleRecording->unk_E8.unk_1BEC.unk_00 + ((gBattleRecording->unk_E8.unk_1BEC.unk_00 ^ 0xffff) << 16));
+    sub_0202F860(&gBattleRecording->unk_E8, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), gBattleRecording->unk_E8.unk_1BEC.checksum + ((gBattleRecording->unk_E8.unk_1BEC.checksum ^ 0xffff) << 16));
 
-    if (param3 != NULL) {
-        sub_0202FAFC(param3, saveData);
+    if (dto != NULL) {
+        sub_0202FAFC(dto, saveData);
     }
 }
 

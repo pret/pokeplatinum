@@ -686,7 +686,7 @@ static void BattleMain_CopyBattleSysToDTOAndFree(ApplicationManager *appMan)
     dto->battleStatusMask = battleSys->battleStatusMask;
 
     if ((battleSys->battleStatusMask & BATTLE_STATUS_RECORDING) == FALSE) {
-        sub_0202F8AC(dto);
+        RecordedBattleContext_SaveFromFieldBattleDTO(dto);
     }
 
     if (battleSys->overlayFlags != FALSE) {
@@ -2202,7 +2202,7 @@ static void BattleMain_AssignRecordingRoles(BattleSystem *battleSys, FieldBattle
         return;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < MAX_BATTLERS; i++) {
         netIDs[i] = i;
         versions[i] = dto->systemVersion[i];
     }
