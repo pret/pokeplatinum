@@ -3,171 +3,174 @@
 #include <nitro.h>
 #include <string.h>
 
-u16 CommLocal_MaxMachines(u16 param0)
+#include "constants/communication/comm_type.h"
+
+u16 CommLocal_MaxMachines(u16 commType)
 {
-    u8 v0[] = {
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x3,
-        0x3,
-        0x3,
-        0x4,
-        0x3,
-        0x4,
-        0x7,
-        0x3,
-        0x7,
-        0x4,
-        0x1,
-        0x4,
-        0x1,
-        0x1,
-        0x4,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x3,
-        0x0,
-        0x0,
-        0x4,
-        0x1,
-        0x1,
-        0x2,
-        0x1,
-        0x1,
-        0x1,
-        0x3,
-        0x1,
-        0x3,
-        0x0
+    u8 maxMachineCounts[COMM_TYPE_COUNT] = {
+        [COMM_TYPE_TRADE] = 1,
+        [COMM_TYPE_SINGLE_BATTLE] = 1,
+        [COMM_TYPE_DOUBLE_BATTLE] = 1,
+        [COMM_TYPE_MIX_BATTLE] = 1,
+        [COMM_TYPE_MULTI_BATTLE_1] = 3,
+        [COMM_TYPE_MULTI_BATTLE_2] = 3,
+        [COMM_TYPE_POFFIN_MAKING] = 3,
+        [COMM_TYPE_MIX_RECORDS] = 4,
+        [COMM_TYPE_CONTEST] = 3,
+        [COMM_TYPE_UNION] = 4,
+        [COMM_TYPE_UNDERGROUND] = 7,
+        [COMM_TYPE_11] = 3,
+        [COMM_TYPE_12] = 7,
+        [COMM_TYPE_DRAW] = 4,
+        [COMM_TYPE_POKETCH] = 1,
+        [COMM_TYPE_MYSTERY_GIFT] = 4,
+        [COMM_TYPE_MULTI_BATTLE_FRONTIER] = 1,
+        [COMM_TYPE_PARTY] = 1,
+        [COMM_TYPE_UNION_APP] = 4,
+        [COMM_TYPE_SINGLE_BATTLE_WIFI] = 1,
+        [COMM_TYPE_20] = 1,
+        [COMM_TYPE_21] = 1,
+        [COMM_TYPE_22] = 1,
+        [COMM_TYPE_LOGIN_WIFI] = 3,
+        [COMM_TYPE_24] = 0,
+        [COMM_TYPE_25] = 0,
+        [COMM_TYPE_SPIN_TRADE] = 4,
+        [COMM_TYPE_27] = 1,
+        [COMM_TYPE_28] = 1,
+        [COMM_TYPE_POFFIN_WIFI] = 2,
+        [COMM_TYPE_30] = 1,
+        [COMM_TYPE_31] = 1,
+        [COMM_TYPE_32] = 1,
+        [COMM_TYPE_WIFI_PLAZA] = 3,
+        [COMM_TYPE_FRONTIER_WIFI] = 1,
+        [COMM_TYPE_CLUB_WIFI] = 3,
+        [COMM_TYPE_EMAIL_WIFI] = 0,
     };
 
-    GF_ASSERT(param0 < sizeof(v0));
-    return v0[param0];
+    GF_ASSERT(commType < sizeof(maxMachineCounts));
+    return maxMachineCounts[commType];
 }
 
-u16 sub_02032698(u16 param0)
+// Min machines?
+u16 sub_02032698(u16 commType)
 {
     u8 v0[] = {
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x3,
-        0x3,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x0,
-        0x0,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x1,
-        0x0
+        [COMM_TYPE_TRADE] = 1,
+        [COMM_TYPE_SINGLE_BATTLE] = 1,
+        [COMM_TYPE_DOUBLE_BATTLE] = 1,
+        [COMM_TYPE_MIX_BATTLE] = 1,
+        [COMM_TYPE_MULTI_BATTLE_1] = 3,
+        [COMM_TYPE_MULTI_BATTLE_2] = 3,
+        [COMM_TYPE_POFFIN_MAKING] = 1,
+        [COMM_TYPE_MIX_RECORDS] = 1,
+        [COMM_TYPE_CONTEST] = 1,
+        [COMM_TYPE_UNION] = 1,
+        [COMM_TYPE_UNDERGROUND] = 1,
+        [COMM_TYPE_11] = 1,
+        [COMM_TYPE_12] = 1,
+        [COMM_TYPE_DRAW] = 1,
+        [COMM_TYPE_POKETCH] = 1,
+        [COMM_TYPE_MYSTERY_GIFT] = 1,
+        [COMM_TYPE_MULTI_BATTLE_FRONTIER] = 1,
+        [COMM_TYPE_PARTY] = 1,
+        [COMM_TYPE_UNION_APP] = 1,
+        [COMM_TYPE_SINGLE_BATTLE_WIFI] = 1,
+        [COMM_TYPE_20] = 1,
+        [COMM_TYPE_21] = 1,
+        [COMM_TYPE_22] = 1,
+        [COMM_TYPE_LOGIN_WIFI] = 1,
+        [COMM_TYPE_24] = 0,
+        [COMM_TYPE_25] = 0,
+        [COMM_TYPE_SPIN_TRADE] = 1,
+        [COMM_TYPE_27] = 1,
+        [COMM_TYPE_28] = 1,
+        [COMM_TYPE_POFFIN_WIFI] = 1,
+        [COMM_TYPE_30] = 1,
+        [COMM_TYPE_31] = 1,
+        [COMM_TYPE_32] = 1,
+        [COMM_TYPE_WIFI_PLAZA] = 1,
+        [COMM_TYPE_FRONTIER_WIFI] = 1,
+        [COMM_TYPE_CLUB_WIFI] = 1,
+        [COMM_TYPE_EMAIL_WIFI] = 0,
     };
 
-    GF_ASSERT(param0 < sizeof(v0));
-    return v0[param0];
+    GF_ASSERT(commType < sizeof(v0));
+    return v0[commType];
 }
 
-BOOL sub_020326C4(int param0)
+BOOL CommLocal_IsUnionRoomGroup(int commType)
 {
-    switch (param0) {
-    case 18:
-    case 9:
-    case 13:
-    case 7:
-    case 26:
-        return 1;
+    switch (commType) {
+    case COMM_TYPE_UNION_APP:
+    case COMM_TYPE_UNION:
+    case COMM_TYPE_DRAW:
+    case COMM_TYPE_MIX_RECORDS:
+    case COMM_TYPE_SPIN_TRADE:
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-BOOL CommLocal_IsWifiGroup(int param0)
+BOOL CommLocal_IsWifiGroup(int commType)
 {
-    switch (param0) {
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
-    case 25:
-    case 29:
-    case 33:
-    case 34:
-    case 35:
-    case 36:
-        return 1;
+    switch (commType) {
+    case COMM_TYPE_SINGLE_BATTLE_WIFI:
+    case COMM_TYPE_20:
+    case COMM_TYPE_21:
+    case COMM_TYPE_22:
+    case COMM_TYPE_LOGIN_WIFI:
+    case COMM_TYPE_24:
+    case COMM_TYPE_25:
+    case COMM_TYPE_POFFIN_WIFI:
+    case COMM_TYPE_WIFI_PLAZA:
+    case COMM_TYPE_FRONTIER_WIFI:
+    case COMM_TYPE_CLUB_WIFI:
+    case COMM_TYPE_EMAIL_WIFI:
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-BOOL sub_0203272C(int param0)
+BOOL sub_0203272C(int commType)
 {
-    switch (param0) {
-    case 29:
-    case 33:
-    case 35:
-        return 1;
+    switch (commType) {
+    case COMM_TYPE_POFFIN_WIFI:
+    case COMM_TYPE_WIFI_PLAZA:
+    case COMM_TYPE_CLUB_WIFI:
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-BOOL sub_02032740(int param0)
+BOOL sub_02032740(int commType)
 {
-    switch (param0) {
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 34:
-        return 1;
+    switch (commType) {
+    case COMM_TYPE_SINGLE_BATTLE_WIFI:
+    case COMM_TYPE_20:
+    case COMM_TYPE_21:
+    case COMM_TYPE_22:
+    case COMM_TYPE_LOGIN_WIFI:
+    case COMM_TYPE_FRONTIER_WIFI:
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }
 
-BOOL sub_0203276C(int param0)
+BOOL sub_0203276C(int commType)
 {
-    switch (param0) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 8:
-        return 1;
+    switch (commType) {
+    case COMM_TYPE_SINGLE_BATTLE:
+    case COMM_TYPE_DOUBLE_BATTLE:
+    case COMM_TYPE_MIX_BATTLE:
+    case COMM_TYPE_MULTI_BATTLE_1:
+    case COMM_TYPE_MULTI_BATTLE_2:
+    case COMM_TYPE_CONTEST:
+        return TRUE;
     }
 
-    return 0;
+    return FALSE;
 }

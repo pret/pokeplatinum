@@ -354,26 +354,45 @@ static BOOL ScreenIsPressed(PoketchLinkSearcher *appData)
 
 static BOOL UpdateLinkSearchResults(PoketchLinkSearcher *appData)
 {
-    static const u8 sUnionRoomLinkIDs[] = {
-        9, 13, 7, 18, 26
+    static const u8 sUnionRoomCommTypes[] = {
+        COMM_TYPE_UNION,
+        COMM_TYPE_DRAW,
+        COMM_TYPE_MIX_RECORDS,
+        COMM_TYPE_UNION_APP,
+        COMM_TYPE_SPIN_TRADE,
     };
-    static const u8 sUndergroundIDs[] = {
-        10
+    static const u8 sUndergroundCommTypes[] = {
+        COMM_TYPE_UNDERGROUND,
     };
-    static const u8 sColosseumIDs[] = {
-        1, 2, 3, 4, 5
+    static const u8 sColosseumCommTypes[] = {
+        COMM_TYPE_SINGLE_BATTLE,
+        COMM_TYPE_DOUBLE_BATTLE,
+        COMM_TYPE_MIX_BATTLE,
+        COMM_TYPE_MULTI_BATTLE_1,
+        COMM_TYPE_MULTI_BATTLE_2,
     };
-    static const u8 sOtherLinksLinkIDs[] = {
-        0, 6, 8, 11, 12, 14, 16, 27, 28, 30, 31, 32
+    static const u8 sOtherLinksCommTypes[] = {
+        COMM_TYPE_TRADE,
+        COMM_TYPE_POFFIN_MAKING,
+        COMM_TYPE_CONTEST,
+        COMM_TYPE_11,
+        COMM_TYPE_12,
+        COMM_TYPE_POKETCH,
+        COMM_TYPE_MULTI_BATTLE_FRONTIER,
+        COMM_TYPE_27,
+        COMM_TYPE_28,
+        COMM_TYPE_30,
+        COMM_TYPE_31,
+        COMM_TYPE_32,
     };
     static const struct {
-        const u8 *linkIDs;
+        const u8 *commTypes;
         u32 numElems;
     } linkTypes[] = {
-        { sUnionRoomLinkIDs, NELEMS(sUnionRoomLinkIDs) },
-        { sUndergroundIDs, NELEMS(sUndergroundIDs) },
-        { sColosseumIDs, NELEMS(sColosseumIDs) },
-        { sOtherLinksLinkIDs, NELEMS(sOtherLinksLinkIDs) }
+        { sUnionRoomCommTypes, NELEMS(sUnionRoomCommTypes) },
+        { sUndergroundCommTypes, NELEMS(sUndergroundCommTypes) },
+        { sColosseumCommTypes, NELEMS(sColosseumCommTypes) },
+        { sOtherLinksCommTypes, NELEMS(sOtherLinksCommTypes) }
     };
     int i;
     BOOL updated = FALSE;
@@ -382,7 +401,7 @@ static BOOL UpdateLinkSearchResults(PoketchLinkSearcher *appData)
         int j, hits;
 
         for (j = 0, hits = 0; j < linkTypes[i].numElems; j++) {
-            hits += sub_02034120(linkTypes[i].linkIDs[j]);
+            hits += sub_02034120(linkTypes[i].commTypes[j]);
         }
 
         if (hits != appData->results.results[i]) {
