@@ -1345,14 +1345,12 @@ static int ov104_02230A2C(u16 param0, u16 param1)
 
 static BOOL FrontierScrCmd_6E(FrontierScriptContext *ctx)
 {
-    int v0;
-    FieldBattleDTO *dto;
     FieldFrontierDTO *fieldData = BattleFrontier_GetFieldData(ctx->scriptMan->frontier);
-
-    dto = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FieldBattleDTO));
+    FieldBattleDTO *dto = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FieldBattleDTO));
     MI_CpuClear8(dto, sizeof(FieldBattleDTO));
 
-    sub_0202F298(fieldData->saveData, HEAP_ID_FIELD2, &v0, dto, 0);
+    int resultCode;
+    sub_0202F298(fieldData->saveData, HEAP_ID_FIELD2, &resultCode, dto, 0);
     Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, BATTLE_TRAINER_sseq, 1);
     BattleFrontier_RunSubApp(ctx->scriptMan->frontier, &gBattleApplicationTemplate, dto, 1, NULL);
 

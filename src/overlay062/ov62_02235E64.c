@@ -447,17 +447,13 @@ static BOOL ov62_02236624(UnkStruct_0208C06C *param0)
         break;
     case 2:
         if (param0->unk_874 == 0) {
-            {
-                int v1;
-                int v2;
+            int resultCode;
+            sub_0202F298(param0->saveData, HEAP_ID_102, &resultCode, NULL, param0->unk_86C);
+            int v2 = ov62_022486A4(param0->saveData, param0->unk_86C);
+            BattleRecording_Free();
 
-                sub_0202F298(param0->saveData, HEAP_ID_102, &v1, NULL, param0->unk_86C);
-                v2 = ov62_022486A4(param0->saveData, param0->unk_86C);
-                BattleRecording_Free();
-
-                ov62_022339A0(param0);
-                ov62_022338A8(param0);
-            }
+            ov62_022339A0(param0);
+            ov62_022338A8(param0);
         }
 
         param0->unk_08++;

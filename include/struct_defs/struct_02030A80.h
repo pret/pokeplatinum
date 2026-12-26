@@ -15,9 +15,9 @@ typedef struct UnkStruct_02030A80_t {
     u8 region;
     u8 version;
     u8 language;
-    u8 isEgg : 1;
-    u8 form : 7;
-    u16 species;
+    u8 favoriteSpeciesIsEgg : 1;
+    u8 favoriteSpeciesForm : 7;
+    u16 favoriteSpecies;
     u8 unk_1E;
     u8 unk_1F;
     union {

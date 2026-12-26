@@ -2434,11 +2434,11 @@ static void ov10_022229D4(UnkStruct_ov10_0221FB28 *param0)
 
 static BOOL ov10_02222A08(UnkStruct_ov10_0221FB28 *param0)
 {
-    if ((param0->trainerIntroData->dto->saveData == NULL) || (BattleRecording_Exists() == 0)) {
-        return 0;
+    if (param0->trainerIntroData->dto->saveData == NULL || !BattleRecording_Exists()) {
+        return FALSE;
     }
 
-    return 1;
+    return TRUE;
 }
 
 static void ov10_02222A28(UnkStruct_ov10_0221FB28 *param0)

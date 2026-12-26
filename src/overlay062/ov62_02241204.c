@@ -2989,7 +2989,7 @@ static BOOL ov62_02244720(UnkStruct_0208C06C *param0)
             Bg_ClearTilemap(param0->unk_14.unk_10, 3);
             Bg_ClearTilemap(param0->unk_14.unk_10, 7);
 
-            if (BattleRecording_Exists() == 1) {
+            if (BattleRecording_Exists() == TRUE) {
                 BattleRecording_Free();
             }
         } else {
@@ -3259,7 +3259,7 @@ static BOOL ov62_02244CD4(UnkStruct_0208C06C *param0)
                 Bg_ClearTilemap(param0->unk_14.unk_10, 3);
                 Bg_ClearTilemap(param0->unk_14.unk_10, 7);
 
-                if (BattleRecording_Exists() == 1) {
+                if (BattleRecording_Exists() == TRUE) {
                     BattleRecording_Free();
                 }
             } else {
@@ -3485,9 +3485,9 @@ static BOOL ov62_0224536C(UnkStruct_0208C06C *param0)
         }
 
         {
-            int v2;
+            int resultCode;
 
-            sub_0202F298(param0->saveData, HEAP_ID_102, &v2, NULL, 0);
+            sub_0202F298(param0->saveData, HEAP_ID_102, &resultCode, NULL, 0);
             v0->unk_1D0 = sub_02030A80(HEAP_ID_102);
             sub_02030AA0(v0->unk_1D0, param0->saveData);
 
@@ -4327,7 +4327,7 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
             Bg_ClearTilemap(param0->unk_14.unk_10, 3);
             Bg_ClearTilemap(param0->unk_14.unk_10, 7);
 
-            if (BattleRecording_Exists() == 1) {
+            if (BattleRecording_Exists() == TRUE) {
                 BattleRecording_Free();
             }
         } else {

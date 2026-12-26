@@ -1806,52 +1806,50 @@ void ov62_02233828(void *param0, const UnkStruct_ov62_0223CAA4 *param1)
 
 void ov62_022338A8(UnkStruct_0208C06C *param0)
 {
-    int v0;
-    int v1;
+    for (int i = 0; i < BATTLE_VIDEO_COUNT; i++) {
+        int resultCode;
+        sub_0202F298(param0->saveData, HEAP_ID_102, &resultCode, NULL, i);
 
-    for (v0 = 0; v0 < 4; v0++) {
-        sub_0202F298(param0->saveData, HEAP_ID_102, &v1, NULL, v0);
+        switch (resultCode) {
+        case LOAD_RESULT_EMPTY:
+            param0->unk_87C[i] = NULL;
+            param0->unk_88C[i] = NULL;
 
-        switch (v1) {
-        case 0:
-            param0->unk_87C[v0] = NULL;
-            param0->unk_88C[v0] = NULL;
-
-            if (v0 == 0) {
-                param0->unk_88C[v0] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[v0], param0->saveData);
+            if (i == BATTLE_VIDEO_MY) {
+                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
+                sub_02030AA0(param0->unk_88C[i], param0->saveData);
             }
             break;
-        case 2:
-            param0->unk_87C[v0] = NULL;
-            param0->unk_88C[v0] = NULL;
+        case LOAD_RESULT_CORRUPT:
+            param0->unk_87C[i] = NULL;
+            param0->unk_88C[i] = NULL;
 
-            if (v0 == 0) {
-                param0->unk_88C[v0] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[v0], param0->saveData);
+            if (i == BATTLE_VIDEO_MY) {
+                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
+                sub_02030AA0(param0->unk_88C[i], param0->saveData);
             }
             break;
-        case 3:
-            param0->unk_87C[v0] = NULL;
-            param0->unk_88C[v0] = NULL;
+        case LOAD_RESULT_ERROR:
+            param0->unk_87C[i] = NULL;
+            param0->unk_88C[i] = NULL;
 
-            if (v0 == 0) {
-                param0->unk_88C[v0] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[v0], param0->saveData);
+            if (i == BATTLE_VIDEO_MY) {
+                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
+                sub_02030AA0(param0->unk_88C[i], param0->saveData);
             }
             break;
-        case 1:
-            param0->unk_87C[v0] = sub_0202FD88(HEAP_ID_102);
+        case LOAD_RESULT_OK:
+            param0->unk_87C[i] = sub_0202FD88(HEAP_ID_102);
 
-            if (v0 == 0) {
-                param0->unk_88C[v0] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[v0], param0->saveData);
+            if (i == BATTLE_VIDEO_MY) {
+                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
+                sub_02030AA0(param0->unk_88C[i], param0->saveData);
             } else {
-                param0->unk_88C[v0] = sub_0202FDB8(HEAP_ID_102);
+                param0->unk_88C[i] = sub_0202FDB8(HEAP_ID_102);
             }
             break;
         }
-        if (BattleRecording_Exists() == 1) {
+        if (BattleRecording_Exists() == TRUE) {
             BattleRecording_Free();
         }
     }
@@ -2908,7 +2906,7 @@ void ov62_022349A8(UnkStruct_0208C06C *param0, String *param1)
 
     v1 = String_Init(v2, v0->heapID);
 
-    if (Font_AreAllCharsValid(FONT_SYSTEM, param1, v1) == 0) {
+    if (!Font_AreAllCharsValid(FONT_SYSTEM, param1, v1)) {
         ov62_022349E4(param1, v0->heapID);
     }
 

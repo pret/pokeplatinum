@@ -12,8 +12,8 @@ typedef struct UnkStruct_0202F41C_t {
     u8 unk_26;
     u8 unk_27;
     BattleRegulation battleRegulation;
-    u16 unk_48;
-    u8 unk_4A[14];
+    u16 magic;
+    u8 padding[14];
     u64 unk_58;
     UnkStruct_0202F298_sub1 unk_60;
 } UnkStruct_0202F41C;

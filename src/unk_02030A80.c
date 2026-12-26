@@ -44,47 +44,46 @@ void sub_02030A98(UnkStruct_02030A80 *param0)
 
 void sub_02030AA0(UnkStruct_02030A80 *param0, SaveData *saveData)
 {
-    TrainerInfo *v0 = SaveData_GetTrainerInfo(saveData);
+    TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(saveData);
     WiFiHistory *wiFiHistory = SaveData_WiFiHistory(saveData);
     SystemData *systemData = SaveData_GetSystemData(saveData);
     const MiscSaveBlock *miscSaveBlock = SaveData_MiscSaveBlockConst(saveData);
     int species, form, isEgg;
-    int v7;
     OSOwnerInfo ownerInfo;
 
     OS_GetOwnerInfo(&ownerInfo);
 
     MiscSaveBlock_GetFavoriteMon(miscSaveBlock, &species, &form, &isEgg);
     MI_CpuClear8(param0, sizeof(UnkStruct_02030A80));
-    CharCode_Copy(param0->unk_00, TrainerInfo_Name(v0));
+    CharCode_Copy(param0->unk_00, TrainerInfo_Name(trainerInfo));
 
-    param0->id = TrainerInfo_ID(v0);
-    param0->gender = TrainerInfo_Gender(v0);
-    param0->species = species;
-    param0->form = form;
-    param0->isEgg = isEgg;
+    param0->id = TrainerInfo_ID(trainerInfo);
+    param0->gender = TrainerInfo_Gender(trainerInfo);
+    param0->favoriteSpecies = species;
+    param0->favoriteSpeciesForm = form;
+    param0->favoriteSpeciesIsEgg = isEgg;
     param0->country = WiFiHistory_GetCountry(wiFiHistory);
     param0->region = WiFiHistory_GetRegion(wiFiHistory);
 
-    for (v7 = 0; v7 < 40; v7++) {
-        param0->unk_20_val2[v7] = 0xffff;
+    for (int i = 0; i < 40; i++) {
+        param0->unk_20_val2[i] = 0xffff;
     }
 
     MiscSaveBlock_IntroMsg(miscSaveBlock, &param0->unk_20_val1);
 
     param0->month = ownerInfo.birthday.month;
-    param0->appearance = Appearance_GetData(TrainerInfo_Gender(v0), TrainerInfo_Appearance(v0), APPEARANCE_DATA_INDEX);
+    param0->appearance = Appearance_GetData(TrainerInfo_Gender(trainerInfo), TrainerInfo_Appearance(trainerInfo), APPEARANCE_DATA_INDEX);
     param0->version = GAME_VERSION;
     param0->language = GAME_LANGUAGE;
-    param0->unk_7C.unk_00 = SaveData_CalculateChecksum(saveData, param0, sizeof(UnkStruct_02030A80) - (sizeof(UnkStruct_0202F298_sub1)));
+    param0->unk_7C.checksum = SaveData_CalculateChecksum(saveData, param0, sizeof(UnkStruct_02030A80) - (sizeof(UnkStruct_0202F298_sub1)));
 }
 
 String *sub_02030B94(const UnkStruct_02030A80 *param0, enum HeapID heapID)
 {
-    String *v0 = String_Init((7 * 2) + 1, heapID);
+    String *string = String_Init((TRAINER_NAME_LEN * sizeof(charcode_t)) + 1, heapID);
 
-    String_CopyNumChars(v0, param0->unk_00, (7 * 2) + 1);
-    return v0;
+    String_CopyNumChars(string, param0->unk_00, (TRAINER_NAME_LEN * sizeof(charcode_t)) + 1);
+    return string;
 }
 
 u32 sub_02030BAC(const UnkStruct_02030A80 *param0)
@@ -98,35 +97,35 @@ u32 sub_02030BAC(const UnkStruct_02030A80 *param0)
 
 int sub_02030BBC(const UnkStruct_02030A80 *param0)
 {
-    if (param0->species >= MAX_SPECIES) {
+    if (param0->favoriteSpecies >= MAX_SPECIES) {
         return SPECIES_NONE;
     }
 
-    return param0->species;
+    return param0->favoriteSpecies;
 }
 
 int sub_02030BCC(const UnkStruct_02030A80 *param0)
 {
-    if (param0->species >= MAX_SPECIES) {
+    if (param0->favoriteSpecies >= MAX_SPECIES) {
         return SPECIES_NONE;
     }
 
-    return Pokemon_SanitizeFormId(param0->species, param0->form);
+    return Pokemon_SanitizeFormId(param0->favoriteSpecies, param0->favoriteSpeciesForm);
 }
 
 int sub_02030BEC(const UnkStruct_02030A80 *param0)
 {
-    if (param0->isEgg > 1) {
+    if (param0->favoriteSpeciesIsEgg > 1) {
         return 1;
     }
 
-    return param0->isEgg;
+    return param0->favoriteSpeciesIsEgg;
 }
 
 int sub_02030BFC(const UnkStruct_02030A80 *param0)
 {
     // Note: 234 is the count of entries in the `country_names` text bank.
-    if (param0->country >= 234) {
+    if (param0->country >= TEXT_BANK_COUNTRY_NAMES_ENTRY_COUNT) {
         return Country_Text_None;
     }
 
@@ -135,7 +134,7 @@ int sub_02030BFC(const UnkStruct_02030A80 *param0)
 
 int sub_02030C08(const UnkStruct_02030A80 *param0)
 {
-    if (param0->country >= 234) {
+    if (param0->country >= TEXT_BANK_COUNTRY_NAMES_ENTRY_COUNT) {
         return 0;
     }
 

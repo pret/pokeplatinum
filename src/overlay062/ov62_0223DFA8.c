@@ -522,7 +522,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
             Bg_ClearTilemap(param0->unk_14.unk_10, 7);
             Heap_Free(v0);
 
-            if (BattleRecording_Exists() == 1) {
+            if (BattleRecording_Exists() == TRUE) {
                 BattleRecording_Free();
             }
         } else {

@@ -40,7 +40,7 @@ typedef struct {
     void *unk_860;
     u8 padding_864[4];
     UnkStruct_0208BA84 *unk_868;
-    int unk_86C;
+    int unk_86C; // Rec num?
     BOOL unk_870;
     u32 unk_874;
     u8 *unk_878;

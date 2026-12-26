@@ -85,6 +85,6 @@ void ov61_0222AFCC(SaveData *saveData, const UnkStruct_02030A80 *param1, UnkStru
     param2->language = param1->language;
     param2->month = param1->month;
     param2->appearance = param1->appearance;
-    param2->species = param1->species;
-    param2->isEgg = param1->isEgg;
+    param2->species = param1->favoriteSpecies;
+    param2->isEgg = param1->favoriteSpeciesIsEgg;
 }

@@ -5,6 +5,16 @@
 #include "struct_defs/struct_0202F41C.h"
 #include "struct_defs/struct_02030A80.h"
 
+enum BattleVideo {
+    BATTLE_VIDEO_MY = 0,
+    BATTLE_VIDEO_OTHER_1,
+    BATTLE_VIDEO_OTHER_2,
+    BATTLE_VIDEO_OTHER_3,
+    BATTLE_VIDEO_COUNT,
+};
+
+#define BATTLE_RECORDING_MAGIC 0xe281
+
 typedef struct BattleRecording {
     u32 unk_00;
     UnkStruct_02030A80 unk_04;

@@ -10,12 +10,12 @@
 #include "trainer_info.h"
 
 typedef struct RecordedBattle {
-    RecordedBattleContext unk_00;
+    RecordedBattleContext context;
     UnkStruct_0202FAA8_sub1 unk_150;
-    RecordedParty unk_1150[4];
-    TrainerInfo unk_1B68[4];
-    Options unk_1BE8;
-    u16 unk_1BEA;
+    RecordedParty parties[MAX_BATTLERS];
+    TrainerInfo trainerInfo[MAX_BATTLERS];
+    Options options;
+    u16 magic;
     UnkStruct_0202F298_sub1 unk_1BEC;
 } RecordedBattle;
 
