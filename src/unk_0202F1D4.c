@@ -10,9 +10,9 @@
 #include "struct_defs/recorded_battle_context.h"
 #include "struct_defs/recorded_party.h"
 #include "struct_defs/recorded_pokemon.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0202F298_sub1.h"
 #include "struct_defs/struct_0202F41C.h"
-#include "struct_defs/struct_02030A80.h"
 
 #include "savedata/save_table.h"
 
@@ -607,19 +607,19 @@ UnkStruct_0202F41C *sub_0202FD88(enum HeapID heapID)
     return v0;
 }
 
-UnkStruct_02030A80 *sub_0202FDB8(enum HeapID heapID)
+RecordedTrainerProfile *sub_0202FDB8(enum HeapID heapID)
 {
-    UnkStruct_02030A80 *v0;
+    RecordedTrainerProfile *v0;
 
     GF_ASSERT(gBattleRecording != NULL);
 
-    v0 = Heap_Alloc(heapID, sizeof(UnkStruct_02030A80));
-    MI_CpuCopy32(&gBattleRecording->unk_04, v0, sizeof(UnkStruct_02030A80));
+    v0 = Heap_Alloc(heapID, sizeof(RecordedTrainerProfile));
+    MI_CpuCopy32(&gBattleRecording->unk_04, v0, sizeof(RecordedTrainerProfile));
 
     return v0;
 }
 
-UnkStruct_02030A80 *sub_0202FDE8(void)
+RecordedTrainerProfile *sub_0202FDE8(void)
 {
     GF_ASSERT(gBattleRecording != NULL);
     return &gBattleRecording->unk_04;
@@ -631,13 +631,13 @@ UnkStruct_0202F41C *sub_0202FE04(void)
     return &gBattleRecording->unk_84;
 }
 
-void sub_0202FE20(UnkStruct_02030A80 *param0, UnkStruct_0202F41C *param1, RecordedBattle *recBattle, FieldBattleDTO *dto, SaveData *saveData)
+void sub_0202FE20(RecordedTrainerProfile *param0, UnkStruct_0202F41C *param1, RecordedBattle *recBattle, FieldBattleDTO *dto, SaveData *saveData)
 {
     GF_ASSERT(gBattleRecording != NULL);
 
     MI_CpuCopy8(param1, &gBattleRecording->unk_84, sizeof(UnkStruct_0202F41C));
     MI_CpuCopy8(recBattle, &gBattleRecording->unk_E8, sizeof(RecordedBattle));
-    MI_CpuCopy8(param0, &gBattleRecording->unk_04, sizeof(UnkStruct_02030A80));
+    MI_CpuCopy8(param0, &gBattleRecording->unk_04, sizeof(RecordedTrainerProfile));
 
     sub_0202F860(&gBattleRecording->unk_E8, sizeof(RecordedBattle) - (sizeof(UnkStruct_0202F298_sub1)), gBattleRecording->unk_E8.unk_1BEC.checksum + ((gBattleRecording->unk_E8.unk_1BEC.checksum ^ 0xffff) << 16));
 

@@ -1,8 +1,10 @@
 #ifndef POKEPLATINUM_STRUCT_0208C06C_H
 #define POKEPLATINUM_STRUCT_0208C06C_H
 
+#include "constants/battle_recording.h"
+
 #include "struct_decls/struct_0202F41C_decl.h"
-#include "struct_decls/struct_02030A80_decl.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0208B878.h"
 #include "struct_defs/struct_0208BA84.h"
 #include "struct_defs/struct_0208C06C_sub1.h"
@@ -45,7 +47,7 @@ typedef struct {
     u32 unk_874;
     u8 *unk_878;
     UnkStruct_0202F41C *unk_87C[4];
-    UnkStruct_02030A80 *unk_88C[4];
+    RecordedTrainerProfile *unk_88C[BATTLE_VIDEO_COUNT];
     BOOL unk_89C;
     BOOL unk_8A0;
     Window unk_8A4;

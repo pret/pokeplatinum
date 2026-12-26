@@ -1,12 +1,12 @@
-#ifndef POKEPLATINUM_STRUCT_02030A80_H
-#define POKEPLATINUM_STRUCT_02030A80_H
+#ifndef POKEPLATINUM_STRUCT_RECORDED_TRAINER_PROFILE_H
+#define POKEPLATINUM_STRUCT_RECORDED_TRAINER_PROFILE_H
 
 #include "struct_defs/struct_0202F298_sub1.h"
 
 #include "easy_chat_sentence.h"
 
-typedef struct UnkStruct_02030A80_t {
-    u16 unk_00[8];
+typedef struct RecordedTrainerProfile {
+    charcode_t name[TRAINER_NAME_LEN + 1];
     u32 id;
     u8 gender;
     u8 month;
@@ -22,10 +22,10 @@ typedef struct UnkStruct_02030A80_t {
     u8 unk_1F;
     union {
         EasyChatSentence unk_20_val1;
-        u16 unk_20_val2[40];
+        charcode_t unk_20_val2[40];
     };
     u8 unk_70[12];
     UnkStruct_0202F298_sub1 unk_7C;
-} UnkStruct_02030A80;
+} RecordedTrainerProfile;
 
-#endif // POKEPLATINUM_STRUCT_02030A80_H
+#endif // POKEPLATINUM_STRUCT_RECORDED_TRAINER_PROFILE_H

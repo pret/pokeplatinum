@@ -9,7 +9,7 @@
 #include "constants/string.h"
 
 #include "struct_decls/struct_0202F41C_decl.h"
-#include "struct_defs/struct_02030A80.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0208B878.h"
 #include "struct_defs/struct_0208C06C.h"
 
@@ -44,6 +44,7 @@
 #include "palette.h"
 #include "pokemon_icon.h"
 #include "pokemon_sprite.h"
+#include "recorded_trainer_profile.h"
 #include "savedata_misc.h"
 #include "sound_playback.h"
 #include "sprite_system.h"
@@ -56,7 +57,6 @@
 #include "touch_screen.h"
 #include "unk_02012744.h"
 #include "unk_0202F1D4.h"
-#include "unk_02030A80.h"
 #include "unk_0208B284.h"
 
 static void ov62_022349E4(String *param0, enum HeapID heapID);
@@ -406,13 +406,13 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
         String *v8;
         StringTemplate *v9;
         Window *v10;
-        UnkStruct_02030A80 *v11;
+        RecordedTrainerProfile *v11;
 
         v11 = param0->unk_00;
         v9 = ov62_02231690(HEAP_ID_102);
 
         v10 = &param0->unk_0C[0];
-        v6 = sub_02030B94(v11, HEAP_ID_102);
+        v6 = RecordedTrainerProfile_GetName(v11, HEAP_ID_102);
         ov62_022349A8(param1, v6);
         v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 13);
         v8 = String_Init(255, HEAP_ID_102);
@@ -430,11 +430,11 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
         StringTemplate_ClearArgs(v9);
 
         {
-            int v12 = sub_02030CCC(v11);
+            int v12 = RecordedTrainerProfile_GetBirthMonth(v11);
 
             v10 = &param0->unk_0C[2];
             v6 = MessageLoader_GetNewString(param1->unk_14.unk_34, 15);
-            v7 = sub_02030B94(v11, HEAP_ID_102);
+            v7 = RecordedTrainerProfile_GetName(v11, HEAP_ID_102);
             ov62_022349A8(param1, v7);
             v8 = String_Init(255, HEAP_ID_102);
 
@@ -460,8 +460,8 @@ static void ov62_02231C78(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
             String_Free(v8);
 
             {
-                int country = sub_02030BFC(v11);
-                int region = sub_02030C08(v11);
+                int country = RecordedTrainerProfile_GetCountry(v11);
+                int region = RecordedTrainerProfile_GetCountryRegion(v11);
 
                 v10 = &param0->unk_0C[4];
                 Window_FillTilemap(v10, 0x00);
@@ -562,10 +562,10 @@ static void ov62_022320B0(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
 
 static void ov62_022320EC(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1)
 {
-    int v0;
-    int v1;
+    int isEgg;
+    int species;
     int v2;
-    int v3;
+    int form;
     u8 v4;
     SpriteSystem *v5;
     SpriteManager *v6;
@@ -591,15 +591,15 @@ static void ov62_022320EC(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
     {
         int v11;
 
-        v1 = sub_02030BBC(param0->unk_00);
-        v3 = sub_02030BCC(param0->unk_00);
-        v0 = sub_02030BEC(param0->unk_00);
+        species = RecordedTrainerProfile_GetFavoriteSpecies(param0->unk_00);
+        form = RecordedTrainerProfile_GetFavoriteSpeciesForm(param0->unk_00);
+        isEgg = RecordedTrainerProfile_IsFavoriteSpeciesEgg(param0->unk_00);
 
-        if (v1 == 0) {
+        if (species == 0) {
             return;
         }
 
-        v11 = PokeIconSpriteIndex(v1, v0, v3);
+        v11 = PokeIconSpriteIndex(species, isEgg, form);
 
         SpriteSystem_LoadCharResObjAtEndWithHardwareMappingType(v5, v6, NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON, v11, FALSE, NNS_G2D_VRAM_TYPE_2DMAIN, 100000);
 
@@ -620,7 +620,7 @@ static void ov62_022320EC(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
         v8.resources[5] = SPRITE_RESOURCE_NONE;
 
         param0->unk_04 = SpriteSystem_NewSprite(param1->unk_14.unk_04, param1->unk_14.unk_08, &v8);
-        v2 = PokeIconPaletteIndex(v1, v3, v0);
+        v2 = PokeIconPaletteIndex(species, form, isEgg);
 
         ManagedSprite_SetExplicitPaletteOffset(param0->unk_04, v4 + v2);
         ManagedSprite_SetAnim(param0->unk_04, 1);
@@ -682,7 +682,6 @@ int ov62_02232234(int param0, int param1)
 
 static void ov62_0223226C(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *param1)
 {
-    int v0;
     SpriteSystem *v1;
     SpriteManager *v2;
     PaletteData *v3;
@@ -692,18 +691,18 @@ static void ov62_0223226C(UnkStruct_ov62_022323B8 *param0, UnkStruct_0208C06C *p
     int v7 = 9;
     int v8 = 10;
 
-    v0 = sub_02030BAC(param0->unk_00);
+    int gender = RecordedTrainerProfile_GetGender(param0->unk_00);
     v1 = param1->unk_14.unk_04;
     v2 = param1->unk_14.unk_08;
     v3 = param1->unk_14.unk_14;
 
     if (param1->unk_86C == 0) {
-        if (v0 == 1) {
+        if (gender == GENDER_FEMALE) {
             v5 = 15;
             v6 = 16;
         }
     } else {
-        int v9 = sub_02030CDC(param0->unk_00);
+        int v9 = RecordedTrainerProfile_GetAppearance(param0->unk_00);
 
         if (v9 >= 16) {
             v9 = 0;
@@ -766,8 +765,8 @@ static void ov62_022323CC(UnkStruct_ov62_02233310 *param0, UnkStruct_0208C06C *p
     String *v1;
     StringTemplate *v2;
     Window *v3;
-    int country = sub_02030BFC(param1->unk_88C[0]);
-    int region = sub_02030C08(param1->unk_88C[0]);
+    int country = RecordedTrainerProfile_GetCountry(param1->unk_88C[0]);
+    int region = RecordedTrainerProfile_GetCountryRegion(param1->unk_88C[0]);
 
     v3 = &param0->unk_18;
 
@@ -1706,7 +1705,7 @@ void ov62_0223371C(UnkStruct_0208C06C *param0)
     BattleRecording_New(param0->saveData, HEAP_ID_119, &v0);
 
     {
-        UnkStruct_02030A80 *v1 = (UnkStruct_02030A80 *)(&param0->unk_8B4.unk_00->unk_00);
+        RecordedTrainerProfile *v1 = (RecordedTrainerProfile *)(&param0->unk_8B4.unk_00->unk_00);
         UnkStruct_0202F41C *v2 = (UnkStruct_0202F41C *)(&param0->unk_8B4.unk_00->unk_80);
         RecordedBattle *v3 = (RecordedBattle *)(&param0->unk_8B4.unk_00->unk_E4);
         sub_0202FE20(v1, v2, v3, NULL, param0->saveData);
@@ -1816,8 +1815,8 @@ void ov62_022338A8(UnkStruct_0208C06C *param0)
             param0->unk_88C[i] = NULL;
 
             if (i == BATTLE_VIDEO_MY) {
-                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[i], param0->saveData);
+                param0->unk_88C[i] = RecordedTrainerProfile_New(HEAP_ID_102);
+                RecordedTrainerProfile_Init(param0->unk_88C[i], param0->saveData);
             }
             break;
         case LOAD_RESULT_CORRUPT:
@@ -1825,8 +1824,8 @@ void ov62_022338A8(UnkStruct_0208C06C *param0)
             param0->unk_88C[i] = NULL;
 
             if (i == BATTLE_VIDEO_MY) {
-                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[i], param0->saveData);
+                param0->unk_88C[i] = RecordedTrainerProfile_New(HEAP_ID_102);
+                RecordedTrainerProfile_Init(param0->unk_88C[i], param0->saveData);
             }
             break;
         case LOAD_RESULT_ERROR:
@@ -1834,16 +1833,16 @@ void ov62_022338A8(UnkStruct_0208C06C *param0)
             param0->unk_88C[i] = NULL;
 
             if (i == BATTLE_VIDEO_MY) {
-                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[i], param0->saveData);
+                param0->unk_88C[i] = RecordedTrainerProfile_New(HEAP_ID_102);
+                RecordedTrainerProfile_Init(param0->unk_88C[i], param0->saveData);
             }
             break;
         case LOAD_RESULT_OK:
             param0->unk_87C[i] = sub_0202FD88(HEAP_ID_102);
 
             if (i == BATTLE_VIDEO_MY) {
-                param0->unk_88C[i] = sub_02030A80(HEAP_ID_102);
-                sub_02030AA0(param0->unk_88C[i], param0->saveData);
+                param0->unk_88C[i] = RecordedTrainerProfile_New(HEAP_ID_102);
+                RecordedTrainerProfile_Init(param0->unk_88C[i], param0->saveData);
             } else {
                 param0->unk_88C[i] = sub_0202FDB8(HEAP_ID_102);
             }
@@ -2017,13 +2016,13 @@ static void ov62_02233B50(UnkStruct_ov62_02233F74 *param0, UnkStruct_0208C06C *p
         String *v8;
         StringTemplate *v9;
         Window *v10;
-        UnkStruct_02030A80 *v11;
+        RecordedTrainerProfile *v11;
 
         v11 = param0->unk_00;
         v9 = ov62_02231690(HEAP_ID_102);
 
         v10 = &param0->unk_3C[0];
-        v6 = sub_02030B94(v11, HEAP_ID_102);
+        v6 = RecordedTrainerProfile_GetName(v11, HEAP_ID_102);
         ov62_022349A8(param1, v6);
         v7 = MessageLoader_GetNewString(param1->unk_14.unk_34, 7);
         v8 = String_Init(255, HEAP_ID_102);
