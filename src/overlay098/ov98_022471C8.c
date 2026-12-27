@@ -157,8 +157,8 @@ static int ov98_02249894(Window *param0, String *param1, int param2, int param3,
 void ov98_022498CC(Window *param0, String *param1, int param2, int param3, int param4, TextColor param5);
 static void ov98_02249900(UnkStruct_ov98_02247704 *param0, int param1);
 static void ov98_02249964(UnkStruct_ov98_02247704 *param0, int param1, int param2);
-static void ov98_022499A0(ListMenu *param0, u32 param1, u8 param2);
-static void ov98_022499B4(ListMenu *param0, u32 param1, u8 param2);
+static void ov98_022499A0(ListMenu *param0, MenuSelection param1, u8 param2);
+static void ov98_022499B4(ListMenu *param0, MenuSelection param1, u8 param2);
 
 static int (*Unk_ov98_02249D70[])(UnkStruct_ov98_02247704 *) = {
     ov98_02247B98,
@@ -722,7 +722,7 @@ static Menu *ov98_02247B58(BgConfig *param0, int param1, int param2, int param3)
 
 static int ov98_02247B98(UnkStruct_ov98_02247704 *param0)
 {
-    u32 v0;
+    MenuSelection v0;
 
     switch (param0->unk_94) {
     case 0: {
@@ -820,7 +820,7 @@ static int ov98_02247D50(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {
@@ -858,7 +858,7 @@ static int ov98_02247E38(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {
@@ -1107,7 +1107,7 @@ static int ov98_02248684(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {
@@ -1133,7 +1133,7 @@ static int ov98_02248684(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     default: {
-        int v2 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v2 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v2 != MENU_NOTHING_CHOSEN) {
             if (v2 == MENU_CANCEL) {
@@ -1196,7 +1196,7 @@ static int ov98_02248804(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 3: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {
@@ -1223,7 +1223,7 @@ static int ov98_02248804(UnkStruct_ov98_02247704 *param0)
 
 static int ov98_022488F8(UnkStruct_ov98_02247704 *param0)
 {
-    int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+    MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
     if (v0 != MENU_NOTHING_CHOSEN) {
         if (v0 == MENU_CANCEL) {
@@ -1587,7 +1587,7 @@ static int ov98_02248DF4(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {
@@ -1631,7 +1631,7 @@ static int ov98_02248EE0(UnkStruct_ov98_02247704 *param0)
         param0->unk_94++;
         break;
     case 2: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_88, HEAP_ID_109);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {
@@ -2218,14 +2218,14 @@ static void ov98_02249964(UnkStruct_ov98_02247704 *param0, int param1, int param
     ov98_02249900(param0, v0);
 }
 
-static void ov98_022499A0(ListMenu *param0, u32 param1, u8 param2)
+static void ov98_022499A0(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (param2 == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
     }
 }
 
-static void ov98_022499B4(ListMenu *param0, u32 param1, u8 param2)
+static void ov98_022499B4(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (param2 == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);

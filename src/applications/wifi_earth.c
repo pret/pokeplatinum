@@ -1036,7 +1036,7 @@ static BOOL WiFiEarth_ShowMessage(WiFiEarthData *wifiEarth, u32 entryId, BOOL au
     return done;
 }
 
-static void WiFiEarth_SetCursorPos(ListMenu *listMenu, u32 unused, u8 mute)
+static void WiFiEarth_SetCursorPos(ListMenu *listMenu, MenuSelection unused, u8 mute)
 {
     if (mute == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);

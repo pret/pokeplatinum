@@ -9,7 +9,7 @@ typedef struct RecordedTrainerProfile {
     charcode_t name[TRAINER_NAME_LEN + 1];
     u32 id;
     u8 gender;
-    u8 month;
+    u8 birthMonth;
     u8 appearance;
     u8 country;
     u8 region;

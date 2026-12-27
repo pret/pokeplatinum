@@ -22,6 +22,8 @@
 #include "system.h"
 #include "unk_0202F1D4.h"
 
+#include "res/text/bank/vs_recorder.h"
+
 static void LoadFallbackTrainerName(String *string, enum HeapID heapID);
 
 extern BattleRecording *gBattleRecording;
@@ -95,9 +97,9 @@ void ov62_02248408(BattleRecording *recording, FieldBattleDTO *dto, enum HeapID 
 static void LoadFallbackTrainerName(String *string, enum HeapID heapID)
 {
     String_Clear(string);
-    MessageLoader *msgLoader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_UNK_0010, heapID);
+    MessageLoader *msgLoader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_VS_RECORDER, heapID);
 
-    MessageLoader_GetString(msgLoader, 332, string);
+    MessageLoader_GetString(msgLoader, VsRecorder_Text_Plato, string);
     MessageLoader_Free(msgLoader);
 }
 

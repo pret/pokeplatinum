@@ -2,39 +2,39 @@
   "key": 4232,
   "messages": [
     {
-      "id": "pl_msg_00000010_00000",
+      "id": "VsRecorder_Text_BattleVideos",
       "en_US": "BATTLE VIDEOS"
     },
     {
-      "id": "pl_msg_00000010_00001",
+      "id": "VsRecorder_Text_FrontierRecord",
       "en_US": "FRONTIER RECORD"
     },
     {
-      "id": "pl_msg_00000010_00002",
+      "id": "VsRecorder_Text_Cancel",
       "en_US": "CANCEL"
     },
     {
-      "id": "pl_msg_00000010_00003",
+      "id": "VsRecorder_Text_Exit",
       "en_US": "EXIT"
     },
     {
-      "id": "pl_msg_00000010_00004",
+      "id": "VsRecorder_Text_MyVideo",
       "en_US": "MY VIDEO"
     },
     {
-      "id": "pl_msg_00000010_00005",
+      "id": "VsRecorder_Text_OtherVideos",
       "en_US": "OTHER VIDEOS"
     },
     {
-      "id": "pl_msg_00000010_00006",
+      "id": "VsRecorder_Text_DeleteVideos",
       "en_US": "DELETE VIDEOS"
     },
     {
-      "id": "pl_msg_00000010_00007",
+      "id": "VsRecorder_Text_TrainersVideo",
       "en_US": "{STRVAR_1 3, 0, 0}’S VIDEO"
     },
     {
-      "id": "pl_msg_00000010_00008",
+      "id": "VsRecorder_Text_Empty",
       "en_US": "EMPTY"
     },
     {
@@ -42,51 +42,51 @@
       "en_US": "{STRVAR_1 53, 0, 0}"
     },
     {
-      "id": "pl_msg_00000010_00010",
+      "id": "VsRecorder_Text_Battle",
       "en_US": "Battle"
     },
     {
-      "id": "pl_msg_00000010_00011",
+      "id": "VsRecorder_Text_VideoNumber",
       "en_US": "Video no.: {STRVAR_1 51, 0, 0}-{STRVAR_1 54, 1, 0}-{STRVAR_1 54, 2, 0}"
     },
     {
-      "id": "pl_msg_00000010_00012",
+      "id": "VsRecorder_Text_VideoNumberStar",
       "en_US": "Video no.: {STRVAR_1 51, 0, 0}-{STRVAR_1 54, 1, 0}-{STRVAR_1 54, 2, 0} ☆"
     },
     {
-      "id": "pl_msg_00000010_00013",
+      "id": "VsRecorder_Text_TrainersProfile",
       "en_US": "{STRVAR_1 3, 0, 0}’S PROFILE"
     },
     {
-      "id": "pl_msg_00000010_00014",
+      "id": "VsRecorder_Text_Dummy14",
       "garbage": 4
     },
     {
-      "id": "pl_msg_00000010_00015",
+      "id": "VsRecorder_Text_BirthMonth",
       "en_US": "Birth month: {STRVAR_1 74, 0, 0}"
     },
     {
-      "id": "pl_msg_00000010_00016",
+      "id": "VsRecorder_Text_Location",
       "en_US": "Location"
     },
     {
-      "id": "pl_msg_00000010_00017",
+      "id": "VsRecorder_Text_TrainersQuote",
       "en_US": "Trainer’s quote"
     },
     {
-      "id": "pl_msg_00000010_00018",
+      "id": "VsRecorder_Text_Dummy18",
       "garbage": 3
     },
     {
-      "id": "pl_msg_00000010_00019",
+      "id": "VsRecorder_Text_Dummy19",
       "garbage": 6
     },
     {
-      "id": "pl_msg_00000010_00020",
+      "id": "VsRecorder_Text_Dummy20",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00021",
+      "id": "VsRecorder_Text_Unspecified",
       "en_US": "Unspecified"
     },
     {
@@ -102,130 +102,130 @@
       "en_US": "{STRVAR_1 28, 0, 0} {STRVAR_1 28, 1, 0}"
     },
     {
-      "id": "pl_msg_00000010_00025",
+      "id": "VsRecorder_Text_Dummy25",
       "garbage": 17
     },
     {
-      "id": "pl_msg_00000010_00026",
+      "id": "VsRecorder_Text_Dummy26",
       "garbage": 8
     },
     {
-      "id": "pl_msg_00000010_00027",
+      "id": "VsRecorder_Text_Dummy27",
       "garbage": 6
     },
     {
-      "id": "pl_msg_00000010_00028",
+      "id": "VsRecorder_Text_TrainersFavoritePCBox",
       "en_US": "{STRVAR_1 3, 0, 0}’S FAVORITE PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00029",
+      "id": "VsRecorder_Text_TrainersCoolPCBox",
       "en_US": "{STRVAR_1 3, 0, 0}’S COOL PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00030",
+      "id": "VsRecorder_Text_TrainersCutePCBox",
       "en_US": "{STRVAR_1 3, 0, 0}’S CUTE PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00031",
+      "id": "VsRecorder_Text_TrainersSuggestedPCBox",
       "en_US": "{STRVAR_1 3, 0, 0}’S SUGGESTED PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00032",
+      "id": "VsRecorder_Text_TrainersFunPCBox",
       "en_US": "{STRVAR_1 3, 0, 0}’S FUN PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00033",
+      "id": "VsRecorder_Text_TrainersSelectPCBox",
       "en_US": "{STRVAR_1 3, 0, 0}’S SELECT PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00034",
+      "id": "VsRecorder_Text_NextPokemon",
       "en_US": [
         "Next\n",
         "Pokémon"
       ]
     },
     {
-      "id": "pl_msg_00000010_00035",
+      "id": "VsRecorder_Text_Dummy35",
       "garbage": 11
     },
     {
-      "id": "pl_msg_00000010_00036",
+      "id": "VsRecorder_Text_Dummy36",
       "garbage": 12
     },
     {
-      "id": "pl_msg_00000010_00037",
+      "id": "VsRecorder_Text_Dummy37",
       "garbage": 12
     },
     {
-      "id": "pl_msg_00000010_00038",
+      "id": "VsRecorder_Text_Dummy38",
       "garbage": 12
     },
     {
-      "id": "pl_msg_00000010_00039",
+      "id": "VsRecorder_Text_DeleteMyVideo",
       "en_US": "DELETE MY VIDEO"
     },
     {
-      "id": "pl_msg_00000010_00040",
+      "id": "VsRecorder_Text_DeleteOtherVideos",
       "en_US": "DELETE OTHER VIDEOS"
     },
     {
-      "id": "pl_msg_00000010_00041",
+      "id": "VsRecorder_Text_Empty2",
       "en_US": "EMPTY"
     },
     {
-      "id": "pl_msg_00000010_00042",
+      "id": "VsRecorder_Text_Dummy42",
       "garbage": 13
     },
     {
-      "id": "pl_msg_00000010_00043",
+      "id": "VsRecorder_Text_Dummy43",
       "garbage": 6
     },
     {
-      "id": "pl_msg_00000010_00044",
+      "id": "VsRecorder_Text_Dummy44",
       "garbage": 7
     },
     {
-      "id": "pl_msg_00000010_00045",
+      "id": "VsRecorder_Text_Dummy45",
       "garbage": 7
     },
     {
-      "id": "pl_msg_00000010_00046",
+      "id": "VsRecorder_Text_Dummy46",
       "garbage": 7
     },
     {
-      "id": "pl_msg_00000010_00047",
+      "id": "VsRecorder_Text_Dummy47",
       "garbage": 11
     },
     {
-      "id": "pl_msg_00000010_00048",
+      "id": "VsRecorder_Text_SearchByFacility",
       "en_US": "SEARCH BY FACILITY"
     },
     {
-      "id": "pl_msg_00000010_00049",
+      "id": "VsRecorder_Text_SearchByPokemon",
       "en_US": "SEARCH BY POKéMON"
     },
     {
-      "id": "pl_msg_00000010_00050",
+      "id": "VsRecorder_Text_SearchYourLocation",
       "en_US": "SEARCH YOUR LOCATION"
     },
     {
-      "id": "pl_msg_00000010_00051",
+      "id": "VsRecorder_Text_SendPhoto",
       "en_US": "SEND PHOTO"
     },
     {
-      "id": "pl_msg_00000010_00052",
+      "id": "VsRecorder_Text_ViewPhotos",
       "en_US": "VIEW PHOTOS"
     },
     {
-      "id": "pl_msg_00000010_00053",
+      "id": "VsRecorder_Text_Send",
       "en_US": "SEND"
     },
     {
-      "id": "pl_msg_00000010_00054",
+      "id": "VsRecorder_Text_Dummy54",
       "garbage": 17
     },
     {
-      "id": "pl_msg_00000010_00055",
+      "id": "VsRecorder_Text_Dummy55",
       "garbage": 18
     },
     {
@@ -236,115 +236,115 @@
       ]
     },
     {
-      "id": "pl_msg_00000010_00057",
+      "id": "VsRecorder_Text_Dummy57",
       "garbage": 4
     },
     {
-      "id": "pl_msg_00000010_00058",
+      "id": "VsRecorder_Text_SendBoxData",
       "en_US": "SEND BOX DATA"
     },
     {
-      "id": "pl_msg_00000010_00059",
+      "id": "VsRecorder_Text_ViewBoxData",
       "en_US": "VIEW BOX DATA"
     },
     {
-      "id": "pl_msg_00000010_00060",
+      "id": "VsRecorder_Text_Favorite",
       "en_US": "FAVORITE"
     },
     {
-      "id": "pl_msg_00000010_00061",
+      "id": "VsRecorder_Text_Cool",
       "en_US": "COOL"
     },
     {
-      "id": "pl_msg_00000010_00062",
+      "id": "VsRecorder_Text_Cute",
       "en_US": "CUTE"
     },
     {
-      "id": "pl_msg_00000010_00063",
+      "id": "VsRecorder_Text_Suggested",
       "en_US": "SUGGESTED"
     },
     {
-      "id": "pl_msg_00000010_00064",
+      "id": "VsRecorder_Text_Fun",
       "en_US": "FUN"
     },
     {
-      "id": "pl_msg_00000010_00065",
+      "id": "VsRecorder_Text_Select",
       "en_US": "SELECT"
     },
     {
-      "id": "pl_msg_00000010_00066",
+      "id": "VsRecorder_Text_Dummy66",
       "garbage": 4
     },
     {
-      "id": "pl_msg_00000010_00067",
+      "id": "VsRecorder_Text_Dummy67",
       "garbage": 6
     },
     {
-      "id": "pl_msg_00000010_00068",
+      "id": "VsRecorder_Text_ABC",
       "en_US": "ABC"
     },
     {
-      "id": "pl_msg_00000010_00069",
+      "id": "VsRecorder_Text_DEF",
       "en_US": "DEF"
     },
     {
-      "id": "pl_msg_00000010_00070",
+      "id": "VsRecorder_Text_GHI",
       "en_US": "GHI"
     },
     {
-      "id": "pl_msg_00000010_00071",
+      "id": "VsRecorder_Text_JKL",
       "en_US": "JKL"
     },
     {
-      "id": "pl_msg_00000010_00072",
+      "id": "VsRecorder_Text_MNO",
       "en_US": "MNO"
     },
     {
-      "id": "pl_msg_00000010_00073",
+      "id": "VsRecorder_Text_PQR",
       "en_US": "PQR"
     },
     {
-      "id": "pl_msg_00000010_00074",
+      "id": "VsRecorder_Text_STU",
       "en_US": "STU"
     },
     {
-      "id": "pl_msg_00000010_00075",
+      "id": "VsRecorder_Text_VWX",
       "en_US": "VWX"
     },
     {
-      "id": "pl_msg_00000010_00076",
+      "id": "VsRecorder_Text_YZ",
       "en_US": "YZ"
     },
     {
-      "id": "pl_msg_00000010_00077",
+      "id": "VsRecorder_Text_Dummy77",
       "garbage": 0
     },
     {
-      "id": "pl_msg_00000010_00078",
+      "id": "VsRecorder_Text_ThisWeeksRankings",
       "en_US": "THIS WEEK’S RANKINGS"
     },
     {
-      "id": "pl_msg_00000010_00079",
+      "id": "VsRecorder_Text_LastWeeksRankings",
       "en_US": "LAST WEEK’S RANKINGS"
     },
     {
-      "id": "pl_msg_00000010_00080",
+      "id": "VsRecorder_Text_SwitchRankings",
       "en_US": "SWITCH RANKINGS"
     },
     {
-      "id": "pl_msg_00000010_00081",
+      "id": "VsRecorder_Text_SwitchTeams",
       "en_US": "SWITCH TEAMS"
     },
     {
-      "id": "pl_msg_00000010_00082",
+      "id": "VsRecorder_Text_TeamTrainerType",
       "en_US": "Team: Trainer type"
     },
     {
-      "id": "pl_msg_00000010_00083",
+      "id": "VsRecorder_Text_TeamBirthMonth",
       "en_US": "Team: Birth month"
     },
     {
-      "id": "pl_msg_00000010_00084",
+      "id": "VsRecorder_Text_TeamFavoritePokemon",
       "en_US": "Team: Favorite Pokémon"
     },
     {
@@ -372,1382 +372,1382 @@
       "en_US": "{STRVAR_1 51, 0, 0}: {STRVAR_1 0, 1, 0}"
     },
     {
-      "id": "pl_msg_00000010_00091",
+      "id": "VsRecorder_Text_LastWeeksResults",
       "en_US": "LAST WEEK’S RESULTS!"
     },
     {
-      "id": "pl_msg_00000010_00092",
+      "id": "VsRecorder_Text_Colosseum",
       "en_US": "COLOSSEUM"
     },
     {
-      "id": "pl_msg_00000010_00093",
+      "id": "VsRecorder_Text_BattleFrontier",
       "en_US": "BATTLE FRONTIER"
     },
     {
-      "id": "pl_msg_00000010_00094",
+      "id": "VsRecorder_Text_Save",
       "en_US": "SAVE"
     },
     {
-      "id": "pl_msg_00000010_00095",
+      "id": "VsRecorder_Text_ViewBattleVideo",
       "en_US": [
         "VIEW BATTLE\n",
         "VIDEO"
       ]
     },
     {
-      "id": "pl_msg_00000010_00096",
+      "id": "VsRecorder_Text_Dummy96",
       "garbage": 6
     },
     {
-      "id": "pl_msg_00000010_00097",
+      "id": "VsRecorder_Text_TopRankedBattleVideosColosseum",
       "en_US": [
         "TOP-RANKED BATTLE VIDEOS\n",
         "COLOSSEUM"
       ]
     },
     {
-      "id": "pl_msg_00000010_00098",
+      "id": "VsRecorder_Text_TopRankedBattleVideosBattleFrontier",
       "en_US": [
         "TOP-RANKED BATTLE VIDEOS\n",
         "BATTLE FRONTIER"
       ]
     },
     {
-      "id": "pl_msg_00000010_00099",
+      "id": "VsRecorder_Text_Colon",
       "en_US": ":"
     },
     {
-      "id": "pl_msg_00000010_00100",
+      "id": "VsRecorder_Text_WhereWouldYouLikeToSaveTrainersBattleVideo",
       "en_US": [
         "Where would you like to save\n",
         "{STRVAR_1 3, 0, 0}’s Battle Video?"
       ]
     },
     {
-      "id": "pl_msg_00000010_00101",
+      "id": "VsRecorder_Text_Dummy101",
       "garbage": 7
     },
     {
-      "id": "pl_msg_00000010_00102",
+      "id": "VsRecorder_Text_IsItOKToDeleteTrainersBattleVideo",
       "en_US": [
         "Is it OK to delete {STRVAR_1 3, 0, 0}’s Battle\n",
         "Video?"
       ]
     },
     {
-      "id": "pl_msg_00000010_00103",
+      "id": "VsRecorder_Text_ViewBattleVideos",
       "en_US": "VIEW BATTLE VIDEOS"
     },
     {
-      "id": "pl_msg_00000010_00104",
+      "id": "VsRecorder_Text_SendBattleVideo",
       "en_US": "SEND BATTLE VIDEO"
     },
     {
-      "id": "pl_msg_00000010_00105",
+      "id": "VsRecorder_Text_Newest30",
       "en_US": "NEWEST 30"
     },
     {
-      "id": "pl_msg_00000010_00106",
+      "id": "VsRecorder_Text_Search",
       "en_US": "SEARCH"
     },
     {
-      "id": "pl_msg_00000010_00107",
+      "id": "VsRecorder_Text_SearchByVideoNumber",
       "en_US": "SEARCH BY VIDEO NO."
     },
     {
-      "id": "pl_msg_00000010_00108",
+      "id": "VsRecorder_Text_SearchByFacility2",
       "en_US": "SEARCH BY FACILITY"
     },
     {
-      "id": "pl_msg_00000010_00109",
+      "id": "VsRecorder_Text_SearchByPokemon2",
       "en_US": "SEARCH BY POKéMON"
     },
     {
-      "id": "pl_msg_00000010_00110",
+      "id": "VsRecorder_Text_SearchYourLocation2",
       "en_US": "SEARCH YOUR LOCATION"
     },
     {
-      "id": "pl_msg_00000010_00111",
+      "id": "VsRecorder_Text_OK",
       "en_US": "OK!"
     },
     {
-      "id": "pl_msg_00000010_00112",
+      "id": "VsRecorder_Text_PleaseEnterTheVideoNumber",
       "en_US": "Please enter the Video Number."
     },
     {
-      "id": "pl_msg_00000010_00113",
+      "id": "VsRecorder_Text_PleaseChooseTheFacility",
       "en_US": "Please choose the facility."
     },
     {
-      "id": "pl_msg_00000010_00114",
+      "id": "VsRecorder_Text_PleaseChooseThePokemon",
       "en_US": "Please choose the Pokémon."
     },
     {
-      "id": "pl_msg_00000010_00115",
+      "id": "VsRecorder_Text_PleaseEnterTheSearchCriteria",
       "en_US": "Please enter the search criteria."
     },
     {
-      "id": "pl_msg_00000010_00116",
+      "id": "VsRecorder_Text_YouHaventSetAnySearchSearchCriteria",
       "en_US": "You haven’t set any search criteria."
     },
     {
-      "id": "pl_msg_00000010_00117",
+      "id": "VsRecorder_Text_SearchingBattleVideos",
       "en_US": "Searching Battle Videos..."
     },
     {
-      "id": "pl_msg_00000010_00118",
+      "id": "VsRecorder_Text_ThereIsNoMatchingBattleVideo",
       "en_US": "There is no matching Battle Video..."
     },
     {
-      "id": "pl_msg_00000010_00119",
+      "id": "VsRecorder_Text_SendingTheBattleVideo",
       "en_US": "Sending the Battle Video..."
     },
     {
-      "id": "pl_msg_00000010_00120",
+      "id": "VsRecorder_Text_Dummy120",
       "garbage": 15
     },
     {
-      "id": "pl_msg_00000010_00121",
+      "id": "VsRecorder_Text_ViewProfile",
       "en_US": "VIEW PROFILE"
     },
     {
-      "id": "pl_msg_00000010_00122",
+      "id": "VsRecorder_Text_CloseProfile",
       "en_US": "CLOSE PROFILE"
     },
     {
-      "id": "pl_msg_00000010_00123",
+      "id": "VsRecorder_Text_Newest30BattleVideos",
       "en_US": "NEWEST 30 BATTLE VIDEOS"
     },
     {
-      "id": "pl_msg_00000010_00124",
+      "id": "VsRecorder_Text_PleaseSetTheSearchCriteria",
       "en_US": "Please set the search criteria."
     },
     {
-      "id": "pl_msg_00000010_00125",
+      "id": "VsRecorder_Text_Undefined",
       "en_US": "Undefined"
     },
     {
-      "id": "pl_msg_00000010_00126",
+      "id": "VsRecorder_Text_ListOfBattleVideosFromSearchResults",
       "en_US": [
         "LIST OF BATTLE VIDEOS FROM\n",
         "SEARCH RESULTS"
       ]
     },
     {
-      "id": "pl_msg_00000010_00127",
+      "id": "VsRecorder_Text_TheSameBattleVideoCantBeSentAgainTouchTheTouchScreenToContinue",
       "en_US": [
         "The same Battle Video can’t be sent again.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00128",
+      "id": "VsRecorder_Text_YouHaveNotRegisteredYourLocation",
       "en_US": "You have not registered your location."
     },
     {
-      "id": "pl_msg_00000010_00129",
+      "id": "VsRecorder_Text_TheresNoBattleVideoToSend",
       "en_US": "There is no Battle Video to send."
     },
     {
-      "id": "pl_msg_00000010_00130",
+      "id": "VsRecorder_Text_Yes",
       "en_US": "YES"
     },
     {
-      "id": "pl_msg_00000010_00131",
+      "id": "VsRecorder_Text_No",
       "en_US": "NO"
     },
     {
-      "id": "pl_msg_00000010_00132",
+      "id": "VsRecorder_Text_ColosseumSingleNoRestrictions",
       "en_US": [
         "Colosseum\n",
         "Single, No Restrictions"
       ]
     },
     {
-      "id": "pl_msg_00000010_00133",
+      "id": "VsRecorder_Text_ColosseumSingleStandardCup",
       "en_US": [
         "Colosseum\n",
         "Single, Standard Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00134",
+      "id": "VsRecorder_Text_ColosseumSingleFancyCup",
       "en_US": [
         "Colosseum\n",
         "Single, Fancy Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00135",
+      "id": "VsRecorder_Text_ColosseumSingleLittleCup",
       "en_US": [
         "Colosseum\n",
         "Single, Little Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00136",
+      "id": "VsRecorder_Text_ColosseumSingleLightCup",
       "en_US": [
         "Colosseum\n",
         "Single, Light Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00137",
+      "id": "VsRecorder_Text_ColosseumSingleDoubleCup",
       "en_US": [
         "Colosseum\n",
         "Single, Double Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00138",
+      "id": "VsRecorder_Text_ColosseumSingleOtherCup",
       "en_US": [
         "Colosseum\n",
         "Single, Other Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00139",
+      "id": "VsRecorder_Text_ColosseumDoubleNoRestrictions",
       "en_US": [
         "Colosseum\n",
         "Double, No Restrictions"
       ]
     },
     {
-      "id": "pl_msg_00000010_00140",
+      "id": "VsRecorder_Text_ColosseumDoubleStandardCup",
       "en_US": [
         "Colosseum\n",
         "Double, Standard Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00141",
+      "id": "VsRecorder_Text_ColosseumDoubleFancyCup",
       "en_US": [
         "Colosseum\n",
         "Double, Fancy Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00142",
+      "id": "VsRecorder_Text_ColosseumDoubleLittleCup",
       "en_US": [
         "Colosseum\n",
         "Double, Little Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00143",
+      "id": "VsRecorder_Text_ColosseumDoubleLightCup",
       "en_US": [
         "Colosseum\n",
         "Double, Light Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00144",
+      "id": "VsRecorder_Text_ColosseumDoubleDoubleCup",
       "en_US": [
         "Colosseum\n",
         "Double, Double Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00145",
+      "id": "VsRecorder_Text_ColosseumDoubleOtherCup",
       "en_US": [
         "Colosseum\n",
         "Double, Other Cup"
       ]
     },
     {
-      "id": "pl_msg_00000010_00146",
+      "id": "VsRecorder_Text_ColosseumMulti",
       "en_US": [
         "Colosseum\n",
         "Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00147",
+      "id": "VsRecorder_Text_BattleTowerSingle",
       "en_US": [
         "Battle Tower\n",
         "Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00148",
+      "id": "VsRecorder_Text_BattleTowerDouble",
       "en_US": [
         "Battle Tower\n",
         "Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00149",
+      "id": "VsRecorder_Text_BattleTowerMulti",
       "en_US": [
         "Battle Tower\n",
         "Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00150",
+      "id": "VsRecorder_Text_BattleFactoryLevel50Single",
       "en_US": [
         "Battle Factory\n",
         "Level 50 Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00151",
+      "id": "VsRecorder_Text_BattleFactoryLevel50Double",
       "en_US": [
         "Battle Factory\n",
         "Level 50 Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00152",
+      "id": "VsRecorder_Text_BattleFactoryLevel50Multi",
       "en_US": [
         "Battle Factory\n",
         "Level 50 Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00153",
+      "id": "VsRecorder_Text_BattleFactoryOpenLevelSingle",
       "en_US": [
         "Battle Factory\n",
         "Open Level Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00154",
+      "id": "VsRecorder_Text_BattleFactoryOpenLevelDouble",
       "en_US": [
         "Battle Factory\n",
         "Open Level Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00155",
+      "id": "VsRecorder_Text_BattleFactoryOpenLevelMulti",
       "en_US": [
         "Battle Factory\n",
         "Open Level Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00156",
+      "id": "VsRecorder_Text_BattleHallSingle",
       "en_US": [
         "Battle Hall\n",
         "Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00157",
+      "id": "VsRecorder_Text_BattleHallDouble",
       "en_US": [
         "Battle Hall\n",
         "Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00158",
+      "id": "VsRecorder_Text_BattleHallMulti",
       "en_US": [
         "Battle Hall\n",
         "Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00159",
+      "id": "VsRecorder_Text_BattleCastleSingle",
       "en_US": [
         "Battle Castle\n",
         "Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00160",
+      "id": "VsRecorder_Text_BattleCastleDouble",
       "en_US": [
         "Battle Castle\n",
         "Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00161",
+      "id": "VsRecorder_Text_BattleCastleMulti",
       "en_US": [
         "Battle Castle\n",
         "Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00162",
+      "id": "VsRecorder_Text_BattleArcadeSingle",
       "en_US": [
         "Battle Arcade\n",
         "Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00163",
+      "id": "VsRecorder_Text_BattleArcadeDouble",
       "en_US": [
         "Battle Arcade\n",
         "Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00164",
+      "id": "VsRecorder_Text_BattleArcadeMulti",
       "en_US": [
         "Battle Arcade\n",
         "Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00165",
+      "id": "VsRecorder_Text_ColosseumSingleNoRestrictions2",
       "en_US": [
         "Colosseum\n",
         "Single, No Restrictions"
       ]
     },
     {
-      "id": "pl_msg_00000010_00166",
+      "id": "VsRecorder_Text_ColosseumSingleCupMatch",
       "en_US": [
         "Colosseum\n",
         "Single, Cup match"
       ]
     },
     {
-      "id": "pl_msg_00000010_00167",
+      "id": "VsRecorder_Text_ColosseumDoubleNoRestrictions2",
       "en_US": [
         "Colosseum\n",
         "Double, No Restrictions"
       ]
     },
     {
-      "id": "pl_msg_00000010_00168",
+      "id": "VsRecorder_Text_ColosseumDoubleCupMatch",
       "en_US": [
         "Colosseum\n",
         "Double, Cup match"
       ]
     },
     {
-      "id": "pl_msg_00000010_00169",
+      "id": "VsRecorder_Text_1ColosseumSingleNoRestrictions",
       "en_US": [
         "1: Colosseum\n",
         "    Single, No Restrictions"
       ]
     },
     {
-      "id": "pl_msg_00000010_00170",
+      "id": "VsRecorder_Text_2ColosseumSingleCupMatch",
       "en_US": [
         "2: Colosseum\n",
         "    Single, Cup match"
       ]
     },
     {
-      "id": "pl_msg_00000010_00171",
+      "id": "VsRecorder_Text_3ColosseumDoubleNoRestrictions",
       "en_US": [
         "3: Colosseum\n",
         "    Double, No Restrictions"
       ]
     },
     {
-      "id": "pl_msg_00000010_00172",
+      "id": "VsRecorder_Text_4ColosseumDoubleCupMatch",
       "en_US": [
         "4: Colosseum\n",
         "    Double, Cup match"
       ]
     },
     {
-      "id": "pl_msg_00000010_00173",
+      "id": "VsRecorder_Text_5ColosseumMulti",
       "en_US": [
         "5: Colosseum\n",
         "    Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00174",
+      "id": "VsRecorder_Text_6BattleTower",
       "en_US": [
         "6: Battle Tower\n",
         "    Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00175",
+      "id": "VsRecorder_Text_7BattleTowerDouble",
       "en_US": [
         "7: Battle Tower\n",
         "    Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00176",
+      "id": "VsRecorder_Text_8BattleTowerMulti",
       "en_US": [
         "8: Battle Tower\n",
         "    Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00177",
+      "id": "VsRecorder_Text_9BattleFactoryLevel50Single",
       "en_US": [
         "9: Battle Factory\n",
         "    Level 50, Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00178",
+      "id": "VsRecorder_Text_10BattleFactoryLevel50Double",
       "en_US": [
         "10: Battle Factory\n",
         "      Level 50, Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00179",
+      "id": "VsRecorder_Text_11BattleFactoryLevel50Multi",
       "en_US": [
         "11: Battle Factory\n",
         "      Level 50, Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00180",
+      "id": "VsRecorder_Text_12BattleFactoryOpenLevelSingle",
       "en_US": [
         "12: Battle Factory\n",
         "      Open Level, Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00181",
+      "id": "VsRecorder_Text_13BattleFactoryOpenLevelDouble",
       "en_US": [
         "13: Battle Factory\n",
         "      Open Level, Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00182",
+      "id": "VsRecorder_Text_14BattleFactoryOpenLevelMulti",
       "en_US": [
         "14: Battle Factory\n",
         "      Open Level, Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00183",
+      "id": "VsRecorder_Text_15BattleHallSingle",
       "en_US": [
         "15: Battle Hall\n",
         "      Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00184",
+      "id": "VsRecorder_Text_16BattleHallDouble",
       "en_US": [
         "16: Battle Hall\n",
         "      Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00185",
+      "id": "VsRecorder_Text_17BattleHallMulti",
       "en_US": [
         "17: Battle Hall\n",
         "      Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00186",
+      "id": "VsRecorder_Text_18BattleCastleSingle",
       "en_US": [
         "18: Battle Castle\n",
         "      Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00187",
+      "id": "VsRecorder_Text_19BattleCastleDouble",
       "en_US": [
         "19: Battle Castle\n",
         "      Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00188",
+      "id": "VsRecorder_Text_20BattleCastleMulti",
       "en_US": [
         "20: Battle Castle\n",
         "      Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00189",
+      "id": "VsRecorder_Text_21BattleArcadeSingle",
       "en_US": [
         "21: Battle Arcade\n",
         "      Single"
       ]
     },
     {
-      "id": "pl_msg_00000010_00190",
+      "id": "VsRecorder_Text_22BattleArcadeDouble",
       "en_US": [
         "22: Battle Arcade\n",
         "      Double"
       ]
     },
     {
-      "id": "pl_msg_00000010_00191",
+      "id": "VsRecorder_Text_23BattleArcadeMulti",
       "en_US": [
         "23: Battle Arcade\n",
         "      Multi"
       ]
     },
     {
-      "id": "pl_msg_00000010_00192",
+      "id": "VsRecorder_Text_TouchHere",
       "en_US": "TOUCH HERE!"
     },
     {
-      "id": "pl_msg_00000010_00193",
+      "id": "VsRecorder_Text_IsItOKToDisconnectFromNWFC",
       "en_US": [
         "Is it OK to disconnect from\n",
         "Nintendo Wi-Fi Connection?"
       ]
     },
     {
-      "id": "pl_msg_00000010_00194",
+      "id": "VsRecorder_Text_Dummy194",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00195",
+      "id": "VsRecorder_Text_UserAuthenticationError",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00196",
+      "id": "VsRecorder_Text_ThisDataIsAlreadyRegisteredTouchTheTouchScreenToContinueDressUp",
       "en_US": [
         "This data is already registered.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00197",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheDressUpData",
       "en_US": [
         "There appears to be a problem with the\n",
         "Dress-Up Data."
       ]
     },
     {
-      "id": "pl_msg_00000010_00198",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData",
       "en_US": [
         "There appears to be a problem with the\n",
         "Profile data."
       ]
     },
     {
-      "id": "pl_msg_00000010_00199",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00200",
+      "id": "VsRecorder_Text_Dummy200",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00201",
+      "id": "VsRecorder_Text_UserAuthenticationError2",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00202",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheChosenPokemon",
       "en_US": [
         "There appears to be a problem with the\n",
         "chosen Pokémon."
       ]
     },
     {
-      "id": "pl_msg_00000010_00203",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue2",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00204",
+      "id": "VsRecorder_Text_Dummy204",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00205",
+      "id": "VsRecorder_Text_UserAuthenticationError3",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00206",
+      "id": "VsRecorder_Text_ThisDataIsAlreadyRegisteredTouchTheTouchScreenToContinueBox",
       "en_US": [
         "This data is already registered.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00207",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheBoxData",
       "en_US": [
         "There appears to be a problem with the\n",
         "Box Data."
       ]
     },
     {
-      "id": "pl_msg_00000010_00208",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData2",
       "en_US": [
         "There appears to be a problem with the\n",
         "Profile data."
       ]
     },
     {
-      "id": "pl_msg_00000010_00209",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithYourParty",
       "en_US": [
         "There appears to be a problem with your\n",
         "party."
       ]
     },
     {
-      "id": "pl_msg_00000010_00210",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue3",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00211",
+      "id": "VsRecorder_Text_Dummy211",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00212",
+      "id": "VsRecorder_Text_UserAuthenticationError4",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00213",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithYourParty2",
       "en_US": [
         "There appears to be a problem with your\n",
         "party."
       ]
     },
     {
-      "id": "pl_msg_00000010_00214",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue4",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00215",
+      "id": "VsRecorder_Text_Dummy215",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00216",
+      "id": "VsRecorder_Text_UserAuthenticationError5",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00217",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue5",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00218",
+      "id": "VsRecorder_Text_Dummy218",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00219",
+      "id": "VsRecorder_Text_UserAuthenticationError6",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00220",
+      "id": "VsRecorder_Text_Dummy220",
       "en_US": [
         "Failed to receive ranking data.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00221",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithRankingRecord",
       "en_US": [
         "There appears to be a problem with your\n",
         "ranking record."
       ]
     },
     {
-      "id": "pl_msg_00000010_00222",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData3",
       "en_US": [
         "There appears to be a problem with the\n",
         "Profile data."
       ]
     },
     {
-      "id": "pl_msg_00000010_00223",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue6",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00224",
+      "id": "VsRecorder_Text_Dummy224",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00225",
+      "id": "VsRecorder_Text_UserAuthenticationError7",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00226",
+      "id": "VsRecorder_Text_ThisDataIsAlreadyRegisteredTouchTheTouchScreenToContinueBattleVideo",
       "en_US": [
         "This data is already registered.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00227",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheBattleVideo",
       "en_US": [
         "There appears to be a problem with the\n",
         "Battle Video."
       ]
     },
     {
-      "id": "pl_msg_00000010_00228",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheProfileData4",
       "en_US": [
         "There appears to be a problem with the\n",
         "Profile data."
       ]
     },
     {
-      "id": "pl_msg_00000010_00229",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue7",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00230",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithYourPokemonDataWasNotSent",
       "en_US": [
         "There appears to be a problem with your\n",
         "Pokémon. Data was not sent."
       ]
     },
     {
-      "id": "pl_msg_00000010_00231",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheRecipientsPokemonDataWasNotSent",
       "en_US": [
         "There appears to be a problem with the\n",
         "recipient’s Pokémon. Data was not sent."
       ]
     },
     {
-      "id": "pl_msg_00000010_00232",
+      "id": "VsRecorder_Text_Dummy232",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00233",
+      "id": "VsRecorder_Text_UserAuthenticationError8",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00234",
+      "id": "VsRecorder_Text_ThereAppearsToBeAProblemWithTheSearchCriteria",
       "en_US": [
         "There appears to be a problem with the\n",
         "search criteria."
       ]
     },
     {
-      "id": "pl_msg_00000010_00235",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue8",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00236",
+      "id": "VsRecorder_Text_Dummy236",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00237",
+      "id": "VsRecorder_Text_UserAuthenticationError9",
       "en_US": [
         "User authentication error.\n",
         "Please wait a while before reconnecting."
       ]
     },
     {
-      "id": "pl_msg_00000010_00238",
+      "id": "VsRecorder_Text_NoMatchingBattleVideosFoundTouchTheTouchScreenToContinue",
       "en_US": [
         "No matching Battle Videos found...\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00239",
+      "id": "VsRecorder_Text_AnErrorOcurredTouchTheTouchScreenToContinue9",
       "en_US": [
         "An error occurred.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00240",
+      "id": "VsRecorder_Text_Dummy240",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00241",
+      "id": "VsRecorder_Text_Dummy241",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00242",
+      "id": "VsRecorder_Text_Dummy242",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00243",
+      "id": "VsRecorder_Text_Dummy243",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00244",
+      "id": "VsRecorder_Text_Dummy244",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00245",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10601",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10601"
       ]
     },
     {
-      "id": "pl_msg_00000010_00246",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10602",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10602"
       ]
     },
     {
-      "id": "pl_msg_00000010_00247",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10603",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10603"
       ]
     },
     {
-      "id": "pl_msg_00000010_00248",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10604",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10604"
       ]
     },
     {
-      "id": "pl_msg_00000010_00249",
+      "id": "VsRecorder_Text_UnableToConnectErrorCode10605",
       "en_US": [
         "Unable to connect.\n",
         "Error Code 10605"
       ]
     },
     {
-      "id": "pl_msg_00000010_00250",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10606",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10606"
       ]
     },
     {
-      "id": "pl_msg_00000010_00251",
+      "id": "VsRecorder_Text_UnableToConnectErrorCode10607",
       "en_US": [
         "Unable to connect.\n",
         "Error Code 10607"
       ]
     },
     {
-      "id": "pl_msg_00000010_00252",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10608",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10608"
       ]
     },
     {
-      "id": "pl_msg_00000010_00253",
+      "id": "VsRecorder_Text_AnErrorOcurredErrorCode10609",
       "en_US": [
         "An error occurred.\n",
         "Error Code 10609"
       ]
     },
     {
-      "id": "pl_msg_00000010_00254",
+      "id": "VsRecorder_Text_ThereIsNoResponseErrorCode10610",
       "en_US": [
         "There is no response.\n",
         "Error Code 10610"
       ]
     },
     {
-      "id": "pl_msg_00000010_00255",
+      "id": "VsRecorder_Text_ThereIsNoResponseErrorCode10611",
       "en_US": [
         "There is no response.\n",
         "Error Code 10611"
       ]
     },
     {
-      "id": "pl_msg_00000010_00256",
+      "id": "VsRecorder_Text_ThereIsNoResponseErrorCode10612",
       "en_US": [
         "There is no response.\n",
         "Error Code 10612"
       ]
     },
     {
-      "id": "pl_msg_00000010_00257",
+      "id": "VsRecorder_Text_CommunicationWasInterruptedErrorCode10613",
       "en_US": [
         "Communication was interrupted.\n",
         "Error Code 10613"
       ]
     },
     {
-      "id": "pl_msg_00000010_00258",
+      "id": "VsRecorder_Text_UnableToConnectErrorCode10614",
       "en_US": [
         "Unable to connect.\n",
         "Error Code 10614"
       ]
     },
     {
-      "id": "pl_msg_00000010_00259",
+      "id": "VsRecorder_Text_Dummy259",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00260",
+      "id": "VsRecorder_Text_Dummy260",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00261",
+      "id": "VsRecorder_Text_Dummy261",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00262",
+      "id": "VsRecorder_Text_Dummy262",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00263",
+      "id": "VsRecorder_Text_Dummy263",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00264",
+      "id": "VsRecorder_Text_Dummy264",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00265",
+      "id": "VsRecorder_Text_Dummy265",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00266",
+      "id": "VsRecorder_Text_TheConnectionToTheServerWasLostTouchTheTouchScreenToContinue",
       "en_US": [
         "The connection to the server was lost.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00267",
+      "id": "VsRecorder_Text_Dummy267",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00268",
+      "id": "VsRecorder_Text_Dummy268",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00269",
+      "id": "VsRecorder_Text_ThereIsNothingSavedTouchTheTouchScreenToContinue",
       "en_US": [
         "There is nothing saved.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00270",
+      "id": "VsRecorder_Text_PleaseChooseABox",
       "en_US": "Please choose a Box."
     },
     {
-      "id": "pl_msg_00000010_00271",
+      "id": "VsRecorder_Text_AnEmptyBoxsDataCantBeSent",
       "en_US": "An empty Box’s Data can’t be sent."
     },
     {
-      "id": "pl_msg_00000010_00272",
+      "id": "VsRecorder_Text_WhereWouldYouLikeToSendThis",
       "en_US": "Where would you like to send this?"
     },
     {
-      "id": "pl_msg_00000010_00273",
+      "id": "VsRecorder_Text_OnlyOneBoxDataMayBeSentAtATime",
       "en_US": "Only one Box Data may be sent at a time."
     },
     {
-      "id": "pl_msg_00000010_00274",
+      "id": "VsRecorder_Text_TheSameBoxDataCantBeSent",
       "en_US": "The same Box Data can’t be sent."
     },
     {
-      "id": "pl_msg_00000010_00275",
+      "id": "VsRecorder_Text_WhichCategoryWouldYouLikeToSee",
       "en_US": "Which category would you like to see?"
     },
     {
-      "id": "pl_msg_00000010_00276",
+      "id": "VsRecorder_Text_TheSaveDataCouldNotBeDeleted",
       "en_US": "The saved data could not be deleted..."
     },
     {
-      "id": "pl_msg_00000010_00277",
+      "id": "VsRecorder_Text_TheSameBattleVideoCantBeSavedAgainTouchTheTouchScreenToContinue",
       "en_US": [
         "The same Battle Video can’t be saved again.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00278",
+      "id": "VsRecorder_Text_SavingDontTurnOffThePower1",
       "en_US": [
         "Saving...\n",
         "Don’t turn off the power."
       ]
     },
     {
-      "id": "pl_msg_00000010_00279",
+      "id": "VsRecorder_Text_ReceivingRankingData",
       "en_US": "Receiving ranking data..."
     },
     {
-      "id": "pl_msg_00000010_00280",
+      "id": "VsRecorder_Text_SendingSaveData",
       "en_US": "Sending save data..."
     },
     {
-      "id": "pl_msg_00000010_00281",
+      "id": "VsRecorder_Text_SaveCompleteTouchTheTouchScreenToContinue",
       "en_US": [
         "Save completed.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00282",
+      "id": "VsRecorder_Text_DoYouWantToDeleteTrainersBattleVideo",
       "en_US": [
         "Do you want to delete {STRVAR_1 3, 0, 0}’s\n",
         "Battle Video?"
       ]
     },
     {
-      "id": "pl_msg_00000010_00283",
+      "id": "VsRecorder_Text_IsItReallyOkToDeleteThisData",
       "en_US": "Is it really OK to delete this data?"
     },
     {
-      "id": "pl_msg_00000010_00284",
+      "id": "VsRecorder_Text_DeletingDataSavingDontTurnOffThePower",
       "en_US": [
         "Deleting data...\n",
         "Saving... Don’t turn off the power."
       ]
     },
     {
-      "id": "pl_msg_00000010_00285",
+      "id": "VsRecorder_Text_TheDataWasDeletedTouchTheTouchScreenToContinue",
       "en_US": [
         "The data was deleted.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00286",
+      "id": "VsRecorder_Text_SendingYourDressUpData",
       "en_US": "Sending your Dress-Up Data..."
     },
     {
-      "id": "pl_msg_00000010_00287",
+      "id": "VsRecorder_Text_ReceivingDressUpData",
       "en_US": "Receiving Dress-Up Data..."
     },
     {
-      "id": "pl_msg_00000010_00288",
+      "id": "VsRecorder_Text_SendingYourBoxData",
       "en_US": "Sending your Box Data..."
     },
     {
-      "id": "pl_msg_00000010_00289",
+      "id": "VsRecorder_Text_ReceivingBoxData",
       "en_US": "Receiving Box Data..."
     },
     {
-      "id": "pl_msg_00000010_00290",
+      "id": "VsRecorder_Text_NoDataToSaveTakeAPhoto",
       "en_US": [
         "You have no saved data to send.\n",
         "Take a photo on Jubilife TV’s second floor."
       ]
     },
     {
-      "id": "pl_msg_00000010_00291",
+      "id": "VsRecorder_Text_TheSameDataCantBeSentAgain",
       "en_US": [
         "The same data can’t be sent again.\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00292",
+      "id": "VsRecorder_Text_ReceivingBattleVideos",
       "en_US": "Receiving Battle Videos..."
     },
     {
-      "id": "pl_msg_00000010_00293",
+      "id": "VsRecorder_Text_NoMatchingDataWasFoundTouchTheTouchScreenToContinue",
       "en_US": [
         "No matching data was found...\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00294",
+      "id": "VsRecorder_Text_NoMatchingBoxDataWasFoundTouchTheTouchScreenToContinue",
       "en_US": [
         "No matching Box Data was found...\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00295",
+      "id": "VsRecorder_Text_YourBattleVideoWasSentVideoNumber",
       "en_US": [
         "Your Battle Video was sent.\n",
         "Video no.: {STRVAR_1 51, 0, 0}-{STRVAR_1 54, 1, 0}-{STRVAR_1 54, 2, 0}\n"
       ]
     },
     {
-      "id": "pl_msg_00000010_00296",
+      "id": "VsRecorder_Text_TheGameWillBeSavedBeforeYouCanViewBattleVideos",
       "en_US": [
         "The game will be saved before you can view\n",
         "Battle Videos."
       ]
     },
     {
-      "id": "pl_msg_00000010_00297",
+      "id": "VsRecorder_Text_DeletingDataSavingALotOfDataDontTurnOffThePower",
       "en_US": [
         "Deleting data... Saving a lot of\n",
         "data... Don’t turn off the power."
       ]
     },
     {
-      "id": "pl_msg_00000010_00298",
+      "id": "VsRecorder_Text_SavingALotOfDataDontTurnOffThePower",
       "en_US": [
         "Saving a lot of data...\n",
         "Don’t turn off the power."
       ]
     },
     {
-      "id": "pl_msg_00000010_00299",
+      "id": "VsRecorder_Text_SavingDontTurnOffThePower2",
       "en_US": [
         "Saving...\n",
         "Don’t turn off the power."
       ]
     },
     {
-      "id": "pl_msg_00000010_00300",
+      "id": "VsRecorder_Text_ThereIsNoRankingData",
       "en_US": [
         "There is no ranking data...\n",
         "Touch the Touch Screen to continue."
       ]
     },
     {
-      "id": "pl_msg_00000010_00301",
+      "id": "VsRecorder_Text_WouldYouLikeToSendYourBattleVideo",
       "en_US": "Would you like to send your Battle Video?"
     },
     {
-      "id": "pl_msg_00000010_00302",
+      "id": "VsRecorder_Text_Dummy302",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00303",
+      "id": "VsRecorder_Text_Dummy303",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00304",
+      "id": "VsRecorder_Text_Dummy304",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00305",
+      "id": "VsRecorder_Text_Dummy305",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00306",
+      "id": "VsRecorder_Text_Dummy306",
       "garbage": 0
     },
     {
-      "id": "pl_msg_00000010_00307",
+      "id": "VsRecorder_Text_Dummy307",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00308",
+      "id": "VsRecorder_Text_Dummy308",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00309",
+      "id": "VsRecorder_Text_Dummy309",
       "garbage": 1
     },
     {
-      "id": "pl_msg_00000010_00310",
+      "id": "VsRecorder_Text_Lastest20InTheFavoritePCBox",
       "en_US": "LATEST 20 IN THE FAVORITE PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00311",
+      "id": "VsRecorder_Text_Lastest20InTheCoolPCBox",
       "en_US": "LATEST 20 IN THE COOL PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00312",
+      "id": "VsRecorder_Text_Lastest20InTheCutePCBox",
       "en_US": "LATEST 20 IN THE CUTE PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00313",
+      "id": "VsRecorder_Text_Lastest20InTheSuggestedPCBox",
       "en_US": "LATEST 20 IN THE SUGGESTED PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00314",
+      "id": "VsRecorder_Text_Lastest20InTheFunPCBox",
       "en_US": "LATEST 20 IN THE FUN PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00315",
+      "id": "VsRecorder_Text_Lastest20InTheSelectPCBox",
       "en_US": "LATEST 20 IN THE SELECT PC BOX"
     },
     {
-      "id": "pl_msg_00000010_00316",
+      "id": "VsRecorder_Text_SchoolKidMale",
       "en_US": "School Kid♂"
     },
     {
-      "id": "pl_msg_00000010_00317",
+      "id": "VsRecorder_Text_BugCatcher",
       "en_US": "Bug Catcher"
     },
     {
-      "id": "pl_msg_00000010_00318",
+      "id": "VsRecorder_Text_AceTrainerMale",
       "en_US": "Ace Trainer♂"
     },
     {
-      "id": "pl_msg_00000010_00319",
+      "id": "VsRecorder_Text_Roughneck",
       "en_US": "Roughneck"
     },
     {
-      "id": "pl_msg_00000010_00320",
+      "id": "VsRecorder_Text_RuinManiac",
       "en_US": "Ruin Maniac"
     },
     {
-      "id": "pl_msg_00000010_00321",
+      "id": "VsRecorder_Text_BlackBelt",
       "en_US": "Black Belt"
     },
     {
-      "id": "pl_msg_00000010_00322",
+      "id": "VsRecorder_Text_RichBoy",
       "en_US": "Rich Boy"
     },
     {
-      "id": "pl_msg_00000010_00323",
+      "id": "VsRecorder_Text_PsychicMale",
       "en_US": "Psychic♂"
     },
     {
-      "id": "pl_msg_00000010_00324",
+      "id": "VsRecorder_Text_Lass",
       "en_US": "Lass"
     },
     {
-      "id": "pl_msg_00000010_00325",
+      "id": "VsRecorder_Text_BattleGirl",
       "en_US": "Battle Girl"
     },
     {
-      "id": "pl_msg_00000010_00326",
+      "id": "VsRecorder_Text_Beauty",
       "en_US": "Beauty"
     },
     {
-      "id": "pl_msg_00000010_00327",
+      "id": "VsRecorder_Text_AceTrainerFemale",
       "en_US": "Ace Trainer♀"
     },
     {
-      "id": "pl_msg_00000010_00328",
+      "id": "VsRecorder_Text_Idol",
       "en_US": "Idol"
     },
     {
-      "id": "pl_msg_00000010_00329",
+      "id": "VsRecorder_Text_Socialite",
       "en_US": "Socialite"
     },
     {
-      "id": "pl_msg_00000010_00330",
+      "id": "VsRecorder_Text_Cowgirl",
       "en_US": "Cowgirl"
     },
     {
-      "id": "pl_msg_00000010_00331",
+      "id": "VsRecorder_Text_Lady",
       "en_US": "Lady"
     },
     {
-      "id": "pl_msg_00000010_00332",
+      "id": "VsRecorder_Text_Plato",
       "en_US": "Plato"
     }
   ]

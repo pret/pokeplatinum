@@ -1,5 +1,5 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+BattleItem:
     End 

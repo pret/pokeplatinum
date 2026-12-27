@@ -252,9 +252,9 @@ static void ov70_0225EDF8(UnkStruct_ov70_0225EC20 *param0, const String *param1,
 static const StringList *ov70_0225EE04(const UnkStruct_ov70_0225EC20 *param0);
 static BOOL ov70_0225EE08(const UnkStruct_ov70_0225EC20 *param0, u32 param1);
 static void ov70_0225EE30(UnkStruct_ov70_0225EC20 *param0, const ListMenuTemplate *param1, UnkStruct_ov70_0225E4EC *param2, u16 param3, u16 param4, enum HeapID heapID, u8 param6, u8 param7, u8 param8);
-static u32 ov70_0225EED8(UnkStruct_ov70_0225EC20 *param0);
+static MenuSelection ov70_0225EED8(UnkStruct_ov70_0225EC20 *param0);
 static void ov70_0225EF14(UnkStruct_ov70_0225EC20 *param0, u16 *param1, u16 *param2);
-static void ov70_0225EF58(ListMenu *param0, u32 param1, u8 param2);
+static void ov70_0225EF58(ListMenu *param0, MenuSelection param1, u8 param2);
 static void ov70_0225EF6C(UnkStruct_ov70_0225EC20 *param0, BOOL param1);
 static void ov70_0225EF70(UnkStruct_ov70_0225EC20 *param0);
 static void ov70_0225EFD4(UnkStruct_ov70_0225EFD4 *param0, UnkStruct_ov70_0225E4EC *param1, enum HeapID heapID);
@@ -975,7 +975,7 @@ extern void ov70_0225E0A4(UnkStruct_ov70_0225DEE8 *param0, const ListMenuTemplat
     ov70_0225EE30(&param0->unk_39C, param1, &param0->unk_3C, param2, param3, HEAP_ID_112, param4, param5, param6);
 }
 
-u32 ov70_0225E0D4(UnkStruct_ov70_0225DEE8 *param0)
+MenuSelection ov70_0225E0D4(UnkStruct_ov70_0225DEE8 *param0)
 {
     return ov70_0225EED8(&param0->unk_39C);
 }
@@ -1022,7 +1022,7 @@ void ov70_0225E194(UnkStruct_ov70_0225DEE8 *param0)
 
 int ov70_0225E1C4(UnkStruct_ov70_0225DEE8 *param0)
 {
-    u32 v0 = ov70_0225EED8(&param0->unk_39C);
+    MenuSelection v0 = ov70_0225EED8(&param0->unk_39C);
 
     switch (v0) {
     case MENU_CANCEL:
@@ -1735,9 +1735,9 @@ static void ov70_0225EE30(UnkStruct_ov70_0225EC20 *param0, const ListMenuTemplat
     Window_ScheduleCopyToVRAM(&param0->unk_20);
 }
 
-static u32 ov70_0225EED8(UnkStruct_ov70_0225EC20 *param0)
+static MenuSelection ov70_0225EED8(UnkStruct_ov70_0225EC20 *param0)
 {
-    u32 v0;
+    MenuSelection v0;
 
     if (param0->unk_30 == NULL) {
         return MENU_CANCEL;
@@ -1781,7 +1781,7 @@ static void ov70_0225EF14(UnkStruct_ov70_0225EC20 *param0, u16 *param1, u16 *par
     }
 }
 
-static void ov70_0225EF58(ListMenu *param0, u32 param1, u8 param2)
+static void ov70_0225EF58(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (param2 == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);

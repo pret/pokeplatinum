@@ -210,7 +210,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         }
         break;
     case 3: {
-        u32 v2;
+        MenuSelection v2;
         v2 = Menu_ProcessInputAndHandleExit(v0->unk_D0, HEAP_ID_112);
 
         switch (v2) {
@@ -318,7 +318,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         (*param1)++;
         break;
     case 12: {
-        u32 v11;
+        MenuSelection v11;
         v11 = Menu_ProcessInputAndHandleExit(v0->unk_D0, HEAP_ID_112);
 
         switch (v11) {

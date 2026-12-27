@@ -693,7 +693,7 @@ static void MakeStateChangeListMenuFromEntryTemplates(WonderCardsAppData *appDat
     appData->msgLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_MYSTERY_GIFT_MENU, HEAP_ID_WONDER_CARDS_APP);
 
     for (int i = 0; i < numEntries; i++) {
-        StringList_AddFromMessageBank(appData->strList, appData->msgLoader, entries[i].textEntryID, entries[i].stateChange.asU32);
+        StringList_AddFromMessageBank(appData->strList, appData->msgLoader, entries[i].textEntryID, (MenuSelection)entries[i].stateChange.transitionFunc);
     }
 
     MessageLoader_Free(appData->msgLoader);

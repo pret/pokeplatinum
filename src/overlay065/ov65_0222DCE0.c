@@ -1643,7 +1643,7 @@ static int ov65_0222F164(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F1A8(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
@@ -1681,7 +1681,7 @@ static int ov65_0222F21C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F288(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
@@ -1704,7 +1704,7 @@ static int ov65_0222F288(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
@@ -1737,7 +1737,7 @@ static int ov65_0222F304(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F3DC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
@@ -1993,7 +1993,7 @@ static int ov65_0222F868(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0222F8AC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (v1 == MENU_NOTHING_CHOSEN) {
         return param1;
@@ -2280,7 +2280,7 @@ static void ov65_0222FD70(UnkStruct_ov65_0222EBE0 *param0)
     Window_ScheduleCopyToVRAM(&param0->unk_340);
 }
 
-static void ov65_0222FED8(ListMenu *param0, u32 param1, u8 param2)
+static void ov65_0222FED8(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (param2 == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);
@@ -2832,7 +2832,7 @@ static int ov65_022309D0(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_02230A30(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (v1 == MENU_NOTHING_CHOSEN) {
         if ((CommManager_GetMatchmakingState() >= 4) || CommManager_GetDisconnectedWifi() || !CommSys_IsPlayerConnected(0)) {
@@ -3019,7 +3019,7 @@ static int ov65_02230D20(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_02230D6C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     ov65_022355FC(&param0->unk_3EC);
 
@@ -3230,7 +3230,7 @@ static int ov65_02230E04(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
 static int ov65_02230FBC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
-    u32 v0;
+    MenuSelection v0;
     int v1 = ov65_0222DF88(param0);
     int v2 = ov65_022319B8(param0);
 
@@ -3420,7 +3420,7 @@ static int ov65_0223128C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
 static int ov65_02231440(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
-    u32 v0;
+    MenuSelection v0;
 
     ov65_022355FC(&param0->unk_3EC);
 
@@ -3770,7 +3770,7 @@ static void ov65_02231A74(UnkStruct_ov65_0222EBE0 *param0, u32 unused)
 
 static int ov65_02231A98(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
-    u32 v0;
+    MenuSelection v0;
     int v1, v2, v3 = 0, v4;
     u16 v5;
     int v6;
@@ -4376,7 +4376,7 @@ static int ov65_022325C4(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_02232608(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
+    MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_184, HEAP_ID_54);
 
     if (Text_IsPrinterActive(param0->unk_180) != 0) {
         return param1;
@@ -4463,7 +4463,7 @@ static int ov65_02232734(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0223278C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1;
+    MenuSelection v1;
 
     if (Text_IsPrinterActive(param0->unk_180) != 0) {
         return param1;
@@ -4543,7 +4543,8 @@ static int ov65_0223288C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 static int ov65_0223294C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
     int v0;
-    int v1, v2;
+    MenuSelection v1;
+    int v2;
 
     {
         int v3, v4;

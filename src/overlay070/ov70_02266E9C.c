@@ -865,7 +865,7 @@ BOOL ov70_02266E9C(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02268DB8(v0);
         break;
     case 21: {
-        u32 v23;
+        MenuSelection v23;
 
         v23 = ov70_0225E0D4(param1);
 
@@ -1621,7 +1621,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E88(param0, 6);
         break;
     case 6: {
-        u32 v3;
+        MenuSelection v3;
         BOOL v4 = 0;
 
         v3 = ov70_0225E0D4(param1);
@@ -1682,7 +1682,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E88(param0, 9);
         break;
     case 9: {
-        u32 v5;
+        MenuSelection v5;
         BOOL v6 = 0;
 
         v5 = ov70_0225E0D4(param1);
@@ -1760,7 +1760,7 @@ BOOL ov70_02268390(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E88(param0, 17);
         break;
     case 17: {
-        u32 v7;
+        MenuSelection v7;
         BOOL v8 = 0;
 
         v7 = ov70_0225E0D4(param1);

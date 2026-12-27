@@ -1,13 +1,12 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
-    TryReplaceFaintedMon BTLSCR_ATTACKER, TRUE, _029
+BatonPass:
+    TryReplaceFaintedMon BTLSCR_ATTACKER, TRUE, MoveFailed
     Call BATTLE_SUBSCRIPT_ATTACK_MESSAGE_AND_ANIMATION
-    TryRestoreStatusOnSwitch BTLSCR_ATTACKER, _013
+    TryRestoreStatusOnSwitch BTLSCR_ATTACKER, SwitchOut
     UpdateMonData OPCODE_SET, BTLSCR_ATTACKER, BATTLEMON_STATUS, MON_CONDITION_NONE
-
-_013:
+SwitchOut:
     DeletePokemon BTLSCR_ATTACKER
     Wait 
     HealthBoxSlideOut BTLSCR_ATTACKER
@@ -16,6 +15,6 @@ _013:
     UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, SYSCTL_BATON_PASS
     GoToSubscript BATTLE_SUBSCRIPT_SHOW_PARTY_LIST
 
-_029:
+MoveFailed:
     UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, MOVE_STATUS_FAILED
     End 

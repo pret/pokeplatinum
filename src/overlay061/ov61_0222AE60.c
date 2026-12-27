@@ -83,7 +83,7 @@ void ov61_0222AFCC(SaveData *saveData, const RecordedTrainerProfile *param1, Unk
 
     param2->version = param1->version;
     param2->language = param1->language;
-    param2->month = param1->month;
+    param2->month = param1->birthMonth;
     param2->appearance = param1->appearance;
     param2->species = param1->favoriteSpecies;
     param2->isEgg = param1->favoriteSpeciesIsEgg;

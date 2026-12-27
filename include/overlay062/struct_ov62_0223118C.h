@@ -18,6 +18,8 @@
 #include "touch_screen.h"
 #include "touch_screen_actions.h"
 
+#include "res/text/bank/vs_recorder.h"
+
 typedef struct {
     NARC *unk_00;
     SpriteSystem *unk_04;
@@ -28,7 +30,7 @@ typedef struct {
     TouchScreenActions *unk_18;
     TouchScreenRect unk_1C[5];
     BOOL unk_30;
-    MessageLoader *unk_34;
+    MessageLoader *unk_34; // For TEXT_BANK_VS_RECORDER
     MessageLoader *unk_38;
     UnkStruct_02012744 *unk_3C;
     int unk_40;

@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+PokemonIsConfused:
     // {0} is confused!
     PrintMessage BattleStrings_Text_PokemonIsConfused_Ally, TAG_NICKNAME, BTLSCR_ATTACKER
     Wait 

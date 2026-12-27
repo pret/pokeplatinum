@@ -72,7 +72,7 @@ void RecordedTrainerProfile_Init(RecordedTrainerProfile *profile, SaveData *save
 
     MiscSaveBlock_IntroMsg(miscSaveBlock, &profile->unk_20_val1);
 
-    profile->month = ownerInfo.birthday.month;
+    profile->birthMonth = ownerInfo.birthday.month;
     profile->appearance = Appearance_GetData(TrainerInfo_Gender(trainerInfo), TrainerInfo_Appearance(trainerInfo), APPEARANCE_DATA_INDEX);
     profile->version = GAME_VERSION;
     profile->language = GAME_LANGUAGE;
@@ -81,8 +81,9 @@ void RecordedTrainerProfile_Init(RecordedTrainerProfile *profile, SaveData *save
 
 String *RecordedTrainerProfile_GetName(const RecordedTrainerProfile *profile, enum HeapID heapID)
 {
-    String *string = String_Init((TRAINER_NAME_LEN * sizeof(charcode_t)) + 1, heapID);
-    String_CopyNumChars(string, profile->name, (TRAINER_NAME_LEN * sizeof(charcode_t)) + 1);
+    const u32 len = (TRAINER_NAME_LEN * sizeof(charcode_t)) + 1;
+    String *string = String_Init(len, heapID);
+    String_CopyNumChars(string, profile->name, len);
     return string;
 }
 
@@ -181,15 +182,15 @@ String *sub_02030C28(const RecordedTrainerProfile *profile, EasyChatSentence *se
 
 int RecordedTrainerProfile_GetBirthMonth(const RecordedTrainerProfile *profile)
 {
-    if (profile->month >= MONTH_JAN && profile->month <= MONTH_DEC) {
-        return profile->month;
+    if (profile->birthMonth >= MONTH_JAN && profile->birthMonth <= MONTH_DEC) {
+        return profile->birthMonth;
     }
     return MONTH_JAN;
 }
 
 int RecordedTrainerProfile_GetAppearance(const RecordedTrainerProfile *profile)
 {
-    if (profile->appearance > TRAINER_APPEARANCE_LADY) {
+    if (profile->appearance > TRAINER_APPEARANCE_COUNT - 1) {
         return TRAINER_APPEARANCE_SCHOOL_KID_M;
     }
 
