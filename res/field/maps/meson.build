@@ -77,6 +77,7 @@ mapgen = custom_target('mapgen',
         '-s', scripts_order,
         '-C', encounterproc_exe,
         '-c', encounters_order,
+        '-W', encounter_rates_json,
         '-Z', make_pokedex_enc_platinum_py,
         '-L', labelscan_py,
         meson.project_source_root() / 'include/constants/fieldmap.h',
@@ -107,6 +108,7 @@ mapbuild = custom_target('mapbuild',
         'map_matrix.narc',
         'map_matrix.naix',
         'headers.h',
+        'encounter_rates.h',
     ],
 
     console: true,
@@ -132,6 +134,7 @@ mapbuild = custom_target('mapbuild',
     depend_files: [
         scripts_order,
         encounters_order,
+        encounter_rates_json,
         encdata_ex_honey_trees_src,
         encdata_ex_great_marsh_src,
         make_script_bin_sh.full_path(),
@@ -150,3 +153,4 @@ nitrofs_files += mapbuild[7]
 nitrofs_files += mapbuild[8]
 naix_headers += mapbuild[9]
 h_headers += mapbuild[10]
+h_headers += mapbuild[11]

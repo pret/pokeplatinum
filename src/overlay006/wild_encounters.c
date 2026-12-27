@@ -56,6 +56,8 @@
 #include "unk_020559DC.h"
 #include "vars_flags.h"
 
+#include "res/field/maps/encounter_rates.h"
+
 typedef struct RadarEncounterData {
     int shakeType;
     BOOL preserveChain;
@@ -817,52 +819,62 @@ static BOOL CheckEncounterRateSuccess(FieldSystem *fieldSystem, u32 encounterRat
     }
 }
 
+// Slots 10 and 11 have 1% rates in vanilla and have to be written as equalities
+// to match, so we have to do some extra machinery in the macro to accommodate it.
+#define IN_RANGE(x, lo, hi)    \
+    ((lo) == 0 ? (x) < (hi)    \
+            : (hi) - (lo) == 1 \
+            ? (x) == (lo)      \
+            : ((x) >= (lo) && (x) < (hi)))
+
+#define IN_SLOT(x, kind, i) IN_RANGE(x, ENCOUNTER_##kind##_SLOT_##i##_LO, ENCOUNTER_##kind##_SLOT_##i##_HI)
+
 static u8 GetGroundEncounterSlot(void)
 {
     u8 roll = LCRNG_RandMod(100);
 
-    if (roll < 20) {
+    if (IN_SLOT(roll, LAND, 0)) {
         return 0;
-    } else if (roll >= 20 && roll < 40) {
+    } else if (IN_SLOT(roll, LAND, 1)) {
         return 1;
-    } else if (roll >= 40 && roll < 50) {
+    } else if (IN_SLOT(roll, LAND, 2)) {
         return 2;
-    } else if (roll >= 50 && roll < 60) {
+    } else if (IN_SLOT(roll, LAND, 3)) {
         return 3;
-    } else if (roll >= 60 && roll < 70) {
+    } else if (IN_SLOT(roll, LAND, 4)) {
         return 4;
-    } else if (roll >= 70 && roll < 80) {
+    } else if (IN_SLOT(roll, LAND, 5)) {
         return 5;
-    } else if (roll >= 80 && roll < 85) {
+    } else if (IN_SLOT(roll, LAND, 6)) {
         return 6;
-    } else if (roll >= 85 && roll < 90) {
+    } else if (IN_SLOT(roll, LAND, 7)) {
         return 7;
-    } else if (roll >= 90 && roll < 94) {
+    } else if (IN_SLOT(roll, LAND, 8)) {
         return 8;
-    } else if (roll >= 94 && roll < 98) {
+    } else if (IN_SLOT(roll, LAND, 9)) {
         return 9;
-    } else if (roll == 98) {
+    } else if (IN_SLOT(roll, LAND, 10)) {
         return 10;
+    } else {
+        return 11;
     }
-
-    return 11;
 }
 
 static u8 GetWaterEncounterSlot(void)
 {
     u8 roll = LCRNG_RandMod(100);
 
-    if (roll < 60) {
+    if (IN_SLOT(roll, SURF, 0)) {
         return 0;
-    } else if (roll >= 60 && roll < 90) {
+    } else if (IN_SLOT(roll, SURF, 1)) {
         return 1;
-    } else if (roll >= 90 && roll < 95) {
+    } else if (IN_SLOT(roll, SURF, 2)) {
         return 2;
-    } else if (roll >= 95 && roll < 99) {
+    } else if (IN_SLOT(roll, SURF, 3)) {
         return 3;
+    } else {
+        return 4;
     }
-
-    return 4;
 }
 
 static u8 GetRodEncounterSlot(const int fishingRodType)
@@ -873,39 +885,39 @@ static u8 GetRodEncounterSlot(const int fishingRodType)
 
     switch (fishingRodType) {
     case FISHING_TYPE_OLD_ROD:
-        if (roll < 60) {
+        if (roll < ENCOUNTER_OLD_ROD_SLOT_0_HI) {
             encSlot = 0;
-        } else if (roll < 90) {
+        } else if (roll < ENCOUNTER_OLD_ROD_SLOT_1_HI) {
             encSlot = 1;
-        } else if (roll < 95) {
+        } else if (roll < ENCOUNTER_OLD_ROD_SLOT_2_HI) {
             encSlot = 2;
-        } else if (roll < 99) {
+        } else if (roll < ENCOUNTER_OLD_ROD_SLOT_3_HI) {
             encSlot = 3;
         } else {
             encSlot = 4;
         }
         break;
     case FISHING_TYPE_GOOD_ROD:
-        if (roll < 40) {
+        if (roll < ENCOUNTER_GOOD_ROD_SLOT_0_HI) {
             encSlot = 0;
-        } else if (roll < 80) {
+        } else if (roll < ENCOUNTER_GOOD_ROD_SLOT_1_HI) {
             encSlot = 1;
-        } else if (roll < 95) {
+        } else if (roll < ENCOUNTER_GOOD_ROD_SLOT_2_HI) {
             encSlot = 2;
-        } else if (roll < 99) {
+        } else if (roll < ENCOUNTER_GOOD_ROD_SLOT_3_HI) {
             encSlot = 3;
         } else {
             encSlot = 4;
         }
         break;
     case FISHING_TYPE_SUPER_ROD:
-        if (roll < 40) {
+        if (roll < ENCOUNTER_SUPER_ROD_SLOT_0_HI) {
             encSlot = 0;
-        } else if (roll < 80) {
+        } else if (roll < ENCOUNTER_SUPER_ROD_SLOT_1_HI) {
             encSlot = 1;
-        } else if (roll < 95) {
+        } else if (roll < ENCOUNTER_SUPER_ROD_SLOT_2_HI) {
             encSlot = 2;
-        } else if (roll < 99) {
+        } else if (roll < ENCOUNTER_SUPER_ROD_SLOT_3_HI) {
             encSlot = 3;
         } else {
             encSlot = 4;
