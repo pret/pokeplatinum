@@ -395,7 +395,7 @@ void FieldBattleDTO_InitWithPartyOrder(FieldBattleDTO *dto, const FieldSystem *f
     dto->palPad = SaveData_GetPalPad(fieldSystem->saveData);
     dto->saveData = fieldSystem->saveData;
 
-    if (sub_020326C4(CommManager_GetCommType())) {
+    if (CommLocal_IsUnionRoomGroup(CommManager_GetCommType())) {
         int unionAppearance = TrainerInfo_Appearance(trainerInfo);
         int unionGender = TrainerInfo_Gender(trainerInfo);
 
