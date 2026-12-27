@@ -206,7 +206,7 @@ static int sub_0208BC08(ApplicationManager *appMan, int *param1)
 {
     UnkStruct_0208BC3C *v0 = ApplicationManager_Data(appMan);
 
-    if (BattleRecording_Exists() == 1) {
+    if (BattleRecording_Exists() == TRUE) {
         BattleRecording_Free();
     }
 
@@ -254,15 +254,15 @@ static BOOL sub_0208BC8C(UnkStruct_0208BC3C *param0, enum HeapID heapID)
         param0->unk_00++;
         break;
     case 1: {
-        int v0;
+        int resultCode;
 
         param0->unk_10 = FieldBattleDTO_New(heapID, 0x0);
 
-        if (BattleRecording_Exists() == 0) {
-            sub_0202F298(param0->saveData, heapID, &v0, param0->unk_10, param0->unk_14->unk_86C);
+        if (!BattleRecording_Exists()) {
+            sub_0202F298(param0->saveData, heapID, &resultCode, param0->unk_10, param0->unk_14->unk_86C);
         } else {
             sub_0202FAFC(param0->unk_10, param0->saveData);
-            v0 = 1;
+            resultCode = LOAD_RESULT_OK;
         }
 
         param0->unk_10->bagCursor = BagCursor_New(heapID);
@@ -275,7 +275,7 @@ static BOOL sub_0208BC8C(UnkStruct_0208BC3C *param0, enum HeapID heapID)
 
         param0->unk_14->unk_874 = 1;
 
-        if (v0 != 1) {
+        if (resultCode != LOAD_RESULT_OK) {
             Heap_Free(param0->unk_10->bagCursor);
             FieldBattleDTO_Free(param0->unk_10);
             param0->unk_00 = 0;
