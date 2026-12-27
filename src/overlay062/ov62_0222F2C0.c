@@ -403,9 +403,9 @@ static void ov62_0222F670(BgConfig *param0)
     G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ, 7, 8);
 }
 
-void ov62_0222F824(enum DSScreen screenIs3D)
+void ov62_0222F824(enum DSScreen whichScreenIs3D)
 {
-    gSystem.whichScreenIs3D = screenIs3D;
+    gSystem.whichScreenIs3D = whichScreenIs3D;
     GXLayers_SwapDisplay();
 }
 
