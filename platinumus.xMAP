@@ -37863,7 +37863,7 @@
                   17](GameStartNewSave_Main,func) found in local src_game_start.c.o
                    18](InitializeNewSave,func) found in local src_game_start.c.o
                     19](BerryPatches_Init,func) found in global src_berry_patches.c.o
-                    19](sBerryInitTable,object) found in local src_game_start.c.o
+                    19](sBerryPatchTable,object) found in local src_game_start.c.o
                   17](GameStartNewSave_Init,func) found in local src_game_start.c.o
                 15](RowanIntro_Main,func) found in global src_applications_rowan_intro_rowan_intro_app.c.o
                  16](RowanIntro_InitGraphics,func) found in local src_applications_rowan_intro_rowan_intro_app.c.o
@@ -109491,7 +109491,7 @@
   021D0F80 00000010 .rodata gGameStartNewSaveAppTemplate	(src_game_start.c.o)
   021D0F90 00000010 .rodata gGameStartRowanIntroAppTemplate	(src_game_start.c.o)
   021D0FA0 00000000 .rodata .rodata	(src_game_start.c.o)
-  021D0FA0 000001D8 .rodata sBerryInitTable	(src_game_start.c.o)
+  021D0FA0 000001D8 .rodata sBerryPatchTable	(src_game_start.c.o)
 #>021D1178          SDK_OVERLAY.game_start.SINIT_START (linker command file)
 #>021D117C          SDK_OVERLAY.game_start.SINIT_END (linker command file)
 #>021D1180          SDK_OVERLAY.game_start.TEXT_END (linker command file)
