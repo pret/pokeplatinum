@@ -11530,7 +11530,7 @@
                                                      52](ov62_02234540,func) found in global src_overlay062_ov62_02231690.c.o
                                                      52](ov62_02230330,func) found in global src_overlay062_ov62_022300D8.c.o
                                                       53](ov62_02231710,func) found in global src_overlay062_ov62_02231690.c.o
-                                                       54](@16231,object) found in local src_overlay062_ov62_02231690.c.o
+                                                       54](@16243,object) found in local src_overlay062_ov62_02231690.c.o
                                                      52](ov62_02230464,func) found in global src_overlay062_ov62_022300D8.c.o
                                                       53](ManagedSprite_TickFrame,func) found in global src_sprite_system.c.o
                                                       53](ManagedSprite_SetAffineScale,func) found in global src_sprite_system.c.o
@@ -112787,19 +112787,19 @@
   022488D8 00000018 .rodata @15509	(src_overlay062_ov62_022300D8.c.o)
   022488F0 00000000 .rodata .rodata	(src_overlay062_ov62_02231690.c.o)
   022488F0 00000008 .rodata Unk_ov62_022488F0	(src_overlay062_ov62_02231690.c.o)
-  022488F8 0000000C .rodata @16582	(src_overlay062_ov62_02231690.c.o)
-  02248904 0000000C .rodata @16684	(src_overlay062_ov62_02231690.c.o)
-  02248910 00000018 .rodata @17157	(src_overlay062_ov62_02231690.c.o)
-  02248928 0000001C .rodata @16233	(src_overlay062_ov62_02231690.c.o)
-  02248944 0000001C .rodata @16216	(src_overlay062_ov62_02231690.c.o)
-  02248960 0000001C .rodata @16237	(src_overlay062_ov62_02231690.c.o)
-  0224897C 0000001C .rodata @16222	(src_overlay062_ov62_02231690.c.o)
-  02248998 0000001C .rodata @16231	(src_overlay062_ov62_02231690.c.o)
-  022489B4 0000001C .rodata @16235	(src_overlay062_ov62_02231690.c.o)
-  022489D0 00000028 .rodata @17155	(src_overlay062_ov62_02231690.c.o)
-  022489F8 00000030 .rodata @16356	(src_overlay062_ov62_02231690.c.o)
-  02248A28 00000050 .rodata @16354	(src_overlay062_ov62_02231690.c.o)
-  02248A78 00000060 .rodata @17242	(src_overlay062_ov62_02231690.c.o)
+  022488F8 0000000C .rodata @16594	(src_overlay062_ov62_02231690.c.o)
+  02248904 0000000C .rodata @16696	(src_overlay062_ov62_02231690.c.o)
+  02248910 00000018 .rodata @17169	(src_overlay062_ov62_02231690.c.o)
+  02248928 0000001C .rodata @16245	(src_overlay062_ov62_02231690.c.o)
+  02248944 0000001C .rodata @16228	(src_overlay062_ov62_02231690.c.o)
+  02248960 0000001C .rodata @16249	(src_overlay062_ov62_02231690.c.o)
+  0224897C 0000001C .rodata @16234	(src_overlay062_ov62_02231690.c.o)
+  02248998 0000001C .rodata @16243	(src_overlay062_ov62_02231690.c.o)
+  022489B4 0000001C .rodata @16247	(src_overlay062_ov62_02231690.c.o)
+  022489D0 00000028 .rodata @17167	(src_overlay062_ov62_02231690.c.o)
+  022489F8 00000030 .rodata @16368	(src_overlay062_ov62_02231690.c.o)
+  02248A28 00000050 .rodata @16366	(src_overlay062_ov62_02231690.c.o)
+  02248A78 00000060 .rodata @17254	(src_overlay062_ov62_02231690.c.o)
   02248AD8 00000100 .rodata Unk_ov62_02248AD8	(src_overlay062_ov62_02231690.c.o)
   02248BD8 00000010 .rodata Unk_ov62_02248BD8	(src_overlay062_ov62_02234A10.c.o)
   02248BE8 00000000 .rodata .rodata	(src_overlay062_ov62_02235278.c.o)
