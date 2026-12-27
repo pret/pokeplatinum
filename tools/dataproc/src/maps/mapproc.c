@@ -885,11 +885,11 @@ static const struct {
     const char *name;
     size_t      count;
 } sRateTables[] = {
-    { ".land",      "LAND",      MAX_GRASS_ENCOUNTERS },
-    { ".surf",      "SURF",      MAX_WATER_ENCOUNTERS },
-    { ".old_rod",   "OLD_ROD",   MAX_WATER_ENCOUNTERS },
-    { ".good_rod",  "GOOD_ROD",  MAX_WATER_ENCOUNTERS },
-    { ".super_rod", "SUPER_ROD", MAX_WATER_ENCOUNTERS },
+    { ".land",      "LAND",      MAX_GRASS_ENCOUNTERS   },
+    { ".surf",      "SURF",      MAX_WATER_ENCOUNTERS   },
+    { ".old_rod",   "OLD_ROD",   MAX_FISHING_ENCOUNTERS },
+    { ".good_rod",  "GOOD_ROD",  MAX_FISHING_ENCOUNTERS },
+    { ".super_rod", "SUPER_ROD", MAX_FISHING_ENCOUNTERS },
 };
 
 // Each slot's chance becomes a cumulative [LO, HI) range of a 0-99 roll.
