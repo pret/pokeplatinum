@@ -18,6 +18,7 @@
 #include "generated/trainers.h"
 #include "generated/vars_flags.h"
 #include "struct_defs/events.h"
+#include "data/field/berry_patches.h"
 #include "data/field/hidden_items.h"
 #include "berry_patches.h"
 #include "location.h"
@@ -351,12 +352,14 @@ static void ProcTrainer(dp_node kind, dp_node entry, ObjectEvent *event, const K
 typedef struct BerryPatchLocation { u16 event; const char *stem; } BerryPatchLocation;
 static BerryPatchLocation sPatchLocations[MAX_BERRY_PATCHES] = { 0 };
 
+_Static_assert(NELEMS(sBerryPatchTable) <= MAX_BERRY_PATCHES, "berry patch table has more entries than allowed");
+
 static void PreprocBerryTree(dp_node kind, u16 data[3], const KindContext *ctx)
 {
     int64_t patch = dp_int(kind);
     if (dp_type_of(kind) != DP_INT) return; // already reported
-    if (patch < 0 || patch >= MAX_BERRY_PATCHES) {
-        dp_error(kind, "berry tree's patch index must be in the range [0,%u)", MAX_BERRY_PATCHES);
+    if (patch < 0 || (size_t)patch >= NELEMS(sBerryPatchTable)) {
+        dp_error(kind, "berry tree's patch index must be in the range [0,%zu)", NELEMS(sBerryPatchTable));
         return;
     }
 
