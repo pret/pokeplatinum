@@ -34,6 +34,7 @@ static const char *encounterprocPath  = NULL;
 static const char *encounterOrderPath = NULL;
 static const char *zukanScriptPath    = NULL;
 static const char *labelScannerPath   = NULL;
+static const char *encounterRatesPath = NULL;
 
 enum { F_BUILD_MANIFEST };
 enum { B_ENCOUNTERS_UNKNOWN };
@@ -53,6 +54,7 @@ static Driver driver = {
         OPTION_VALUE('c', "ENCOUNTER_ORDER", &encounterOrderPath, "Path to the encounter-order file."),
         OPTION_VALUE('Z', "ZUKAN_SCRIPT",    &zukanScriptPath,    "Path to the Pokedex encounter-archive script."),
         OPTION_VALUE('L', "LABEL_SCANNER",   &labelScannerPath,   "Path to the label-scanner program."),
+        OPTION_VALUE('W', "ENCOUNTER_RATES", &encounterRatesPath, "Path to the per-slot encounter rates JSON."),
 
         POSITIONAL("ENUMFILE", &enumFile, "Header defining enum MapHeaderID."),
         POSITIONAL("BASEDIR",  &baseDir,  "Base directory containing map data subdirs."),
@@ -117,7 +119,7 @@ static const BuildRule rNARCPacker = {
 
 static const BuildRule rMapproc = {
     .name        = "mapproc",
-    .command     = "$mapproc -M $out.d -o $builddir $enumfile $basedir",
+    .command     = "$mapproc -M $out.d -o $builddir -W $rates $enumfile $basedir",
     .description = "Compiling map data...",
     .depfile     = "$out.d",
     .deps        = true,
@@ -197,7 +199,8 @@ static void ProcMapEvents(FILE *build, Buffer *globalScriptLabels, const char **
         .rule = &rMapproc,
         .vars = BUILD_VARS(
             BUILD_VAR("enumfile", enumFile),
-            BUILD_VAR("basedir",  baseDir)
+            BUILD_VAR("basedir",  baseDir),
+            BUILD_VAR("rates",    encounterRatesPath)
         ),
 
         .outputs         = BUILD_PATHS(outEventsArchive),
@@ -522,6 +525,7 @@ int main(int argc, char **argv)
     Buffer_Push(&eventLocals, char*, String_Format("%s/map_matrix.narc", CLI_OutputDir()));
     Buffer_Push(&eventLocals, char*, String_Format("%s/map_matrix.naix", CLI_OutputDir()));
     Buffer_Push(&eventLocals, char*, String_Format("%s/headers.h", CLI_OutputDir()));
+    Buffer_Push(&eventLocals, char*, String_Format("%s/encounter_rates.h", CLI_OutputDir()));
     Buffer_Push(&eventLocals, char*, NULL);
 
     BinaryFile_Write(B_ENCOUNTERS_UNKNOWN, &sEncountersUnknown, sizeof(sEncountersUnknown));
