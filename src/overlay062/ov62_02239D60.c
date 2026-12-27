@@ -491,7 +491,7 @@ static BOOL ov62_0223A2A8(UnkStruct_0208C06C *param0)
         ov62_02234540(param0, 1);
         ov62_02231454(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         param0->unk_08++;
         break;
@@ -1345,7 +1345,7 @@ static BOOL ov62_0223B424(UnkStruct_0208C06C *param0)
         ov62_0223A110(param0);
         sub_0208B8B0(param0->unk_6F4, 0);
         sub_0208B9E0(param0->unk_6F4, 0);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 1:
@@ -2184,7 +2184,7 @@ static BOOL ov62_0223C948(UnkStruct_0208C06C *param0)
         sub_0208B9E0(param0->unk_6F0, 0);
 
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 1:

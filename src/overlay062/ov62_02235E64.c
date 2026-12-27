@@ -130,7 +130,7 @@ static BOOL ov62_02235EBC(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     default:
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
 
         if (ov62_022300BC(param0) == 1) {
             BOOL v1 = 0;
@@ -543,7 +543,7 @@ static BOOL ov62_022367B4(UnkStruct_0208C06C *param0)
         PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
         break;
     case 2:
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);

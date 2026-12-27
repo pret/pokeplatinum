@@ -329,9 +329,9 @@ void SpearPillarCutscene_UpdateGuardianFlash(CutsceneGraphics *graphics, int gua
     PaletteData_Blend(graphics->paletteData, PLTTBUF_SUB_BG, paletteRange[profileIndex][0], paletteRange[profileIndex][1], graphics->flashIntensity / intensityDivisor[profileIndex], blendColor[profileIndex]);
 }
 
-void SpearPillarCutscene_SwapDisplay(int screenIs3D)
+void SpearPillarCutscene_SwapDisplay(enum DSScreen whichScreenIs3D)
 {
-    gSystem.whichScreenIs3D = screenIs3D;
+    gSystem.whichScreenIs3D = whichScreenIs3D;
     GXLayers_SwapDisplay();
 }
 

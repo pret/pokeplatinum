@@ -664,7 +664,7 @@ static BOOL ov62_0223D644(UnkStruct_0208C06C *param0)
         Bg_SetPriority(BG_LAYER_SUB_2, 0);
         Bg_SetPriority(BG_LAYER_SUB_3, 2);
 
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         param0->unk_08++;
         break;
@@ -779,7 +779,7 @@ static BOOL ov62_0223D744(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         Bg_ClearTilemap(param0->unk_14.unk_10, 3);
         Bg_ClearTilemap(param0->unk_14.unk_10, 7);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 6:
@@ -929,7 +929,7 @@ static BOOL ov62_0223DD44(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         Bg_ClearTilemap(param0->unk_14.unk_10, 3);
         Bg_ClearTilemap(param0->unk_14.unk_10, 7);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:

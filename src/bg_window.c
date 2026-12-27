@@ -74,7 +74,7 @@ void SetAllGraphicsModes(const GraphicsModes *graphicsModes)
     GXLayers_DisableEngineBLayers();
 }
 
-void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, u8 screen)
+void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, enum DSScreen screen)
 {
     if (screen == DS_SCREEN_MAIN) {
         GX_SetGraphicsMode(graphicsModes->displayMode, graphicsModes->mainBgMode, graphicsModes->bg0As2DOr3D);
