@@ -11536,7 +11536,7 @@
                                                       53](ManagedSprite_SetAffineScale,func) found in global src_sprite_system.c.o
                                                        54](SetSpriteAffineScale,func) found in local src_sprite_system.c.o
                                                       53](ov62_02230C28,func) found in global src_overlay062_ov62_022300D8.c.o
-                                                       54](@15733,object) found in local src_overlay062_ov62_022300D8.c.o
+                                                       54](@15734,object) found in local src_overlay062_ov62_022300D8.c.o
                                                      52](ov62_022306B8,func) found in global src_overlay062_ov62_022300D8.c.o
                                                      52](ov62_0223088C,func) found in global src_overlay062_ov62_022300D8.c.o
                                                       53](ManagedSprite_SetExplicitPaletteOffset,func) found in global src_sprite_system.c.o
@@ -11568,7 +11568,7 @@
                                                      52](ov62_02230A5C,func) found in global src_overlay062_ov62_022300D8.c.o
                                                       53](ov62_02230FC8,func) found in global src_overlay062_ov62_022300D8.c.o
                                                        54](ov62_02231690,func) found in global src_overlay062_ov62_02231690.c.o
-                                                       54](sub_02030B94,func) found in global src_unk_02030A80.c.o
+                                                       54](RecordedTrainerProfile_GetName,func) found in global src_recorded_trainer_profile.c.o
                                                        54](ov62_022349A8,func) found in global src_overlay062_ov62_02231690.c.o
                                                         55](Font_AreAllCharsValid,func) found in global src_font.c.o
                                                          56](FontManager_AreAllCharsValid,func) found in global src_font_manager.c.o
@@ -11610,7 +11610,7 @@
                                                      52](ov62_02235278,func) found in local src_overlay062_ov62_02235278.c.o
                                                       53](ov62_02231A1C,func) found in global src_overlay062_ov62_02231690.c.o
                                                       53](ov62_022352DC,func) found in local src_overlay062_ov62_02235278.c.o
-                                                       54](v0$15378,object) found in local src_overlay062_ov62_02235278.c.o
+                                                       54](v0$15379,object) found in local src_overlay062_ov62_02235278.c.o
                                                       53](ov62_02230054,func) found in global src_overlay062_ov62_0222F2C0.c.o
                                                        54](TouchScreenActions_HandleAction,func) found in global src_touch_screen_actions.c.o
                                                         55](buttonTouchStateFunctions$12657,object) found in local src_touch_screen_actions.c.o
@@ -11683,13 +11683,13 @@
                                                      52](sub_0202F298,func) found in global src_unk_0202F1D4.c.o
                                                       53](SaveData_GetBattleRecording,func) found in global src_savedata_save_table.c.o
                                                       53](sub_0202F860,func) found in local src_unk_0202F1D4.c.o
-                                                      53](sub_0202F75C,func) found in local src_unk_0202F1D4.c.o
-                                                      53](sub_0202F794,func) found in local src_unk_0202F1D4.c.o
+                                                      53](BattleRecording_IsDataUninitialized,func) found in local src_unk_0202F1D4.c.o
+                                                      53](BattleRecording_IsDataValid,func) found in local src_unk_0202F1D4.c.o
                                                        54](SaveData_CalculateChecksum,func) found in global src_savedata.c.o
                                                       53](sub_0202FAFC,func) found in global src_unk_0202F1D4.c.o
                                                        54](Pokedex_Copy,func) found in global src_pokedex.c.o
-                                                       54](sub_0202FD30,func) found in local src_unk_0202F1D4.c.o
-                                                        55](sub_02078E0C,func) found in global src_pokemon.c.o
+                                                       54](RecordedParty_ToParty,func) found in local src_unk_0202F1D4.c.o
+                                                        55](Pokemon_FromRecordedPokemon,func) found in global src_pokemon.c.o
                                                         55](Party_AddPokemon,func) found in global src_party.c.o
                                                        54](Options_Copy,func) found in global src_game_options.c.o
                                                      52](ov62_022486A4,func) found in global src_overlay062_ov62_02248408.c.o
@@ -11699,8 +11699,8 @@
                                                        54](SaveDataState_Save,func) found in local src_savedata.c.o
                                                      52](ov62_022339A0,func) found in global src_overlay062_ov62_02231690.c.o
                                                      52](ov62_022338A8,func) found in global src_overlay062_ov62_02231690.c.o
-                                                      53](sub_02030A80,func) found in global src_unk_02030A80.c.o
-                                                      53](sub_02030AA0,func) found in global src_unk_02030A80.c.o
+                                                      53](RecordedTrainerProfile_New,func) found in global src_recorded_trainer_profile.c.o
+                                                      53](RecordedTrainerProfile_Init,func) found in global src_recorded_trainer_profile.c.o
                                                        54](SaveData_GetSystemData,func) found in global src_system_data.c.o
                                                        54](SaveData_MiscSaveBlockConst,func) found in global src_savedata_misc.c.o
                                                         55](SaveData_SaveTableConst,func) found in global src_savedata.c.o
@@ -11728,9 +11728,9 @@
                                                     51](ov62_0223618C,func) found in local src_overlay062_ov62_02235E64.c.o
                                                      52](ov62_02232378,func) found in global src_overlay062_ov62_02231690.c.o
                                                       53](ov62_02231C78,func) found in local src_overlay062_ov62_02231690.c.o
-                                                       54](sub_02030CCC,func) found in global src_unk_02030A80.c.o
-                                                       54](sub_02030BFC,func) found in global src_unk_02030A80.c.o
-                                                       54](sub_02030C08,func) found in global src_unk_02030A80.c.o
+                                                       54](RecordedTrainerProfile_GetBirthMonth,func) found in global src_recorded_trainer_profile.c.o
+                                                       54](RecordedTrainerProfile_GetCountry,func) found in global src_recorded_trainer_profile.c.o
+                                                       54](RecordedTrainerProfile_GetCountryRegion,func) found in global src_recorded_trainer_profile.c.o
                                                         55](GeonetLocations_GetLocationCountFromCountry,func) found in global src_geonet_locations.c.o
                                                          56](sCountryRegionData,object) found in local src_geonet_locations.c.o
                                                           57](sSelectableUnitedStatesRegions,object) found in local src_geonet_locations.c.o
@@ -11757,7 +11757,7 @@
                                                         55](GeonetLocations_GetBankIDFromCountry,func) found in global src_geonet_locations.c.o
                                                          56](GeonetLocations_GetIndexFromCountry,func) found in global src_geonet_locations.c.o
                                                          56](GeonetLocations_GetBankID,func) found in global src_geonet_locations.c.o
-                                                       54](sub_02030C28,func) found in global src_unk_02030A80.c.o
+                                                       54](sub_02030C28,func) found in global src_recorded_trainer_profile.c.o
                                                         55](EasyChatWord_GetLoaderIndexAndEntry,func) found in global src_easy_chat_words.c.o
                                                        54](EasyChatSentence_ToString,func) found in global src_easy_chat_sentence.c.o
                                                         55](StringTemplate_SetEasyChatWord,func) found in global src_string_template.c.o
@@ -11765,13 +11765,13 @@
                                                           57](MessageBank_GetStringFromNARC,func) found in global src_message.c.o
                                                         55](MessageUtil_ExpandedString,func) found in global src_message_util.c.o
                                                       53](ov62_0223226C,func) found in local src_overlay062_ov62_02231690.c.o
-                                                       54](sub_02030BAC,func) found in global src_unk_02030A80.c.o
-                                                       54](sub_02030CDC,func) found in global src_unk_02030A80.c.o
+                                                       54](RecordedTrainerProfile_GetGender,func) found in global src_recorded_trainer_profile.c.o
+                                                       54](RecordedTrainerProfile_GetAppearance,func) found in global src_recorded_trainer_profile.c.o
                                                        54](ov62_02232234,func) found in global src_overlay062_ov62_02231690.c.o
                                                       53](ov62_022320EC,func) found in local src_overlay062_ov62_02231690.c.o
-                                                       54](sub_02030BBC,func) found in global src_unk_02030A80.c.o
-                                                       54](sub_02030BCC,func) found in global src_unk_02030A80.c.o
-                                                       54](sub_02030BEC,func) found in global src_unk_02030A80.c.o
+                                                       54](RecordedTrainerProfile_GetFavoriteSpecies,func) found in global src_recorded_trainer_profile.c.o
+                                                       54](RecordedTrainerProfile_GetFavoriteSpeciesForm,func) found in global src_recorded_trainer_profile.c.o
+                                                       54](RecordedTrainerProfile_IsFavoriteSpeciesEgg,func) found in global src_recorded_trainer_profile.c.o
                                                     51](ov62_02236174,func) found in local src_overlay062_ov62_02235E64.c.o
                                                     51](ov62_0223604C,func) found in local src_overlay062_ov62_02235E64.c.o
                                                     51](ov62_02235EBC,func) found in local src_overlay062_ov62_02235E64.c.o
@@ -11790,7 +11790,7 @@
                                                      52](ov62_02231560,func) found in global src_overlay062_ov62_022300D8.c.o
                                                      52](ov62_02234314,func) found in global src_overlay062_ov62_02231690.c.o
                                                      52](ov62_02236E14,func) found in local src_overlay062_ov62_02236CBC.c.o
-                                                      53](@16224,object) found in local src_overlay062_ov62_02236CBC.c.o
+                                                      53](@16225,object) found in local src_overlay062_ov62_02236CBC.c.o
                                                      52](ov62_02236D48,func) found in local src_overlay062_ov62_02236CBC.c.o
                                                       53](ov62_02236CF8,func) found in local src_overlay062_ov62_02236CBC.c.o
                                                       53](ov62_02236CBC,func) found in local src_overlay062_ov62_02236CBC.c.o
@@ -11804,10 +11804,10 @@
                                                       53](ov62_022370D4,func) found in local src_overlay062_ov62_02236CBC.c.o
                                                      52](ov62_022375A4,func) found in local src_overlay062_ov62_02236CBC.c.o
                                                      52](ov62_02237814,func) found in local src_overlay062_ov62_02236CBC.c.o
-                                                      53](v7$16451,object) found in local src_overlay062_ov62_02236CBC.c.o
+                                                      53](v7$16452,object) found in local src_overlay062_ov62_02236CBC.c.o
                                                    50](Unk_ov62_02248D08,object) found in global src_overlay062_ov62_02237D24.c.o
                                                     51](ov62_022383E4,func) found in local src_overlay062_ov62_02237D24.c.o
-                                                     52](sub_02030A98,func) found in global src_unk_02030A80.c.o
+                                                     52](RecordedTrainerProfile_Free,func) found in global src_recorded_trainer_profile.c.o
                                                      52](ov62_02239D0C,func) found in local src_overlay062_ov62_02237D24.c.o
                                                       53](Window_IsInUse,func) found in global src_bg_window.c.o
                                                      52](ov62_022396E8,func) found in local src_overlay062_ov62_02237D24.c.o
@@ -12384,7 +12384,7 @@
                                                         55](ov62_02247540,func) found in global src_overlay062_ov62_02246B00.c.o
                                                         55](ov62_02247504,func) found in global src_overlay062_ov62_02246B00.c.o
                                                         55](ov62_02246D60,func) found in global src_overlay062_ov62_02246B00.c.o
-                                                        55](v1$20179,object) found in local src_overlay062_ov62_02246B00.c.o
+                                                        55](v1$20180,object) found in local src_overlay062_ov62_02246B00.c.o
                                                        54](ov62_02246DD0,func) found in global src_overlay062_ov62_02246B00.c.o
                                                         55](ov62_022474A8,func) found in global src_overlay062_ov62_02246B00.c.o
                                                          56](ov62_02246B70,func) found in global src_overlay062_ov62_02246B00.c.o
@@ -12392,7 +12392,7 @@
                                                          56](ov62_02247B88,func) found in global src_overlay062_ov62_02246B00.c.o
                                                        54](ov62_02246D78,func) found in global src_overlay062_ov62_02246B00.c.o
                                                         55](ov62_02246BF4,func) found in global src_overlay062_ov62_02246B00.c.o
-                                                         56](@20129,object) found in local src_overlay062_ov62_02246B00.c.o
+                                                         56](@20130,object) found in local src_overlay062_ov62_02246B00.c.o
                                                         55](ov62_02247220,func) found in global src_overlay062_ov62_02246B00.c.o
                                                          56](ov62_0224730C,func) found in global src_overlay062_ov62_02246B00.c.o
                                                           57](ov62_022479D4,func) found in global src_overlay062_ov62_02246B00.c.o
@@ -12503,7 +12503,7 @@
                                                 47](BattleRecording_Get,func) found in global src_unk_0202F1D4.c.o
                                                 47](ov62_02248408,func) found in global src_overlay062_ov62_02248408.c.o
                                                  48](sub_0202F4C0,func) found in global src_unk_0202F1D4.c.o
-                                                 48](ov62_0224856C,func) found in local src_overlay062_ov62_02248408.c.o
+                                                 48](LoadFallbackTrainerName,func) found in local src_overlay062_ov62_02248408.c.o
                                                 47](FieldBattleDTO_Free,func) found in global src_field_battle_data_transfer.c.o
                                                  48](CaptureAttempt_Free,func) found in global src_tv_segment.c.o
                                                 47](sub_02005464,func) found in global src_sound.c.o
@@ -24032,7 +24032,7 @@
                                                      52](BattleRegulation_GetByIndex,func) found in global src_battle_regulation.c.o
                                                       53](BattleRegulation_PredefinedRules,object) found in global src_battle_regulation.c.o
                                                      52](BattleRegulation_GetDefault,func) found in global src_battle_regulation.c.o
-                                                     52](@14945,object) found in local src_unk_0202F1D4.c.o
+                                                     52](@14943,object) found in local src_unk_0202F1D4.c.o
                                                    50](ov10_02222A48,func) found in local src_overlay010_ov10_0221F800.c.o
                                                   49](ov10_022206D8,func) found in local src_overlay010_ov10_0221F800.c.o
                                                   49](ov10_02220604,func) found in local src_overlay010_ov10_0221F800.c.o
@@ -25247,10 +25247,10 @@
                                              44](BattleController_TryRecvLocalMessage,func) found in global src_battle_battle_controller.c.o
                                               45](BattleController_RecvLocalMessage,func) found in local src_battle_battle_controller.c.o
                                             43](BattleMain_CopyBattleSysToDTOAndFree,func) found in local src_battle_battle_main.c.o
-                                             44](sub_0202F8AC,func) found in global src_unk_0202F1D4.c.o
-                                              45](sub_0202FCE8,func) found in local src_unk_0202F1D4.c.o
+                                             44](RecordedBattleContext_SaveFromFieldBattleDTO,func) found in global src_unk_0202F1D4.c.o
+                                              45](Party_ToRecordedParty,func) found in local src_unk_0202F1D4.c.o
                                                46](Party_GetCapacity,func) found in global src_party.c.o
-                                               46](sub_02078B40,func) found in global src_pokemon.c.o
+                                               46](Pokemon_ToRecordedPokemon,func) found in global src_pokemon.c.o
                                              44](BattleSystem_SetBurmyForm,func) found in global src_battle_battle_system.c.o
                                              44](BattleContext_Free,func) found in global src_battle_battle_controller_player.c.o
                                              44](BattlerData_Delete,func) found in global src_battle_battle_io_command.c.o
@@ -46635,10 +46635,10 @@
   0202F510 0000024C .text   sub_0202F510	(src_unk_0202F1D4.c.o)
   0202F750 00000000 .text   $d	(src_unk_0202F1D4.c.o)
   0202F75C 00000000 .text   $t	(src_unk_0202F1D4.c.o)
-  0202F75C 00000038 .text   sub_0202F75C	(src_unk_0202F1D4.c.o)
+  0202F75C 00000038 .text   BattleRecording_IsDataUninitialized	(src_unk_0202F1D4.c.o)
   0202F78C 00000000 .text   $d	(src_unk_0202F1D4.c.o)
   0202F794 00000000 .text   $t	(src_unk_0202F1D4.c.o)
-  0202F794 000000C4 .text   sub_0202F794	(src_unk_0202F1D4.c.o)
+  0202F794 000000C4 .text   BattleRecording_IsDataValid	(src_unk_0202F1D4.c.o)
   0202F844 00000000 .text   $d	(src_unk_0202F1D4.c.o)
   0202F858 00000000 .text   $t	(src_unk_0202F1D4.c.o)
   0202F858 00000008 .text   sub_0202F858	(src_unk_0202F1D4.c.o)
@@ -46653,7 +46653,7 @@
   0202F884 00000028 .text   sub_0202F884	(src_unk_0202F1D4.c.o)
   0202F8A8 00000000 .text   $d	(src_unk_0202F1D4.c.o)
   0202F8AC 00000000 .text   $t	(src_unk_0202F1D4.c.o)
-  0202F8AC 000001FC .text   sub_0202F8AC	(src_unk_0202F1D4.c.o)
+  0202F8AC 000001FC .text   RecordedBattleContext_SaveFromFieldBattleDTO	(src_unk_0202F1D4.c.o)
   0202FA98 00000000 .text   $d	(src_unk_0202F1D4.c.o)
   0202FAA8 00000000 .text   $t	(src_unk_0202F1D4.c.o)
   0202FAA8 00000018 .text   sub_0202FAA8	(src_unk_0202F1D4.c.o)
@@ -46664,9 +46664,9 @@
   0202FAFC 00000000 .text   $t	(src_unk_0202F1D4.c.o)
   0202FAFC 000001EC .text   sub_0202FAFC	(src_unk_0202F1D4.c.o)
   0202FCD4 00000000 .text   $d	(src_unk_0202F1D4.c.o)
-  0202FCE8 00000046 .text   sub_0202FCE8	(src_unk_0202F1D4.c.o)
+  0202FCE8 00000046 .text   Party_ToRecordedParty	(src_unk_0202F1D4.c.o)
   0202FCE8 00000000 .text   $t	(src_unk_0202F1D4.c.o)
-  0202FD30 00000056 .text   sub_0202FD30	(src_unk_0202F1D4.c.o)
+  0202FD30 00000056 .text   RecordedParty_ToParty	(src_unk_0202F1D4.c.o)
   0202FD30 00000000 .text   $t	(src_unk_0202F1D4.c.o)
   0202FD88 00000000 .text   $t	(src_unk_0202F1D4.c.o)
   0202FD88 00000030 .text   sub_0202FD88	(src_unk_0202F1D4.c.o)
@@ -46838,37 +46838,37 @@
   020309A0 00000000 .text   $t	(src_battle_hall_win_records.c.o)
   020309A0 000000E0 .text   BattleHallWinRecords_UpdateRecord	(src_battle_hall_win_records.c.o)
   02030A7C 00000000 .text   $d	(src_battle_hall_win_records.c.o)
-  02030A80 00000016 .text   sub_02030A80	(src_unk_02030A80.c.o)
-  02030A80 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030A98 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030A98 00000008 .text   sub_02030A98	(src_unk_02030A80.c.o)
-  02030A9C 00000000 .text   $d	(src_unk_02030A80.c.o)
-  02030AA0 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030AA0 000000F4 .text   sub_02030AA0	(src_unk_02030A80.c.o)
-  02030B90 00000000 .text   $d	(src_unk_02030A80.c.o)
-  02030B94 00000018 .text   sub_02030B94	(src_unk_02030A80.c.o)
-  02030B94 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030BAC 0000000E .text   sub_02030BAC	(src_unk_02030A80.c.o)
-  02030BAC 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030BBC 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030BBC 00000010 .text   sub_02030BBC	(src_unk_02030A80.c.o)
-  02030BC8 00000000 .text   $d	(src_unk_02030A80.c.o)
-  02030BCC 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030BCC 00000020 .text   sub_02030BCC	(src_unk_02030A80.c.o)
-  02030BE8 00000000 .text   $d	(src_unk_02030A80.c.o)
-  02030BEC 0000000E .text   sub_02030BEC	(src_unk_02030A80.c.o)
-  02030BEC 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030BFC 0000000A .text   sub_02030BFC	(src_unk_02030A80.c.o)
-  02030BFC 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030C08 0000001E .text   sub_02030C08	(src_unk_02030A80.c.o)
-  02030C08 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030C28 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030C28 000000A4 .text   sub_02030C28	(src_unk_02030A80.c.o)
-  02030CC4 00000000 .text   $d	(src_unk_02030A80.c.o)
-  02030CCC 0000000E .text   sub_02030CCC	(src_unk_02030A80.c.o)
-  02030CCC 00000000 .text   $t	(src_unk_02030A80.c.o)
-  02030CDC 0000000A .text   sub_02030CDC	(src_unk_02030A80.c.o)
-  02030CDC 00000000 .text   $t	(src_unk_02030A80.c.o)
+  02030A80 00000016 .text   RecordedTrainerProfile_New	(src_recorded_trainer_profile.c.o)
+  02030A80 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030A98 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030A98 00000008 .text   RecordedTrainerProfile_Free	(src_recorded_trainer_profile.c.o)
+  02030A9C 00000000 .text   $d	(src_recorded_trainer_profile.c.o)
+  02030AA0 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030AA0 000000F4 .text   RecordedTrainerProfile_Init	(src_recorded_trainer_profile.c.o)
+  02030B90 00000000 .text   $d	(src_recorded_trainer_profile.c.o)
+  02030B94 00000018 .text   RecordedTrainerProfile_GetName	(src_recorded_trainer_profile.c.o)
+  02030B94 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030BAC 0000000E .text   RecordedTrainerProfile_GetGender	(src_recorded_trainer_profile.c.o)
+  02030BAC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030BBC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030BBC 00000010 .text   RecordedTrainerProfile_GetFavoriteSpecies	(src_recorded_trainer_profile.c.o)
+  02030BC8 00000000 .text   $d	(src_recorded_trainer_profile.c.o)
+  02030BCC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030BCC 00000020 .text   RecordedTrainerProfile_GetFavoriteSpeciesForm	(src_recorded_trainer_profile.c.o)
+  02030BE8 00000000 .text   $d	(src_recorded_trainer_profile.c.o)
+  02030BEC 0000000E .text   RecordedTrainerProfile_IsFavoriteSpeciesEgg	(src_recorded_trainer_profile.c.o)
+  02030BEC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030BFC 0000000A .text   RecordedTrainerProfile_GetCountry	(src_recorded_trainer_profile.c.o)
+  02030BFC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030C08 0000001E .text   RecordedTrainerProfile_GetCountryRegion	(src_recorded_trainer_profile.c.o)
+  02030C08 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030C28 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030C28 000000A4 .text   sub_02030C28	(src_recorded_trainer_profile.c.o)
+  02030CC4 00000000 .text   $d	(src_recorded_trainer_profile.c.o)
+  02030CCC 0000000E .text   RecordedTrainerProfile_GetBirthMonth	(src_recorded_trainer_profile.c.o)
+  02030CCC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
+  02030CDC 0000000A .text   RecordedTrainerProfile_GetAppearance	(src_recorded_trainer_profile.c.o)
+  02030CDC 00000000 .text   $t	(src_recorded_trainer_profile.c.o)
   02030CE8 00000004 .text   Email_SaveSize	(src_unk_02030CE8.c.o)
   02030CE8 00000000 .text   $t	(src_unk_02030CE8.c.o)
   02030CEC 00000022 .text   Email_Init	(src_unk_02030CE8.c.o)
@@ -57868,10 +57868,10 @@
   02078AEC 00000052 .text   Pokemon_SetBallSeal	(src_pokemon.c.o)
   02078AEC 00000000 .text   $t	(src_pokemon.c.o)
   02078B40 00000000 .text   $t	(src_pokemon.c.o)
-  02078B40 000002CC .text   sub_02078B40	(src_pokemon.c.o)
+  02078B40 000002CC .text   Pokemon_ToRecordedPokemon	(src_pokemon.c.o)
   02078DF0 00000000 .text   $d	(src_pokemon.c.o)
   02078E0C 00000000 .text   $t	(src_pokemon.c.o)
-  02078E0C 000002A4 .text   sub_02078E0C	(src_pokemon.c.o)
+  02078E0C 000002A4 .text   Pokemon_FromRecordedPokemon	(src_pokemon.c.o)
   02079094 00000000 .text   $d	(src_pokemon.c.o)
   020790B0 00000014 .text   MoveTable_Load	(src_move_table.c.o)
   020790B0 00000000 .text   $t	(src_move_table.c.o)
@@ -66475,8 +66475,8 @@
   020E5CD0 00000006 .rodata sRankingCategories	(src_rankings.c.o)
   020E5CD8 00000034 .rodata statAndRecordIDs$17422	(src_rankings.c.o)
   020E5D0C 00000000 .rodata .rodata	(src_unk_0202F1D4.c.o)
-  020E5D0C 00000004 .rodata @14947	(src_unk_0202F1D4.c.o)
-  020E5D10 00000008 .rodata @14945	(src_unk_0202F1D4.c.o)
+  020E5D0C 00000004 .rodata @14945	(src_unk_0202F1D4.c.o)
+  020E5D10 00000008 .rodata @14943	(src_unk_0202F1D4.c.o)
   020E5D18 00000000 .rodata .rodata	(src_unk_0203266C.c.o)
   020E5D18 00000025 .rodata @12561	(src_unk_0203266C.c.o)
   020E5D3D 00000025 .rodata @12567	(src_unk_0203266C.c.o)
@@ -112755,7 +112755,7 @@
   02248324 00000000 .text   $t	(src_overlay062_ov62_02247D74.c.o)
   02248408 00000164 .text   ov62_02248408	(src_overlay062_ov62_02248408.c.o)
   02248408 00000000 .text   $t	(src_overlay062_ov62_02248408.c.o)
-  0224856C 0000002A .text   ov62_0224856C	(src_overlay062_ov62_02248408.c.o)
+  0224856C 0000002A .text   LoadFallbackTrainerName	(src_overlay062_ov62_02248408.c.o)
   0224856C 00000000 .text   $t	(src_overlay062_ov62_02248408.c.o)
   02248598 00000000 .text   $t	(src_overlay062_ov62_02248408.c.o)
   02248598 0000008C .text   ov62_02248598	(src_overlay062_ov62_02248408.c.o)
@@ -112769,22 +112769,22 @@
   022486A4 00000000 .text   $t	(src_overlay062_ov62_02248408.c.o)
   022486A4 00000088 .text   ov62_022486A4	(src_overlay062_ov62_02248408.c.o)
   0224871C 00000000 .text   $d	(src_overlay062_ov62_02248408.c.o)
-  0224872C 00000010 .rodata @15636	(src_overlay062_ov62_0222F2C0.c.o)
+  0224872C 00000010 .rodata @15637	(src_overlay062_ov62_0222F2C0.c.o)
   0224872C 00000000 .rodata .rodata	(src_overlay062_ov62_0222F2C0.c.o)
-  0224873C 00000014 .rodata @15654	(src_overlay062_ov62_0222F2C0.c.o)
-  02248750 00000018 .rodata @15657	(src_overlay062_ov62_0222F2C0.c.o)
-  02248768 00000020 .rodata @15652	(src_overlay062_ov62_0222F2C0.c.o)
-  02248788 00000028 .rodata @15638	(src_overlay062_ov62_0222F2C0.c.o)
+  0224873C 00000014 .rodata @15655	(src_overlay062_ov62_0222F2C0.c.o)
+  02248750 00000018 .rodata @15658	(src_overlay062_ov62_0222F2C0.c.o)
+  02248768 00000020 .rodata @15653	(src_overlay062_ov62_0222F2C0.c.o)
+  02248788 00000028 .rodata @15639	(src_overlay062_ov62_0222F2C0.c.o)
   022487B0 00000070 .rodata Unk_ov62_022487B0	(src_overlay062_ov62_0222F2C0.c.o)
   02248820 00000070 .rodata Unk_ov62_02248820	(src_overlay062_ov62_0222F2C0.c.o)
-  02248890 00000006 .rodata @15511	(src_overlay062_ov62_022300D8.c.o)
+  02248890 00000006 .rodata @15512	(src_overlay062_ov62_022300D8.c.o)
   02248890 00000000 .rodata .rodata	(src_overlay062_ov62_022300D8.c.o)
-  02248898 00000008 .rodata @15778	(src_overlay062_ov62_022300D8.c.o)
-  022488A0 00000008 .rodata @15780	(src_overlay062_ov62_022300D8.c.o)
+  02248898 00000008 .rodata @15779	(src_overlay062_ov62_022300D8.c.o)
+  022488A0 00000008 .rodata @15781	(src_overlay062_ov62_022300D8.c.o)
   022488A8 0000000A .rodata Unk_ov62_022488A8	(src_overlay062_ov62_022300D8.c.o)
-  022488B2 0000000C .rodata @15507	(src_overlay062_ov62_022300D8.c.o)
-  022488C0 00000018 .rodata @15733	(src_overlay062_ov62_022300D8.c.o)
-  022488D8 00000018 .rodata @15509	(src_overlay062_ov62_022300D8.c.o)
+  022488B2 0000000C .rodata @15508	(src_overlay062_ov62_022300D8.c.o)
+  022488C0 00000018 .rodata @15734	(src_overlay062_ov62_022300D8.c.o)
+  022488D8 00000018 .rodata @15510	(src_overlay062_ov62_022300D8.c.o)
   022488F0 00000000 .rodata .rodata	(src_overlay062_ov62_02231690.c.o)
   022488F0 00000008 .rodata Unk_ov62_022488F0	(src_overlay062_ov62_02231690.c.o)
   022488F8 0000000C .rodata @16594	(src_overlay062_ov62_02231690.c.o)
@@ -112803,7 +112803,7 @@
   02248AD8 00000100 .rodata Unk_ov62_02248AD8	(src_overlay062_ov62_02231690.c.o)
   02248BD8 00000010 .rodata Unk_ov62_02248BD8	(src_overlay062_ov62_02234A10.c.o)
   02248BE8 00000000 .rodata .rodata	(src_overlay062_ov62_02235278.c.o)
-  02248BE8 00000008 .rodata v0$15378	(src_overlay062_ov62_02235278.c.o)
+  02248BE8 00000008 .rodata v0$15379	(src_overlay062_ov62_02235278.c.o)
   02248BF0 00000024 .rodata Unk_ov62_02248BF0	(src_overlay062_ov62_02235278.c.o)
   02248C14 00000000 .rodata .rodata	(src_overlay062_ov62_02235E64.c.o)
   02248C14 00000008 .rodata Unk_ov62_02248C14	(src_overlay062_ov62_02235E64.c.o)
@@ -112811,10 +112811,10 @@
   02248C28 00000028 .rodata Unk_ov62_02248C28	(src_overlay062_ov62_02235E64.c.o)
   02248C50 0000000C .rodata Unk_ov62_02248C50	(src_overlay062_ov62_02236CBC.c.o)
   02248C5C 00000000 .rodata .rodata	(src_overlay062_ov62_02236CBC.c.o)
-  02248C5C 00000014 .rodata @16284	(src_overlay062_ov62_02236CBC.c.o)
-  02248C70 00000014 .rodata @16226	(src_overlay062_ov62_02236CBC.c.o)
-  02248C84 00000014 .rodata @16224	(src_overlay062_ov62_02236CBC.c.o)
-  02248C98 00000014 .rodata @16329	(src_overlay062_ov62_02236CBC.c.o)
+  02248C5C 00000014 .rodata @16285	(src_overlay062_ov62_02236CBC.c.o)
+  02248C70 00000014 .rodata @16227	(src_overlay062_ov62_02236CBC.c.o)
+  02248C84 00000014 .rodata @16225	(src_overlay062_ov62_02236CBC.c.o)
+  02248C98 00000014 .rodata @16330	(src_overlay062_ov62_02236CBC.c.o)
   02248CAC 00000000 .rodata .rodata	(src_overlay062_ov62_02237D24.c.o)
   02248CAC 00000004 .rodata Unk_ov62_02248CAC	(src_overlay062_ov62_02237D24.c.o)
   02248CB0 00000008 .rodata Unk_ov62_02248CB0	(src_overlay062_ov62_02237D24.c.o)
@@ -112840,7 +112840,7 @@
   02248DF8 0000002C .rodata Unk_ov62_02248DF8	(src_overlay062_ov62_02239D60.c.o)
   02248E24 0000002C .rodata Unk_ov62_02248E24	(src_overlay062_ov62_02239D60.c.o)
   02248E50 00000038 .rodata Unk_ov62_02248E50	(src_overlay062_ov62_02239D60.c.o)
-  02248E88 0000000C .rodata @15916	(src_overlay062_ov62_0223CAEC.c.o)
+  02248E88 0000000C .rodata @15917	(src_overlay062_ov62_0223CAEC.c.o)
   02248E88 00000000 .rodata .rodata	(src_overlay062_ov62_0223CAEC.c.o)
   02248E94 0000000C .rodata Unk_ov62_02248E94	(src_overlay062_ov62_0223CAEC.c.o)
   02248EA0 00000020 .rodata Unk_ov62_02248EA0	(src_overlay062_ov62_0223CAEC.c.o)
@@ -112896,8 +112896,8 @@
   02249680 00000080 .rodata Unk_ov62_02249680	(src_overlay062_ov62_02241204.c.o)
   02249700 00000010 .rodata Unk_ov62_02249700	(src_overlay062_ov62_02246B00.c.o)
   02249700 00000000 .rodata .rodata	(src_overlay062_ov62_02246B00.c.o)
-  02249710 00000018 .rodata @20129	(src_overlay062_ov62_02246B00.c.o)
-  02249728 00000060 .rodata @20288	(src_overlay062_ov62_02246B00.c.o)
+  02249710 00000018 .rodata @20130	(src_overlay062_ov62_02246B00.c.o)
+  02249728 00000060 .rodata @20289	(src_overlay062_ov62_02246B00.c.o)
   02249788 00000000 .rodata .rodata	(src_overlay062_ov62_02247D74.c.o)
   02249788 00000008 .rodata Unk_ov62_02249788	(src_overlay062_ov62_02247D74.c.o)
   02249790 00000010 .rodata Unk_ov62_02249790	(src_overlay062_ov62_02247D74.c.o)
@@ -112906,7 +112906,7 @@
 #>022497C0          SDK_OVERLAY.overlay62.TEXT_END (linker command file)
 #>022497C0          SDK_OVERLAY.overlay62.DATA_START (linker command file)
   022497C0 00000000 .data   .data	(src_overlay062_ov62_02236CBC.c.o)
-  022497C0 00000014 .data   v7$16451	(src_overlay062_ov62_02236CBC.c.o)
+  022497C0 00000014 .data   v7$16452	(src_overlay062_ov62_02236CBC.c.o)
   022497D4 00000000 .data   .data	(src_overlay062_ov62_02237D24.c.o)
   022497D4 00000014 .data   Unk_ov62_022497D4	(src_overlay062_ov62_02237D24.c.o)
   022497E8 00000000 .data   .data	(src_overlay062_ov62_0223CAEC.c.o)
@@ -112914,8 +112914,8 @@
   02249944 00000000 .data   .data	(src_overlay062_ov62_02241204.c.o)
   02249944 00000014 .data   Unk_ov62_02249944	(src_overlay062_ov62_02241204.c.o)
   02249958 00000000 .data   .data	(src_overlay062_ov62_02246B00.c.o)
-  02249958 0000001C .data   v2$20180	(src_overlay062_ov62_02246B00.c.o)
-  02249974 0000001C .data   v1$20179	(src_overlay062_ov62_02246B00.c.o)
+  02249958 0000001C .data   v2$20181	(src_overlay062_ov62_02246B00.c.o)
+  02249974 0000001C .data   v1$20180	(src_overlay062_ov62_02246B00.c.o)
 #>022499A0          SDK_OVERLAY.overlay62.DATA_END (linker command file)
 #>022499A0          SDK_OVERLAY.overlay62.END (linker command file)
 #>0001A500          SDK_OVERLAY.overlay62.TEXT_SIZE (linker command file)
