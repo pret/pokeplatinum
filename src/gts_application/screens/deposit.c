@@ -754,7 +754,7 @@ static int GTSDeposit_ShowConfirmationMenu(GTSApplicationState *appState)
 
 static int GTSDeposit_HandleConfirmationInput(GTSApplicationState *appState)
 {
-    int input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (input != MENU_NOTHING_CHOSEN) {
         if (input == MENU_CANCEL) {
@@ -1115,7 +1115,7 @@ ListMenu *GTS_CreateSpeciesMenu(GTSApplicationState *appState, StringList **stri
     return ListMenu_New(&template, appState->charpadScrollState.cursorPos[charpad], appState->charpadScrollState.scrollPos[charpad], HEAP_ID_62);
 }
 
-static sGenderSelectionOptions[][2] = {
+static int sGenderSelectionOptions[][2] = {
     { GTS_Text_Either, 2 },
     { GTS_Text_MaleIcon, 0 },
     { GTS_Text_FemaleIcon, 1 },
@@ -1240,10 +1240,10 @@ void GTS_SetSelectedCountry(GTSApplicationState *appState, int selectedCountryIn
     }
 }
 
-u32 GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
+MenuSelection GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
 {
     u16 pos;
-    u32 menuInput = ListMenu_ProcessInput(menu);
+    MenuSelection menuInput = ListMenu_ProcessInput(menu);
 
     ListMenu_CalcTrueCursorPos(menu, &pos);
 

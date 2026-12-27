@@ -127,8 +127,8 @@ static void MoveReminder_DrawMovesInfo(MoveReminderController *controller);
 static void MoveReminder_DrawLabelText(MoveReminderController *controller);
 static void MoveReminder_InitListMenu(MoveReminderController *controller);
 static void MoveReminder_FreeListMenu(MoveReminderController *controller);
-static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onInit);
-static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, u32 move, u8 yOffset);
+static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, MenuSelection move, u8 onInit);
+static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, MenuSelection move, u8 yOffset);
 static void MoveReminder_DrawBattleMovesText(MoveReminderController *controller, u32 move);
 static void MoveReminder_DrawContestMovesText(MoveReminderController *controller, u32 move);
 static void MoveReminder_DrawAppealPointHearts(MoveReminderController *controller, u16 move);
@@ -856,7 +856,7 @@ static int MoveReminder_State_ProcessMainInput(MoveReminderController *controlle
 
     u16 prevListPos, prevCursorPos;
     ListMenu_GetListAndCursorPos(controller->listMenu, &prevListPos, &prevCursorPos);
-    u32 input = ListMenu_ProcessInput(controller->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(controller->listMenu);
     ListMenu_GetListAndCursorPos(controller->listMenu, &controller->data->listPos, &controller->data->cursorPos);
     MoveReminder_Scroll(controller, prevListPos, controller->data->listPos);
 
@@ -1117,7 +1117,7 @@ static void MoveReminder_FreeListMenu(MoveReminderController *controller)
     StringList_Free(controller->stringList);
 }
 
-static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onInit)
+static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, MenuSelection move, u8 onInit)
 {
     MoveReminderController *controller = (MoveReminderController *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -1132,7 +1132,7 @@ static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onI
     }
 }
 
-static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
+static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     return;
 }

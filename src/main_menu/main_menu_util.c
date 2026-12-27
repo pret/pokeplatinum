@@ -770,7 +770,7 @@ void MainMenuUtil_DecryptReceivedWonderCard(MysteryGiftEventData *eventData, Won
     Heap_Free(cryptoCtx);
 }
 
-void MainMenuUtil_ListMenuCursorCB(ListMenu *listMenu, u32 index, u8 onInit)
+void MainMenuUtil_ListMenuCursorCB(ListMenu *listMenu, MenuSelection index, u8 onInit)
 {
     switch (onInit) {
     case FALSE:

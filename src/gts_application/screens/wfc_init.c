@@ -326,7 +326,7 @@ static int GTSWFCInit_AskToSetupConnection(GTSApplicationState *appState)
 
 static int GTSWFCInit_ProcessSetupConfirmation(GTSApplicationState *appState)
 {
-    int menuInput = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection menuInput = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (menuInput != MENU_NOTHING_CHOSEN) {
         if (menuInput == MENU_CANCEL) {
@@ -353,7 +353,7 @@ static int GTSWFCInit_AskToDisconnect(GTSApplicationState *appState)
 
 static int GTSWFCInit_RestartOrExit(GTSApplicationState *appState)
 {
-    int menuInput = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection menuInput = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (menuInput != MENU_NOTHING_CHOSEN) {
         if (menuInput == MENU_CANCEL) {
@@ -750,7 +750,7 @@ static int GTSWFCInit_ExitScreen(GTSApplicationState *appState)
 
 static int GTSWFCInit_HandleRetryMenuInput(GTSApplicationState *appState)
 {
-    int result = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (result != MENU_NOTHING_CHOSEN) {
         if (result == MENU_CANCEL) {

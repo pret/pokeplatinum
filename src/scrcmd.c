@@ -1769,7 +1769,7 @@ static BOOL ScriptContext_WaitForYesNoResult(ScriptContext *ctx)
     Menu **menu = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_UI_CONTROL);
     u16 *destVar = FieldSystem_GetVarPointer(fieldSystem, ctx->data[0]);
 
-    u32 result = Menu_ProcessInputAndHandleExit(*menu, HEAP_ID_FIELD1);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(*menu, HEAP_ID_FIELD1);
 
     if (result == MENU_NOTHING_CHOSEN) {
         return FALSE;

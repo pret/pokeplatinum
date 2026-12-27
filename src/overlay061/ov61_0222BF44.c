@@ -622,7 +622,7 @@ static int ov61_0222C960(UnkStruct_ov61_0222C664 *param0)
         param0->unk_90++;
         break;
     case 3: {
-        int v0 = Menu_ProcessInputAndHandleExit(param0->unk_84, HEAP_ID_117);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_84, HEAP_ID_117);
 
         if (v0 != MENU_NOTHING_CHOSEN) {
             if (v0 == MENU_CANCEL) {

@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+ButItFailed:
     // But it failed!
     PrintMessage BattleStrings_Text_ButItFailed, TAG_NONE
     Wait 

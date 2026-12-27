@@ -1,7 +1,7 @@
 #include "macros/btlcmd.inc"
 
 
-_000:
+AnimationPreparedMessage:
     Call BATTLE_SUBSCRIPT_ATTACK_MESSAGE_AND_ANIMATION
     PrintBufferedMessage 
     Wait 

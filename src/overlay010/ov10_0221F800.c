@@ -488,7 +488,7 @@ static void ov10_0221F930(UnkStruct_ov10_0221FB28 *param0)
         param0->unk_BB0 = 4;
         break;
     case 4: {
-        u32 v0 = Menu_ProcessInputAndHandleExit(param0->unk_BB4, param0->trainerIntroData->heapID);
+        MenuSelection v0 = Menu_ProcessInputAndHandleExit(param0->unk_BB4, param0->trainerIntroData->heapID);
 
         switch (v0) {
         case MENU_YES:
