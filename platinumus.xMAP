@@ -6871,7 +6871,7 @@
                      20](WirelessManager_FinishStartMPClient,func) found in local src_wireless_manager.c.o
              12](.rodata,section) found in local src_unk_02033200.c.o
              12](sub_0203330C,func) found in local src_unk_02033200.c.o
-              13](sub_020326C4,func) found in global src_unk_0203266C.c.o
+              13](CommLocal_IsUnionRoomGroup,func) found in global src_unk_0203266C.c.o
             11](CommSys_Init,func) found in local src_communication_system.c.o
              12](CommTool_Init,func) found in global src_unk_020363E8.c.o
              12](CommQueueMan_Init,func) found in global src_unk_020322D8.c.o
@@ -6890,10 +6890,10 @@
           9](MapHeader_GetMapType,func) found in global src_map_header.c.o
        6](State_LoadApp,func) found in local src_applications_poketch_link_searcher_main.c.o
         7](PoketchLinkSearcherGraphics_TaskIsNotActive,func) found in global src_applications_poketch_link_searcher_graphics.c.o
-       6](sOtherLinksLinkIDs$19608,object) found in local src_applications_poketch_link_searcher_main.c.o
-       6](sColosseumIDs$19607,object) found in local src_applications_poketch_link_searcher_main.c.o
-       6](sUndergroundIDs$19606,object) found in local src_applications_poketch_link_searcher_main.c.o
-       6](sUnionRoomLinkIDs$19605,object) found in local src_applications_poketch_link_searcher_main.c.o
+       6](sOtherLinksCommTypes$19608,object) found in local src_applications_poketch_link_searcher_main.c.o
+       6](sColosseumCommTypes$19607,object) found in local src_applications_poketch_link_searcher_main.c.o
+       6](sUndergroundCommTypes$19606,object) found in local src_applications_poketch_link_searcher_main.c.o
+       6](sUnionRoomCommTypes$19605,object) found in local src_applications_poketch_link_searcher_main.c.o
     3](Exit,func) found in local src_applications_poketch_link_searcher_main.c.o
   1].sinit found in src_applications_poketch_trainer_counter_main.c.o 
    2](NitroStaticInit,func) found in local src_applications_poketch_trainer_counter_main.c.o
@@ -47181,7 +47181,7 @@
   02032698 00000000 .text   $t	(src_unk_0203266C.c.o)
   02032698 0000002C .text   sub_02032698	(src_unk_0203266C.c.o)
   020326C0 00000000 .text   $d	(src_unk_0203266C.c.o)
-  020326C4 00000026 .text   sub_020326C4	(src_unk_0203266C.c.o)
+  020326C4 00000026 .text   CommLocal_IsUnionRoomGroup	(src_unk_0203266C.c.o)
   020326C4 00000000 .text   $t	(src_unk_0203266C.c.o)
   020326EC 0000003E .text   CommLocal_IsWifiGroup	(src_unk_0203266C.c.o)
   020326EC 00000000 .text   $t	(src_unk_0203266C.c.o)
@@ -109079,10 +109079,10 @@
   02256C64 00000000 .text   $t	(src_applications_poketch_link_searcher_graphics.c.o)
   02256C64 000000C8 .text   PrintSearchResults	(src_applications_poketch_link_searcher_graphics.c.o)
   02256D24 00000000 .text   $d	(src_applications_poketch_link_searcher_graphics.c.o)
-  02256D2C 00000001 .rodata sUndergroundIDs$19606	(src_applications_poketch_link_searcher_main.c.o)
-  02256D30 00000005 .rodata sColosseumIDs$19607	(src_applications_poketch_link_searcher_main.c.o)
-  02256D38 00000005 .rodata sUnionRoomLinkIDs$19605	(src_applications_poketch_link_searcher_main.c.o)
-  02256D40 0000000C .rodata sOtherLinksLinkIDs$19608	(src_applications_poketch_link_searcher_main.c.o)
+  02256D2C 00000001 .rodata sUndergroundCommTypes$19606	(src_applications_poketch_link_searcher_main.c.o)
+  02256D30 00000005 .rodata sColosseumCommTypes$19607	(src_applications_poketch_link_searcher_main.c.o)
+  02256D38 00000005 .rodata sUnionRoomCommTypes$19605	(src_applications_poketch_link_searcher_main.c.o)
+  02256D40 0000000C .rodata sOtherLinksCommTypes$19608	(src_applications_poketch_link_searcher_main.c.o)
   02256D4C 00000000 .rodata .rodata	(src_applications_poketch_link_searcher_main.c.o)
   02256D4C 00000018 .rodata stateFuncs$19477	(src_applications_poketch_link_searcher_main.c.o)
   02256D64 00000020 .rodata linkTypes$19609	(src_applications_poketch_link_searcher_main.c.o)
