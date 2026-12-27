@@ -1,12 +1,12 @@
-#include "game_opening/ov77_021D54B0.h"
+#include "cutscenes/game_opening/ov77_021D54B0.h"
 
 #include <nitro.h>
 #include <string.h>
 
 #include "constants/graphics.h"
 
-#include "game_opening/ov77_021D6670.h"
-#include "game_opening/struct_ov77_021D6734_decl.h"
+#include "cutscenes/game_opening/ov77_021D6670.h"
+#include "cutscenes/game_opening/struct_ov77_021D6734_decl.h"
 
 #include "cell_transfer.h"
 #include "char_transfer.h"
@@ -23,16 +23,6 @@
 SDK_COMPILER_ASSERT(((3 + 1 + 1 + 2 + 4) + 6) == 17);
 
 void include_data_ov77_021D79B8(void);
-
-typedef struct OpeningCutscene_SpriteWork_t {
-    SpriteList *unk_00;
-    G2dRenderer unk_04;
-    SpriteResourceCollection *unk_190[4];
-    SpriteResource *unk_1A0[11][4];
-    Sprite *unk_250[17];
-    SpriteResourcesHeader unk_294[3];
-    NNSG2dCellTransferState *unk_300;
-} OpeningCutscene_SpriteWork;
 
 static const u8 Unk_ov77_021D7914[4] = {
     0xB,
@@ -107,7 +97,7 @@ static void ov77_021D54B0()
     VramTransfer_New((3 * 2), heapID);
 }
 
-static void ov77_021D54E8(const int param0, OpeningCutscene_SpriteWork *param1, const int param2, AffineSpriteListTemplate *param3, SpriteResourcesHeader *param4, int param5, int param6)
+static void ov77_021D54E8(const int param0, OpeningCutsceneSpriteManager *param1, const int param2, AffineSpriteListTemplate *param3, SpriteResourcesHeader *param4, int param5, int param6)
 {
     SpriteResourcesHeader_Init(param4, param0, param0, param0, param0, 0xffffffff, 0xffffffff, param5, param2, param1->unk_190[0], param1->unk_190[1], param1->unk_190[2], param1->unk_190[3], NULL, NULL);
 
@@ -127,12 +117,12 @@ static void ov77_021D54E8(const int param0, OpeningCutscene_SpriteWork *param1, 
     }
 }
 
-const int OpeningCutscene_GetSpriteWorkSize(void)
+const int OpeningCutscene_GetSpriteManagerSize(void)
 {
-    return sizeof(OpeningCutscene_SpriteWork);
+    return sizeof(OpeningCutsceneSpriteManager);
 }
 
-void ov77_021D5564(OpeningCutscene_SpriteWork *param0)
+void ov77_021D5564(OpeningCutsceneSpriteManager *param0)
 {
     int i;
     const enum HeapID heapID = HEAP_ID_OPENING;
@@ -204,7 +194,7 @@ void ov77_021D5564(OpeningCutscene_SpriteWork *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_OBJ, 1);
 }
 
-void ov77_021D5BAC(OpeningCutscene_SpriteWork *param0)
+void ov77_021D5BAC(OpeningCutsceneSpriteManager *param0)
 {
     u8 v0;
 
@@ -234,7 +224,7 @@ void ov77_021D5BAC(OpeningCutscene_SpriteWork *param0)
     VramTransfer_Free();
 }
 
-void ov77_021D5C3C(OpeningCutscene_SpriteWork *param0)
+void ov77_021D5C3C(OpeningCutsceneSpriteManager *param0)
 {
     int v0;
     SpriteResourcesHeader v1;
@@ -371,7 +361,7 @@ void ov77_021D5C3C(OpeningCutscene_SpriteWork *param0)
     }
 }
 
-void ov77_021D5FB4(OpeningCutscene_SpriteWork *param0, UnkStruct_ov77_021D6734 *param1)
+void ov77_021D5FB4(OpeningCutsceneSpriteManager *param0, UnkStruct_ov77_021D6734 *param1)
 {
     int v0;
     SpriteResourcesHeader v1;
@@ -390,7 +380,7 @@ void ov77_021D5FB4(OpeningCutscene_SpriteWork *param0, UnkStruct_ov77_021D6734 *
     }
 }
 
-void ov77_021D6000(OpeningCutscene_SpriteWork *param0, UnkStruct_ov77_021D6734 *param1)
+void ov77_021D6000(OpeningCutsceneSpriteManager *param0, UnkStruct_ov77_021D6734 *param1)
 {
     int v0;
     Sprite **v1;
@@ -401,7 +391,7 @@ void ov77_021D6000(OpeningCutscene_SpriteWork *param0, UnkStruct_ov77_021D6734 *
     }
 }
 
-void ov77_021D6020(OpeningCutscene_SpriteWork *param0)
+void ov77_021D6020(OpeningCutsceneSpriteManager *param0)
 {
     SpriteList_Update(param0->unk_00);
 
@@ -410,19 +400,19 @@ void ov77_021D6020(OpeningCutscene_SpriteWork *param0)
     }
 }
 
-void ov77_021D603C(OpeningCutscene_SpriteWork *param0, const u8 param1, const u8 param2)
+void ov77_021D603C(OpeningCutsceneSpriteManager *param0, const u8 param1, const u8 param2)
 {
     Sprite_SetDrawFlag(param0->unk_250[param1], param2);
 }
 
-void ov77_021D6050(OpeningCutscene_SpriteWork *param0, const u8 param1)
+void ov77_021D6050(OpeningCutsceneSpriteManager *param0, const u8 param1)
 {
     Sprite_SetAnimateFlag(param0->unk_250[0], param1);
     Sprite_SetAnimateFlag(param0->unk_250[2], param1);
     Sprite_SetAnimateFlag(param0->unk_250[1], param1);
 }
 
-void ov77_021D607C(OpeningCutscene_SpriteWork *param0)
+void ov77_021D607C(OpeningCutsceneSpriteManager *param0)
 {
     VecFx32 v0;
 
@@ -437,7 +427,7 @@ void ov77_021D607C(OpeningCutscene_SpriteWork *param0)
     Sprite_SetPosition(param0->unk_250[2], &v0);
 }
 
-BOOL ov77_021D60E0(OpeningCutscene_SpriteWork *param0, int param1)
+BOOL ov77_021D60E0(OpeningCutsceneSpriteManager *param0, int param1)
 {
     VecFx32 v0;
 
@@ -477,7 +467,7 @@ BOOL ov77_021D60E0(OpeningCutscene_SpriteWork *param0, int param1)
     }
 }
 
-BOOL ov77_021D61B8(OpeningCutscene_SpriteWork *param0, int param1)
+BOOL ov77_021D61B8(OpeningCutsceneSpriteManager *param0, int param1)
 {
     VecFx32 v0;
 
@@ -517,7 +507,7 @@ BOOL ov77_021D61B8(OpeningCutscene_SpriteWork *param0, int param1)
     }
 }
 
-void ov77_021D6290(OpeningCutscene_SpriteWork *param0, fx32 param1)
+void ov77_021D6290(OpeningCutsceneSpriteManager *param0, fx32 param1)
 {
     const VecFx32 *v0;
     VecFx32 v1;
@@ -556,7 +546,7 @@ void ov77_021D6290(OpeningCutscene_SpriteWork *param0, fx32 param1)
     Sprite_SetPosition(param0->unk_250[v3 + 1], &v1);
 }
 
-void ov77_021D636C(OpeningCutscene_SpriteWork *param0, int param1)
+void ov77_021D636C(OpeningCutsceneSpriteManager *param0, int param1)
 {
     const VecFx32 *v0;
     VecFx32 v1;
@@ -593,7 +583,7 @@ void ov77_021D636C(OpeningCutscene_SpriteWork *param0, int param1)
     Sprite_SetPosition(param0->unk_250[15], &v1);
 }
 
-void ov77_021D6470(OpeningCutscene_SpriteWork *param0, int param1)
+void ov77_021D6470(OpeningCutsceneSpriteManager *param0, int param1)
 {
     u16 v0;
     const VecFx32 *v1;
@@ -633,7 +623,7 @@ void include_data_ov77_021D79B8(void)
     Unk_ov77_021D79B8[0];
 }
 
-void ov77_021D6530(OpeningCutscene_SpriteWork *param0, const int param1)
+void ov77_021D6530(OpeningCutsceneSpriteManager *param0, const int param1)
 {
     u8 v0;
     VecFx32 v1;

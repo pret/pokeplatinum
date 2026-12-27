@@ -3,13 +3,12 @@
 
 #include "constants/graphics.h"
 
-#include "game_opening/ov77_021D54B0.h"
-#include "game_opening/ov77_021D6670.h"
-#include "game_opening/ov77_021D6C70.h"
-#include "game_opening/struct_ov77_021D5564_decl.h"
-#include "game_opening/struct_ov77_021D670C_decl.h"
-#include "game_opening/struct_ov77_021D6734_decl.h"
-#include "game_opening/struct_ov77_021D6CFC_decl.h"
+#include "cutscenes/game_opening/ov77_021D54B0.h"
+#include "cutscenes/game_opening/ov77_021D6670.h"
+#include "cutscenes/game_opening/ov77_021D6C70.h"
+#include "cutscenes/game_opening/struct_ov77_021D670C_decl.h"
+#include "cutscenes/game_opening/struct_ov77_021D6734_decl.h"
+#include "cutscenes/game_opening/struct_ov77_021D6CFC_decl.h"
 #include "overlay009/camera_configuration.h"
 
 #include "bg_window.h"
@@ -106,12 +105,12 @@ enum {
     CYRUS_SCENE_STATE_FADE_OUT_CYRUS
 };
 
-typedef struct {
+typedef struct OpeningCutscene_Battle_G3DData_sub1 {
     NNSG3dRenderObj unk_00;
     NNSG3dResFileHeader *unk_54;
 } OpeningCutscene_Battle_G3DData_sub1;
 
-typedef struct {
+typedef struct OpeningCutscene_Battle_G3DData {
     void *unk_00;
     NNSG3dResTex *unk_04;
     Camera *camera;
@@ -119,14 +118,14 @@ typedef struct {
     int unk_21C;
 } OpeningCutscene_Battle_G3DData;
 
-typedef struct {
+typedef struct UnkStruct_ov77_021D5308_sub1 {
     u8 unk_00;
     u8 unk_01;
     u8 unk_02;
     u8 unk_03;
 } UnkStruct_ov77_021D5308_sub1;
 
-typedef struct {
+typedef struct OpeningCutscene_GameFreakLogoWork {
     u8 state;
     u8 sceneState;
     u8 initialized;
@@ -141,7 +140,7 @@ typedef struct {
     u8 *pSkippable;
 } OpeningCutscene_GameFreakLogoWork;
 
-typedef struct {
+typedef struct OpeningCutscene_BattleWork {
     u8 state;
     u8 sceneState;
     u8 initDone;
@@ -154,7 +153,7 @@ typedef struct {
     u8 unk_09;
     int unk_0C;
     BgConfig *bgConfig;
-    OpeningCutscene_SpriteWork *spriteWork;
+    OpeningCutsceneSpriteManager *spriteWork;
     UnkStruct_ov77_021D6734 *unk_18;
     OpeningCutscene_SpriteParticleManager *unk_1C;
     OpeningCutscene_Battle_G3DData g3dData;
@@ -180,7 +179,7 @@ typedef struct {
     fx32 unk_264;
 } OpeningCutscene_BattleWork;
 
-typedef struct {
+typedef struct OpeningCutscene_CyrusWork {
     u8 state;
     u8 sceneState;
     u8 initDone;
@@ -190,7 +189,7 @@ typedef struct {
     UnkStruct_ov77_021D5308_sub1 unused;
 } OpeningCutscene_CyrusWork;
 
-typedef struct {
+typedef struct OpeningCutsceneWork {
     enum HeapID heapID;
     int frameNum;
     BOOL skip;
@@ -635,8 +634,59 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
 {
     OpeningCutscene_Battle_SetEndBg(param0, 0);
 
-    {
-        BgTemplate v0 = {
+    BgTemplate v0 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_512x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x0000,
+        .charBase = GX_BG_CHARBASE_0x08000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 3,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_3, &v0, 0);
+
+    BgTemplate v1 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_512x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x2000,
+        .charBase = GX_BG_CHARBASE_0x0c000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 3,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_1, &v1, 0);
+
+    BgTemplate v2 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_512x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x4000,
+        .charBase = GX_BG_CHARBASE_0x10000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 3,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_2, &v2, 0);
+
+    BgTemplate v3[] = {
+        {
             .x = 0,
             .y = 0,
             .bufferSize = 0,
@@ -649,13 +699,8 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
             .priority = 3,
             .areaOver = 0,
             .mosaic = FALSE,
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_3, &v0, 0);
-    }
-
-    {
-        BgTemplate v1 = {
+        },
+        {
             .x = 0,
             .y = 0,
             .bufferSize = 0,
@@ -668,13 +713,8 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
             .priority = 3,
             .areaOver = 0,
             .mosaic = FALSE,
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_1, &v1, 0);
-    }
-
-    {
-        BgTemplate v2 = {
+        },
+        {
             .x = 0,
             .y = 0,
             .bufferSize = 0,
@@ -687,61 +727,12 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
             .priority = 3,
             .areaOver = 0,
             .mosaic = FALSE,
-        };
+        },
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_2, &v2, 0);
-    }
-
-    {
-        BgTemplate v3[] = {
-            {
-                .x = 0,
-                .y = 0,
-                .bufferSize = 0,
-                .baseTile = 0,
-                .screenSize = BG_SCREEN_SIZE_512x512,
-                .colorMode = GX_BG_COLORMODE_16,
-                .screenBase = GX_BG_SCRBASE_0x0000,
-                .charBase = GX_BG_CHARBASE_0x08000,
-                .bgExtPltt = GX_BG_EXTPLTT_01,
-                .priority = 3,
-                .areaOver = 0,
-                .mosaic = FALSE,
-            },
-            {
-                .x = 0,
-                .y = 0,
-                .bufferSize = 0,
-                .baseTile = 0,
-                .screenSize = BG_SCREEN_SIZE_512x512,
-                .colorMode = GX_BG_COLORMODE_16,
-                .screenBase = GX_BG_SCRBASE_0x2000,
-                .charBase = GX_BG_CHARBASE_0x0c000,
-                .bgExtPltt = GX_BG_EXTPLTT_01,
-                .priority = 3,
-                .areaOver = 0,
-                .mosaic = FALSE,
-            },
-            {
-                .x = 0,
-                .y = 0,
-                .bufferSize = 0,
-                .baseTile = 0,
-                .screenSize = BG_SCREEN_SIZE_512x512,
-                .colorMode = GX_BG_COLORMODE_16,
-                .screenBase = GX_BG_SCRBASE_0x4000,
-                .charBase = GX_BG_CHARBASE_0x10000,
-                .bgExtPltt = GX_BG_EXTPLTT_01,
-                .priority = 3,
-                .areaOver = 0,
-                .mosaic = FALSE,
-            },
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_1, &v3[0], 0);
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_2, &v3[1], 0);
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_3, &v3[2], 0);
-    }
+    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_1, &v3[0], 0);
+    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_2, &v3[1], 0);
+    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_3, &v3[2], 0);
 
     Bg_MaskPalette(BG_LAYER_MAIN_1, 0x0);
     Bg_MaskPalette(BG_LAYER_SUB_0, 0x0);
@@ -1372,7 +1363,7 @@ static void OpeningCutscene_Battle_Init(OpeningCutsceneWork *cutsceneWork)
     OpeningCutscene_Battle_SetupBg(cutsceneWork);
     OpeningCutscene_Battle_Setup3D(cutsceneWork);
 
-    spriteWorkSize = OpeningCutscene_GetSpriteWorkSize();
+    spriteWorkSize = OpeningCutscene_GetSpriteManagerSize();
     spriteParticleManagerSize = OpeningCutscene_GetSpriteParticleManagerSize();
 
     cutsceneWork->battleWork.spriteWork = Heap_Alloc(HEAP_ID_OPENING, spriteWorkSize);

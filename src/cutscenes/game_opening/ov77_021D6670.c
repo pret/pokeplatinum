@@ -1,4 +1,4 @@
-#include "game_opening/ov77_021D6670.h"
+#include "cutscenes/game_opening/ov77_021D6670.h"
 
 #include <nitro.h>
 #include <string.h>
