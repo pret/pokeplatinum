@@ -110,7 +110,7 @@ static FishingEncounters ProcFishingEncounters(dp_node root, const char *type)
     };
 
     dp_node node  = dp_at(root, keyEncounters);
-    u32     count = ClampCount(node, MAX_WATER_ENCOUNTERS);
+    u32     count = ClampCount(node, MAX_FISHING_ENCOUNTERS);
 
     for (size_t i = 0; i < count; i++) {
         WaterEncounter *slot  = &result.encounters[i];
