@@ -11,13 +11,13 @@
 #include "overlay005/daycare.h"
 
 #include "heap.h"
+#include "met_locations.h"
 #include "party.h"
 #include "pokemon.h"
 #include "save_catchrecords.h"
 #include "save_player.h"
 #include "savedata.h"
 #include "trainer_info.h"
-#include "unk_02017038.h"
 
 BOOL Pokemon_CanBattle(Pokemon *mon)
 {
@@ -57,9 +57,9 @@ BOOL Pokemon_GiveMonFromScript(enum HeapID heapID, SaveData *saveData, u16 speci
     return result;
 }
 
-BOOL sub_02054930(int unused, SaveData *saveData, u16 param2, u8 param3, int param4, int param5)
+BOOL Party_GiveEggWithMetLocation(enum HeapID heapIDUnused, SaveData *saveData, u16 species, u8 eggLocation, enum MetLocationType metLocType, int metLocEntry)
 {
-    int v0;
+    int metLocation;
     BOOL result;
     TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(saveData);
     Party *party = SaveData_GetParty(saveData);
@@ -67,8 +67,8 @@ BOOL sub_02054930(int unused, SaveData *saveData, u16 param2, u8 param3, int par
 
     Pokemon_Init(mon);
 
-    v0 = SpecialMetLoc_GetId(param4, param5);
-    Egg_CreateEgg(mon, param2, param3, trainerInfo, 4, v0);
+    metLocation = MetLocation_GetFromTextEntry(metLocType, metLocEntry);
+    Egg_CreateEgg(mon, species, eggLocation, trainerInfo, 4, metLocation);
 
     result = Party_AddPokemon(party, mon);
     Heap_Free(mon);

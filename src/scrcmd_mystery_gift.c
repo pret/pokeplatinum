@@ -19,6 +19,7 @@
 #include "image_clips.h"
 #include "inlines.h"
 #include "math_util.h"
+#include "met_locations.h"
 #include "mystery_gift.h"
 #include "party.h"
 #include "pokemon.h"
@@ -33,7 +34,6 @@
 #include "system_vars.h"
 #include "trainer_info.h"
 #include "underground.h"
-#include "unk_02017038.h"
 #include "unk_02054884.h"
 #include "unk_02092494.h"
 #include "vars_flags.h"
@@ -163,7 +163,7 @@ static BOOL CanReceivePokemon(FieldSystem *fieldSystem, GiftData *dummy)
 
 static void GenerateManaphyEgg(FieldSystem *fieldSystem, GiftData *dummy)
 {
-    sub_02054930(HEAP_ID_FIELD3, fieldSystem->saveData, SPECIES_MANAPHY, 1, 2, 1);
+    Party_GiveEggWithMetLocation(HEAP_ID_FIELD3, fieldSystem->saveData, SPECIES_MANAPHY, MYSTERY_GIFT_METLOC_POKEMON_RANGER, METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_POKEMON_RANGER);
 }
 
 static void PrepReceivedManaphyEggMsg(MystGiftGiveMsgFormatter *formatter, u16 *outTextBank, u16 *outStringID)
@@ -287,7 +287,7 @@ static void GivePokemon(FieldSystem *fieldSystem, GiftData *dummy)
         String_Free(playerName);
     }
 
-    UpdateMonStatusAndTrainerInfo(mon, trainerInfo, 4, SpecialMetLoc_GetId(2, metLocation), HEAP_ID_FIELD3);
+    UpdateMonStatusAndTrainerInfo(mon, trainerInfo, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, metLocation), HEAP_ID_FIELD3);
 
     if (Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL) == SPECIES_ARCEUS) {
         if (Pokemon_GetValue(mon, MON_DATA_FATEFUL_ENCOUNTER, NULL) == TRUE) {

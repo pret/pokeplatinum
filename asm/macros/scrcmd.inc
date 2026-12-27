@@ -1007,7 +1007,7 @@
     .short \successVar
     .endm
 
-    @ eggGiverTextId corresponds to an entry in special_met_location_names.gmm.
+    @ eggGiverTextId corresponds to an entry in location_names_special.json.
     .macro GiveEgg species, eggGiverTextId
     .short SCRCMD_GIVEEGG
     .short \species

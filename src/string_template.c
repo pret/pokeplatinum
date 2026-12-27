@@ -5,6 +5,7 @@
 
 #include "constants/charcode.h"
 #include "constants/heap.h"
+#include "constants/met_locations.h"
 #include "constants/narc.h"
 #include "constants/pokemon.h"
 #include "generated/abilities.h"
@@ -21,6 +22,7 @@
 #include "geonet_locations.h"
 #include "heap.h"
 #include "message.h"
+#include "met_locations.h"
 #include "pc_boxes.h"
 #include "pokemon.h"
 #include "record_mixed_rng.h"
@@ -29,12 +31,9 @@
 #include "savedata_misc.h"
 #include "string_gf.h"
 #include "trainer_info.h"
-#include "unk_02017038.h"
 
 #include "res/text/bank/common_strings.h"
 #include "res/text/bank/menu_entries.h"
-#include "res/text/bank/mystery_gift_event_names.h"
-#include "res/text/bank/special_met_location_names.h"
 
 static void InitStringTemplateArgHeader(StringTemplateArgHeader *header);
 static void SetStringTemplateArg(StringTemplate *template, u32 idx, const String *argVal, const StringTemplateArgHeader *newHeader);
@@ -294,8 +293,8 @@ void StringTemplate_SetLocationName(StringTemplate *template, u32 idx, u32 locat
     if (loader) {
         if (location == 0 || location >= MessageLoader_MessageCount(loader)) {
             MessageLoader_Free(loader);
-            loader = InitMessageLoader(TEXT_BANK_MYSTERY_GIFT_EVENT_NAMES, template->heapID);
-            location = pl_msg_00000434_00002;
+            loader = InitMessageLoader(TEXT_BANK_LOCATION_NAMES_MYSTERY_GIFT, template->heapID);
+            location = MYSTERY_GIFT_METLOC_FARAWAY_PLACE;
         }
 
         MessageLoader_GetString(loader, location, template->templateBuf);
@@ -470,31 +469,31 @@ void StringTemplate_SetBallSealNamePlural(StringTemplate *template, u32 idx, u32
 void StringTemplate_SetMetLocationName(StringTemplate *template, u32 idx, u32 location)
 {
     static const u16 sMetLocationBanks[] = {
-        TEXT_BANK_LOCATION_NAMES,
-        TEXT_BANK_SPECIAL_MET_LOCATION_NAMES,
-        TEXT_BANK_MYSTERY_GIFT_EVENT_NAMES,
+        [METLOC_TYPE_NORMAL] = TEXT_BANK_LOCATION_NAMES,
+        [METLOC_TYPE_SPECIAL] = TEXT_BANK_LOCATION_NAMES_SPECIAL,
+        [METLOC_TYPE_MYSTERY_GIFT] = TEXT_BANK_LOCATION_NAMES_MYSTERY_GIFT,
     };
 
-    int metLocationType = sub_02017038(location);
-    int metLocationID = sub_02017058(location);
-    MessageLoader *loader = InitMessageLoader(sMetLocationBanks[metLocationType], template->heapID);
+    int locType = MetLocation_GetType(location);
+    int locTextEntry = MetLocation_GetTextEntry(location);
+    MessageLoader *loader = InitMessageLoader(sMetLocationBanks[locType], template->heapID);
 
     if (loader) {
-        if (metLocationID < MessageLoader_MessageCount(loader)
-            && (!(metLocationType == 0 && metLocationID == 0))) {
-            MessageLoader_GetString(loader, metLocationID, template->templateBuf);
+        if (locTextEntry < MessageLoader_MessageCount(loader)
+            && (!(locType == 0 && locTextEntry == 0))) {
+            MessageLoader_GetString(loader, locTextEntry, template->templateBuf);
             SetStringTemplateArg(template, idx, template->templateBuf, NULL);
             MessageLoader_Free(loader);
         } else {
             MessageLoader_Free(loader);
 
             u32 bankID, msgID;
-            if (metLocationType == 0 && metLocationID == 0) {
+            if (locType == 0 && locTextEntry == 0) {
                 bankID = sMetLocationBanks[1];
                 msgID = SPECIAL_METLOC_NAME_MYSTERY_ZONE;
             } else {
                 bankID = sMetLocationBanks[2];
-                msgID = pl_msg_00000434_00002;
+                msgID = MYSTERY_GIFT_METLOC_FARAWAY_PLACE;
             }
 
             SetArgFromArchive(template, idx, msgID, bankID);

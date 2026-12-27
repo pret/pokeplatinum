@@ -1,0 +1,313 @@
+{
+  "key": 23677,
+  "messages": [
+    {
+      "id": "MYSTERY_GIFT_METLOC_LOVELY_PLACE",
+      "en_US": "Lovely place"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_RANGER",
+      "en_US": "Pokémon Ranger"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_FARAWAY_PLACE",
+      "en_US": "Faraway place"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE",
+      "en_US": "Pokémon Movie"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_06",
+      "en_US": "Pokémon Movie 06"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_07",
+      "en_US": "Pokémon Movie 07"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_08",
+      "en_US": "Pokémon Movie 08"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_09",
+      "en_US": "Pokémon Movie 09"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_10",
+      "en_US": "Pokémon Movie 10"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_11",
+      "en_US": "Pokémon Movie 11"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_12",
+      "en_US": "Pokémon Movie 12"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_13",
+      "en_US": "Pokémon Movie 13"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_14",
+      "en_US": "Pokémon Movie 14"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_15",
+      "en_US": "Pokémon Movie 15"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_MOVIE_16",
+      "en_US": "Pokémon Movie 16"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_CARTOON",
+      "en_US": "Pokémon Cartoon"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD",
+      "en_US": "Space World"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_06",
+      "en_US": "Space World 06"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_07",
+      "en_US": "Space World 07"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_08",
+      "en_US": "Space World 08"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_09",
+      "en_US": "Space World 09"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_10",
+      "en_US": "Space World 10"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_11",
+      "en_US": "Space World 11"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_12",
+      "en_US": "Space World 12"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_13",
+      "en_US": "Space World 13"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_14",
+      "en_US": "Space World 14"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_15",
+      "en_US": "Space World 15"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_SPACE_WORLD_16",
+      "en_US": "Space World 16"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA",
+      "en_US": "Pokémon Festa"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_06",
+      "en_US": "Pokémon Festa 06"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_07",
+      "en_US": "Pokémon Festa 07"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_08",
+      "en_US": "Pokémon Festa 08"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_09",
+      "en_US": "Pokémon Festa 09"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_10",
+      "en_US": "Pokémon Festa 10"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_11",
+      "en_US": "Pokémon Festa 11"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_12",
+      "en_US": "Pokémon Festa 12"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_13",
+      "en_US": "Pokémon Festa 13"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_14",
+      "en_US": "Pokémon Festa 14"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_15",
+      "en_US": "Pokémon Festa 15"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FESTA_16",
+      "en_US": "Pokémon Festa 16"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK",
+      "en_US": "POKéPARK"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_06",
+      "en_US": "POKéPARK 06"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_07",
+      "en_US": "POKéPARK 07"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_08",
+      "en_US": "POKéPARK 08"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_09",
+      "en_US": "POKéPARK 09"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_10",
+      "en_US": "POKéPARK 10"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_11",
+      "en_US": "POKéPARK 11"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_12",
+      "en_US": "POKéPARK 12"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_13",
+      "en_US": "POKéPARK 13"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_14",
+      "en_US": "POKéPARK 14"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_15",
+      "en_US": "POKéPARK 15"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEPARK_16",
+      "en_US": "POKéPARK 16"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_CENTER",
+      "en_US": "Pokémon Center"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_PC_TOKYO",
+      "en_US": "PC Tokyo"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_PC_OSAKA",
+      "en_US": "PC Osaka"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_PC_FUKUOKA",
+      "en_US": "PC Fukuoka"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_PC_NAGOYA",
+      "en_US": "PC Nagoya"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_PC_SAPPORO",
+      "en_US": "PC Sapporo"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_PC_YOKOHAMA",
+      "en_US": "PC Yokohama"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_NINTENDO_WORLD",
+      "en_US": "Nintendo World"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT",
+      "en_US": "Pokémon Event"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_06",
+      "en_US": "Pokémon Event 06"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_07",
+      "en_US": "Pokémon Event 07"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_08",
+      "en_US": "Pokémon Event 08"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_09",
+      "en_US": "Pokémon Event 09"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_10",
+      "en_US": "Pokémon Event 10"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_11",
+      "en_US": "Pokémon Event 11"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_12",
+      "en_US": "Pokémon Event 12"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_13",
+      "en_US": "Pokémon Event 13"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_14",
+      "en_US": "Pokémon Event 14"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_15",
+      "en_US": "Pokémon Event 15"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_EVENT_16",
+      "en_US": "Pokémon Event 16"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_WI_FI_EVENT",
+      "en_US": "Wi-Fi Event"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_WI_FI_GIFT",
+      "en_US": "Wi-Fi Gift"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_POKEMON_FAN_CLUB",
+      "en_US": "Pokémon Fan Club"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_EVENT_SITE",
+      "en_US": "Event Site"
+    },
+    {
+      "id": "MYSTERY_GIFT_METLOC_CONCERT_EVENT",
+      "en_US": "Concert Event"
+    }
+  ]
+}
