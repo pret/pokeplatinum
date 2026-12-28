@@ -2,13 +2,13 @@
 #define POKEPLATINUM_STRUCT_OV62_02233F74_H
 
 #include "struct_decls/struct_0202F41C_decl.h"
-#include "struct_decls/struct_02030A80_decl.h"
+#include "struct_defs/recorded_trainer_profile.h"
 
 #include "bg_window.h"
 #include "sprite_system.h"
 
 typedef struct {
-    UnkStruct_02030A80 *unk_00;
+    RecordedTrainerProfile *unk_00;
     UnkStruct_0202F41C *unk_04;
     u8 padding_08[4];
     ManagedSprite *unk_0C[12];

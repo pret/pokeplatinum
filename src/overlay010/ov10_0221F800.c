@@ -123,7 +123,7 @@ typedef struct UnkStruct_ov10_0221FB28_t {
     Menu *unk_BB4;
     void *unk_BB8;
     int unk_BBC;
-    int unk_BC0;
+    int unk_BC0; // Result code?
     BOOL unk_BC4;
 };
 
@@ -638,10 +638,10 @@ static u8 ov10_0221FD00(UnkStruct_ov10_0221FB28 *param0)
         ov10_02221004();
         {
             BOOL v0;
-            int v1;
+            int resultCode;
 
-            v0 = sub_0202F330(param0->trainerIntroData->dto->saveData, param0->trainerIntroData->heapID, &v1, 0);
-            param0->unk_BC0 = v1;
+            v0 = sub_0202F330(param0->trainerIntroData->dto->saveData, param0->trainerIntroData->heapID, &resultCode, 0);
+            param0->unk_BC0 = resultCode;
         }
         {
             int v2;
@@ -2368,7 +2368,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
         Heap_Free(opponentName1);
     } else {
         switch (CommManager_GetCommType()) {
-        case 1:
+        case COMM_TYPE_SINGLE_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2377,7 +2377,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventSingleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 2:
+        case COMM_TYPE_DOUBLE_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2386,7 +2386,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventDoubleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 3:
+        case COMM_TYPE_MIX_BATTLE:
             opponentGender1 = TrainerClass_Gender(trainerIntroData->dto->trainer[v6 ^ 1].header.trainerType);
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2395,7 +2395,7 @@ static void ov10_022227A4(TrainerIntroData *trainerIntroData)
             journalEntryOnlineEvent = JournalEntry_CreateEventMixSingleBattle(opponentName1, opponentGender1, battleResult, trainerIntroData->heapID);
             Heap_Free(opponentName1);
             break;
-        case 4:
+        case COMM_TYPE_MULTI_BATTLE_1:
             opponentName1 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
             opponentName2 = Heap_Alloc(trainerIntroData->heapID, sizeof(u16) * (TRAINER_NAME_LEN + 1));
 
@@ -2434,11 +2434,11 @@ static void ov10_022229D4(UnkStruct_ov10_0221FB28 *param0)
 
 static BOOL ov10_02222A08(UnkStruct_ov10_0221FB28 *param0)
 {
-    if ((param0->trainerIntroData->dto->saveData == NULL) || (BattleRecording_Exists() == 0)) {
-        return 0;
+    if (param0->trainerIntroData->dto->saveData == NULL || !BattleRecording_Exists()) {
+        return FALSE;
     }
 
-    return 1;
+    return TRUE;
 }
 
 static void ov10_02222A28(UnkStruct_ov10_0221FB28 *param0)

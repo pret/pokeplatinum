@@ -838,7 +838,7 @@ static BOOL FieldTask_LinkEncounterWithRecording(FieldTask *task)
         break;
 
     case 1:
-        if (BattleRecording_Exists() == 1) {
+        if (BattleRecording_Exists() == TRUE) {
             BattleRecording_Free();
         }
 

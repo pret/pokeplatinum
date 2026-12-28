@@ -2,6 +2,7 @@
 #include "res/text/bank/battle_factory.h"
 #include "res/text/bank/menu_entries.h"
 #include "constants/battle_frontier.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleFactory_SingleAttendant
@@ -167,11 +168,11 @@ BattleFactory_LaunchWiFiToJoinGroup:
     End
 
 BattleFactory_StartBattleClientLevel50:
-    StartBattleClient 27, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_27, 0, 0, VAR_RESULT
     Return
 
 BattleFactory_StartBattleClientOpenLevel:
-    StartBattleClient 28, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_28, 0, 0, VAR_RESULT
     Return
 
 BattleFactory_CancelJoiningGroup:
@@ -196,11 +197,11 @@ BattleFactory_LaunchWiFiToBecomeLeader:
     End
 
 BattleFactory_StartBattleServerLevel50:
-    StartBattleServer 27, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_27, 0, 0, VAR_RESULT
     Return
 
 BattleFactory_StartBattleServerOpenLevel:
-    StartBattleServer 28, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_28, 0, 0, VAR_RESULT
     Return
 
 BattleFactory_CancelBecomingLeader:

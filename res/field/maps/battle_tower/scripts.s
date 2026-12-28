@@ -3,6 +3,7 @@
 #include "res/text/bank/menu_entries.h"
 #include "res/field/maps/locals/battle_tower.h"
 #include "constants/battle_tower_functions.h"
+#include "constants/communication/comm_type.h"
 #include "generated/goods.h"
 
 
@@ -757,7 +758,7 @@ BattleTower_JoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleTower_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 16, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_MULTI_BATTLE_FRONTIER, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleTower_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleTower_ErrorJoiningGroup
     GoTo _0D5C
@@ -777,7 +778,7 @@ BattleTower_BecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleTower_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 16, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_MULTI_BATTLE_FRONTIER, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleTower_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleTower_ErrorBecomingLeader
     GoTo _0D5C

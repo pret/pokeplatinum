@@ -1,6 +1,7 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/poffin_common.h"
 #include "res/text/bank/menu_entries.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry PoffinCommon_PokefanF
@@ -120,7 +121,7 @@ PoffinCommon_JoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, PoffinCommon_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 6, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_POFFIN_MAKING, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, PoffinCommon_JoinGroupCancel
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, PoffinCommon_JoinGroupError
     GoTo PoffinCommon_DoCookingInAGroup
@@ -141,7 +142,7 @@ PoffinCommon_BecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, PoffinCommon_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 6, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_POFFIN_MAKING, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, PoffinCommon_BecomeLeaderCancel
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, PoffinCommon_BecomeLeaderError
     GoTo PoffinCommon_DoCookingInAGroup

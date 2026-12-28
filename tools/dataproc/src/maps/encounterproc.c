@@ -100,6 +100,32 @@ static WaterEncounters ProcWaterEncounters(dp_node root, const char *type)
     return result;
 }
 
+static FishingEncounters ProcFishingEncounters(dp_node root, const char *type)
+{
+    char *keyRate       = String_Format("%s_rate",       type);
+    char *keyEncounters = String_Format("%s_encounters", type);
+
+    FishingEncounters result = {
+        .encounterRate = dp_s32_at(root, keyRate),
+    };
+
+    dp_node node  = dp_at(root, keyEncounters);
+    u32     count = ClampCount(node, MAX_FISHING_ENCOUNTERS);
+
+    for (size_t i = 0; i < count; i++) {
+        WaterEncounter *slot  = &result.encounters[i];
+        dp_node         entry = dp_arr_at(node, i);
+
+        slot->minLevel = dp_s8_at(entry, ".level_min");
+        slot->maxLevel = dp_s8_at(entry, ".level_max");
+        slot->species  = dp_int(dp_lookup_at(entry, ".species", L_SPECIES));
+    }
+
+    free(keyRate);
+    free(keyEncounters);
+    return result;
+}
+
 static void ProcHotswapEncounters(dp_node root, const char *key, int max, int dst[max])
 {
     dp_node node  = dp_at(root, key);
@@ -120,9 +146,9 @@ int main(int argc, char **argv)
     WildEncounters encounters = {
         .grassEncounters    = ProcLandEncounters(root),
         .surfEncounters     = ProcWaterEncounters(root, ".surf"),
-        .oldRodEncounters   = ProcWaterEncounters(root, ".old_rod"),
-        .goodRodEncounters  = ProcWaterEncounters(root, ".good_rod"),
-        .superRodEncounters = ProcWaterEncounters(root, ".super_rod"),
+        .oldRodEncounters   = ProcFishingEncounters(root, ".old_rod"),
+        .goodRodEncounters  = ProcFishingEncounters(root, ".good_rod"),
+        .superRodEncounters = ProcFishingEncounters(root, ".super_rod"),
 
         .encounterRatesForms = {
             [0] = dp_s32_at(root, ".rate_form0"),

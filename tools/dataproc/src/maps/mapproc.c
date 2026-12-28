@@ -13,20 +13,23 @@
 
 #include "constants/field/script_ranges.h"
 #include "constants/fieldmap.h"
+#include "constants/wild_encounters.h"
 #include "generated/bg_event_types.h"
 #include "generated/trainer_types.h"
 #include "generated/trainers.h"
 #include "generated/vars_flags.h"
 #include "struct_defs/events.h"
+#include "data/field/berry_patches.h"
 #include "data/field/hidden_items.h"
 #include "berry_patches.h"
 #include "location.h"
 
-static const char *enumFile = NULL;
-static const char *baseDir  = NULL;
+static const char *enumFile  = NULL;
+static const char *baseDir   = NULL;
+static const char *ratesFile = NULL;
 
 enum { A_EVENTS, A_GROUPS };
-enum { F_EVENTS_NAIX, F_GROUPS_NAIX, F_HEADERS_H, F_LOCALS_BASE };
+enum { F_EVENTS_NAIX, F_GROUPS_NAIX, F_HEADERS_H, F_ENCOUNTER_RATES_H, F_LOCALS_BASE };
 
 #define L_BG_EVENT_DIR      "enum BgEventDir"
 #define L_BG_EVENT_TYPE     "enum BgEventType"
@@ -71,6 +74,8 @@ static Driver driver = {
     .depfile = "maps_processor.d",
 
     .options = (Option[]) {
+        OPTION_VALUE('W', "ENCOUNTER_RATES", &ratesFile, "Path to the per-slot encounter rates JSON."),
+
         POSITIONAL        ("ENUMFILE", &enumFile,        "Header defining enum MapHeaderID."),
         POSITIONAL_HANDLER("BASEDIR",  HandleBaseDirArg, "Base directory containing map data subdirs."),
         { 0 },
@@ -123,6 +128,8 @@ static void HandleBaseDirArg(const char *arg)
     Buffer_Push(&outTextFiles, TextFile, .filename = String_Dupe("map_matrix.naix"),
                                          .wrap     = TEXT_FILE_WRAP_GUARD);
     Buffer_Push(&outTextFiles, TextFile, .filename = String_Dupe("headers.h"),
+                                         .wrap     = TEXT_FILE_WRAP_GUARD);
+    Buffer_Push(&outTextFiles, TextFile, .filename = String_Dupe("encounter_rates.h"),
                                          .wrap     = TEXT_FILE_WRAP_GUARD);
 
     for (EachEntry(entry, Entries_FromEnum(enumFile, "MapHeaderID", "MAP_HEADER_", NULL, NULL))) {
@@ -351,12 +358,14 @@ static void ProcTrainer(dp_node kind, dp_node entry, ObjectEvent *event, const K
 typedef struct BerryPatchLocation { u16 event; const char *stem; } BerryPatchLocation;
 static BerryPatchLocation sPatchLocations[MAX_BERRY_PATCHES] = { 0 };
 
+_Static_assert(NELEMS(sBerryPatchTable) <= MAX_BERRY_PATCHES, "berry patch table has more entries than allowed");
+
 static void PreprocBerryTree(dp_node kind, u16 data[3], const KindContext *ctx)
 {
     int64_t patch = dp_int(kind);
     if (dp_type_of(kind) != DP_INT) return; // already reported
-    if (patch < 0 || patch >= MAX_BERRY_PATCHES) {
-        dp_error(kind, "berry tree's patch index must be in the range [0,%u)", MAX_BERRY_PATCHES);
+    if (patch < 0 || (size_t)patch >= NELEMS(sBerryPatchTable)) {
+        dp_error(kind, "berry tree's patch index must be in the range [0,%zu)", NELEMS(sBerryPatchTable));
         return;
     }
 
@@ -839,6 +848,12 @@ static void ProcEntry(Entry *entry)
     char *scriptsFilename     = String_Format("%s/%s/scripts.s", baseDir, entry->stem);
     char *initScriptsFilename = String_Format("%s/%s/init.s", baseDir, entry->stem);
 
+    // `mapproc` must re-run when any of the above files are added or removed so that the
+    // header table is correctly compiled.
+    char *mapDir = String_Format("%s/%s", baseDir, entry->stem);
+    Deps_Add(mapDir);
+    free(mapDir);
+
     struct stat stbuf;
     bool hasEncounters = stat(encountersFilename, &stbuf) == 0;
     bool hasScripts    = stat(scriptsFilename, &stbuf) == 0;
@@ -864,6 +879,58 @@ static void ProcEntry(Entry *entry)
 }
 
 static Buffer sLocalIDs; // T = const char*, every ID defined by the current map
+
+static const struct {
+    const char *key;
+    const char *name;
+    size_t      count;
+} sRateTables[] = {
+    { ".land",      "LAND",      MAX_GRASS_ENCOUNTERS   },
+    { ".surf",      "SURF",      MAX_WATER_ENCOUNTERS   },
+    { ".old_rod",   "OLD_ROD",   MAX_FISHING_ENCOUNTERS },
+    { ".good_rod",  "GOOD_ROD",  MAX_FISHING_ENCOUNTERS },
+    { ".super_rod", "SUPER_ROD", MAX_FISHING_ENCOUNTERS },
+};
+
+// Each slot's chance becomes a cumulative [LO, HI) range of a 0-99 roll.
+static void ProcEncounterRates(void)
+{
+    if (!ratesFile) Driver_Fail("missing the encounter rates file (-W)");
+
+    dp_file *file = Driver_Load("%s", ratesFile);
+    dp_node  root = dp_root(file);
+
+    for (size_t t = 0; t < NELEMS(sRateTables); t++) {
+        dp_node rates = dp_at(root, sRateTables[t].key);
+        size_t  count = dp_arr_len(rates);
+        if (dp_type_of(rates) != DP_ARRAY) continue;
+
+        if (count != sRateTables[t].count) {
+            dp_error(rates, "expected %zu rates, but got %zu", sRateTables[t].count, count);
+            continue;
+        }
+
+        int  lo       = 0;
+        bool reported = false;
+        for (dp_each(rate, i, rates)) {
+            int width = (int)dp_int_in(rate, 1, 100);
+            if (width == 0) reported = true;
+
+            int hi = lo + width;
+            TextFile_Printf(F_ENCOUNTER_RATES_H, "#define ENCOUNTER_%s_SLOT_%zu_LO %d\n",
+                            sRateTables[t].name, i, lo);
+            TextFile_Printf(F_ENCOUNTER_RATES_H, "#define ENCOUNTER_%s_SLOT_%zu_HI %d\n",
+                            sRateTables[t].name, i, hi);
+            lo = hi;
+        }
+
+        if (!reported && lo != 100) {
+            dp_error(rates, "rates add up to %d, but must add up to 100", lo);
+        }
+    }
+
+    Driver_Close(file);
+}
 
 static void DefineLocalID(Buffer *table, dp_node entry, size_t index, long value)
 {
@@ -1117,6 +1184,7 @@ int main(int argc, char **argv)
     SetupScriptEntryPatterns();
 
     dp_file *groups = ProcGroups();
+    ProcEncounterRates();
 
     for (EachEntry(entry, Entries_FromEnum(enumFile, "MapHeaderID", "MAP_HEADER_", NULL, NULL))) {
         if (!HasHeader(entry.name)) continue;

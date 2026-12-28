@@ -149,7 +149,7 @@ Static main
 	Object src/battle_arcade_save.c
 	Object src/battle_frontier_save.c
 	Object src/battle_hall_win_records.c
-	Object src/unk_02030A80.c
+	Object src/recorded_trainer_profile.c
 	Object src/unk_02030CE8.c
 	Object src/wifi_plaza_question_data.c
 	Object src/wireless_manager.c

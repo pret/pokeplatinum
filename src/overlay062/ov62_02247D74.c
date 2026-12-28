@@ -1,7 +1,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "struct_defs/struct_02030A80.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0208C06C.h"
 
 #include "overlay062/ov62_0222F2C0.h"
@@ -15,11 +15,11 @@
 #include "heap.h"
 #include "message.h"
 #include "palette.h"
+#include "recorded_trainer_profile.h"
 #include "string_gf.h"
 #include "string_template.h"
 #include "text.h"
 #include "touch_screen.h"
-#include "unk_02030A80.h"
 
 typedef struct {
     int unk_00;
@@ -31,7 +31,7 @@ typedef struct {
 
 static void ov62_02247D74(UnkStruct_0208C06C *param0, BOOL param1);
 static void ov62_02247DB4(UnkStruct_0208C06C *param0);
-static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2);
+static void ov62_02247DD8(UnkStruct_0208C06C *param0, int entryID, int param2);
 static void ov62_02247E9C(UnkStruct_0208C06C *param0);
 static void ov62_02247F7C(UnkStruct_0208C06C *param0);
 static BOOL ov62_02247FA8(UnkStruct_0208C06C *param0);
@@ -55,23 +55,23 @@ static void ov62_02247DB4(UnkStruct_0208C06C *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 0);
 }
 
-static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2)
+static void ov62_02247DD8(UnkStruct_0208C06C *param0, int entryID, int param2)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
 
-    if (param1 == 282) {
+    if (entryID == VsRecorder_Text_DoYouWantToDeleteTrainersBattleVideo) {
         StringTemplate *v2;
         String *v3;
         String *v4;
-        UnkStruct_02030A80 *v5 = param0->unk_88C[param2];
+        RecordedTrainerProfile *v5 = param0->unk_88C[param2];
 
         v2 = ov62_02231690(HEAP_ID_102);
         v0 = String_Init(255, HEAP_ID_102);
-        v3 = sub_02030B94(v5, HEAP_ID_102);
+        v3 = RecordedTrainerProfile_GetName(v5, HEAP_ID_102);
 
         ov62_022349A8(param0, v3);
-        v4 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v4 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
         StringTemplate_SetString(v2, 0, v3, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v2, v0, v4);
@@ -79,7 +79,7 @@ static void ov62_02247DD8(UnkStruct_0208C06C *param0, int param1, int param2)
         String_Free(v4);
         StringTemplate_Free(v2);
     } else {
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     }
 
     Window_FillTilemap(v1, 0xCC);
@@ -102,7 +102,7 @@ static void ov62_02247E9C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 4, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 130);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_Yes);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -116,7 +116,7 @@ static void ov62_02247E9C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 18, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 131);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_No);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -182,7 +182,7 @@ static BOOL ov62_02247FFC(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     default:
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         ov62_0222FB60(param0, 2);
         break;
     }
@@ -214,7 +214,7 @@ static BOOL ov62_02248114(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 2)) {
-            ov62_02247DD8(param0, 282, param0->unk_86C);
+            ov62_02247DD8(param0, VsRecorder_Text_DoYouWantToDeleteTrainersBattleVideo, param0->unk_86C);
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
             param0->unk_08++;
@@ -225,7 +225,7 @@ static BOOL ov62_02248114(UnkStruct_0208C06C *param0)
     case 2:
         if (TouchScreen_LocationPressed(&Unk_ov62_02249788[0])) {
             ov62_02234520(param0);
-            ov62_02247DD8(param0, 283, 0);
+            ov62_02247DD8(param0, VsRecorder_Text_IsItReallyOkToDeleteThisData, 0);
             param0->unk_08++;
         } else if (TouchScreen_LocationPressed(&Unk_ov62_02249788[1])) {
             ov62_02234520(param0);
@@ -269,7 +269,7 @@ static BOOL ov62_02248114(UnkStruct_0208C06C *param0)
         if (ov62_022342CC(param0)) {
             ov62_022339A0(param0);
             ov62_022338A8(param0);
-            ov62_02247DD8(param0, 285, 0);
+            ov62_02247DD8(param0, VsRecorder_Text_TheDataWasDeletedTouchTheTouchScreenToContinue, 0);
             param0->unk_08++;
         } else {
             ov62_0222FB60(param0, 3);
@@ -303,7 +303,7 @@ static BOOL ov62_02248324(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         Bg_ClearTilemap(param0->unk_14.unk_10, 3);
         Bg_ClearTilemap(param0->unk_14.unk_10, 7);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:

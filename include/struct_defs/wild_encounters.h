@@ -26,6 +26,11 @@ typedef struct WaterEncounters {
     WaterEncounter encounters[MAX_WATER_ENCOUNTERS];
 } WaterEncounters;
 
+typedef struct FishingEncounters {
+    int encounterRate;
+    WaterEncounter encounters[MAX_FISHING_ENCOUNTERS];
+} FishingEncounters;
+
 typedef struct WildEncounters {
     GrassEncounters grassEncounters;
     int swarmEncounters[MAX_SWARM_ENCOUNTERS];
@@ -41,9 +46,9 @@ typedef struct WildEncounters {
     int dualSlotLeafgreenEncounters[MAX_DUAL_SLOT_ENCOUNTERS];
     WaterEncounters surfEncounters;
     WaterEncounters unused;
-    WaterEncounters oldRodEncounters;
-    WaterEncounters goodRodEncounters;
-    WaterEncounters superRodEncounters;
+    FishingEncounters oldRodEncounters;
+    FishingEncounters goodRodEncounters;
+    FishingEncounters superRodEncounters;
 } WildEncounters;
 
 #endif // POKEPLATINUM_STRUCT_WILD_ENCOUNTERS_H

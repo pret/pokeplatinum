@@ -4,6 +4,7 @@
 #include "res/field/maps/locals/battle_hall.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_hall_functions.h"
+#include "constants/communication/comm_type.h"
 
 
     ScriptEntry BattleHall_SingleAttendant
@@ -330,7 +331,7 @@ BattleHall_LaunchWiFiToJoinGroup:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleHall_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleClient 30, 0, 0, VAR_RESULT
+    StartBattleClient COMM_TYPE_30, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleHall_CancelJoiningGroup
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleHall_ErrorJoiningGroup
     GoTo BattleHall_StartMultiChallenge
@@ -350,7 +351,7 @@ BattleHall_LaunchWiFiToBecomeLeader:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, BattleHall_BecomeLeaderOrJoinGroup
     CloseMessage
-    StartBattleServer 30, 0, 0, VAR_RESULT
+    StartBattleServer COMM_TYPE_30, 0, 0, VAR_RESULT
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_CANCEL, BattleHall_CancelBecomingLeader
     GoToIfEq VAR_RESULT, COMM_CLUB_RET_ERROR, BattleHall_ErrorBecomingLeader
     GoTo BattleHall_StartMultiChallenge

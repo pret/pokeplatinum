@@ -3,10 +3,10 @@
 
 #include "field/field_system_decl.h"
 
-void CommClub_StartBattleClient(FieldSystem *fieldSystem, int param1, int param2, int param3);
+void CommClub_StartBattleClient(FieldSystem *fieldSystem, int commType, int param2, int param3);
 void CommClub_PrintChooseJoinMsg(void);
 u32 CommClub_CheckWindowOpenClient(void);
-void CommClub_StartBattleServer(FieldSystem *fieldSystem, int param1, int param2, int param3);
+void CommClub_StartBattleServer(FieldSystem *fieldSystem, int commType, int param2, int param3);
 void ov7_0224B4B8(void);
 u32 CommClub_CheckWindowOpenServer(void);
 BOOL ov7_0224B4E4(void);

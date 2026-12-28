@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "struct_decls/struct_0202F41C_decl.h"
-#include "struct_defs/struct_02030A80.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0208C06C.h"
 
 #include "overlay061/ov61_0222AE60.h"
@@ -31,6 +31,7 @@
 #include "message.h"
 #include "network_icon.h"
 #include "palette.h"
+#include "recorded_trainer_profile.h"
 #include "screen_fade.h"
 #include "sound_playback.h"
 #include "sprite_system.h"
@@ -41,7 +42,6 @@
 #include "touch_screen_actions.h"
 #include "unk_02012744.h"
 #include "unk_0202F1D4.h"
-#include "unk_02030A80.h"
 #include "unk_0208B284.h"
 #include "unk_0208BA78.h"
 
@@ -113,7 +113,7 @@ static const TouchScreenRect Unk_ov62_02248F7C[] = {
 
 static void ov62_0223DFA8(UnkStruct_0208C06C *param0);
 static void ov62_0223E01C(UnkStruct_0208C06C *param0);
-static void ov62_0223E0FC(UnkStruct_0208C06C *param0, int param1, int param2);
+static void ov62_0223E0FC(UnkStruct_0208C06C *param0, int entryID, int param2);
 static BOOL ov62_0223E22C(UnkStruct_0208C06C *param0);
 static void ov62_0223E428(UnkStruct_0208C06C *param0);
 static BOOL ov62_0223E448(UnkStruct_0208C06C *param0);
@@ -143,10 +143,10 @@ static BOOL ov62_0223FE2C(UnkStruct_0208C06C *param0);
 static BOOL ov62_0223FE44(UnkStruct_0208C06C *param0);
 static BOOL ov62_0223FF90(UnkStruct_0208C06C *param0);
 static BOOL ov62_02240084(UnkStruct_0208C06C *param0);
-static void ov62_022402FC(UnkStruct_0208C06C *param0, int param1, BOOL param2);
+static void ov62_022402FC(UnkStruct_0208C06C *param0, int entryID, BOOL param2);
 static BOOL ov62_022403F8(UnkStruct_0208C06C *param0);
 static void ov62_0224088C(UnkStruct_0208C06C *param0);
-static void ov62_022408A8(UnkStruct_0208C06C *param0, int param1);
+static void ov62_022408A8(UnkStruct_0208C06C *param0, int entryID);
 static void ov62_02240900(UnkStruct_0208C06C *param0);
 static void ov62_02240944(UnkStruct_0208C06C *param0);
 static void ov62_02240A24(UnkStruct_0208C06C *param0);
@@ -232,39 +232,39 @@ static void ov62_0223E01C(UnkStruct_0208C06C *param0)
     ov62_0223F0A8(param0, 0);
 }
 
-static void ov62_0223E0FC(UnkStruct_0208C06C *param0, int param1, int param2)
+static void ov62_0223E0FC(UnkStruct_0208C06C *param0, int entryID, int param2)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
     UnkStruct_ov62_0223E01C *v2 = param0->unk_860;
 
-    if (param1 == 100) {
+    if (entryID == VsRecorder_Text_WhereWouldYouLikeToSaveTrainersBattleVideo) {
         StringTemplate *v3;
         String *v4;
         String *v5;
-        UnkStruct_02030A80 *v6 = v2->unk_194.unk_00;
+        RecordedTrainerProfile *v6 = v2->unk_194.unk_00;
 
         v3 = ov62_02231690(HEAP_ID_102);
         v0 = String_Init(255, HEAP_ID_102);
-        v4 = sub_02030B94(v6, HEAP_ID_102);
+        v4 = RecordedTrainerProfile_GetName(v6, HEAP_ID_102);
         ov62_022349A8(param0, v4);
-        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         StringTemplate_SetString(v3, 0, v4, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v3, v0, v5);
         String_Free(v4);
         String_Free(v5);
         StringTemplate_Free(v3);
-    } else if (param1 == 102) {
+    } else if (entryID == VsRecorder_Text_IsItOKToDeleteTrainersBattleVideo) {
         StringTemplate *v7;
         String *v8;
         String *v9;
-        UnkStruct_02030A80 *v10 = param0->unk_88C[param2];
+        RecordedTrainerProfile *v10 = param0->unk_88C[param2];
 
         v7 = ov62_02231690(HEAP_ID_102);
         v0 = String_Init(255, HEAP_ID_102);
-        v8 = sub_02030B94(v10, HEAP_ID_102);
+        v8 = RecordedTrainerProfile_GetName(v10, HEAP_ID_102);
         ov62_022349A8(param0, v8);
-        v9 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v9 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
 
         StringTemplate_SetString(v7, 0, v8, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v7, v0, v9);
@@ -272,7 +272,7 @@ static void ov62_0223E0FC(UnkStruct_0208C06C *param0, int param1, int param2)
         String_Free(v9);
         StringTemplate_Free(v7);
     } else {
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     }
 
     Window_FillTilemap(v1, 0xCC);
@@ -311,7 +311,7 @@ static BOOL ov62_0223E22C(UnkStruct_0208C06C *param0)
         PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
         break;
     case 2:
-        ov62_02231AAC(param0, 117);
+        ov62_02231AAC(param0, VsRecorder_Text_SearchingBattleVideos);
         ov62_02234358(param0, param0->unk_6F0, 128, 96);
         sub_0208B9E0(param0->unk_6F0, 1);
         sub_0208BA08(param0->unk_6F0, 24, 24);
@@ -363,7 +363,7 @@ static void ov62_0223E428(UnkStruct_0208C06C *param0)
     UnkStruct_ov62_0223E01C *v0 = param0->unk_860;
 
     sub_0202FF44(v0->unk_220.unk_04);
-    sub_02030A98(v0->unk_194.unk_00);
+    RecordedTrainerProfile_Free(v0->unk_194.unk_00);
 }
 
 static BOOL ov62_0223E448(UnkStruct_0208C06C *param0)
@@ -395,7 +395,7 @@ static BOOL ov62_0223E460(UnkStruct_0208C06C *param0)
         ov62_02231664(&v0->unk_08, 0);
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 0, 2)) {
-            ov62_0223E0FC(param0, 100, 0);
+            ov62_0223E0FC(param0, VsRecorder_Text_WhereWouldYouLikeToSaveTrainersBattleVideo, 0);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
             param0->unk_08++;
         }
@@ -426,7 +426,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 1, 2)) {
             Bg_ClearTilemap(param0->unk_14.unk_10, 6);
-            ov62_0223E0FC(param0, 278, 0);
+            ov62_0223E0FC(param0, VsRecorder_Text_SavingDontTurnOffThePower1, 0);
             ov62_022342BC(param0);
             param0->unk_08++;
         }
@@ -450,7 +450,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
             return 0;
         }
 
-        ov62_0223E0FC(param0, 280, 0);
+        ov62_0223E0FC(param0, VsRecorder_Text_SendingSaveData, 0);
 
         {
             u64 v2 = sub_0202FE98(sub_0202FE04(), 4, 0);
@@ -474,7 +474,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
             Sound_PlayEffect(SEQ_SE_PL_BREC12);
             param0->unk_08++;
         }
-        ov62_0223E0FC(param0, 281, 0);
+        ov62_0223E0FC(param0, VsRecorder_Text_SaveCompleteTouchTheTouchScreenToContinue, 0);
         break;
     case 6:
         if (!TouchScreen_Tapped()) {
@@ -502,7 +502,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:
@@ -522,7 +522,7 @@ static BOOL ov62_0223E510(UnkStruct_0208C06C *param0)
             Bg_ClearTilemap(param0->unk_14.unk_10, 7);
             Heap_Free(v0);
 
-            if (BattleRecording_Exists() == 1) {
+            if (BattleRecording_Exists() == TRUE) {
                 BattleRecording_Free();
             }
         } else {
@@ -546,7 +546,7 @@ static BOOL ov62_0223E810(UnkStruct_0208C06C *param0)
 
         if (ov62_022315E0(&v0->unk_00, &v0->unk_04, 1, 2)) {
             Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, 84, param0->unk_14.unk_10, 7, 0, 0, 0, HEAP_ID_102);
-            ov62_0223E0FC(param0, 102, v0->unk_1FB0);
+            ov62_0223E0FC(param0, VsRecorder_Text_IsItOKToDeleteTrainersBattleVideo, v0->unk_1FB0);
             param0->unk_08++;
         }
 
@@ -822,11 +822,11 @@ static void ov62_0223EE88(UnkStruct_ov62_022312B0 *param0, UnkStruct_0208C06C *p
     v1 = param1->unk_14.unk_34;
 
     if (param1->unk_88C[param2] == NULL) {
-        v0 = MessageLoader_GetNewString(v1, 8);
+        v0 = MessageLoader_GetNewString(v1, VsRecorder_Text_Empty);
     } else {
         v3 = ov62_02231690(HEAP_ID_102);
-        v4 = MessageLoader_GetNewString(param1->unk_14.unk_34, 7);
-        v5 = sub_02030B94(param1->unk_88C[param2], HEAP_ID_102);
+        v4 = MessageLoader_GetNewString(param1->unk_14.unk_34, VsRecorder_Text_TrainersVideo);
+        v5 = RecordedTrainerProfile_GetName(param1->unk_88C[param2], HEAP_ID_102);
         ov62_022349A8(param1, v5);
         v0 = String_Init(255, HEAP_ID_102);
 
@@ -992,7 +992,7 @@ static BOOL ov62_0223F218(UnkStruct_0208C06C *param0)
         Bg_SetPriority(BG_LAYER_SUB_1, 3);
         Bg_SetPriority(BG_LAYER_SUB_2, 0);
         Bg_SetPriority(BG_LAYER_SUB_3, 2);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         param0->unk_08++;
         break;
@@ -1038,9 +1038,9 @@ static BOOL ov62_0223F348(UnkStruct_0208C06C *param0)
         sub_0208BA08(param0->unk_6F0, 24, 24);
 
         if ((param0->unk_86C == 300) || (param0->unk_86C == 301)) {
-            ov62_02231AAC(param0, 279);
+            ov62_02231AAC(param0, VsRecorder_Text_ReceivingRankingData);
         } else {
-            ov62_02231AAC(param0, 292);
+            ov62_02231AAC(param0, VsRecorder_Text_ReceivingBattleVideos);
         }
 
         Sound_PlayEffect(SEQ_SE_PL_BREC80);
@@ -1088,9 +1088,9 @@ static BOOL ov62_0223F348(UnkStruct_0208C06C *param0)
                 ov62_022348B8(param0, 5, 0, 0);
 
                 if (v0->unk_0C == 2) {
-                    param0->unk_14.unk_4F0.unk_0C = 118;
+                    param0->unk_14.unk_4F0.unk_0C = VsRecorder_Text_ThereIsNoMatchingBattleVideo;
                 } else {
-                    param0->unk_14.unk_4F0.unk_0C = 300;
+                    param0->unk_14.unk_4F0.unk_0C = VsRecorder_Text_ThereIsNoRankingData;
                 }
 
                 sub_0208B9E0(param0->unk_6F0, 0);
@@ -1121,7 +1121,7 @@ static BOOL ov62_0223F348(UnkStruct_0208C06C *param0)
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 6:
@@ -1163,7 +1163,11 @@ static void ov62_0223F65C(UnkStruct_0208C06C *param0)
     int v2 = 32;
     String *v3;
     Window *v4;
-    int v5[] = { 97, 98, 123 };
+    int v5[] = {
+        VsRecorder_Text_TopRankedBattleVideosColosseum,
+        VsRecorder_Text_TopRankedBattleVideosBattleFrontier,
+        VsRecorder_Text_Newest30BattleVideos,
+    };
 
     v4 = &v0->unk_14[0];
 
@@ -1184,7 +1188,7 @@ static void ov62_0223F65C(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v4, 6, 11, 6, 10, 4, 14, v2);
     Window_FillTilemap(v4, 0x0);
 
-    v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, 95);
+    v3 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_ViewBattleVideo);
 
     {
         u32 v6 = (80 - Font_CalcMaxLineWidth(FONT_SYSTEM, v3, 0)) / 2;
@@ -1371,7 +1375,7 @@ static BOOL ov62_0223FB74(UnkStruct_0208C06C *a0)
         ov62_02231688(&r4->unk_08);
         ov62_0223146C(r5);
         NetworkIcon_CreateOnSubScreen(1, HEAP_ID_102);
-        ov62_0223376C(r5, 1);
+        ov62_0223376C(r5, DS_SCREEN_SUB);
         r5->unk_08++;
         break;
     default:
@@ -1509,7 +1513,7 @@ static BOOL ov62_0223FE44(UnkStruct_0208C06C *param0)
         break;
     default:
         v0->unk_10 ^= 1;
-        ov62_022408A8(param0, 121 + v0->unk_10);
+        ov62_022408A8(param0, VsRecorder_Text_ViewProfile + v0->unk_10);
         ov62_0222FB60(param0, 7);
         break;
     }
@@ -1652,7 +1656,7 @@ static BOOL ov62_02240084(UnkStruct_0208C06C *param0)
     return 0;
 }
 
-static void ov62_022402FC(UnkStruct_0208C06C *param0, int param1, BOOL param2)
+static void ov62_022402FC(UnkStruct_0208C06C *param0, int entryID, BOOL param2)
 {
     String *v0;
     Window *v1 = &param0->unk_8A4;
@@ -1664,24 +1668,24 @@ static void ov62_022402FC(UnkStruct_0208C06C *param0, int param1, BOOL param2)
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 2, 1, 19, 30, 4, 14, 300);
 
-    if (param1 == 100) {
+    if (entryID == VsRecorder_Text_WhereWouldYouLikeToSaveTrainersBattleVideo) {
         StringTemplate *v3;
         String *v4;
         String *v5;
-        UnkStruct_02030A80 *v6 = v2->unk_194.unk_00;
+        RecordedTrainerProfile *v6 = v2->unk_194.unk_00;
 
         v3 = ov62_02231690(HEAP_ID_102);
         v0 = String_Init(255, HEAP_ID_102);
-        v4 = sub_02030B94(v6, HEAP_ID_102);
+        v4 = RecordedTrainerProfile_GetName(v6, HEAP_ID_102);
         ov62_022349A8(param0, v4);
-        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v5 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
         StringTemplate_SetString(v3, 0, v4, 0, 1, GAME_LANGUAGE);
         StringTemplate_Format(v3, v0, v5);
         String_Free(v4);
         String_Free(v5);
         StringTemplate_Free(v3);
     } else {
-        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+        v0 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     }
 
     Window_FillTilemap(v1, 0xCC);
@@ -1725,7 +1729,7 @@ static BOOL ov62_022403F8(UnkStruct_0208C06C *a0)
             PaletteData_BlendMulti(r4->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xc, r5->unk_08, r4->unk_14.unk_44);
             break;
         case 2:
-            ov62_02231AAC(r4, 0x115);
+            ov62_02231AAC(r4, VsRecorder_Text_TheSameBattleVideoCantBeSavedAgainTouchTheTouchScreenToContinue);
             r4->unk_08++;
             break;
         case 3:
@@ -1830,7 +1834,7 @@ static BOOL ov62_022403F8(UnkStruct_0208C06C *a0)
         case 2:
             ov62_02231664(&r5->unk_08, 0);
             if (ov62_022315E0(&r5->unk_00, &r5->unk_04, 0, 1)) {
-                ov62_022402FC(r4, 0x64, 0);
+                ov62_022402FC(r4, VsRecorder_Text_WhereWouldYouLikeToSaveTrainersBattleVideo, 0);
                 r4->unk_08++;
             }
             PaletteData_BlendMulti(r4->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xc, r5->unk_08, r4->unk_14.unk_44);
@@ -1851,7 +1855,7 @@ static void ov62_0224088C(UnkStruct_0208C06C *param0)
     Window_Remove(&v0->unk_94[0]);
 }
 
-static void ov62_022408A8(UnkStruct_0208C06C *param0, int param1)
+static void ov62_022408A8(UnkStruct_0208C06C *param0, int entryID)
 {
     UnkStruct_ov62_0223E01C *v0 = param0->unk_860;
     Window *v1;
@@ -1860,7 +1864,7 @@ static void ov62_022408A8(UnkStruct_0208C06C *param0, int param1)
 
     v1 = &v0->unk_94[0];
     Window_FillTilemap(v1, 0x0);
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     v3 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v3, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -1878,7 +1882,7 @@ static void ov62_02240900(UnkStruct_0208C06C *param0)
 
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 6, 8, 3, 16, 2, 14, v2);
-    ov62_022408A8(param0, 121 + v0->unk_10);
+    ov62_022408A8(param0, VsRecorder_Text_ViewProfile + v0->unk_10);
 }
 
 static void ov62_02240944(UnkStruct_0208C06C *param0)
@@ -1895,7 +1899,7 @@ static void ov62_02240944(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 4, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 130);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_Yes);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -1909,7 +1913,7 @@ static void ov62_02240944(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 18, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 131);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_No);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -2025,7 +2029,7 @@ static void ov62_02240B94(UnkStruct_0208C06C *param0)
 {
     UnkStruct_ov62_0223E01C *v0 = param0->unk_860;
 
-    v0->unk_194.unk_00 = sub_02030A80(HEAP_ID_102);
+    v0->unk_194.unk_00 = RecordedTrainerProfile_New(HEAP_ID_102);
     ov61_0222AFC0(&param0->unk_8B4.unk_1D58[param0->unk_14.unk_48C.unk_38.unk_00]->unk_00, v0->unk_194.unk_00);
     v0->unk_220.unk_00 = v0->unk_194.unk_00;
     v0->unk_220.unk_04 = sub_0202FF2C(HEAP_ID_102);

@@ -5,7 +5,7 @@
 
 void ov62_0222F2C0(UnkStruct_0208C06C *param0);
 void ov62_0222F514(UnkStruct_0208C06C *param0);
-void ov62_0222F824(int param0);
+void ov62_0222F824(enum DSScreen whichScreenIs3D);
 void ov62_0222F834(UnkStruct_0208C06C *param0);
 void ov62_0222F8E4(void *param0);
 BOOL ov62_0222F910(UnkStruct_0208C06C *param0, int *param1);
