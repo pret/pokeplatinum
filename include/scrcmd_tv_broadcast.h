@@ -11,7 +11,7 @@ BOOL ScrCmd_SaveTVSegmentHomeAndManorNoFurniture(ScriptContext *ctx);
 BOOL ScrCmd_SaveTVSegmentHomeAndManor(ScriptContext *ctx);
 BOOL ScrCmd_CallTVInterview(ScriptContext *ctx);
 BOOL ScrCmd_CheckTVInterviewEligible(ScriptContext *ctx);
-BOOL ScrCmd_27C(ScriptContext *param0);
+BOOL ScrCmd_SaveTVSegmentAmitySquareWatch(ScriptContext *ctx);
 BOOL ScrCmd_GetCurrentSafariGameCaughtNum(ScriptContext *ctx);
 BOOL ScrCmd_GetBattleFrontierReporterPosition(ScriptContext *ctx);
 

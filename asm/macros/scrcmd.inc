@@ -3813,10 +3813,10 @@
     .short SCRCMD_INITDAILYRANDOMLEVEL
     .endm
 
-    .macro ScrCmd_27C arg0, arg1
-    .short SCRCMD_27C
-    .short \arg0
-    .short \arg1
+    .macro SaveTVSegmentAmitySquareWatch case, itemOrAccessoryID
+    .short SCRCMD_SAVETVSEGMENTAMITYSQUAREWATCH
+    .short \case
+    .short \itemOrAccessoryID
     .endm
 
     .macro TryBufferAndUnlockRandomToughWord destVar, index

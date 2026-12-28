@@ -16,13 +16,13 @@
 #include "struct_defs/dress_up_photo.h"
 #include "struct_defs/image_clips.h"
 #include "struct_defs/special_encounter.h"
-#include "struct_defs/struct_0202E7E4.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
 #include "struct_defs/struct_0202E81C.h"
 #include "struct_defs/struct_0202E828.h"
 #include "struct_defs/struct_0202E834.h"
+#include "struct_defs/tv_segment_amity_square_watch_square_data.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
 #include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
@@ -271,7 +271,7 @@ typedef struct TVSegment_ThreeCheersForPoffinCorner {
 } TVSegment_ThreeCheersForPoffinCorner;
 
 typedef struct TVSegment_AmitySquareWatch {
-    UnkStruct_0202E7E4 unk_00;
+    TVSegment_AmitySquareWatch_SquareData data;
     u16 customWordMessage;
 } TVSegment_AmitySquareWatch;
 
@@ -540,37 +540,37 @@ void TVBroadcast_SetContestHallShowInfo(TVBroadcast *broadcast, Pokemon *mon, en
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
 
-void sub_0206CF48(TVBroadcast *broadcast, Pokemon *mon, enum HeapID heapID)
+void TVBroadcast_SetAmitySquareWatch(TVBroadcast *broadcast, Pokemon *mon, enum HeapID heapID)
 {
-    UnkStruct_0202E7E4 *v0 = sub_0202E7E4(broadcast);
+    TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
-    v0->unk_00 = 1;
-    v0->unk_1F = 0;
-    v0->nature = Pokemon_GetNature(mon);
+    data->unk_00 = 1;
+    data->msgCase = AMITY_SQUARE_WATCH_CASE_WALK_ONLY;
+    data->nature = Pokemon_GetNature(mon);
 
-    TVSegment_CopyPokemonValues(mon, &v0->species, &v0->gender, &v0->language, &v0->metGame);
-    v0->hasNickname = Pokemon_GetValue(mon, MON_DATA_HAS_NICKNAME, NULL);
+    TVSegment_CopyPokemonValues(mon, &data->species, &data->gender, &data->language, &data->metGame);
+    data->hasNickname = Pokemon_GetValue(mon, MON_DATA_HAS_NICKNAME, NULL);
 
-    TVSegment_TryGetPokemonNickname(heapID, mon, &v0->hasNickname, v0->nickname);
+    TVSegment_TryGetPokemonNickname(heapID, mon, &data->hasNickname, data->nickname);
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
 
-void sub_0206CF9C(TVBroadcast *broadcast, int param1)
+void TVBroadcast_SetAmitySquareWatch_Accessory(TVBroadcast *broadcast, int accessory)
 {
-    UnkStruct_0202E7E4 *v0 = sub_0202E7E4(broadcast);
+    TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
-    v0->unk_1F = 2;
-    v0->unk_20 = param1;
+    data->msgCase = AMITY_SQUARE_WATCH_CASE_ACCESSORY;
+    data->accessory = accessory;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
 
-void sub_0206CFB4(TVBroadcast *broadcast, int param1)
+void TVBroadcast_SetAmitySquareWatch_Item(TVBroadcast *broadcast, enum Item item)
 {
-    UnkStruct_0202E7E4 *v0 = sub_0202E7E4(broadcast);
+    TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
-    v0->unk_1F = 1;
-    v0->unk_22 = param1;
+    data->msgCase = AMITY_SQUARE_WATCH_CASE_ITEM;
+    data->item = item;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
@@ -1845,34 +1845,34 @@ static int TVSegment_LoadMessage_ThreeCheersForPoffinCorner(FieldSystem *fieldSy
 void TVSegment_Save_AmitySquareWatch(FieldSystem *fieldSystem, u16 customWordMessage)
 {
     TVSegmentData segments;
-    TVSegment_AmitySquareWatch *amitySquareWatch = &segments.amitySquareWatch;
-    UnkStruct_0202E7E4 *v2 = sub_0202E7E4(SaveData_GetTVBroadcast(fieldSystem->saveData));
+    TVSegment_AmitySquareWatch *watch = &segments.amitySquareWatch;
+    TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(SaveData_GetTVBroadcast(fieldSystem->saveData));
 
-    amitySquareWatch->unk_00 = *v2;
-    amitySquareWatch->customWordMessage = customWordMessage;
-    v2->unk_00 = 0;
+    watch->data = *data;
+    watch->customWordMessage = customWordMessage;
+    data->unk_00 = 0;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
-    FieldSystem_SaveTVSegment(fieldSystem, TV_PROGRAM_TYPE_INTERVIEWS, TV_PROGRAM_SEGMENT_AMITY_SQUARE_WATCH, amitySquareWatch);
+    FieldSystem_SaveTVSegment(fieldSystem, TV_PROGRAM_TYPE_INTERVIEWS, TV_PROGRAM_SEGMENT_AMITY_SQUARE_WATCH, watch);
 }
 
 static int TVSegment_LoadMessage_AmitySquareWatch(FieldSystem *fieldSystem, StringTemplate *template, TVEpisode *episode)
 {
-    TVSegment_AmitySquareWatch *amitySquareWatch = TVEpisode_GetSegment(episode);
+    TVSegment_AmitySquareWatch *watch = TVEpisode_GetSegment(episode);
 
     TVSegment_SetTemplateTrainerName(template, 0, episode);
-    TVSegment_SetTemplatePokemonSpecies(template, 1, amitySquareWatch->unk_00.species, amitySquareWatch->unk_00.gender, amitySquareWatch->unk_00.language, amitySquareWatch->unk_00.metGame);
-    StringTemplate_SetNatureName(template, 2, amitySquareWatch->unk_00.nature);
-    StringTemplate_SetEasyChatWord(template, 5, amitySquareWatch->customWordMessage);
+    TVSegment_SetTemplatePokemonSpecies(template, 1, watch->data.species, watch->data.gender, watch->data.language, watch->data.metGame);
+    StringTemplate_SetNatureName(template, 2, watch->data.nature);
+    StringTemplate_SetEasyChatWord(template, 5, watch->customWordMessage);
 
-    switch (amitySquareWatch->unk_00.unk_1F) {
-    case 0:
+    switch (watch->data.msgCase) {
+    case AMITY_SQUARE_WATCH_CASE_WALK_ONLY:
         return TVProgramInterviews_Text_AmitySquareWatch;
-    case 2:
-        StringTemplate_SetContestAccessoryName(template, 3, amitySquareWatch->unk_00.unk_20);
+    case AMITY_SQUARE_WATCH_CASE_ACCESSORY:
+        StringTemplate_SetContestAccessoryName(template, 3, watch->data.accessory);
         return TVProgramInterviews_Text_AmitySquareWatch_FoundAccessory;
-    case 1:
-        StringTemplate_SetItemName(template, 3, amitySquareWatch->unk_00.unk_22);
+    case AMITY_SQUARE_WATCH_CASE_ITEM:
+        StringTemplate_SetItemName(template, 3, watch->data.item);
         return TVProgramInterviews_Text_AmitySquareWatch_FoundItem;
     }
 

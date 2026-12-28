@@ -1,6 +1,10 @@
 #ifndef POKEPLATINUM_STRUCT_0202E810_H
 #define POKEPLATINUM_STRUCT_0202E810_H
 
+#include "constants/string.h"
+
+#include "charcode.h"
+
 typedef struct {
     u8 unk_00;
     u8 padding_01;

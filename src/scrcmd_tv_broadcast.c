@@ -10,11 +10,11 @@
 
 #include "struct_decls/tv_broadcast.h"
 #include "struct_defs/image_clips.h"
-#include "struct_defs/struct_0202E7E4.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
 #include "struct_defs/struct_0202E81C.h"
+#include "struct_defs/tv_segment_amity_square_watch_square_data.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
 #include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
@@ -185,22 +185,22 @@ BOOL ScrCmd_CheckTVInterviewEligible(ScriptContext *ctx)
     return FALSE;
 }
 
-BOOL ScrCmd_27C(ScriptContext *param0)
+BOOL ScrCmd_SaveTVSegmentAmitySquareWatch(ScriptContext *ctx)
 {
-    TVBroadcast *broadcast = SaveData_GetTVBroadcast(param0->fieldSystem->saveData);
+    TVBroadcast *broadcast = SaveData_GetTVBroadcast(ctx->fieldSystem->saveData);
 
-    switch (ScriptContext_ReadHalfWord(param0)) {
-    case 0: {
-        Party *party = SaveData_GetParty(param0->fieldSystem->saveData);
-        Pokemon *v2 = Party_GetPokemonBySlotIndex(party, ScriptContext_GetVar(param0));
+    switch (ScriptContext_ReadHalfWord(ctx)) {
+    case AMITY_SQUARE_WATCH_CASE_WALK_ONLY: {
+        Party *party = SaveData_GetParty(ctx->fieldSystem->saveData);
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, ScriptContext_GetVar(ctx));
 
-        sub_0206CF48(broadcast, v2, HEAP_ID_FIELD1);
+        TVBroadcast_SetAmitySquareWatch(broadcast, mon, HEAP_ID_FIELD1);
     } break;
-    case 1:
-        sub_0206CFB4(broadcast, ScriptContext_GetVar(param0));
+    case AMITY_SQUARE_WATCH_CASE_ITEM:
+        TVBroadcast_SetAmitySquareWatch_Item(broadcast, ScriptContext_GetVar(ctx));
         break;
-    case 2:
-        sub_0206CF9C(broadcast, ScriptContext_GetVar(param0));
+    case AMITY_SQUARE_WATCH_CASE_ACCESSORY:
+        TVBroadcast_SetAmitySquareWatch_Accessory(broadcast, ScriptContext_GetVar(ctx));
         break;
     }
 
@@ -268,13 +268,13 @@ static void sub_02049288(FieldSystem *fieldSystem, StringTemplate *param1)
     StringTemplate_SetPoketchAppName(param1, 0, v0);
 }
 
-static void sub_020492A0(FieldSystem *fieldSystem, StringTemplate *template)
+static void TVSegment_LoadMessage_AmitySquareWatch(FieldSystem *fieldSystem, StringTemplate *template)
 {
     charcode_t name[MON_NAME_LEN + 1];
     TVBroadcast *broadcast = SaveData_GetTVBroadcast(fieldSystem->saveData);
-    UnkStruct_0202E7E4 *v2 = sub_0202E7E4(broadcast);
+    TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
-    MessageLoader_GetSpeciesName(v2->species, HEAP_ID_FIELD1, name);
+    MessageLoader_GetSpeciesName(data->species, HEAP_ID_FIELD1, name);
     sub_0204922C(template, 0, name, GENDER_MALE, GAME_LANGUAGE, 1);
 }
 
@@ -331,10 +331,10 @@ static BOOL TVSegment_IsEligible_ThreeCheersForPoffinCorner(FieldSystem *fieldSy
     return poffinData->hasCooked;
 }
 
-static BOOL sub_02049398(FieldSystem *fieldSystem)
+static BOOL TVSegment_IsEligible_AmitySquareWatch(FieldSystem *fieldSystem)
 {
-    UnkStruct_0202E7E4 *v0 = sub_0202E7E4(SaveData_GetTVBroadcast(fieldSystem->saveData));
-    return v0->unk_00;
+    TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(SaveData_GetTVBroadcast(fieldSystem->saveData));
+    return data->unk_00;
 }
 
 static BOOL sub_020493A8(FieldSystem *fieldSystem)
@@ -424,8 +424,8 @@ static const TVInterview sInterviews[TV_PROGRAM_TYPE_INTERVIEWS_NUM_SEGMENTS] = 
     },
     [TV_PROGRAM_SEGMENT_AMITY_SQUARE_WATCH - 1] = {
         .saveResponseFn = TVSegment_Save_AmitySquareWatch,
-        .loadMessageFn = sub_020492A0,
-        .isEligibleFn = sub_02049398,
+        .loadMessageFn = TVSegment_LoadMessage_AmitySquareWatch,
+        .isEligibleFn = TVSegment_IsEligible_AmitySquareWatch,
         .messageID = TVReporterInterviews_Text_AmitySquareWatch,
     },
     [TV_PROGRAM_SEGMENT_BATTLE_FRONTIER_FRONTLINE_NEWS_SINGLE - 1] = {
