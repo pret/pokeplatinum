@@ -83,8 +83,8 @@ static u8 Shop_MoveCamera(ShopMenu *shopMenu);
 static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu);
 static u8 Shop_MoveCameraBack(FieldSystem *fieldSystem, ShopMenu *shopMenu);
 static void Shop_InitItemsList(ShopMenu *shopMenu);
-static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit);
-static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset);
+static void Shop_MenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit);
+static void Shop_MenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset);
 static void Shop_PrintCurrentMoney(ShopMenu *shopMenu, u8 clearCurrMoney);
 static u8 Shop_ShowPurchaseMenu(ShopMenu *shopMenu);
 static u8 Shop_SelectPurchaseMenu(ShopMenu *shopMenu);
@@ -695,7 +695,7 @@ static void Shop_InitItemsList(ShopMenu *shopMenu)
     shopMenu->listMenu = ListMenu_New(&listTemplate, 0, 0, HEAP_ID_FIELD2);
 }
 
-static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
+static void Shop_MenuCursorCallback(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     ShopMenu *shopMenu = (ShopMenu *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -759,7 +759,7 @@ static void Shop_MenuCursorCallback(ListMenu *menu, u32 index, u8 onInit)
     Window_ScheduleCopyToVRAM(&shopMenu->windows[SHOP_WINDOW_ITEM_DESCRIPTION]);
 }
 
-static void Shop_MenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
+static void Shop_MenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     ShopMenu *shopMenu = (ShopMenu *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -858,7 +858,7 @@ static void Shop_PrintCurrentMoney(ShopMenu *shopMenu, u8 clearCurrMoney)
 
 static u8 Shop_SelectBuyMenu(ShopMenu *shopMenu)
 {
-    u32 input;
+    MenuSelection input;
     u16 prevPos, currPos;
 
     ListMenu_GetListAndCursorPos(shopMenu->listMenu, NULL, &prevPos);

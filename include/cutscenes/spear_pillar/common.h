@@ -19,7 +19,7 @@ void CutsceneModel_LoadAnim(int index, CutsceneModel *model, int narcMemberIndex
 void CutsceneModel_CloneAnim(int index, CutsceneModel *source, CutsceneModel *model, int narcMemberIndex, NARC *narc, NNSFndAllocator *allocator);
 void SpearPillarCutscene_UpdateBackgroundPulse(CutsceneGraphics *graphics);
 void SpearPillarCutscene_UpdateGuardianFlash(CutsceneGraphics *graphics, int guardianIndex);
-void SpearPillarCutscene_SwapDisplay(int screenIs3D);
+void SpearPillarCutscene_SwapDisplay(enum DSScreen whichScreenIs3D);
 void SpearPillarCutscene_SetBrightness(SpearPillarCutsceneData *cutscene, int brightness);
 
 #endif // POKEPLATINUM_SPEAR_PILLAR_COMMON_H

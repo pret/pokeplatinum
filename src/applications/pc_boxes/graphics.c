@@ -1727,7 +1727,7 @@ Sprite *BoxGraphics_CreateSprite(SpriteList *spriteList, SpriteResourcesHeader *
     OS_RestoreInterrupts(intrMode);
 
     if (sprite) {
-        Sprite_SetAnimateFlag(sprite, 1);
+        Sprite_SetAnimateFlag(sprite, TRUE);
         Sprite_SetAnimSpeed(sprite, FX32_ONE * (2 / 2));
     }
 

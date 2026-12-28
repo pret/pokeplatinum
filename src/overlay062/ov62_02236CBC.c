@@ -20,13 +20,13 @@
 #include "math_util.h"
 #include "narc.h"
 #include "palette.h"
+#include "recorded_trainer_profile.h"
 #include "sound_playback.h"
 #include "sprite.h"
 #include "sprite_system.h"
 #include "system_vars.h"
 #include "touch_screen.h"
 #include "unk_02012744.h"
-#include "unk_02030A80.h"
 #include "unk_0208B284.h"
 #include "vars_flags.h"
 
@@ -177,13 +177,13 @@ static void ov62_02236E14(UnkStruct_0208C06C *param0)
         int v12 = 14;
         int v13 = 9;
         int v14 = 10;
-        int v15 = sub_02030BAC(param0->unk_88C[0]);
+        int gender = RecordedTrainerProfile_GetGender(param0->unk_88C[0]);
 
         v3 = param0->unk_14.unk_04;
         v4 = param0->unk_14.unk_08;
         v5 = param0->unk_14.unk_14;
 
-        if (v15 != 0) {
+        if (gender != GENDER_MALE) {
             v11 = 15;
             v12 = 16;
         }
@@ -621,7 +621,7 @@ static BOOL ov62_02237884(UnkStruct_0208C06C *param0)
         ov62_02234540(param0, 1);
         ov62_02231454(param0);
         ov62_02234540(param0, 0);
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         ov62_02234314();
         Bg_SetPriority(BG_LAYER_SUB_2, 2);
@@ -724,7 +724,7 @@ static BOOL ov62_02237B00(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     case 3:
-        ov62_0222F824(1);
+        ov62_0222F824(DS_SCREEN_SUB);
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);

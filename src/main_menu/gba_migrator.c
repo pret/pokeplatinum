@@ -800,7 +800,7 @@ static void InitBoxPokemonSprites(GBAMigrator *migrator)
                 migrator->unk_20C[count].monIconSprite = SpriteList_AddAffine(&v3);
             }
 
-            Sprite_SetAnimateFlag(migrator->unk_20C[count].monIconSprite, 1);
+            Sprite_SetAnimateFlag(migrator->unk_20C[count].monIconSprite, TRUE);
             Sprite_SetAnim(migrator->unk_20C[count].monIconSprite, 10 + count);
             Sprite_SetExplicitPriority(migrator->unk_20C[count].monIconSprite, 1);
             Sprite_SetDrawFlag(migrator->unk_20C[count].monIconSprite, TRUE);
@@ -813,7 +813,7 @@ static void InitBoxPokemonSprites(GBAMigrator *migrator)
                 migrator->unk_20C[count].heldItemSprite = SpriteList_AddAffine(&v3);
             }
 
-            Sprite_SetAnimateFlag(migrator->unk_20C[count].heldItemSprite, 1);
+            Sprite_SetAnimateFlag(migrator->unk_20C[count].heldItemSprite, TRUE);
             Sprite_SetAnim(migrator->unk_20C[count].heldItemSprite, 40);
             Sprite_SetExplicitPriority(migrator->unk_20C[count].heldItemSprite, 1);
             Sprite_SetDrawFlag(migrator->unk_20C[count].heldItemSprite, FALSE);
@@ -841,7 +841,7 @@ static Sprite *ov97_02234638(GBAMigrator *migrator, int param1, int param2, int 
 
     v1 = SpriteList_AddAffine(&v0);
 
-    Sprite_SetAnimateFlag(v1, 1);
+    Sprite_SetAnimateFlag(v1, TRUE);
     Sprite_SetAnim(v1, param3);
     Sprite_SetExplicitPriority(v1, 1);
     Sprite_SetDrawFlag(v1, param4);
@@ -1508,7 +1508,7 @@ static void ov97_02234F88(GBAMigrator *migrator)
 
         migrator->selectedMonIcons[i] = SpriteList_AddAffine(&v5);
 
-        Sprite_SetAnimateFlag(migrator->selectedMonIcons[i], 1);
+        Sprite_SetAnimateFlag(migrator->selectedMonIcons[i], TRUE);
         Sprite_SetAnim(migrator->selectedMonIcons[i], 10 + i);
         Sprite_SetExplicitPriority(migrator->selectedMonIcons[i], 1);
         Sprite_SetDrawFlag(migrator->selectedMonIcons[i], TRUE);

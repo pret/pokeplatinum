@@ -869,7 +869,7 @@ static void ov116_0226534C(SysTask *param0, void *param1)
             v0->unk_08[2].unk_50[0] = 1;
             v0->unk_08[3].unk_50[0] = 1;
             v0->unk_08[4].unk_50[0] = 1;
-            Sound_StopEffect(1393, 0);
+            Sound_StopEffect(SEQ_SE_PL_HAND_sseq, 0);
         }
         break;
     }

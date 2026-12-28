@@ -672,7 +672,7 @@ static int ov117_0226334C(UnkStruct_ov117_022626B0 *param0)
             return 1;
         }
 
-        if ((param0->unk_23C != -1) && (param0->unk_210 > param0->unk_23C) && (Sound_IsEffectPlaying(1399) == 0)) {
+        if ((param0->unk_23C != -1) && (param0->unk_210 > param0->unk_23C) && !Sound_IsEffectPlaying(SEQ_SE_PL_BALLOON02_sseq)) {
             Sound_PlayEffect(SEQ_SE_PL_BALLOON02_sseq);
             param0->unk_274 = 1;
         }

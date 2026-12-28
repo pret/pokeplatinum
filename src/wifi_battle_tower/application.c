@@ -294,7 +294,7 @@ static void WifiBattleTower_CreateSelectionArrows(WifiBattleTowerAppState *appSt
         template.position.x = FX32_ONE * sSelectionArrowPositions[i].x;
         template.position.y = FX32_ONE * sSelectionArrowPositions[i].y;
         appState->selectionArrows[i] = SpriteList_AddAffine(&template);
-        Sprite_SetAnimateFlag(appState->selectionArrows[i], 1);
+        Sprite_SetAnimateFlag(appState->selectionArrows[i], TRUE);
         Sprite_SetAnim(appState->selectionArrows[i], i);
         Sprite_SetDrawFlag(appState->selectionArrows[i], FALSE);
     }

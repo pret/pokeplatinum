@@ -8,6 +8,7 @@
 #include "generated/pokemon_types.h"
 
 #include "applications/pokemon_summary_screen/main.h"
+#include "contest/logic.h"
 
 #include "bg_window.h"
 #include "font.h"
@@ -36,7 +37,6 @@
 #include "text.h"
 #include "type_icon.h"
 #include "unk_0208C098.h"
-#include "unk_02094EDC.h"
 #include "vram_transfer.h"
 
 #include "constdata/const_020F410C.h"
@@ -127,8 +127,8 @@ static void MoveReminder_DrawMovesInfo(MoveReminderController *controller);
 static void MoveReminder_DrawLabelText(MoveReminderController *controller);
 static void MoveReminder_InitListMenu(MoveReminderController *controller);
 static void MoveReminder_FreeListMenu(MoveReminderController *controller);
-static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onInit);
-static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, u32 move, u8 yOffset);
+static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, MenuSelection move, u8 onInit);
+static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, MenuSelection move, u8 yOffset);
 static void MoveReminder_DrawBattleMovesText(MoveReminderController *controller, u32 move);
 static void MoveReminder_DrawContestMovesText(MoveReminderController *controller, u32 move);
 static void MoveReminder_DrawAppealPointHearts(MoveReminderController *controller, u16 move);
@@ -856,7 +856,7 @@ static int MoveReminder_State_ProcessMainInput(MoveReminderController *controlle
 
     u16 prevListPos, prevCursorPos;
     ListMenu_GetListAndCursorPos(controller->listMenu, &prevListPos, &prevCursorPos);
-    u32 input = ListMenu_ProcessInput(controller->listMenu);
+    MenuSelection input = ListMenu_ProcessInput(controller->listMenu);
     ListMenu_GetListAndCursorPos(controller->listMenu, &controller->data->listPos, &controller->data->cursorPos);
     MoveReminder_Scroll(controller, prevListPos, controller->data->listPos);
 
@@ -1117,7 +1117,7 @@ static void MoveReminder_FreeListMenu(MoveReminderController *controller)
     StringList_Free(controller->stringList);
 }
 
-static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onInit)
+static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, MenuSelection move, u8 onInit)
 {
     MoveReminderController *controller = (MoveReminderController *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -1132,7 +1132,7 @@ static void MoveReminder_ListMenuCursorCallback(ListMenu *menu, u32 move, u8 onI
     }
 }
 
-static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, u32 index, u8 yOffset)
+static void MoveReminder_ListMenuPrintCallback(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     return;
 }
@@ -1195,7 +1195,7 @@ static void MoveReminder_DrawContestMovesText(MoveReminderController *controller
     Window_FillTilemap(&controller->windows[MOVE_REMINDER_WIN_MOVE_CONTEST_DESCRIPTION], 0);
 
     if (move != MENU_CANCEL) {
-        u32 entryID = sub_0209577C(MoveTable_LoadParam(move, MOVEATTRIBUTE_CONTEST_EFFECT));
+        u32 entryID = Contest_GetMoveEffectDescriptionMessageID(MoveTable_LoadParam(move, MOVEATTRIBUTE_CONTEST_EFFECT));
         MessageLoader *moveDescLoader = MessageLoader_Init(MSG_LOADER_PRELOAD_ENTIRE_BANK, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_CONTEST_EFFECTS, HEAP_ID_MOVE_REMINDER);
 
         MessageLoader_GetString(moveDescLoader, entryID, controller->string);
@@ -1233,7 +1233,7 @@ static void MoveReminder_DrawAppealPointHearts(MoveReminderController *controlle
     MoveReminder_DrawEmptyHearts(controller);
 
     if (move != LEVEL_UP_MOVESET_TERMINATOR) {
-        s8 numHearts = sub_02095734(MoveTable_LoadParam(move, MOVEATTRIBUTE_CONTEST_EFFECT)) / POINTS_PER_APPEAL_HEART;
+        s8 numHearts = Contest_GetMoveEffectAppeal(MoveTable_LoadParam(move, MOVEATTRIBUTE_CONTEST_EFFECT)) / POINTS_PER_APPEAL_HEART;
 
         for (u16 i = 0; i < numHearts; i++) {
             MoveReminder_DrawHeart(controller, 14, i);

@@ -4,7 +4,7 @@ L_0:
     LoadParticleResource 0, whirlpool_spa
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    SwitchBg 35, BATTLE_BG_SWITCH_MODE_FADE | BATTLE_BG_SWITCH_FLAG_MOVE
+    SwitchBg MOVE_BG_WHIRLPOOL, BATTLE_BG_SWITCH_MODE_FADE | BATTLE_BG_SWITCH_FLAG_MOVE
     WaitForPartialBgSwitch
     Func_ScrollSwitchedBg 100
     WaitForBgSwitch
@@ -20,7 +20,7 @@ L_0:
     UnloadParticleSystem 0
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    RestoreBg 35, BATTLE_BG_SWITCH_MODE_FADE | BATTLE_BG_SWITCH_FLAG_STOP
+    RestoreBg MOVE_BG_WHIRLPOOL, BATTLE_BG_SWITCH_MODE_FADE | BATTLE_BG_SWITCH_FLAG_STOP
     WaitForAnimTasks
     WaitForBgSwitch
     End

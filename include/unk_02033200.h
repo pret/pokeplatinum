@@ -50,7 +50,7 @@ void sub_020340A8(EasyChatSentence *param0);
 void sub_020340C4(void *param0);
 void *sub_020340E8(void);
 void sub_020340FC(void);
-int sub_02034120(int param0);
+int sub_02034120(int commType);
 BOOL sub_02034148(void);
 void sub_02034150(void *param0);
 const void *sub_02034168(int param0);

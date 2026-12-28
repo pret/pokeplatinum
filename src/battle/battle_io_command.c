@@ -725,7 +725,7 @@ static void BtlIOCmd_ClearTouchScreen(BattleSystem *battleSys, BattlerData *batt
         NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
         btlSubscreen = BattleSystem_GetBattleSubscreen(battleSys);
 
-        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
         ov16_Dummy3(btlSubscreen, 0);
 
         NARC_dtor(bgNarc);

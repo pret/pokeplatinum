@@ -575,7 +575,7 @@ static int sub_0207E5F4(PartyMenuApplication *application)
 
 static int HandleContextMenuInput(PartyMenuApplication *application)
 {
-    u32 input = Menu_ProcessInput(application->contextMenu);
+    MenuSelection input = Menu_ProcessInput(application->contextMenu);
     switch (input) {
     case MENU_NOTHING_CHOSEN:
         break;
@@ -2426,7 +2426,7 @@ static int PartyMenu_GetTouchScreenPartyBallPressed(PartyMenuApplication *applic
 
 static u8 HandleWindowInputEvent(PartyMenuApplication *application, int *partyMenuState)
 {
-    u32 v0 = Menu_ProcessInput(application->contextMenu);
+    MenuSelection v0 = Menu_ProcessInput(application->contextMenu);
 
     switch (v0) {
     case MENU_NOTHING_CHOSEN:

@@ -2601,7 +2601,7 @@ static void ov69_0225E960(UnkStruct_ov69_0225EB60 *param0, UnkStruct_ov69_0225D3
 
         param0->unk_3C[v0] = SpriteList_Add(&v3);
 
-        Sprite_SetAnimateFlag(param0->unk_3C[v0], 1);
+        Sprite_SetAnimateFlag(param0->unk_3C[v0], TRUE);
         Sprite_SetAnimSpeed(param0->unk_3C[v0], FX32_ONE);
     }
 
@@ -2613,7 +2613,7 @@ static void ov69_0225EAE8(UnkStruct_ov69_0225EB60 *param0, UnkStruct_ov69_0225D3
 {
     int v0, v1;
 
-    Sound_StopEffect(1473, 0);
+    Sound_StopEffect(SEQ_SE_PL_TOKEI3_sseq, 0);
 
     for (v0 = 0; v0 < 12; v0++) {
         Sprite_Delete(param0->unk_3C[v0]);
@@ -2696,7 +2696,7 @@ static void ov69_0225EC08(UnkStruct_ov69_0225EB60 *param0, UnkStruct_ov69_0225E4
             param0->unk_30--;
             ov69_0225EC70(param0, param0->unk_30, param1);
         } else {
-            Sound_StopEffect(1473, 0);
+            Sound_StopEffect(SEQ_SE_PL_TOKEI3_sseq, 0);
             param0->unk_30 = 2;
             param0->unk_32 = 128;
         }

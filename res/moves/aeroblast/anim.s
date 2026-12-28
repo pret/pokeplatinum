@@ -2,7 +2,7 @@
 
 L_0:
     LoadParticleResource 0, aeroblast_spa
-    SwitchBg 25, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_AEROBLAST, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     Func_ShakeBg 0, 4, 0, 28, 0
     PlayLoopedSoundEffectL SEQ_SE_DP_W013_sseq, 2, 5
@@ -17,6 +17,6 @@ L_0:
     Func_Shake 2, 0, 1, 8, BATTLE_ANIM_BATTLER_SPRITE_DEFENDER
     WaitForAllEmitters
     UnloadParticleSystem 0
-    RestoreBg 25, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_AEROBLAST, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End

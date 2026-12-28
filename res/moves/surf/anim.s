@@ -13,7 +13,7 @@ L_0:
     Func_Surf 0
     WaitForAnimTasks
     FreeSpriteManager 0
-    Func_ScrollCustomBg 48, 0, 256, -6, 6, TRUE, 20, 45
+    Func_ScrollCustomBg MOVE_BG_SURF, 0, 256, -6, 6, TRUE, 20, 45
     PlaySoundEffectC SEQ_SE_DP_W057B_sseq
     Delay 15
     CreateEmitter 0, 0, EMITTER_CB_SET_POS_TO_DEFENDER

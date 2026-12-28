@@ -985,7 +985,7 @@ Sprite *ov20_021D2E50(UnkStruct_ov20_021D2128 *param0, SpriteResourcesHeader *pa
     OS_RestoreInterrupts(v2);
 
     if (v1) {
-        Sprite_SetAnimateFlag(v1, 1);
+        Sprite_SetAnimateFlag(v1, TRUE);
         Sprite_SetAnimSpeed(v1, (FX32_ONE * 2) / 2);
     }
 

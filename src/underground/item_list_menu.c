@@ -154,7 +154,7 @@ u32 UndergroundItemListMenu_ProcessInput(UndergroundItemListMenu *menu)
         }
     }
 
-    u32 input = ListMenu_ProcessInput(listMenu);
+    MenuSelection input = ListMenu_ProcessInput(listMenu);
     u16 prevPos = menu->trueCursorPos;
 
     ListMenu_CalcTrueCursorPos(listMenu, &menu->trueCursorPos);

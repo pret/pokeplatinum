@@ -5,7 +5,7 @@
 
 typedef struct {
     u32 unk_00;
-    u8 unk_04;
+    u8 commType;
     u8 unk_05;
     u8 unk_06;
     u8 unk_07;

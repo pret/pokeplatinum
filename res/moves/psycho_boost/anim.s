@@ -13,7 +13,7 @@ L_0:
     PlaySoundEffectL SEQ_SE_DP_CLIMAX09_sseq_1
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    SwitchBg 4, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_PSYCHO_BOOST, BATTLE_BG_SWITCH_MODE_FADE
     Delay 5
     Func_FadeBattlerSprite BATTLE_ANIM_DEFENDER, 0, 1, BATTLE_COLOR_WHITE, 10, 10
     PlayDelayedSoundEffectR SEQ_SE_DP_480_sseq, 10
@@ -25,6 +25,6 @@ L_0:
     UnloadParticleSystem 0
     ResetVars
     SetVar BATTLE_ANIM_VAR_BG_SCREEN_MODE, 1
-    RestoreBg 4, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_PSYCHO_BOOST, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End

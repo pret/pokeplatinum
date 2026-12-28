@@ -139,7 +139,9 @@ static int GameStartLoadSave_Exit(ApplicationManager *appMan, int *state)
     return TRUE;
 }
 
-#include "data/berry_init.h"
+#include "data/field/berry_patches.h"
+
+SDK_COMPILER_ASSERT(NELEMS(sBerryPatchTable) <= MAX_BERRY_PATCHES);
 
 static void InitializeNewSave(enum HeapID heapID, SaveData *saveData, BOOL setTrainerID)
 {
@@ -168,7 +170,7 @@ static void InitializeNewSave(enum HeapID heapID, SaveData *saveData, BOOL setTr
     TrainerInfo_SetAppearance(trainerInfo, Appearance_CalculateFromTrainerInfo(rnd, TrainerInfo_Gender(trainerInfo), 0));
 
     berryPatches = MiscSaveBlock_GetBerryPatches(saveData);
-    BerryPatches_Init(berryPatches, heapID, (const u16 *)sBerryInitTable, NELEMS(sBerryInitTable));
+    BerryPatches_Init(berryPatches, heapID, (const u16 *)sBerryPatchTable, NELEMS(sBerryPatchTable));
 }
 
 static void TryLoadingSave(int unused, SaveData *saveData)

@@ -1,8 +1,8 @@
 #ifndef POKEPLATINUM_OV61_0222B008_H
 #define POKEPLATINUM_OV61_0222B008_H
 
-#include "struct_decls/struct_02030A80_decl.h"
 #include "struct_defs/dress_up_photo.h"
+#include "struct_defs/recorded_trainer_profile.h"
 
 #include "overlay061/struct_ov61_0222B138.h"
 #include "overlay061/struct_ov61_0222B2D8.h"
@@ -56,13 +56,13 @@ typedef struct {
 
 int ov61_0222B008(UnkStruct_ov62_022349A8 *param0, const UnkStruct_ov62_02241130 *param1);
 void ov61_0222B0F0(UnkStruct_ov62_022349A8 *param0);
-int ov61_0222B1B4(UnkStruct_ov62_022349A8 *param0, UnkStruct_02030A80 *param1, DressUpPhoto *photo);
+int ov61_0222B1B4(UnkStruct_ov62_022349A8 *param0, RecordedTrainerProfile *param1, DressUpPhoto *photo);
 int ov61_0222B1FC(UnkStruct_ov62_022349A8 *param0, int param1);
-int ov61_0222B224(UnkStruct_ov62_022349A8 *param0, int param1, UnkStruct_02030A80 *param2, const PCBoxes *pcBoxes, int param4);
+int ov61_0222B224(UnkStruct_ov62_022349A8 *param0, int param1, RecordedTrainerProfile *param2, const PCBoxes *pcBoxes, int param4);
 int ov61_0222B290(UnkStruct_ov62_022349A8 *param0, int param1);
 int ov61_0222B2B8(UnkStruct_ov62_022349A8 *param0);
-int ov61_0222B2D8(UnkStruct_ov62_022349A8 *param0, UnkStruct_02030A80 *param1, UnkStruct_ov61_0222B2D8 param2[]);
-int ov61_0222B338(UnkStruct_ov62_022349A8 *param0, UnkStruct_02030A80 *param1);
+int ov61_0222B2D8(UnkStruct_ov62_022349A8 *param0, RecordedTrainerProfile *param1, UnkStruct_ov61_0222B2D8 param2[]);
+int ov61_0222B338(UnkStruct_ov62_022349A8 *param0, RecordedTrainerProfile *param1);
 int ov61_0222B394(UnkStruct_ov62_022349A8 *param0, u16 param1, u8 param2, u8 country, u8 region);
 int ov61_0222B3EC(UnkStruct_ov62_022349A8 *param0);
 int ov61_0222B44C(UnkStruct_ov62_022349A8 *param0);

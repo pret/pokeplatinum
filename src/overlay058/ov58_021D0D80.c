@@ -677,7 +677,7 @@ static void ov58_021D16D8(UnkStruct_02095EAC *param0)
 
             param0->unk_23C[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_23C[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_23C[v0], TRUE);
             Sprite_SetAnim(param0->unk_23C[v0], v0);
             Sprite_SetDrawFlag(param0->unk_23C[v0], FALSE);
         }
@@ -689,7 +689,7 @@ static void ov58_021D16D8(UnkStruct_02095EAC *param0)
 
             param0->unk_2AC[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_2AC[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_2AC[v0], TRUE);
             Sprite_SetAnim(param0->unk_2AC[v0], Unk_ov58_021D2EEC[v0][2]);
 
             if (v0 >= 8) {
@@ -705,7 +705,7 @@ static void ov58_021D16D8(UnkStruct_02095EAC *param0)
 
             param0->unk_274[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_274[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_274[v0], TRUE);
             Sprite_SetAnim(param0->unk_274[v0], v0);
             Sprite_SetPriority(param0->unk_274[v0], 1);
             Sprite_SetDrawFlag(param0->unk_274[v0], FALSE);

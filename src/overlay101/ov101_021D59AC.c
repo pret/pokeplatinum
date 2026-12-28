@@ -203,7 +203,7 @@ static int ov101_021D5A0C(OverworldAnimManager *param0, void *param1)
 
     OverworldAnimManager_GetPosition(param0, &v0);
     ov101_021D84A4(v1->unk_00.unk_00->unk_450, &v1->unk_0C, &v0, (NNS_G2D_VRAM_TYPE_2DMAIN), 0, 0, 0, 0, 0, 3, 2);
-    Sprite_SetAnimateFlag(v1->unk_0C.unk_04, 1);
+    Sprite_SetAnimateFlag(v1->unk_0C.unk_04, TRUE);
 
     return 1;
 }
@@ -273,7 +273,7 @@ static int ov101_021D5B44(OverworldAnimManager *param0, void *param1)
 
     OverworldAnimManager_GetPosition(param0, &v0);
     ov101_021D84A4(v1->unk_00->unk_450, &v1->unk_0C, &v0, (NNS_G2D_VRAM_TYPE_2DMAIN), 0, 1, 1, 1, 1, 1, 1);
-    Sprite_SetAnimateFlag(v1->unk_0C.unk_04, 1);
+    Sprite_SetAnimateFlag(v1->unk_0C.unk_04, TRUE);
 
     return 1;
 }
@@ -346,7 +346,7 @@ static int ov101_021D5C7C(OverworldAnimManager *param0, void *param1)
 
     OverworldAnimManager_GetPosition(param0, &v0);
     ov101_021D84A4(v1->unk_00->unk_450, &v1->unk_0C, &v0, (NNS_G2D_VRAM_TYPE_2DMAIN), 0, 1, 1, 1, 1, 1, 1);
-    Sprite_SetAnimateFlag(v1->unk_0C.unk_04, 1);
+    Sprite_SetAnimateFlag(v1->unk_0C.unk_04, TRUE);
 
     return 1;
 }
@@ -585,7 +585,7 @@ static int ov101_021D5F70(UnkStruct_ov101_021D630C *param0)
 {
     Sprite_SetAnim(param0->unk_3C.unk_04, 1);
     Sprite_RestartAnim(param0->unk_3C.unk_04);
-    Sprite_SetAnimateFlag(param0->unk_3C.unk_04, 1);
+    Sprite_SetAnimateFlag(param0->unk_3C.unk_04, TRUE);
 
     Sound_PlayEffect(SEQ_SE_DP_SLOT01_sseq);
     param0->unk_04++;
@@ -846,7 +846,7 @@ static void ov101_021D6410(UnkStruct_ov101_021D13C8 *param0, UnkStruct_ov101_021
     Sprite_SetAffineTranslation(param1->unk_04, &v0);
     Sprite_SetAffineScale(param1->unk_04, &v1);
     Sprite_SetAffineZRotation(param1->unk_04, CalcAngleRotationIdx_Wraparound(0));
-    Sprite_SetAnimateFlag(param1->unk_04, 1);
+    Sprite_SetAnimateFlag(param1->unk_04, TRUE);
 }
 
 static const OverworldAnimManagerFuncs Unk_ov101_021D9150;
@@ -895,7 +895,7 @@ static void ov101_021D64FC(OverworldAnimManager *param0, void *param1)
 
             OverworldAnimManager_GetPosition(param0, &v1);
             ov101_021D84A4(v0->unk_10->unk_450, &v0->unk_14, &v1, (NNS_G2D_VRAM_TYPE_2DSUB), 1, 3, 3, 3, 3, 2, 5);
-            Sprite_SetAnimateFlag(v0->unk_14.unk_04, 1);
+            Sprite_SetAnimateFlag(v0->unk_14.unk_04, TRUE);
 
             v0->unk_00++;
         }
@@ -1133,7 +1133,7 @@ static int ov101_021D68AC(UnkStruct_ov101_021D66D0 *param0)
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
     Sprite_SetAnim(param0->unk_24.unk_04, 1);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, 0);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 0);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, FALSE);
 
     param0->unk_08++;
     return 0;
@@ -1193,7 +1193,7 @@ static int ov101_021D6994(UnkStruct_ov101_021D66D0 *param0)
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
     Sprite_SetAnim(param0->unk_24.unk_04, 1);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, 0);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 0);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, FALSE);
     Sound_PlayEffect(SEQ_SE_DP_SLOT02_sseq);
 
     param0->unk_08++;
@@ -1239,7 +1239,7 @@ static int ov101_021D6A60(UnkStruct_ov101_021D66D0 *param0)
     Sprite_SetAffineScale(param0->unk_24.unk_04, &v1);
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
     Sprite_SetAnim(param0->unk_24.unk_04, 0);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 0);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, FALSE);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, 0);
     Sprite_RestartAnim(param0->unk_24.unk_04);
 
@@ -1260,7 +1260,7 @@ static int ov101_021D6AC8(UnkStruct_ov101_021D66D0 *param0)
 
     Sprite_SetAffineScale(param0->unk_24.unk_04, &v1);
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 1);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, TRUE);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, FX32_ONE / 2);
 
     if (Sprite_GetActiveAnim(param0->unk_24.unk_04) != 2) {
@@ -1286,7 +1286,7 @@ static int ov101_021D6B3C(UnkStruct_ov101_021D66D0 *param0)
     Sprite_SetAffineScale(param0->unk_24.unk_04, &v1);
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
     Sprite_SetAnim(param0->unk_24.unk_04, 5);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 1);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, TRUE);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, FX32_ONE);
     Sprite_RestartAnim(param0->unk_24.unk_04);
 
@@ -1308,7 +1308,7 @@ static int ov101_021D6BA4(UnkStruct_ov101_021D66D0 *param0)
     Sprite_SetAffineScale(param0->unk_24.unk_04, &v1);
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
     Sprite_SetAnim(param0->unk_24.unk_04, 4);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 1);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, TRUE);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, FX32_ONE);
     Sprite_RestartAnim(param0->unk_24.unk_04);
 
@@ -1330,7 +1330,7 @@ static int ov101_021D6C0C(UnkStruct_ov101_021D66D0 *param0)
     Sprite_SetAffineScale(param0->unk_24.unk_04, &v1);
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
     Sprite_SetAnim(param0->unk_24.unk_04, 3);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 1);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, TRUE);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, FX32_ONE);
     Sprite_RestartAnim(param0->unk_24.unk_04);
 
@@ -1351,7 +1351,7 @@ static int ov101_021D6C74(UnkStruct_ov101_021D66D0 *param0)
 
     Sprite_SetAffineScale(param0->unk_24.unk_04, &v1);
     Sprite_SetPosition(param0->unk_24.unk_04, &v0);
-    Sprite_SetAnimateFlag(param0->unk_24.unk_04, 0);
+    Sprite_SetAnimateFlag(param0->unk_24.unk_04, FALSE);
     Sprite_SetAnimSpeed(param0->unk_24.unk_04, FX32_ONE);
 
     Sprite_SetAnim(param0->unk_24.unk_04, 5);
@@ -1688,7 +1688,7 @@ static int ov101_021D7260(OverworldAnimManager *param0, void *param1)
 
     OverworldAnimManager_GetPosition(param0, &v0);
     ov101_021D84A4(v1->unk_00->unk_450, &v1->unk_04, &v0, (NNS_G2D_VRAM_TYPE_2DSUB), 0, 6, 6, 6, 6, 2, 3);
-    Sprite_SetAnimateFlag(v1->unk_04.unk_04, 1);
+    Sprite_SetAnimateFlag(v1->unk_04.unk_04, TRUE);
 
     return 1;
 }
@@ -1750,7 +1750,7 @@ static int ov101_021D7304(OverworldAnimManager *param0, void *param1)
     Sprite_SetAffineTranslation(v3->unk_08.unk_04, &v1);
     Sprite_SetAffineScale(v3->unk_08.unk_04, &v2);
     Sprite_SetAffineZRotation(v3->unk_08.unk_04, CalcAngleRotationIdx_Wraparound(0));
-    Sprite_SetAnimateFlag(v3->unk_08.unk_04, 1);
+    Sprite_SetAnimateFlag(v3->unk_08.unk_04, TRUE);
 
     return 1;
 }
@@ -1801,7 +1801,7 @@ static int ov101_021D73EC(OverworldAnimManager *param0, void *param1)
 
     OverworldAnimManager_GetPosition(param0, &v0);
     ov101_021D84A4(v1->unk_00->unk_450, &v1->unk_04, &v0, (NNS_G2D_VRAM_TYPE_2DSUB), 0, 7, 6, 7, 7, 2, 3);
-    Sprite_SetAnimateFlag(v1->unk_04.unk_04, 1);
+    Sprite_SetAnimateFlag(v1->unk_04.unk_04, TRUE);
 
     return 1;
 }
@@ -1863,7 +1863,7 @@ static int ov101_021D74A0(OverworldAnimManager *param0, void *param1)
     Sprite_SetAffineTranslation(v3->unk_08.unk_04, &v1);
     Sprite_SetAffineScale(v3->unk_08.unk_04, &v2);
     Sprite_SetAffineZRotation(v3->unk_08.unk_04, CalcAngleRotationIdx_Wraparound(0));
-    Sprite_SetAnimateFlag(v3->unk_08.unk_04, 1);
+    Sprite_SetAnimateFlag(v3->unk_08.unk_04, TRUE);
 
     return 1;
 }
@@ -1917,7 +1917,7 @@ static int ov101_021D7588(OverworldAnimManager *param0, void *param1)
     for (v0 = 0; v0 < 2; v0++) {
         ov101_021D84A4(v2->unk_00->unk_450, &v2->unk_04[v0], &v1, (NNS_G2D_VRAM_TYPE_2DSUB), 0, 8, 6, 8, 8, 2, 3);
         Sprite_SetDrawFlag(v2->unk_04[v0].unk_04, FALSE);
-        Sprite_SetAnimateFlag(v2->unk_04[v0].unk_04, 1);
+        Sprite_SetAnimateFlag(v2->unk_04[v0].unk_04, TRUE);
     }
 
     return 1;
@@ -2352,7 +2352,7 @@ static void ov101_021D7BB4(OverworldAnimManager *param0, void *param1)
         for (v0 = 0; v0 < 3; v0++) {
             v2 = Unk_ov101_021D9424[v3->unk_1C][v0];
             ov101_021D84A4(v3->unk_44->unk_450, &v3->unk_20[v0], &v2, (NNS_G2D_VRAM_TYPE_2DBOTH), 0, 10, 0, 10, 10, 1, 0);
-            Sprite_SetAnimateFlag(v3->unk_20[v0].unk_04, 1);
+            Sprite_SetAnimateFlag(v3->unk_20[v0].unk_04, TRUE);
         }
 
         v3->unk_00++;

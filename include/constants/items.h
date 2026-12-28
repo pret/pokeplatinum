@@ -54,11 +54,12 @@
 #define NUM_MAIL_TYPES  (LAST_MAIL_IDX - FIRST_MAIL_IDX + 1)
 #define MAIL_ID(__name) (ITEM_##__name##_MAIL - FIRST_MAIL_IDX)
 
-#define FIRST_BERRY_IDX  ITEM_CHERI_BERRY
-#define LAST_BERRY_IDX   ITEM_ROWAP_BERRY
-#define NUM_BERRIES      (LAST_BERRY_IDX - FIRST_BERRY_IDX + 1)
-#define BERRY_ID(__name) (ITEM_##__name##_BERRY - FIRST_BERRY_IDX)
-#define BERRY_ID_NONE    0xFF
+#define FIRST_BERRY_IDX        ITEM_CHERI_BERRY
+#define LAST_BERRY_IDX         ITEM_ROWAP_BERRY
+#define NUM_BERRIES            (LAST_BERRY_IDX - FIRST_BERRY_IDX + 1)
+#define BERRY_ID(__name)       (ITEM_##__name##_BERRY - FIRST_BERRY_IDX)
+#define ITEM_TO_BERRY_ID(item) (item - FIRST_BERRY_IDX)
+#define BERRY_ID_NONE          0xFF
 
 #define BERRY_TAG_NONE 0
 

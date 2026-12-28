@@ -12,10 +12,10 @@
 #include "applications/title_screen.h"
 #include "field/field_system_sub2_t.h"
 #include "overlay005/field_control.h"
+#include "overlay005/field_poketch.h"
 #include "overlay005/fieldmap.h"
 #include "overlay005/map_name_popup.h"
 #include "overlay005/ov5_021DFB54.h"
-#include "overlay005/ov5_021EA714.h"
 #include "overlay005/signpost.h"
 
 #include "bag.h"

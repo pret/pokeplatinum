@@ -4,7 +4,6 @@ prebuilt_files = [
     'batt_bg.narc',
     'batt_obj.narc',
     'pl_b_plist_gra.narc',
-    'pl_batt_bg.narc',
     'vs_demo_gra.narc'
 ]
 

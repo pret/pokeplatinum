@@ -3422,9 +3422,9 @@ static BOOL EncounterEffect_EliteFourChampion(EncounterEffect *encEffect, enum H
 
             EncounterEffect_BlendTrainerSpritePltt(v0->unk_2CC[1], heapID, param->trainerClass, 0, GX_RGB(0, 0, 0));
 
-            Sprite_SetAnimateFlag(v0->unk_2CC[2], 1);
+            Sprite_SetAnimateFlag(v0->unk_2CC[2], TRUE);
             Sprite_SetAnimSpeed(v0->unk_2CC[2], FX32_ONE * 2);
-            Sprite_SetAnimateFlag(v0->unk_2CC[3], 1);
+            Sprite_SetAnimateFlag(v0->unk_2CC[3], TRUE);
             Sprite_SetAnimSpeed(v0->unk_2CC[3], FX32_ONE * 2);
 
             ov5_021DF0CC(encEffect->narc, 108);

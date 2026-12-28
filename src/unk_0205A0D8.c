@@ -79,7 +79,7 @@ typedef struct {
     u8 unk_84;
     u8 unk_85;
     u16 unk_86;
-    u8 unk_88;
+    u8 commType;
     u8 unk_89;
 } UnkStruct_0205A0D8;
 
@@ -384,7 +384,7 @@ static BOOL sub_0205A324(FieldTask *param0)
     case 19:
         FieldSystem_StartFieldMap(v0->fieldSystem);
 
-        if (v0->unk_88 != 3) {
+        if (v0->commType != COMM_TYPE_MIX_BATTLE) {
             v0->unk_43 = 5;
             v0->unk_34 = 21;
         } else {
@@ -402,7 +402,7 @@ static BOOL sub_0205A324(FieldTask *param0)
     case 20:
         FieldSystem_StartFieldMap(v0->fieldSystem);
 
-        if (v0->unk_88 != 3) {
+        if (v0->commType != COMM_TYPE_MIX_BATTLE) {
             v0->unk_34 = 22;
         } else {
             v0->unk_34 = 26;
@@ -673,7 +673,7 @@ void sub_0205AB10(FieldSystem *fieldSystem, UnkFuncPtr_0205AB10 *param1)
     Window_Init(&v0->unk_64);
 
     v0->unk_78 = MenuCursor_New(HEAP_ID_FIELD2);
-    v0->unk_88 = CommManager_GetCommType();
+    v0->commType = CommManager_GetCommType();
     v0->unk_4C = NULL;
     v0->unk_48 = NULL;
     v0->unk_50 = NULL;
@@ -681,8 +681,8 @@ void sub_0205AB10(FieldSystem *fieldSystem, UnkFuncPtr_0205AB10 *param1)
     v0->unk_86 = CommSys_CurNetId();
     v0->unk_74 = CommInfo_TrainerInfo(v0->unk_86 ^ 1);
 
-    switch (v0->unk_88) {
-    case 3: {
+    switch (v0->commType) {
+    case COMM_TYPE_MIX_BATTLE: {
         u32 v2 = sub_0205B0E4();
 
         v0->unk_4C = Heap_AllocAtEnd(HEAP_ID_FIELD2, v2);
@@ -694,7 +694,7 @@ void sub_0205AB10(FieldSystem *fieldSystem, UnkFuncPtr_0205AB10 *param1)
         v0->unk_44 = 5;
         v0->unk_34 = 23;
     } break;
-    case 4:
+    case COMM_TYPE_MULTI_BATTLE_1:
         v0->unk_34 = 9;
         break;
     default:

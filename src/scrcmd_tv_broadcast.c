@@ -11,12 +11,12 @@
 #include "struct_decls/tv_broadcast.h"
 #include "struct_defs/image_clips.h"
 #include "struct_defs/struct_0202E7E4.h"
-#include "struct_defs/struct_0202E7F0.h"
 #include "struct_defs/struct_0202E7FC.h"
 #include "struct_defs/struct_0202E808.h"
 #include "struct_defs/struct_0202E810.h"
 #include "struct_defs/struct_0202E81C.h"
 #include "struct_defs/tv_segment_contest_hall_showcased_pokemon.h"
+#include "struct_defs/tv_segment_poffin_cooking_poffin_data.h"
 
 #include "applications/poketch/poketch_system.h"
 #include "field/field_system.h"
@@ -27,6 +27,7 @@
 
 #include "field_script_context.h"
 #include "game_records.h"
+#include "image_clips.h"
 #include "inlines.h"
 #include "message.h"
 #include "party.h"
@@ -36,7 +37,6 @@
 #include "string_gf.h"
 #include "string_template.h"
 #include "tv_segment.h"
-#include "unk_020298BC.h"
 #include "unk_0202E2CC.h"
 #include "unk_02054884.h"
 
@@ -325,10 +325,10 @@ static BOOL sub_02049378(FieldSystem *fieldSystem)
     return ImageClips_DressUpPhotoHasData(imageClips, 0);
 }
 
-static BOOL sub_02049388(FieldSystem *fieldSystem)
+static BOOL TVSegment_IsEligible_ThreeCheersForPoffinCorner(FieldSystem *fieldSystem)
 {
-    UnkStruct_0202E7F0 *v0 = sub_0202E7F0(SaveData_GetTVBroadcast(fieldSystem->saveData));
-    return v0->unk_00;
+    TVSegment_PoffinCooking_PoffinData *poffinData = TVBroadcast_GetPoffinData(SaveData_GetTVBroadcast(fieldSystem->saveData));
+    return poffinData->hasCooked;
 }
 
 static BOOL sub_02049398(FieldSystem *fieldSystem)
@@ -413,7 +413,7 @@ static const TVInterview sInterviews[TV_PROGRAM_TYPE_INTERVIEWS_NUM_SEGMENTS] = 
     [TV_PROGRAM_SEGMENT_THREE_CHEERS_FOR_POFFIN_CORNER - 1] = {
         .saveResponseFn = TVSegment_Save_ThreeCheersForPoffinCorner,
         .loadMessageFn = NULL,
-        .isEligibleFn = sub_02049388,
+        .isEligibleFn = TVSegment_IsEligible_ThreeCheersForPoffinCorner,
         .messageID = TVReporterInterviews_Text_ThreeCheersForPoffinCorner,
     },
     [TV_PROGRAM_SEGMENT_INTERVIEW_UNUSED_12 - 1] = {

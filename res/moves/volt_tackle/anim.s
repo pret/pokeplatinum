@@ -2,7 +2,7 @@
 
 L_0:
     LoadParticleResource 0, volt_tackle_spa
-    SwitchBg 27, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_VOLT_TACKLE, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     Func_ShakeBg 1, 1, 0, 25, 0
     PlayLoopedSoundEffectL SEQ_SE_DP_W120_sseq, 2, 4
@@ -29,6 +29,6 @@ L_0:
     PlayLoopedSoundEffectR SEQ_SE_DP_W085B_sseq, 3, 2
     WaitForAllEmitters
     UnloadParticleSystem 0
-    RestoreBg 27, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_VOLT_TACKLE, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End

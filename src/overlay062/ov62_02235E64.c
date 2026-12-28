@@ -56,7 +56,7 @@ static void ov62_02236AB0(u32 param0, enum TouchScreenButtonState param1, void *
 static void ov62_02236B2C(UnkStruct_0208C06C *param0);
 static void ov62_02236B64(UnkStruct_0208C06C *param0);
 static void ov62_02236BA8(UnkStruct_0208C06C *param0);
-static void ov62_02236BC8(UnkStruct_0208C06C *param0, int param1);
+static void ov62_02236BC8(UnkStruct_0208C06C *param0, int entryID);
 static void ov62_02236C20(UnkStruct_0208C06C *param0);
 static void ov62_02236C94(UnkStruct_0208C06C *param0);
 
@@ -130,7 +130,7 @@ static BOOL ov62_02235EBC(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     default:
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
 
         if (ov62_022300BC(param0) == 1) {
             BOOL v1 = 0;
@@ -267,7 +267,7 @@ static BOOL ov62_0223618C(UnkStruct_0208C06C *param0)
         break;
     default:
         v0->unk_0C ^= 1;
-        ov62_02236BC8(param0, 121 + v0->unk_0C);
+        ov62_02236BC8(param0, VsRecorder_Text_ViewProfile + v0->unk_0C);
         ov62_0222FB60(param0, 3);
         break;
     }
@@ -293,7 +293,7 @@ static void ov62_022362B8(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 4, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 130);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_Yes);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -307,7 +307,7 @@ static void ov62_022362B8(UnkStruct_0208C06C *param0)
     Window_Add(param0->unk_14.unk_10, v1, 6, 18, 6, 10, 2, 14, v3);
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, 131);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, VsRecorder_Text_No);
     v4 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v4, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);
@@ -361,7 +361,7 @@ static BOOL ov62_022363CC(UnkStruct_0208C06C *param0)
         break;
     case 2:
         ov62_022362B8(param0);
-        ov62_02231AAC(param0, 296);
+        ov62_02231AAC(param0, VsRecorder_Text_TheGameWillBeSavedBeforeYouCanViewBattleVideos);
         Graphics_LoadTilemapToBgLayerFromOpenNARC(param0->unk_14.unk_00, 84, param0->unk_14.unk_10, 7, 0, 0, 0, HEAP_ID_102);
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, 1);
         GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, 1);
@@ -384,9 +384,9 @@ static BOOL ov62_022363CC(UnkStruct_0208C06C *param0)
             ov62_02234520(param0);
 
             if (SaveData_FullSaveRequired(param0->saveData)) {
-                ov62_02231B3C(param0, 298);
+                ov62_02231B3C(param0, VsRecorder_Text_SavingALotOfDataDontTurnOffThePower);
             } else {
-                ov62_02231B3C(param0, 299);
+                ov62_02231B3C(param0, VsRecorder_Text_SavingDontTurnOffThePower2);
             }
 
             param0->unk_08++;
@@ -436,7 +436,7 @@ static BOOL ov62_02236624(UnkStruct_0208C06C *param0)
 
     switch (param0->unk_08) {
     case 0:
-        ov62_02231AAC(param0, 299);
+        ov62_02231AAC(param0, VsRecorder_Text_SavingDontTurnOffThePower2);
         StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 6, 1, HEAP_ID_102);
         param0->unk_08++;
         break;
@@ -447,17 +447,13 @@ static BOOL ov62_02236624(UnkStruct_0208C06C *param0)
         break;
     case 2:
         if (param0->unk_874 == 0) {
-            {
-                int v1;
-                int v2;
+            int resultCode;
+            sub_0202F298(param0->saveData, HEAP_ID_102, &resultCode, NULL, param0->unk_86C);
+            int v2 = ov62_022486A4(param0->saveData, param0->unk_86C);
+            BattleRecording_Free();
 
-                sub_0202F298(param0->saveData, HEAP_ID_102, &v1, NULL, param0->unk_86C);
-                v2 = ov62_022486A4(param0->saveData, param0->unk_86C);
-                BattleRecording_Free();
-
-                ov62_022339A0(param0);
-                ov62_022338A8(param0);
-            }
+            ov62_022339A0(param0);
+            ov62_022338A8(param0);
         }
 
         param0->unk_08++;
@@ -547,7 +543,7 @@ static BOOL ov62_022367B4(UnkStruct_0208C06C *param0)
         PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
         break;
     case 2:
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
@@ -696,7 +692,7 @@ static void ov62_02236B64(UnkStruct_0208C06C *param0)
     v1 = &v0->unk_178[0];
     Window_Init(v1);
     Window_Add(param0->unk_14.unk_10, v1, 6, 8, 3, 16, 2, 14, v2);
-    ov62_02236BC8(param0, 121);
+    ov62_02236BC8(param0, VsRecorder_Text_ViewProfile);
 }
 
 static void ov62_02236BA8(UnkStruct_0208C06C *param0)
@@ -707,7 +703,7 @@ static void ov62_02236BA8(UnkStruct_0208C06C *param0)
     Window_Remove(&v0->unk_178[0]);
 }
 
-static void ov62_02236BC8(UnkStruct_0208C06C *param0, int param1)
+static void ov62_02236BC8(UnkStruct_0208C06C *param0, int entryID)
 {
     UnkStruct_ov62_02235E64 *v0 = param0->unk_860;
     Window *v1;
@@ -718,7 +714,7 @@ static void ov62_02236BC8(UnkStruct_0208C06C *param0, int param1)
 
     Window_FillTilemap(v1, 0x0);
 
-    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, param1);
+    v2 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
     v3 = ov62_0223429C(v1, v2);
 
     Text_AddPrinterWithParamsAndColor(v1, FONT_SYSTEM, v2, v3, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(15, 13, 0), NULL);

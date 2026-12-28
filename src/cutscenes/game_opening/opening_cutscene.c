@@ -15,6 +15,7 @@
 #include "brightness_controller.h"
 #include "camera.h"
 #include "easy3d.h"
+#include "enums.h"
 #include "g3d_pipeline.h"
 #include "graphics.h"
 #include "gx_layers.h"
@@ -946,11 +947,11 @@ static void OpeningCutscene_BattleVBlankCallback(void *callbackParam)
 static void OpeningCutscene_SetWindow(void)
 {
     GX_SetVisibleWnd(GX_WNDMASK_W0);
-    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, 1);
+    G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, TRUE);
     GXS_SetVisibleWnd(GX_WNDMASK_W0);
-    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, 1);
+    G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+    G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, TRUE);
 }
 
 static void OpeningCutscene_ResetWindow(void)
@@ -1896,7 +1897,7 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
             ov77_021D6CD0(battleWork->unk_1C, 11);
             G2_SetBlendAlpha(0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3, 0, 0);
             battleWork->unk_25D = 1;
-            ov77_021D6050(battleWork->spriteWork, 1);
+            ov77_021D6050(battleWork->spriteWork, TRUE);
             (*sceneState)++;
         }
         break;
@@ -2243,8 +2244,8 @@ static void OpeningCutscene_Battle_ScrollPokeBallThrowBackground(OpeningCutscene
 static void OpeningCutscene_Battle_ScrollPokeBallThrowHand(OpeningCutscene_BattleWork *battleWork, int frameNum)
 {
     if (frameNum == (65 * 30 - 15 - 15 - 45 - 15)) {
-        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+        G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
 
         battleWork->unk_24A = 0;
         battleWork->unk_24C = 255;
@@ -2253,9 +2254,9 @@ static void OpeningCutscene_Battle_ScrollPokeBallThrowHand(OpeningCutscene_Battl
 
         G2_SetWnd0Position(battleWork->unk_24A, battleWork->unk_24E, battleWork->unk_24C, battleWork->unk_250);
         GX_SetVisibleWnd(GX_WNDMASK_W0);
-        G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
-        G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
+        G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
+        G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
+        G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
 
         battleWork->unk_252 = 0;
         battleWork->unk_254 = 255;

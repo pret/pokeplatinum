@@ -1,7 +1,7 @@
 #include "macros/btlanimcmd.inc"
 
 L_0:
-    SwitchBg 20, BATTLE_BG_SWITCH_MODE_FADE
+    SwitchBg MOVE_BG_CONFUSION, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     InitPokemonSpriteManager
     LoadPokemonSpriteDummyResources 0
@@ -19,6 +19,6 @@ L_0:
     RemovePokemonSprite BATTLE_ANIM_MON_SPRITE_0
     BtlAnimCmd_083 0
     RemovePokemonSprite BATTLE_ANIM_MON_SPRITE_4
-    RestoreBg 20, BATTLE_BG_SWITCH_MODE_FADE
+    RestoreBg MOVE_BG_CONFUSION, BATTLE_BG_SWITCH_MODE_FADE
     WaitForBgSwitch
     End

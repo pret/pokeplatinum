@@ -280,7 +280,7 @@ static void GTSSearch_InitSprites(GTSApplicationState *appState)
 
     appState->cursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->cursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->cursorSprite, TRUE);
     Sprite_SetAnim(appState->cursorSprite, 0);
     Sprite_SetExplicitPriority(appState->cursorSprite, 1);
     NetworkIcon_Init();
@@ -545,7 +545,7 @@ static int GTSSearch_WaitForSearchResults(GTSApplicationState *appState)
         case GTS_RESULT_6_FOUND:
         case GTS_RESULT_7_FOUND:
             appState->searchResultCount = errCode;
-            Sound_StopEffect(1535, 0);
+            Sound_StopEffect(SEQ_SE_DP_Z_SEARCH_sseq, 0);
             GTSAvatar_ShowSearchResults(appState, errCode, 1);
             appState->currentScreenInstruction = GTS_SEARCH_SHOW_RESULTS_MESSAGE;
             break;
@@ -771,7 +771,7 @@ static int GTSSearch_CreateSpeciesMenu(GTSApplicationState *appState)
 
 static int GTSSearch_HandleSpeciesMenuInput(GTSApplicationState *appState)
 {
-    u32 result;
+    MenuSelection result;
 
     switch (result = GTS_ProcessListMenuInput(appState->activeListMenu, &appState->listMenuCursorIndex)) {
     case MENU_NOTHING_CHOSEN:
@@ -834,7 +834,7 @@ static int GTSSearch_CreateGenderMenu(GTSApplicationState *appState)
 
 static int GTSSearch_HandleGenderMenuInput(GTSApplicationState *appState)
 {
-    u32 result;
+    MenuSelection result;
 
     switch (result = GTS_ProcessListMenuInput(appState->activeListMenu, &appState->listMenuCursorIndex)) {
     case MENU_CANCEL:
@@ -888,7 +888,7 @@ static int GTSSearch_CreateLevelMenu(GTSApplicationState *appState)
 
 static int GTSSearch_HandleLevelMenuInput(GTSApplicationState *appState)
 {
-    u32 result;
+    MenuSelection result;
 
     switch (result = GTS_ProcessListMenuInput(appState->activeListMenu, &appState->listMenuCursorIndex)) {
     case MENU_NOTHING_CHOSEN:
@@ -943,7 +943,7 @@ static int GTSSearch_CreateCountryMenu(GTSApplicationState *appState)
 
 static int GTSSearch_HandleCountryMenuInput(GTSApplicationState *appState)
 {
-    u32 result = GTS_ProcessListMenuInput(appState->activeListMenu, &appState->listMenuCursorIndex);
+    MenuSelection result = GTS_ProcessListMenuInput(appState->activeListMenu, &appState->listMenuCursorIndex);
 
     if (result == MENU_NOTHING_CHOSEN) {
         (void)0;

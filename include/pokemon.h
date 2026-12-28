@@ -9,9 +9,9 @@
 #include "constants/sound.h"
 #include "generated/trainer_classes.h"
 
-#include "struct_decls/struct_02078B40_decl.h"
 #include "struct_defs/chatot_cry.h"
 #include "struct_defs/pokemon.h"
+#include "struct_defs/recorded_pokemon.h"
 #include "struct_defs/species.h"
 #include "struct_defs/sprite_animation_frame.h"
 
@@ -130,7 +130,7 @@ BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL encrypt);
 void Pokemon_InitWith(Pokemon *mon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID);
 void sub_02074044(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 monNature);
 void sub_02074088(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 param5, u8 param6);
-u32 sub_02074128(u16 monSpecies, u8 gender, u8 param2);
+u32 Pokemon_CreatePersonalityWithGenderAndNature(u16 monSpecies, u8 gender, u8 nature);
 void Pokemon_InitAndCalcStats(Pokemon *mon, u16 monSpecies, u8 monLevel, u32 monCombinedIVs, u32 monPersonality);
 
 /**
@@ -916,7 +916,7 @@ void PokemonSprite_LoadXOffsetShadow(NARC *narc, s8 *xOffsetShadow, u16 species)
  */
 void PokemonSprite_LoadShadowSize(NARC *narc, u8 *shadowSize, u16 species);
 BOOL Pokemon_SetBallSeal(int param0, Pokemon *mon, enum HeapID heapID);
-void sub_02078B40(Pokemon *mon, UnkStruct_02078B40 *param1);
-void sub_02078E0C(UnkStruct_02078B40 *param0, Pokemon *mon);
+void Pokemon_ToRecordedPokemon(Pokemon *mon, RecordedPokemon *recMon);
+void Pokemon_FromRecordedPokemon(RecordedPokemon *recMon, Pokemon *mon);
 
 #endif // POKEPLATINUM_POKEMON_H

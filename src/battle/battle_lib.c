@@ -1280,7 +1280,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler1QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler1].moveEffectsData.quickClaw = 1;
+                battleCtx->battleMons[battler1].moveEffectsData.quickClaw = TRUE;
             }
         }
     }
@@ -1294,7 +1294,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler1QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler1].moveEffectsData.custapBerry = 1;
+                battleCtx->battleMons[battler1].moveEffectsData.custapBerry = TRUE;
             }
         }
     }
@@ -1346,7 +1346,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler2QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler2].moveEffectsData.quickClaw = 1;
+                battleCtx->battleMons[battler2].moveEffectsData.quickClaw = TRUE;
             }
         }
     }
@@ -1360,7 +1360,7 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
             battler2QuickClaw = 1;
 
             if (ignoreQuickClaw == FALSE) {
-                battleCtx->battleMons[battler2].moveEffectsData.custapBerry = 1;
+                battleCtx->battleMons[battler2].moveEffectsData.custapBerry = TRUE;
             }
         }
     }

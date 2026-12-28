@@ -3264,29 +3264,29 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
             ov16_Dummy3(btlSubscreen, 1);
 
             if (BattleSystem_GetBattleStatusMask(commandSetData->battleSys) & BATTLE_STATUS_FIRST_BATTLE) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 6, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_FIRST_BATTLE, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_PAL_PARK) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 10, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PAL_PARK, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_SAFARI) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 8, 0, &actionData);
-            } else if (actionData.battlerType == 4 && (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_2vs2) == FALSE) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 4, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SAFARI, 0, &actionData);
+            } else if (actionData.battlerType == BATTLER_TYPE_PLAYER_SIDE_SLOT_2 && (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_2vs2) == FALSE) {
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_2_SLIDE_IN, 0, &actionData);
             } else {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 3, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_1_SLIDE_IN, 0, &actionData);
             }
 
             BattleSystem_SetCommandSelectionFlags(commandSetData->battleSys, 1);
         } else {
             if (BattleSystem_GetBattleStatusMask(commandSetData->battleSys) & BATTLE_STATUS_FIRST_BATTLE) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 5, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_FIRST_BATTLE_SLIDE_IN, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_PAL_PARK) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 9, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PAL_PARK_SLIDE_IN, 0, &actionData);
             } else if (BattleSystem_GetBattleType(commandSetData->battleSys) & BATTLE_TYPE_SAFARI) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 7, 0, &actionData);
-            } else if (actionData.battlerType != 4) {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 1, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SAFARI_SLIDE_IN, 0, &actionData);
+            } else if (actionData.battlerType != BATTLER_TYPE_PLAYER_SIDE_SLOT_2) {
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_1, 0, &actionData);
             } else {
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 2, 0, &actionData);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_PLAYER_SLOT_2, 0, &actionData);
             }
 
             battlerData->commandUIReady = 1;
@@ -3334,7 +3334,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
                 NARC *bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
                 NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
                 ov16_Dummy3(btlSubscreen, 0);
                 dummy_0226846C(healthbox);
                 Healthbox_Deactivate(commandSetData->healthbox);
@@ -3346,7 +3346,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
                 NARC *bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
                 NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
                 ov16_Dummy3(btlSubscreen, 0);
                 dummy_0226846C(healthbox);
                 Healthbox_Deactivate(commandSetData->healthbox);
@@ -3363,7 +3363,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
                     commandSetData->input = 0xFF;
                 }
 
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
                 NARC_dtor(bgNarc);
                 NARC_dtor(objNarc);
             } break;
@@ -3381,7 +3381,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
             NARC *bgNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG, HEAP_ID_BATTLE);
             NARC *objNarc = NARC_ctor(NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_OBJ, HEAP_ID_BATTLE);
 
-            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
             ov16_Dummy3(btlSubscreen, 0);
             dummy_0226846C(healthbox);
             Healthbox_Deactivate(commandSetData->healthbox);
@@ -3538,7 +3538,7 @@ static void Task_PlayerShowMoveSelectMenu(SysTask *task, void *data)
 
         moveSelectData.battlerType = moveSelectMenuData->battlerType;
 
-        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 11, 0, &moveSelectData);
+        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SELECT_MOVE, 0, &moveSelectData);
         NARC_dtor(bgNarc);
         NARC_dtor(objNarc);
         moveSelectMenuData->state++;
@@ -3687,7 +3687,7 @@ static void Task_PlayerShowTargetSelectMenu(SysTask *task, void *data)
         targetSelectData.battlerType = targetSelectMenuData->battlerType;
         targetSelectData.targetingLayout = GetTargetSelectLayout(targetSelectMenuData->range, targetSelectMenuData->battlerType);
 
-        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 12, 0, &targetSelectData);
+        BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_SELECT_TARGET, 0, &targetSelectData);
         NARC_dtor(bgNarc);
         NARC_dtor(objNarc);
 
@@ -4642,7 +4642,7 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
             MessageLoader *msgLoader = BattleSystem_GetMessageLoader(yesNoMenuData->battleSys);
             BattleMessage battleMsg;
 
-            if (yesNoMenuData->yesNoType == 5) {
+            if (yesNoMenuData->yesNoType == YES_NO_GIVE_NICKNAME) {
                 battleMsg.tags = TAG_NICKNAME | 0x80;
                 battleMsg.params[0] = yesNoMenuData->nickname;
             } else {
@@ -4666,21 +4666,21 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
             giveUpMoveData.move = yesNoMenuData->move;
 
             switch (yesNoMenuData->yesNoType) {
-            case 0:
-            case 5:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 13, 0, &giveUpMoveData);
+            case YES_NO_BASIC:
+            case YES_NO_GIVE_NICKNAME:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_BASIC, 0, &giveUpMoveData);
                 break;
-            case 1:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 14, 0, &giveUpMoveData);
+            case YES_NO_FORGET_MOVE:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_FORGET_MOVE, 0, &giveUpMoveData);
                 break;
-            case 2:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 15, 0, &giveUpMoveData);
+            case YES_NO_GIVE_UP_ON_MOVE:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_GIVE_UP_ON_MOVE, 0, &giveUpMoveData);
                 break;
-            case 3:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 16, 0, &giveUpMoveData);
+            case YES_NO_NEXT_MON:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_NEXT_MON, 0, &giveUpMoveData);
                 break;
-            case 4:
-                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 17, 0, &giveUpMoveData);
+            case YES_NO_CHANGE_MON:
+                BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_YES_NO_CHANGE_MON, 0, &giveUpMoveData);
                 break;
             default:
                 GF_ASSERT(FALSE);
@@ -4710,7 +4710,7 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
             BattlerData_StopIdleBounceAnim(battlerData);
             dummy_0226846C(healthbox);
             BattleSubscreen_HideBallSprites(btlSubscreen);
-            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, 0, 0, NULL);
+            BattleSubscreen_SetupBackground(bgNarc, objNarc, btlSubscreen, BATTLE_MENU_CONFIG_BLANK, 0, NULL);
 
             if (yesNoMenuData->input == 1) {
                 ov16_Dummy3(btlSubscreen, 0);

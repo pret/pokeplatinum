@@ -13,7 +13,7 @@ L_0:
     Func_Surf 1
     WaitForAnimTasks
     FreeSpriteManager 0
-    Func_MuddyWater 49, 0, 256, -6, 6, TRUE, 16, 45
+    Func_MuddyWater MOVE_BG_MUDDY_WATER, 0, 256, -6, 6, TRUE, 16, 45
     PlaySoundEffectC SEQ_SE_DP_W057B_sseq
     Delay 15
     CreateEmitter 0, 0, EMITTER_CB_SET_POS_TO_DEFENDER_SIDE

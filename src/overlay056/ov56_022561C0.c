@@ -413,7 +413,7 @@ static void ov56_02256704(UnkStruct_ov56_02256468 *param0)
 
             param0->unk_1FC[v0] = SpriteList_AddAffine(&v1);
 
-            Sprite_SetAnimateFlag(param0->unk_1FC[v0], 1);
+            Sprite_SetAnimateFlag(param0->unk_1FC[v0], TRUE);
             Sprite_SetAnim(param0->unk_1FC[v0], v0);
         }
     }
@@ -962,13 +962,13 @@ static void ov56_022571D0(UnkStruct_ov56_02256468 *param0)
 
         if (param0->unk_2F4[v0] == 1) {
             if (v1 >= 1) {
-                Sprite_SetAnimateFlag(param0->unk_1FC[v0], 0);
+                Sprite_SetAnimateFlag(param0->unk_1FC[v0], FALSE);
             }
 
             param0->unk_2F4[v0] = 0;
         } else {
             if (Sprite_GetAnimateFlag(param0->unk_1FC[v0]) == 0) {
-                Sprite_SetAnimateFlag(param0->unk_1FC[v0], 1);
+                Sprite_SetAnimateFlag(param0->unk_1FC[v0], TRUE);
                 Sprite_SetAnimFrame(param0->unk_1FC[v0], 1 + 1);
             }
         }

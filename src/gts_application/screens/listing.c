@@ -236,7 +236,7 @@ static void GTSListing_InitSprites(GTSApplicationState *appState)
 
     appState->listingCursorSprite = SpriteList_AddAffine(&template);
 
-    Sprite_SetAnimateFlag(appState->listingCursorSprite, 1);
+    Sprite_SetAnimateFlag(appState->listingCursorSprite, TRUE);
     Sprite_SetAnim(appState->listingCursorSprite, 37);
     NetworkIcon_Init();
 }
@@ -348,7 +348,7 @@ static int GTSListing_ShowConfirmationMenu(GTSApplicationState *appState)
 
 static int GTSListing_HandleConfirmationMenu(GTSApplicationState *appState)
 {
-    int result = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
+    MenuSelection result = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (result != MENU_NOTHING_CHOSEN) {
         if (result == MENU_CANCEL) {

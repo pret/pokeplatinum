@@ -141,7 +141,7 @@ static BOOL ov5_021E120C(FieldTask *param0)
                     MapObject_SetStatusFlagOff(v1, MAP_OBJ_STATUS_PAUSE_ANIMATION);
                     PlayerAvatar_TryFace(v0->playerAvatar, v0->unk_00);
                     ov5_021E1350(v0);
-                    Sound_StopEffect(1624, 0);
+                    Sound_StopEffect(SEQ_SE_DP_F209_sseq, 0);
                     return 1;
                 }
             }

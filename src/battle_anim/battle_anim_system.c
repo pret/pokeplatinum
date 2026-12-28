@@ -50,6 +50,8 @@
 #include "system.h"
 #include "vram_transfer.h"
 
+#include "res/graphics/battle/background/background.naix"
+
 #define BATTLE_ANIM_SCRIPT_RES_ID(MEMBER_IDX)  (MEMBER_IDX + 5000)
 #define BATTLE_ANIM_SCRIPT_MAX_SFX_WAIT_FRAMES 90 // 3s
 
@@ -1705,9 +1707,9 @@ static void BattleAnimScriptCmd_LoadPokemonSpriteIntoBg(BattleAnimSystem *system
 
     int memberIndex;
     if ((BattleAnimSystem_IsContest(system) == TRUE) && (IsFormSymmetrical(BattleAnimSystem_GetBattlerSpecies(system, battler), form) == TRUE)) {
-        memberIndex = 265;
+        memberIndex = pokemon_sprite_large_flipped_NSCR;
     } else {
-        memberIndex = 264;
+        memberIndex = pokemon_sprite_large_NSCR;
     }
 
     u8 *bgTiles = Bg_GetCharPtr(BATTLE_BG_BASE);
@@ -2211,11 +2213,11 @@ static void BattleBgSwitch_SetBg(BattleBgSwitch *bgSwitch, BattleAnimSystem *sys
 
     Bg_ClearTilemap(system->bgConfig, bgLayer);
 
-    enum BgNarcMemberType memberType = BG_NARC_MEMBER_NSCR1;
+    enum BgNarcMemberType memberType = BG_NARC_MEMBER_NSCR_PLAYER_ATTACK;
     if (BattleAnimSystem_IsContest(system) == TRUE) {
-        memberType = BG_NARC_MEMBER_NSCR3;
+        memberType = BG_NARC_MEMBER_NSCR_CONTEST;
     } else if (BattleBgSwitch_ShouldBeReversed(bgSwitch, system, BATTLE_ANIM_VAR_BG_SCREEN_MODE) == TRUE) {
-        memberType = BG_NARC_MEMBER_NSCR2;
+        memberType = BG_NARC_MEMBER_NSCR_ENEMY_ATTACK;
     }
 
     Graphics_LoadTilemapToBgLayer(
@@ -2945,7 +2947,7 @@ static void BattleAnimScriptCmd_SetBg(BattleAnimSystem *system)
 
     Graphics_LoadTilemapToBgLayer(
         NARC_INDEX_BATTLE__GRAPHIC__PL_BATT_BG,
-        BattleAnimSystem_GetBgNarcMemberIndex(bgID, BG_NARC_MEMBER_NSCR1),
+        BattleAnimSystem_GetBgNarcMemberIndex(bgID, BG_NARC_MEMBER_NSCR_PLAYER_ATTACK),
         system->bgConfig,
         BG_LAYER_MAIN_3,
         0,
@@ -3753,64 +3755,412 @@ BOOL BattleAnimSystem_ShouldBattlerSpriteBeFlipped(BattleAnimSystem *system, int
 }
 
 static const int sBgNarcIndices[][BG_NARC_MEMBER_COUNT] = {
-    { 0x41, 0x123, 0x3E, 0x3F, 0x40 },
-    { 0x41, 0x123, 0x3E, 0x3F, 0x40 },
-    { 0x41, 0x123, 0x3E, 0x3F, 0x40 },
-    { 0x41, 0x123, 0x3E, 0x3F, 0x40 },
-    { 0x41, 0x123, 0x3E, 0x3F, 0x40 },
-    { 0x41, 0x141, 0x3E, 0x3F, 0x40 },
-    { 0x45, 0x124, 0x42, 0x43, 0x44 },
-    { 0x45, 0x145, 0x42, 0x43, 0x44 },
-    { 0x45, 0x148, 0x42, 0x43, 0x44 },
-    { 0x46, 0x125, 0x47, 0x47, 0x47 },
-    { 0x46, 0x125, 0x47, 0x47, 0x47 },
-    { 0x46, 0x13F, 0x47, 0x47, 0x47 },
-    { 0x46, 0x140, 0x47, 0x47, 0x47 },
-    { 0x46, 0x147, 0x47, 0x47, 0x47 },
-    { 0x4C, 0x126, 0x48, 0x48, 0x48 },
-    { 0x4C, 0x128, 0x48, 0x48, 0x48 },
-    { 0x4C, 0x130, 0x48, 0x48, 0x48 },
-    { 0x4C, 0x138, 0x48, 0x48, 0x48 },
-    { 0x4C, 0x130, 0x48, 0x48, 0x48 },
-    { 0x51, 0x129, 0x52, 0x52, 0x50 },
-    { 0x59, 0x12B, 0x56, 0x57, 0x58 },
-    { 0x5F, 0x12D, 0x5C, 0x5D, 0x5E },
-    { 0x63, 0x12E, 0x60, 0x61, 0x62 },
-    { 0x64, 0x12F, 0x65, 0x65, 0x65 },
-    { 0x66, 0x131, 0x67, 0x67, 0x67 },
-    { 0x69, 0x132, 0x6A, 0x6A, 0x68 },
-    { 0x6F, 0x133, 0x6E, 0x6E, 0x6E },
-    { 0x6F, 0x153, 0x6E, 0x6E, 0x6E },
-    { 0x70, 0x134, 0x71, 0x71, 0x71 },
-    { 0x70, 0x135, 0x71, 0x71, 0x71 },
-    { 0x70, 0x134, 0x71, 0x71, 0x71 },
-    { 0x77, 0x137, 0x74, 0x75, 0x76 },
-    { 0x77, 0x137, 0x74, 0x75, 0x76 },
-    { 0x77, 0x137, 0x74, 0x75, 0x76 },
-    { 0x7C, 0x13B, 0x7D, 0x7D, 0x7D },
-    { 0x81, 0x13D, 0x82, 0x82, 0x80 },
-    { 0x83, 0x13E, 0x84, 0x84, 0x85 },
-    { 0x8A, 0x143, 0x88, 0x89, 0x89 },
-    { 0x8B, 0x144, 0x8C, 0x8C, 0x8C },
-    { 0x8D, 0x146, 0x8E, 0x8E, 0x8E },
-    { 0x92, 0x149, 0x8F, 0x90, 0x91 },
-    { 0x96, 0x14A, 0x93, 0x94, 0x95 },
-    { 0x97, 0x14B, 0x98, 0x98, 0x98 },
-    { 0x99, 0x14C, 0x9A, 0x9A, 0x9A },
-    { 0x9B, 0x14D, 0x9C, 0x9C, 0x9C },
-    { 0xA0, 0x14E, 0x9D, 0x9E, 0x9F },
-    { 0xA1, 0x14F, 0xA2, 0xA2, 0xA2 },
-    { 0x34, 0x11E, 0x35, 0x35, 0x35 },
-    { 0xA3, 0x150, 0xA4, 0xA5, 0xA4 },
-    { 0xA3, 0x152, 0xA4, 0xA5, 0xA4 },
-    { 0xA6, 0x151, 0xA8, 0xA7, 0xA7 },
-    { 0x4E, 0x127, 0x4F, 0x4F, 0x4F },
-    { 0x5A, 0x12C, 0x5B, 0x5B, 0x5B },
-    { 0x55, 0x12A, 0x53, 0x53, 0x53 },
-    { 0x72, 0x136, 0x73, 0x73, 0x73 },
-    { 0x7A, 0x13A, 0x7B, 0x7B, 0x7B },
-    { 0x78, 0x139, 0x79, 0x79, 0x79 },
-    { 0x86, 0x142, 0x87, 0x87, 0x87 }
+    [MOVE_BG_MEGA_KICK] = {
+        move_mega_kick_NCGR_lz,
+        move_mega_kick_NCLR,
+        move_mega_kick_player_attack_NSCR_lz,
+        move_mega_kick_enemy_attack_NSCR_lz,
+        move_mega_kick_contest_NSCR_lz,
+    },
+    [MOVE_BG_DYNAMIC_PUNCH] = {
+        move_mega_kick_NCGR_lz,
+        move_mega_kick_NCLR,
+        move_mega_kick_player_attack_NSCR_lz,
+        move_mega_kick_enemy_attack_NSCR_lz,
+        move_mega_kick_contest_NSCR_lz,
+    },
+    [MOVE_BG_MEGAHORN] = {
+        move_mega_kick_NCGR_lz,
+        move_mega_kick_NCLR,
+        move_mega_kick_player_attack_NSCR_lz,
+        move_mega_kick_enemy_attack_NSCR_lz,
+        move_mega_kick_contest_NSCR_lz,
+    },
+    [MOVE_BG_SUPERPOWER] = {
+        move_mega_kick_NCGR_lz,
+        move_mega_kick_NCLR,
+        move_mega_kick_player_attack_NSCR_lz,
+        move_mega_kick_enemy_attack_NSCR_lz,
+        move_mega_kick_contest_NSCR_lz,
+    },
+    [MOVE_BG_PSYCHO_BOOST] = {
+        move_mega_kick_NCGR_lz,
+        move_mega_kick_NCLR,
+        move_mega_kick_player_attack_NSCR_lz,
+        move_mega_kick_enemy_attack_NSCR_lz,
+        move_mega_kick_contest_NSCR_lz,
+    },
+    [MOVE_BG_GIGA_IMPACT] = {
+        move_mega_kick_NCGR_lz,
+        move_giga_impact_NCLR,
+        move_mega_kick_player_attack_NSCR_lz,
+        move_mega_kick_enemy_attack_NSCR_lz,
+        move_mega_kick_contest_NSCR_lz,
+    },
+    [MOVE_BG_DOUBLE_EDGE] = {
+        move_double_edge_NCGR_lz,
+        move_double_edge_NCLR,
+        move_double_edge_player_attack_NSCR_lz,
+        move_double_edge_enemy_attack_NSCR_lz,
+        move_double_edge_contest_NSCR_lz,
+    },
+    [MOVE_BG_POWER_WHIP] = {
+        move_double_edge_NCGR_lz,
+        move_power_whip_NCLR,
+        move_double_edge_player_attack_NSCR_lz,
+        move_double_edge_enemy_attack_NSCR_lz,
+        move_double_edge_contest_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_08] = {
+        move_double_edge_NCGR_lz,
+        move_unused_328_NCLR,
+        move_double_edge_player_attack_NSCR_lz,
+        move_double_edge_enemy_attack_NSCR_lz,
+        move_double_edge_contest_NSCR_lz,
+    },
+    [MOVE_BG_HYDRO_PUMP] = {
+        move_hydro_pump_NCGR_lz,
+        move_hydro_pump_NCLR,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+    },
+    [MOVE_BG_MIST_BALL] = {
+        move_hydro_pump_NCGR_lz,
+        move_hydro_pump_NCLR,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+    },
+    [MOVE_BG_AURA_SPHERE] = {
+        move_hydro_pump_NCGR_lz,
+        move_aura_sphere_NCLR,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+    },
+    [MOVE_BG_FOCUS_BLAST] = {
+        move_hydro_pump_NCGR_lz,
+        move_focus_blast_NCLR,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+    },
+    [MOVE_BG_GUNK_SHOT] = {
+        move_hydro_pump_NCGR_lz,
+        move_gunk_shot_NCLR,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+        move_hydro_pump_NSCR_lz,
+    },
+    [MOVE_BG_HYPER_BEAM] = {
+        move_hyper_beam_NCGR_lz,
+        move_hyper_beam_NCLR,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_15] = {
+        move_hyper_beam_NCGR_lz,
+        move_unused_296_NCLR,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_16] = {
+        move_hyper_beam_NCGR_lz,
+        move_brave_bird_NCLR,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+    },
+    [MOVE_BG_HYDRO_CANNON] = {
+        move_hyper_beam_NCGR_lz,
+        move_hydro_cannon_NCLR,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+    },
+    [MOVE_BG_BRAVE_BIRD] = {
+        move_hyper_beam_NCGR_lz,
+        move_brave_bird_NCLR,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+        move_hyper_beam_NSCR_lz,
+    },
+    [MOVE_BG_THUNDER] = {
+        move_thunder_NCGR_lz,
+        move_thunder_NCLR,
+        move_thunder_NSCR_lz,
+        move_thunder_NSCR_lz,
+        move_thunder_contest_NSCR_lz,
+    },
+    [MOVE_BG_CONFUSION] = {
+        move_confusion_NCGR_lz,
+        move_confusion_NCLR,
+        move_confusion_player_attack_NSCR_lz,
+        move_confusion_enemy_attack_NSCR_lz,
+        move_confusion_contest_NSCR_lz,
+    },
+    [MOVE_BG_SELFDESTRUCT] = {
+        move_selfdestruct_NCGR_lz,
+        move_selfdestruct_NCLR,
+        move_selfdestruct_player_attack_NSCR_lz,
+        move_selfdestruct_enemy_attack_NSCR_lz,
+        move_selfdestruct_contest_NSCR_lz,
+    },
+    [MOVE_BG_FIRE_BLAST] = {
+        move_fire_blast_NCGR_lz,
+        move_fire_blast_NCLR,
+        move_fire_blast_player_attack_NSCR_lz,
+        move_fire_blast_enemy_attack_NSCR_lz,
+        move_fire_blast_contest_NSCR_lz,
+    },
+    [MOVE_BG_WATERFALL] = {
+        move_waterfall_NCGR_lz,
+        move_waterfall_NCLR,
+        move_waterfall_NSCR_lz,
+        move_waterfall_NSCR_lz,
+        move_waterfall_NSCR_lz,
+    },
+    [MOVE_BG_NIGHTMARE] = {
+        move_nightmare_NCGR_lz,
+        move_nightmare_NCLR,
+        move_nightmare_NSCR_lz,
+        move_nightmare_NSCR_lz,
+        move_nightmare_NSCR_lz,
+    },
+    [MOVE_BG_AEROBLAST] = {
+        move_aeroblast_NCGR_lz,
+        move_aeroblast_NCLR,
+        move_aeroblast_NSCR_lz,
+        move_aeroblast_NSCR_lz,
+        move_aeroblast_contest_NSCR_lz,
+    },
+    [MOVE_BG_ZAP_CANNON] = {
+        move_zap_cannon_NCGR_lz,
+        move_zap_cannon_NCLR,
+        move_zap_cannon_NSCR_lz,
+        move_zap_cannon_NSCR_lz,
+        move_zap_cannon_NSCR_lz,
+    },
+    [MOVE_BG_VOLT_TACKLE] = {
+        move_zap_cannon_NCGR_lz,
+        move_volt_tackle_NCLR,
+        move_zap_cannon_NSCR_lz,
+        move_zap_cannon_NSCR_lz,
+        move_zap_cannon_NSCR_lz,
+    },
+    [MOVE_BG_OUTRAGE] = {
+        move_outrage_NCGR_lz,
+        move_outrage_NCLR,
+        move_outrage_NSCR_lz,
+        move_outrage_NSCR_lz,
+        move_outrage_NSCR_lz,
+    },
+    [MOVE_BG_SACRED_FIRE] = {
+        move_outrage_NCGR_lz,
+        move_sacred_fire_NCLR,
+        move_outrage_NSCR_lz,
+        move_outrage_NSCR_lz,
+        move_outrage_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_30] = {
+        move_outrage_NCGR_lz,
+        move_outrage_NCLR,
+        move_outrage_NSCR_lz,
+        move_outrage_NSCR_lz,
+        move_outrage_NSCR_lz,
+    },
+    [MOVE_BG_FOCUS_PUNCH] = {
+        move_focus_punch_NCGR_lz,
+        move_focus_punch_NCLR,
+        move_focus_punch_player_attack_NSCR_lz,
+        move_focus_punch_enemy_attack_NSCR_lz,
+        move_focus_punch_contest_NSCR_lz,
+    },
+    [MOVE_BG_OVERHEAT] = {
+        move_focus_punch_NCGR_lz,
+        move_focus_punch_NCLR,
+        move_focus_punch_player_attack_NSCR_lz,
+        move_focus_punch_enemy_attack_NSCR_lz,
+        move_focus_punch_contest_NSCR_lz,
+    },
+    [MOVE_BG_FLARE_BLITZ] = {
+        move_focus_punch_NCGR_lz,
+        move_focus_punch_NCLR,
+        move_focus_punch_player_attack_NSCR_lz,
+        move_focus_punch_enemy_attack_NSCR_lz,
+        move_focus_punch_contest_NSCR_lz,
+    },
+    [MOVE_BG_FRENZY_PLANT] = {
+        move_frenzy_plant_NCGR_lz,
+        move_frenzy_plant_NCLR,
+        move_frenzy_plant_NSCR_lz,
+        move_frenzy_plant_NSCR_lz,
+        move_frenzy_plant_NSCR_lz,
+    },
+    [MOVE_BG_WHIRLPOOL] = {
+        move_whirlpool_NCGR_lz,
+        move_whirlpool_NCLR,
+        move_whirlpool_NSCR_lz,
+        move_whirlpool_NSCR_lz,
+        move_whirlpool_contest_NSCR_lz,
+    },
+    [MOVE_BG_CLOSE_COMBAT] = {
+        move_close_combat_NCGR_lz,
+        move_close_combat_NCLR,
+        move_close_combat_NSCR_lz,
+        move_close_combat_NSCR_lz,
+        move_close_combat_contest_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_37] = {
+        move_unused_138_NCGR_lz,
+        move_unused_323_NCLR,
+        move_unused_136_NSCR_lz,
+        move_unused_137_NSCR_lz,
+        move_unused_137_NSCR_lz,
+    },
+    [MOVE_BG_LEAF_STORM] = {
+        move_leaf_storm_NCGR_lz,
+        move_leaf_storm_NCLR,
+        move_leaf_storm_NSCR_lz,
+        move_leaf_storm_NSCR_lz,
+        move_leaf_storm_NSCR_lz,
+    },
+    [MOVE_BG_ROCK_WRECKER] = {
+        move_rock_wrecker_NCGR_lz,
+        move_rock_wrecker_NCLR,
+        move_rock_wrecker_NSCR_lz,
+        move_rock_wrecker_NSCR_lz,
+        move_rock_wrecker_NSCR_lz,
+    },
+    [MOVE_BG_HEAD_SMASH] = {
+        move_head_smash_NCGR_lz,
+        move_head_smash_NCLR,
+        move_head_smash_player_attack_NSCR_lz,
+        move_head_smash_enemy_attack_NSCR_lz,
+        move_head_smash_contest_NSCR_lz,
+    },
+    [MOVE_BG_SPACIAL_REND] = {
+        move_spacial_rend_NCGR_lz,
+        move_spacial_rend_NCLR,
+        move_spacial_rend_player_attack_NSCR_lz,
+        move_spacial_rend_enemy_attack_NSCR_lz,
+        move_spacial_rend_contest_NSCR_lz,
+    },
+    [MOVE_BG_LUNAR_DANCE] = {
+        move_lunar_dance_NCGR_lz,
+        move_lunar_dance_NCLR,
+        move_lunar_dance_NSCR_lz,
+        move_lunar_dance_NSCR_lz,
+        move_lunar_dance_NSCR_lz,
+    },
+    [MOVE_BG_MAGMA_STORM] = {
+        move_magma_storm_NCGR_lz,
+        move_magma_storm_NCLR,
+        move_magma_storm_NSCR_lz,
+        move_magma_storm_NSCR_lz,
+        move_magma_storm_NSCR_lz,
+    },
+    [MOVE_BG_DARK_VOID] = {
+        move_dark_void_NCGR_lz,
+        move_dark_void_NCLR,
+        move_dark_void_NSCR_lz,
+        move_dark_void_NSCR_lz,
+        move_dark_void_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_45] = {
+        move_unused_160_NCGR_lz,
+        move_unused_334_NCLR,
+        move_unused_157_NSCR_lz,
+        move_unused_158_NSCR_lz,
+        move_unused_159_NSCR_lz,
+    },
+    [MOVE_BG_UNUSED_46] = {
+        move_unused_161_NCGR_lz,
+        move_unused_335_NCLR,
+        move_unused_162_NSCR_lz,
+        move_unused_162_NSCR_lz,
+        move_unused_162_NSCR_lz,
+    },
+    [MOVE_BG_AGILITY] = {
+        move_agility_NCGR_lz,
+        move_agility_NCLR,
+        move_agility_NSCR_lz,
+        move_agility_NSCR_lz,
+        move_agility_NSCR_lz,
+    },
+    [MOVE_BG_SURF] = {
+        move_surf_NCGR_lz,
+        move_surf_NCLR,
+        move_surf_player_attack_NSCR_lz,
+        move_surf_enemy_attack_NSCR_lz,
+        move_surf_player_attack_NSCR_lz,
+    },
+    [MOVE_BG_MUDDY_WATER] = {
+        move_surf_NCGR_lz,
+        move_muddy_water_NCLR,
+        move_surf_player_attack_NSCR_lz,
+        move_surf_enemy_attack_NSCR_lz,
+        move_surf_player_attack_NSCR_lz,
+    },
+    [MOVE_BG_BLIZZARD] = {
+        move_blizzard_NCGR_lz,
+        move_blizzard_NCLR,
+        move_blizzard_player_attack_NSCR_lz,
+        move_blizzard_enemy_attack_NSCR_lz,
+        move_blizzard_enemy_attack_NSCR_lz,
+    },
+    [MOVE_BG_SEISMIC_TOSS] = {
+        move_seismic_toss_NCGR_lz,
+        move_seismic_toss_NCLR,
+        move_seismic_toss_NSCR_lz,
+        move_seismic_toss_NSCR_lz,
+        move_seismic_toss_NSCR_lz,
+    },
+    [MOVE_BG_PSYCHIC] = {
+        move_psychic_NCGR_lz,
+        move_psychic_NCLR,
+        move_psychic_NSCR_lz,
+        move_psychic_NSCR_lz,
+        move_psychic_NSCR_lz,
+    },
+    [MOVE_BG_FISSURE] = {
+        move_fissure_NCGR_lz,
+        move_fissure_NCLR,
+        move_fissure_NSCR_lz,
+        move_fissure_NSCR_lz,
+        move_fissure_NSCR_lz,
+    },
+    [MOVE_BG_MOONLIGHT] = {
+        move_moonlight_NCGR_lz,
+        move_moonlight_NCLR,
+        move_moonlight_NSCR_lz,
+        move_moonlight_NSCR_lz,
+        move_moonlight_NSCR_lz,
+    },
+    [MOVE_BG_FLY] = {
+        move_fly_NCGR_lz,
+        move_fly_NCLR,
+        move_fly_NSCR_lz,
+        move_fly_NSCR_lz,
+        move_fly_NSCR_lz,
+    },
+    [MOVE_BG_COSMIC_POWER] = {
+        move_cosmic_power_NCGR_lz,
+        move_cosmic_power_NCLR,
+        move_cosmic_power_NSCR_lz,
+        move_cosmic_power_NSCR_lz,
+        move_cosmic_power_NSCR_lz,
+    },
+    [MOVE_BG_TRICK_ROOM] = {
+        move_trick_room_NCGR_lz,
+        move_trick_room_NCLR,
+        move_trick_room_NSCR_lz,
+        move_trick_room_NSCR_lz,
+        move_trick_room_NSCR_lz,
+    },
 };
 
 int BattleAnimSystem_GetBgNarcMemberIndex(int bgID, enum BgNarcMemberType type)

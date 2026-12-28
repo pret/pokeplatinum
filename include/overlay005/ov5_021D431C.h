@@ -23,7 +23,7 @@ void DoorAnimation_PlayOpenAnimation(FieldSystem *fieldSystem, const u8 tag);
 void DoorAnimation_PlayCloseAnimation(FieldSystem *fieldSystem, const u8 tag);
 void FieldSystem_WaitForAnimation(FieldSystem *fieldSystem, const u8 tag);
 void FieldSystem_UnloadAnimation(FieldSystem *fieldSystem, const u8 tag);
-void ov5_021D4D78(const int param0, const int param1, const int param2, FieldSystem *param3);
+void FieldSystem_PlayBicycleSlopeAnimation(const int playerX, const int playerZ, const int animationIndex, FieldSystem *fieldSystem);
 UnkStruct_ov5_021D4E00 *ov5_021D4E00(void);
 BOOL ov5_021D4E10(FieldTask *param0);
 BOOL ov5_021D4F14(FieldTask *param0);
