@@ -1508,14 +1508,14 @@ Overlay spear_pillar_cutscene
 	Object src/cutscenes/spear_pillar/screen_capture.c
 }
 
-Overlay overlay101
+Overlay slots_minigame
 {
 	After main
-	Object src/overlay101/ov101_021D0D80.c
-	Object src/overlay101/ov101_021D1A28.c
-	Object src/overlay101/ov101_021D59AC.c
-	Object src/overlay101/ov101_021D7E48.c
-	Object src/overlay101/ov101_021D94D8.c
+	Object src/applications/slots_minigame/app.c
+	Object src/applications/slots_minigame/play.c
+	Object src/applications/slots_minigame/play_animations.c
+	Object src/applications/slots_minigame/sprite_resource_manager.c
+	Object src/applications/slots_minigame/tables.c
 }
 
 Overlay diploma
