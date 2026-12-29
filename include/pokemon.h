@@ -770,7 +770,7 @@ void Party_SetShayminLandForm(Party *party);
  * @brief Sets all Shaymin in the party to Land form at night
  *
  * @param party
- * @param minutes
+ * @param deltaMinutes
  * @param rtcTime
  * @return Whether Shaymin should be set to Land form
  */
