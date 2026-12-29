@@ -483,35 +483,35 @@ BOOL DialgaPalkiaArrival_Update(void *param)
         context->timer++;
 
         if (context->timer == 80) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX01_sseq, -70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX01, -70);
         }
 
         if (context->timer == 135) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX01_sseq, +70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX01, +70);
         }
 
         if ((context->timer == 310) || (context->timer == 375) || (context->timer == 432)) {
-            Sound_PlayEffect(SEQ_SE_DP_CLIMAX06_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_CLIMAX06);
         }
 
         if ((context->timer == 284) || (context->timer == 338) || (context->timer == 406)) {
-            Sound_PlayEffect(SEQ_SE_DP_CLIMAX09_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_CLIMAX09);
         }
 
         if (context->timer == 165) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX03_sseq, -70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX03, -70);
         }
 
         if (context->timer == 220) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX03_sseq, +70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX03, +70);
         }
 
         if (context->timer == 470) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX10_sseq, -70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX10, -70);
         }
 
         if (context->timer == 520) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX10_sseq, +70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX10, +70);
         }
 
         if (context->timer == 120) {
@@ -525,7 +525,7 @@ BOOL DialgaPalkiaArrival_Update(void *param)
         if (context->models.dialgaBallOrShadowPool.playing == 0) {
             context->graphics->cameraShake.intensity = 6;
             DialgaPalkiaArrival_InitSummonBubble(context, 0, SPECIES_DIALGA);
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX12_sseq, -70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX12, -70);
             context->state++;
         }
         break;
@@ -533,7 +533,7 @@ BOOL DialgaPalkiaArrival_Update(void *param)
         if (context->models.palkiaBallOrRedEyes.playing == 0) {
             context->graphics->cameraShake.intensity = 7;
             DialgaPalkiaArrival_InitSummonBubble(context, 1, SPECIES_PALKIA);
-            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX12_sseq, +70);
+            Sound_PlayPannedEffect(SEQ_SE_DP_CLIMAX12, +70);
             context->state++;
             context->timer = 0;
         }

@@ -141,7 +141,7 @@ BOOL PoffinCooking_Init(ApplicationManager *appMan, int *stateUnused)
 
     SetVBlankCallback(PoffinCooking_VBlankCallback, berrySelect);
     DisableHBlank();
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_12, SEQ_KINOMI1_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_12, SEQ_KINOMI1, 1);
 
     return TRUE;
 }
@@ -422,9 +422,9 @@ static int ov83_0223B9EC(PoffinBerrySelectionData *berrySelectUnused, PoffinCook
 
             if (app->unk_3BC != (v3 + 1) / 3) {
                 if (v3 < 10) {
-                    Sound_PlayEffect(SEQ_SE_DP_NM10_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_NM10);
                 } else {
-                    Sound_PlayEffect(SEQ_SE_DP_NM10_2_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_NM10_2);
                 }
 
                 app->unk_3BC = (v3 + 1) / 3;
@@ -538,11 +538,11 @@ static int ov83_0223BCEC(PoffinBerrySelectionData *berrySelect, PoffinCookingApp
         ov83_0223F3D0(&app->unk_AEC, 3);
         ov83_0223E2E4(&app->unk_5F0);
 
-        Sound_StopEffect(SEQ_SE_DP_NM07_2_sseq, 0);
-        Sound_StopEffect(SEQ_SE_DP_NM08_sseq, 0);
-        Sound_StopEffect(SEQ_SE_DP_NM11_sseq, 0);
-        Sound_StopEffect(SEQ_SE_DP_NM12_2_sseq, 0);
-        Sound_PlayEffect(SEQ_SE_DP_NM13_sseq);
+        Sound_StopEffect(SEQ_SE_DP_NM07_2, 0);
+        Sound_StopEffect(SEQ_SE_DP_NM08, 0);
+        Sound_StopEffect(SEQ_SE_DP_NM11, 0);
+        Sound_StopEffect(SEQ_SE_DP_NM12_2, 0);
+        Sound_PlayEffect(SEQ_SE_DP_NM13);
 
         ov83_0223E484(&app->unk_608, 0, FALSE);
         ov83_0223E484(&app->unk_608, 1, FALSE);
@@ -668,7 +668,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCookingApp
 
         if (app->timer < 0) {
             PoffinCooking_PrintResults(&app->unk_6A0, POFFIN_COOKING_PRINT_RESULTS_CASE_GENERAL);
-            Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM14);
             (*state)++;
             app->timer = (30 * 1); // 1 second
         }
@@ -679,7 +679,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCookingApp
         if (app->timer < 0) {
             PoffinCooking_PrintResults(&app->unk_6A0, POFFIN_COOKING_PRINT_RESULTS_CASE_POFFINS_MADE);
             PoffinCookingResultSprite_Draw(&app->resultSprite);
-            Sound_PlayEffect(SEQ_SE_DP_NM14_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM14);
             (*state)++;
             app->timer = (30 * 20);
         }
@@ -934,14 +934,14 @@ static void ov83_0223C558(PoffinCookingApp *app)
                 ov83_0223F3A0(&app->unk_AEC, 1);
                 app->unk_328 = 1;
                 ov83_0223F3D0(&app->unk_AEC, 3);
-                Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             }
         } else {
             if (app->unk_328 != 2) {
                 ov83_0223F3A0(&app->unk_AEC, 3);
                 app->unk_328 = 2;
                 ov83_0223F3D0(&app->unk_AEC, 1);
-                Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             }
         }
     }
@@ -998,14 +998,14 @@ static void ov83_0223C6D4(PoffinCookingApp *app)
 {
     UnkStruct_ov83_0223FCE8 *v0 = &app->unk_1494.unk_90[0].unk_08;
     static const u32 v1[3] = {
-        SEQ_SE_DP_NM02_sseq,
-        SEQ_SE_DP_NM05_sseq,
-        SEQ_SE_DP_NM05_sseq,
+        SEQ_SE_DP_NM02,
+        SEQ_SE_DP_NM05,
+        SEQ_SE_DP_NM05,
     };
     static const u32 v2[3] = {
-        SEQ_SE_DP_NM03_sseq,
-        SEQ_SE_DP_NM03_sseq,
-        SEQ_SE_DP_NM08_sseq,
+        SEQ_SE_DP_NM03,
+        SEQ_SE_DP_NM03,
+        SEQ_SE_DP_NM08,
     };
 
     if (v0->unk_13) {
@@ -1034,12 +1034,12 @@ static void ov83_0223C758(PoffinCookingApp *app)
         if (v0->unk_11 == 0) {
             ov83_0223F3A0(&app->unk_AEC, 0);
             ov83_0223F3D0(&app->unk_AEC, 2);
-            Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             app->unk_324 = 1;
         } else {
             ov83_0223F3A0(&app->unk_AEC, 2);
             ov83_0223F3D0(&app->unk_AEC, 0);
-            Sound_PlayEffect(SEQ_SE_DP_NM12_2_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NM12_2);
             app->unk_324 = 2;
         }
     }
@@ -1067,7 +1067,7 @@ static void ov83_0223C7FC(PoffinCookingApp *app)
 
     if (v0->unk_0F == 1) {
         ov83_0223F544(&app->unk_B6C, v1, v2);
-        Sound_PlayEffect(SEQ_SE_DP_NM11_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_NM11);
     }
 }
 
@@ -1130,9 +1130,9 @@ static void ov83_0223C90C(PoffinCookingApp *app)
 {
     UnkStruct_ov83_0223FCE8 *v0 = &app->unk_1494.unk_90[0].unk_08;
     static const u32 v1[3] = {
-        SEQ_SE_DP_NM01_sseq,
-        SEQ_SE_DP_NM04_2_sseq,
-        SEQ_SE_DP_NM07_2_sseq,
+        SEQ_SE_DP_NM01,
+        SEQ_SE_DP_NM04_2,
+        SEQ_SE_DP_NM07_2,
     };
 
     if (((v0->unk_0C == 0) && (app->unk_3B8 > v0->unk_08)) || ((v0->unk_0C == 1) && (app->unk_3B8 < v0->unk_08))) {

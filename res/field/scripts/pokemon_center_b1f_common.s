@@ -70,7 +70,7 @@ PokemonCenterB1FCommon_Movement_PlayerWalkToAttendantEast:
     EndMovement
 
 PokemonCenterB1FCommon_AttendantInfo:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     Message PokemonCenterB1FCommon_Text_MayIHelpWithAnything
@@ -113,7 +113,7 @@ PokemonCenterB1FCommon_ExplainRegisterAFriend:
     End
 
 PokemonCenterB1FCommon_AttendantWiFiClub:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CheckPartyHasBadEgg VAR_RESULT
@@ -340,7 +340,7 @@ PokemonCenterB1FCommon_OnLoad:
     End
 
 PokemonCenterB1FCommon_AttendantWifiPlaza:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CheckNoWiFiPlazaCooldown VAR_RESULT

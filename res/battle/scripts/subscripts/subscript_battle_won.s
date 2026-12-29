@@ -37,7 +37,7 @@ PrintDoubleBattleDefeatMessages:
     GoTo TryGivePrizeMoney
 
 Frontier2vs2LinkBattleWon:
-    PlayBGM BTLSCR_PLAYER_SLOT_1, VICTORY_TRAINER_sseq
+    PlayBGM BTLSCR_PLAYER_SLOT_1, SEQ_VICTORY_TRAINER
 TwoOpponentsBattleWon:
     // Player beat {0} {1} and {2} {3}!
     PrintMessage BattleStrings_Text_PlayerBeatTr1AndTr2, TAG_TRCLASS_TRNAME_TRCLASS_TRNAME, BTLSCR_ENEMY_SLOT_1, BTLSCR_ENEMY_SLOT_1, BTLSCR_ENEMY_SLOT_2, BTLSCR_ENEMY_SLOT_2

@@ -7,7 +7,7 @@
     ScriptEntryEnd
 
 PastoriaCityEastHouse_MoveManiac:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     BufferItemNameWithArticle 4, ITEM_HEART_SCALE

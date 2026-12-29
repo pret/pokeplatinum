@@ -384,7 +384,7 @@ static void Task_StopSpinner(SysTask *task, void *taskMan)
         break;
     case 1:
         if (PoketchRouletteGraphics_TaskIsNotActive(graphics, ROULETTE_GRAPHICS_RUN_SPINNER)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_011_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_011);
             EndTask(taskMan);
         }
         break;

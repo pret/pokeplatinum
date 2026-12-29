@@ -121,7 +121,7 @@ BOOL LakeGuardiansArrival_Update(void *param)
             break;
         }
 
-        Sound_SetSceneAndPlayBGM(SOUND_SCENE_18, SEQ_D_RYAYHY_sseq, 0);
+        Sound_SetSceneAndPlayBGM(SOUND_SCENE_18, SEQ_D_RYAYHY, 0);
         Sound_SetSceneAndPlayBGM(SOUND_SCENE_SUB_63, SEQ_NONE, 0);
         context->state = LAKE_GUARDIANS_ARRIVAL_STATE_REVEAL_GUARDIAN;
         break;
@@ -134,7 +134,7 @@ BOOL LakeGuardiansArrival_Update(void *param)
         break;
     case LAKE_GUARDIANS_ARRIVAL_STATE_WAIT_GUARDIAN_CRY:
         if (context->timer == sfxFrame[context->guardianIndex]) {
-            Sound_PlayEffect(SEQ_SE_PL_W392_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_W392);
         }
 
         if (context->timer == cryFrame[context->guardianIndex]) {

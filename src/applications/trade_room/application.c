@@ -382,10 +382,10 @@ int TradeRoom_Init(ApplicationManager *appMan, int *unused)
     NetworkIcon_Init();
 
     if (IsNight() == FALSE) {
-        Sound_SetSceneAndPlayBGM(SOUND_SCENE_FIELD, SEQ_PC_01_sseq, 1);
+        Sound_SetSceneAndPlayBGM(SOUND_SCENE_FIELD, SEQ_PC_01, 1);
         Sound_AdjustVolumeForVoiceChat(1085);
     } else {
-        Sound_SetSceneAndPlayBGM(SOUND_SCENE_FIELD, SEQ_PC_02_sseq, 1);
+        Sound_SetSceneAndPlayBGM(SOUND_SCENE_FIELD, SEQ_PC_02, 1);
         Sound_AdjustVolumeForVoiceChat(1086);
     }
 
@@ -1584,7 +1584,7 @@ static int TradeRoom_UpdateCursor(u32 *directionFlag, int *slotIdx, Sprite *spri
             TradeRoom_MoveCursorSprite(targetSlot, sprite, side);
 
             if (*slotIdx != targetSlot) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 *slotIdx = targetSlot;
                 didMove = 1;
             }
@@ -1661,7 +1661,7 @@ static void TradeRoom_SendChatotCry(ChatotCry *chatotCryData)
 static int TradeRoom_HandleBrowseInput(TradeRoom *tradeRoom)
 {
     if (JOY_NEW(PAD_BUTTON_B)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         tradeRoom->selectedSlot[0] = TRADE_SLOT_QUIT;
         TradeRoom_RefreshFocusedMonDetails(tradeRoom);
         TradeRoom_MoveCursorSprite(tradeRoom->selectedSlot[0], tradeRoom->cursorSprites[0], 0);
@@ -1832,7 +1832,7 @@ static int TradeRoom_HandleFriendListMenuInput(TradeRoom *tradeRoom)
     case MENU_NOTHING_CHOSEN:
         return TRADE_PHASE_CONNECTING;
     case MENU_CANCEL: {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         TrainerInfo *trainerInfo = CommInfo_TrainerInfo(tradeRoom->registrationTargetNetId);
         StringTemplate_SetPlayerName(tradeRoom->palPadStrTemplate, 0, trainerInfo);
@@ -1841,7 +1841,7 @@ static int TradeRoom_HandleFriendListMenuInput(TradeRoom *tradeRoom)
         break;
     }
     default:
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         tradeRoom->friendToDeleteSlot = input;
 
         TrainerInfo *trainerInfo = TrainerInfo_New(HEAP_ID_TRADE_ROOM);

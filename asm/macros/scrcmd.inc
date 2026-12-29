@@ -5188,7 +5188,7 @@
     .endm
 
     .macro NPCMessage messageID
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     Message \messageID
@@ -5198,7 +5198,7 @@
     .endm
 
     .macro EventMessage messageID
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     Message \messageID
     WaitButton
@@ -5207,10 +5207,10 @@
     .endm
 
     .macro PokemonCryAndMessage species, messageID, unused=0
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
-    WaitSE SE_CONFIRM_sseq_3
+    WaitSE SEQ_SE_CONFIRM
     PlayCry \species, \unused
     Message \messageID
     WaitCry
@@ -5220,7 +5220,7 @@
     .endm
 
     .macro PokeMartCommonWithGreeting unused=1
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CallCommonScript CommonScript_VendorGreetingGeneric
@@ -5230,7 +5230,7 @@
     .endm
 
     .macro PokeMartSpecialtiesWithGreeting martID
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CallCommonScript CommonScript_VendorGreetingGeneric

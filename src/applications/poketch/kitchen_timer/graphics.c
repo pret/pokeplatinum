@@ -419,7 +419,7 @@ static void Task_BeatSnorlaxHands(SysTask *task, void *taskMan)
                 PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
             }
 
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI11_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI11);
             graphics->beatingHandTimer = 0;
         }
         break;

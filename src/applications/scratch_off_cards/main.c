@@ -459,7 +459,7 @@ static BOOL State_BringInSelectableCards(ScratchOffCardApp *app)
         PrintSelectCardMessage(app);
         GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, TRUE);
         app->xOffset2 = NUM_CARDS_TO_PICK - 1;
-        Sound_PlayEffect(SEQ_SE_PL_SYU03_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_SYU03);
         app->subState = 1;
         break;
     case 1:
@@ -470,7 +470,7 @@ static BOOL State_BringInSelectableCards(ScratchOffCardApp *app)
             if (app->xOffset2 == 0) {
                 app->subState = 2;
             } else {
-                Sound_PlayEffect(SEQ_SE_PL_SYU03_sseq);
+                Sound_PlayEffect(SEQ_SE_PL_SYU03);
                 app->xOffset2--;
                 app->xOffset = -HW_LCD_WIDTH;
             }
@@ -505,7 +505,7 @@ static BOOL State_SelectCard(ScratchOffCardApp *app)
         if (selectedCard != TOUCHSCREEN_INPUT_NONE) {
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, FALSE);
             ScratchOffCardsAppSprite_SetDrawFlag(app->centerMessageBoxSprite, FALSE);
-            Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_BUTTON9);
 
             app->selectedCardIdxs[app->currentCard] = selectedCard;
             app->currentCard++;
@@ -555,7 +555,7 @@ static BOOL State_PullOutSelectedCard(ScratchOffCardApp *app)
             app->cardScaleFactor.x = 0x1000;
             app->cardScaleFactor.y = 0x1000;
             app->cardScaleFactor.z = 0x1000;
-            Sound_PlayEffect(SEQ_SE_PL_SYU03_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_SYU03);
             app->subState = 2;
         }
         break;
@@ -641,7 +641,7 @@ static BOOL State_SetupScratchCard(ScratchOffCardApp *app)
 
         UpdateBackgroundPalette(app, BG_LAYER_MAIN_1, app->selectedCardIdxs[app->currentCard] + 4, 32, 24);
         UpdateBackgroundPalette(app, BG_LAYER_SUB_2, app->selectedCardIdxs[app->currentCard] + 1, 32, 24);
-        Sound_PlayEffect(SEQ_SE_PL_SYU03_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_SYU03);
         app->subState = 2;
         break;
     case 2:
@@ -699,7 +699,7 @@ static BOOL State_ScratchCard(ScratchOffCardApp *app)
 
         ScratchOffCardsAppSprite_SetDrawFlag(app->skipCardButtonSprite, TRUE);
         ScratchOffCardsAppSprite_SetAnimateFlag(app->skipCardButtonSprite, FALSE);
-        Sound_PlayEffect(SEQ_SE_PL_UG_020_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_UG_020);
         app->subState = 1;
         break;
     case 1:
@@ -731,13 +731,13 @@ static BOOL State_ScratchCard(ScratchOffCardApp *app)
                 CheckIfCellIsRevealed(app, touchedCell);
                 RemoveScratchedOffPixelsOnCell(app, touchedCell);
 
-                if (!Sound_IsEffectPlaying(SEQ_SE_PL_KEZURI_sseq)) {
-                    Sound_PlayEffect(SEQ_SE_PL_KEZURI_sseq);
+                if (!Sound_IsEffectPlaying(SEQ_SE_PL_KEZURI)) {
+                    Sound_PlayEffect(SEQ_SE_PL_KEZURI);
                 }
             }
 
             if (CheckIfThreeOfAKindFound(app) == TRUE) {
-                Sound_StopEffect(SEQ_SE_PL_KEZURI_sseq, 0);
+                Sound_StopEffect(SEQ_SE_PL_KEZURI, 0);
                 ScratchOffCardsAppSprite_SetDrawFlag(app->centerMessageBoxSprite, TRUE);
 
                 app->wonItems[app->currentCard] = app->winnableItems[app->winningCellValue];
@@ -760,7 +760,7 @@ static BOOL State_ScratchCard(ScratchOffCardApp *app)
             }
 
             if (app->numRevealedCells >= NUM_CELLS_TO_SCRATCH) {
-                Sound_StopEffect(SEQ_SE_PL_KEZURI_sseq, 0);
+                Sound_StopEffect(SEQ_SE_PL_KEZURI, 0);
                 app->subStateTimer = 60;
                 ScratchOffCardsAppSprite_SetDrawFlag(app->centerMessageBoxSprite, TRUE);
                 PrintTooBadMessage(app);
@@ -768,7 +768,7 @@ static BOOL State_ScratchCard(ScratchOffCardApp *app)
                 return FALSE;
             }
         } else {
-            Sound_StopEffect(SEQ_SE_PL_KEZURI_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_KEZURI, 0);
         }
 
         if (app->pairFound == TRUE) {
@@ -782,7 +782,7 @@ static BOOL State_ScratchCard(ScratchOffCardApp *app)
                 ScratchOffCardsAppSprite_SetAnimateFlag(app->skipCardButtonSprite, TRUE);
                 PrintStopScratchingMessage(app);
 
-                Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BUTTON9);
 
                 ScratchOffCardsAppSprite_SetAnim(app->skipCardButtonSprite, ANIM_ID_CANCEL_BUTTON);
                 NewYesNoMenu(app);
@@ -797,7 +797,7 @@ static BOOL State_ScratchCard(ScratchOffCardApp *app)
                 ScratchOffCardsAppSprite_SetAnimateFlag(app->skipCardButtonSprite, TRUE);
                 PrintStopScratchingMessage(app);
 
-                Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BUTTON9);
 
                 ScratchOffCardsAppSprite_SetAnim(app->skipCardButtonSprite, ANIM_ID_NEXT_CARD);
                 NewYesNoMenu(app);
@@ -915,7 +915,7 @@ static BOOL State_SlideAwayScratchCard(ScratchOffCardApp *app)
         app->xOffset = 0;
         app->xOffset2 = 0;
 
-        Sound_PlayEffect(SEQ_SE_PL_SYU03_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_SYU03);
 
         app->subState = 1;
         break;
@@ -1470,14 +1470,14 @@ static u8 ShowWinPopup(ScratchOffCardApp *app)
     ScratchOffCardsAppSprite_SetDrawFlag(app->winPopupSprite, TRUE);
     ScratchOffCardsAppSprite_SetAnimateFlag(app->winPopupSprite, TRUE);
 
-    Sound_PlayEffect(SEQ_SE_PL_CALL_sseq);
+    Sound_PlayEffect(SEQ_SE_PL_CALL);
 
     return 0;
 }
 
 static u8 PrintTooBadMessage(ScratchOffCardApp *app)
 {
-    Sound_PlayEffect(SEQ_SE_DP_BOX03_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_BOX03);
     u8 printerID = PrintCenteredMessage(app, &app->windows[SCRATCH_WINDOW_TOO_BAD], ScratchOffCardsApp_Text_TooBad, 8 * 6, 1 + 4, TEXT_SPEED_INSTANT, 1, 2, 0, FONT_SYSTEM);
     Window_ScheduleCopyToVRAM(&app->windows[SCRATCH_WINDOW_TOO_BAD]);
 
@@ -1743,7 +1743,7 @@ static BOOL CheckIfCellIsRevealed(ScratchOffCardApp *app, u8 cellIdx)
 
     if (revealedPixels >= 380) {
         if (!app->cellIsRevealed[cellIdx]) {
-            Sound_PlayEffect(SEQ_SE_DP_PIRORIRO_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_PIRORIRO);
             app->scratchedOffCellIdxs[app->numRevealedCells] = cellIdx;
             app->numRevealedCells++;
         }
@@ -1875,7 +1875,7 @@ static BOOL UpdateTransformingDitto(ScratchOffCardApp *app, u8 decreaseMosaic)
 
     if (!decreaseMosaic) {
         if (app->mosaicSize == 0) {
-            Sound_PlayEffect(SEQ_SE_PL_W100_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_W100);
         }
 
         if (app->mosaicSize < 4) {

@@ -331,7 +331,7 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
     }
 
     if (input->menu && FieldSystem_IsInValidLocation(fieldSystem) == TRUE) {
-        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN);
         StartMenu_Open(fieldSystem);
         return TRUE;
     }
@@ -420,7 +420,7 @@ BOOL FieldInput_Process_Colosseum(FieldInput *input, FieldSystem *fieldSystem)
     }
 
     if (input->menu) {
-        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN);
         StartMenu_OpenColosseum(fieldSystem);
         return TRUE;
     }
@@ -477,7 +477,7 @@ BOOL FieldInput_Process_UnionRoom(const FieldInput *input, FieldSystem *fieldSys
     }
 
     if (input->menu && CommSys_ConnectedCount() <= 1) {
-        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN);
         StartMenu_OpenUnionRoom(fieldSystem);
         UnionRoom_SetStatus(UR_STATUS_BUSY);
         CommManager_PauseUnionServer();
@@ -534,7 +534,7 @@ int FieldInput_Process_BattleTower(const FieldInput *input, FieldSystem *fieldSy
     }
 
     if (input->menu) {
-        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN);
         StartMenu_Open(fieldSystem);
         return TRUE;
     }

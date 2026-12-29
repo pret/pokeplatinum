@@ -22,7 +22,7 @@ TwinleafTownRivalHouse2F_OnFrame_Rival:
     ApplyMovement LOCALID_RIVAL, TwinleafTownRivalHouse2F_Movement_RivalLeave
     ApplyMovement LOCALID_PLAYER, TwinleafTownRivalHouse2F_Movement_PlayerMoveAwayFromStairs
     WaitMovement
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    PlaySE SEQ_SE_DP_KAIDAN2
     RemoveObject LOCALID_RIVAL
     CallCommonScript CommonScript_FadeToDefaultMusic_2
     SetFlag FLAG_RIVAL_LEFT_HOME
@@ -57,7 +57,7 @@ TwinleafTownRivalHouse2F_Wii:
     End
 
 TwinleafTownRivalHouse2F_PC:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     BufferPlayerName 0
     Message TwinleafTownRivalHouse2F_Text_PCAdventureRules

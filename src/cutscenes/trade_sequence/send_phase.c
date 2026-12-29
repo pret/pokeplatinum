@@ -368,7 +368,7 @@ static int TradeSendPhase_ThrowBall(TradeSendPhase *tsPhase, int *subStepCounter
 {
     switch (*subStepCounter) {
     case 0:
-        Sound_PlayEffect(SEQ_SE_DP_KOUKAN01_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_KOUKAN01);
         BrightnessAnimState_Start(tsPhase, 0, 16, 12);
         (*subStepCounter)++;
         break;
@@ -595,7 +595,7 @@ static void BallBounceState_Task(SysTask *task, void *param)
                     bbState->settled = 1;
                 }
 
-                Sound_PlayEffect(SEQ_SE_DP_KON_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_KON);
                 bbState->bounceCount++;
 
                 switch (bbState->bounceCount) {
