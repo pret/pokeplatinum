@@ -104,16 +104,16 @@ BOOL GameTime_HasPenalty(const GameTime *gameTime)
     return gameTime->penaltyInMinutes != 0;
 }
 
-void GameTime_DecrementPenalty(GameTime *gameTime, int val)
+void GameTime_DecrementPenalty(GameTime *gameTime, int minutes)
 {
     if (gameTime->penaltyInMinutes > 24 * 60) {
         gameTime->penaltyInMinutes = 24 * 60;
     }
 
-    if (gameTime->penaltyInMinutes < val) {
+    if (gameTime->penaltyInMinutes < minutes) {
         gameTime->penaltyInMinutes = 0;
     } else {
-        gameTime->penaltyInMinutes -= val;
+        gameTime->penaltyInMinutes -= minutes;
     }
 }
 

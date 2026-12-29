@@ -29,6 +29,7 @@
 #include "encounter.h"
 #include "field_battle_data_transfer.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "heap.h"
@@ -53,7 +54,6 @@
 #include "trainer_data.h"
 #include "trainer_info.h"
 #include "unk_02054884.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 
 #include "res/field/maps/encounter_rates.h"

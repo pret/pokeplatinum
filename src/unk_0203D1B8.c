@@ -84,6 +84,7 @@
 #include "field_bgm.h"
 #include "field_move_tasks.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "field_transition.h"
@@ -122,7 +123,6 @@
 #include "union_room.h"
 #include "unk_02017498.h"
 #include "unk_02038FFC.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 #include "wifi_history_save_data.h"
 

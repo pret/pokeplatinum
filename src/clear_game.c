@@ -18,6 +18,7 @@
 #include "bg_window.h"
 #include "field_message.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_task.h"
 #include "game_options.h"
 #include "game_records.h"
@@ -43,7 +44,6 @@
 #include "trainer_info.h"
 #include "unk_0203D1B8.h"
 #include "unk_02054884.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 
 #include "res/text/bank/common_strings.h"

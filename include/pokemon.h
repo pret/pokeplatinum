@@ -769,14 +769,12 @@ void Party_SetShayminLandForm(Party *party);
 /**
  * @brief Sets all Shaymin in the party to Land form at night
  *
- * @todo Verify this, seems correct but not sure what param1 does to the calculation here (time zone offset?)
- *
  * @param party
- * @param param1
+ * @param minutes
  * @param rtcTime
  * @return Whether Shaymin should be set to Land form
  */
-BOOL Party_SetShayminForm(Party *party, int param1, const RTCTime *rtcTime);
+BOOL Party_SetShayminForm(Party *party, int deltaMinutes, const RTCTime *rtcTime);
 
 /**
  * @brief Sets Rotom to the given form. Has no effect if the given Pokemon is not a Rotom

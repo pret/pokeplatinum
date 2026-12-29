@@ -10,12 +10,12 @@
 #include "overlay006/tv_episode.h"
 #include "savedata/save_table.h"
 
+#include "field_rtc.h"
 #include "math_util.h"
 #include "narc.h"
 #include "rtc.h"
 #include "tv_segment.h"
 #include "unk_0202E2CC.h"
-#include "unk_020559DC.h"
 
 #include "res/text/bank/tv_programs.h"
 
