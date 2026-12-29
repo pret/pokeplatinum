@@ -6,6 +6,7 @@
 
 #include "constants/battle.h"
 #include "constants/battle/battle_anim.h"
+#include "constants/battle_script_battlers.h"
 
 #include "battle_anim/battle_anim_system.h"
 #include "battle_anim/battle_anim_util.h"
@@ -14,7 +15,6 @@
 #include "battle_anim/generic_emitter_callback_camera.h"
 #include "global/utility.h"
 
-#include "battle_script_battlers.h"
 #include "camera.h"
 #include "fx_util.h"
 #include "heap.h"

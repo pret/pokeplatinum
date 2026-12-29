@@ -3,9 +3,9 @@
 
 #include "constants/battle.h"
 #include "constants/battle/backgrounds.h"
+#include "constants/time_of_day.h"
 #include "generated/battle_terrains.h"
 #include "generated/evolution_methods.h"
-#include "generated/time_of_day.h"
 
 #include "struct_defs/trainer.h"
 
