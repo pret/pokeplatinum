@@ -1,5 +1,3 @@
-#include "constants/battle/battle_script.h"
-
 #include <nitro.h>
 #include <string.h>
 

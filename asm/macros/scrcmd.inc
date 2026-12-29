@@ -25,7 +25,6 @@
 #include "constants/badges.h"
 #include "constants/battle.h"
 #include "constants/battle_tower.h"
-#include "constants/battle/battle_script.h"
 #include "constants/berry_growth_stages.h"
 #include "constants/boat_cutscene.h"
 #include "constants/catching_show_points_category.h"

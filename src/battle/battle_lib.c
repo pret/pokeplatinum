@@ -4,7 +4,6 @@
 #include <string.h>
 
 #include "constants/battle.h"
-#include "constants/battle/battle_script.h"
 #include "constants/communication/comm_error.h"
 #include "constants/flavor.h"
 #include "constants/game_records.h"

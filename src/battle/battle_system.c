@@ -5,7 +5,6 @@
 
 #include "constants/battle.h"
 #include "constants/battle/backgrounds.h"
-#include "constants/battle/battle_script.h"
 #include "constants/game_options.h"
 #include "constants/heap.h"
 #include "constants/items.h"

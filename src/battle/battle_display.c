@@ -6,7 +6,6 @@
 #include "constants/battle.h"
 #include "constants/battle/battle_anim.h"
 #include "constants/battle/battle_controller.h"
-#include "constants/battle/battle_script.h"
 #include "constants/heap.h"
 #include "constants/sound.h"
 #include "constants/species.h"

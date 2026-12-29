@@ -506,4 +506,12 @@ enum BattleMoveSubscriptPtrs {
 #define COMPARE_SPEED_SLOWER 1
 #define COMPARE_SPEED_TIE    2
 
+#define MIN_STAT_STAGE     0
+#define DEFAULT_STAT_STAGE 6
+#define MAX_STAT_STAGE     12
+
+#define BALL_3_SHAKES_SUCCESS 4
+
+#define HP_CALC_INSTANT_ZERO 0x7FFF
+
 #endif // POKEPLATINUM_CONSTANTS_BATTLE_H
