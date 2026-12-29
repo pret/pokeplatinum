@@ -8,7 +8,7 @@
 #include "struct_defs/choose_starter_data.h"
 #include "struct_defs/clear_game_player_info.h"
 #include "struct_defs/hall_of_fame_display_data.h"
-#include "struct_defs/struct_0203E348.h"
+#include "struct_defs/slots_minigame_dto.h"
 
 #include "applications/frontier/tower_records.h"
 #include "applications/mail.h"
@@ -100,8 +100,8 @@ void FieldSystem_OpenMoveReminderMenu(FieldSystem *fieldSystem, MoveReminderData
 void FieldTask_PlayBoatCutscene_CanalaveShip(FieldSystem *fieldSystem, void *taskEnv);
 void FieldTask_PlayBoatCutscene_SnowpointShip(FieldSystem *fieldSystem, void *taskEnv);
 void FieldSystem_HatchEgg(FieldSystem *fieldSystem);
-BOOL sub_0203E348(FieldSystem *fieldSystem, UnkStruct_0203E348 *param1);
-void sub_0203E414(FieldTask *task, int slotMachineID);
+BOOL FieldTask_StartSlotsMinigame(FieldSystem *fieldSystem, SlotsMinigameDTO *slotsMinigameDTO);
+void SlotsMinigame_RunApplication(FieldTask *task, int slotMachineID);
 void AccessoryShop_Init(FieldTask *task);
 void *FieldSystem_ShowDiploma(FieldSystem *fieldSystem, enum HeapID heapID, BOOL isNatDex);
 void *FieldSystem_OpenBattleFrontierRecord(FieldSystem *fieldSystem, u8 param1, u8 param2, u16 param3, enum HeapID heapID);
