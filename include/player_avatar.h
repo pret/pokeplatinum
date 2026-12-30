@@ -55,8 +55,8 @@ void PlayerAvatar_InitMapFeatures(PlayerAvatar *playerAvatar, int dynamicMapFeat
 void PlayerAvatar_Free(PlayerAvatar *playerAvatar);
 void PlayerAvatar_Delete(PlayerAvatar *playerAvatar);
 MapObject *MapObjectMan_GetPlayerMapObject(const MapObjectManager *param0);
-int PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar);
-void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, int param1);
+enum FaceDirection PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar);
+void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, int dir);
 int PlayerAvatar_GetMovingDir(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_GetDistortionDir(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_GetXPos(PlayerAvatar *const playerAvatar);

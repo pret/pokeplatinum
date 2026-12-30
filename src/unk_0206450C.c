@@ -291,8 +291,7 @@ void sub_02064690(MapObject *mapObj)
         sub_02062D10(mapObj);
         MapObject_SetEndMovementOff(mapObj);
 
-        dir = MapObject_GetFacingDir(mapObj);
-        dir = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_FACE_NORTH);
+        dir = MovementAction_TurnActionTowardsDir(MapObject_GetFacingDir(mapObj), MOVEMENT_ACTION_FACE_NORTH);
 
         sub_02065668(mapObj, dir);
 
@@ -724,16 +723,16 @@ void sub_02064C48(MapObject *mapObj)
 
 static int sub_02064C6C(MapObject *mapObj, UnkStruct_02064C28 *param1)
 {
-    int v0 = MapObject_GetInitialDir(mapObj);
+    enum FaceDirection dir = MapObject_GetInitialDir(mapObj);
 
     if (param1->unk_02 == 1) {
-        v0 = Direction_GetOpposite(v0);
+        dir = Direction_GetOpposite(dir);
     }
 
-    MapObject_Turn(mapObj, v0);
+    MapObject_Turn(mapObj, dir);
 
     if (sub_0206553C(mapObj) == 0) {
-        MapObject_TryFace(mapObj, v0);
+        MapObject_TryFace(mapObj, dir);
     }
 
     param1->unk_00 = 1;
@@ -1098,12 +1097,12 @@ static int sub_02065124(MapObject *mapObj, UnkStruct_0206502C *param1)
     if (MapObject_GetTrainerType(mapObj) == 0xa) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
         PlayerAvatar *playerAvatar = FieldSystem_GetPlayerAvatar(fieldSystem);
-        int v2 = MapObject_GetFacingDir(mapObj);
+        enum FaceDirection dir = MapObject_GetFacingDir(mapObj);
         int v3 = MapObject_GetDataAt(mapObj, 0);
-        int v4 = MapObject_GetDistanceToPlayer(mapObj, playerAvatar, v2, v3);
+        int v4 = MapObject_GetDistanceToPlayer(mapObj, playerAvatar, dir, v3);
 
         if (v4 != -1) {
-            int v5 = MovementAction_TurnActionTowardsDir(v2, MOVEMENT_ACTION_JUMP_ON_SPOT_FAST_NORTH);
+            int v5 = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_JUMP_ON_SPOT_FAST_NORTH);
 
             sub_02065668(mapObj, v4);
             sub_02062D04(mapObj);

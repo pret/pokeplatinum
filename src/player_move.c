@@ -2617,7 +2617,7 @@ void PlayerAvatar_SetMapObjMovement(PlayerAvatar *playerAvatar, enum MovementAct
  *
  * @return Tile behavior as specified by TILE_BEHAVIOR_ enum
  */
-u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, int dir)
+u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, enum FaceDirection dir)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     return MapObject_GetTileBehaviorFromDir(mapObj, dir);

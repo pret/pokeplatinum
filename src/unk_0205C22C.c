@@ -369,7 +369,7 @@ static void sub_0205C6E0(UnkStruct_0205C680 *param0, MapObject *param1, int para
     sub_02061AD4(param1, param0->unk_08);
     sub_0205C680(param0, 0);
     MapObject_SetPosDirFromCoords(param1, v0, v1, v2, 1);
-    MapObject_Face(param1, 1);
+    MapObject_Face(param1, DIR_SOUTH);
     LocalMapObj_SetAnimationCode(param1, MOVEMENT_ACTION_WARP_IN);
     MapObject_SetHidden(param1, 0);
     sub_02062D80(param1, 1);
@@ -458,7 +458,7 @@ void sub_0205C820(MapObjectManager *mapObjMan, UnkStruct_0205C22C *param1)
                 }
 
                 sub_02061AD4(mapObj, v1->unk_08);
-                MapObject_Face(mapObj, 1);
+                MapObject_Face(mapObj, DIR_SOUTH);
                 LocalMapObj_SetAnimationCode(mapObj, MOVEMENT_ACTION_WARP_IN);
                 MapObject_SetHidden(mapObj, 0);
                 sub_02062D80(mapObj, 1);

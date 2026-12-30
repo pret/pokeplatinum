@@ -611,7 +611,7 @@ u32 sub_02063E94(const MapObject *mapObj, int x, int y, int z, int dir)
     return sub_02063E18(mapObj, &pos, x, y, z, dir);
 }
 
-u32 sub_02063EBC(const MapObject *mapObj, int dir)
+u32 sub_02063EBC(const MapObject *mapObj, enum FaceDirection dir)
 {
     int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(dir);
     int y = MapObject_GetY(mapObj);
@@ -836,12 +836,12 @@ static const int sMapObjectDzDir[] = {
     [DIR_EAST] = 0
 };
 
-int MapObject_GetDxFromDir(int dir)
+int MapObject_GetDxFromDir(enum FaceDirection dir)
 {
     return sMapObjectDxDir[dir];
 }
 
-int MapObject_GetDzFromDir(int dir)
+int MapObject_GetDzFromDir(enum FaceDirection dir)
 {
     return sMapObjectDzDir[dir];
 }
@@ -864,7 +864,7 @@ void MapObject_UpdateCoords(MapObject *mapObj)
     MapObject_SetZPrev(mapObj, MapObject_GetZ(mapObj));
 }
 
-u32 MapObject_GetTileBehaviorFromDir(MapObject *mapObj, int dir)
+u32 MapObject_GetTileBehaviorFromDir(MapObject *mapObj, enum FaceDirection dir)
 {
     int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(dir);
     int z = MapObject_GetZ(mapObj) + MapObject_GetDzFromDir(dir);
@@ -1011,7 +1011,7 @@ static const int sOppositeDirections[] = {
     [DIR_EAST] = DIR_WEST
 };
 
-int Direction_GetOpposite(int dir)
+enum FaceDirection Direction_GetOpposite(enum FaceDirection dir)
 {
     return sOppositeDirections[dir];
 }

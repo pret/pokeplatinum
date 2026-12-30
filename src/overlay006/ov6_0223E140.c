@@ -1254,7 +1254,7 @@ static BOOL ov6_0223EE5C(UnkStruct_ov6_0223EA98 *param0)
         break;
     case 8:
         param0->unk_D0 = 0;
-        MapObject_Face(param0->unk_10C, 2);
+        MapObject_Face(param0->unk_10C, DIR_WEST);
         LocalMapObj_SetAnimationCode(param0->unk_110, MOVEMENT_ACTION_FACE_WEST);
         Easy3DObject_GetPosition(&param0->unk_24, &v1, &v2, &param0->unk_D8);
         param0->unk_18++;
@@ -1417,17 +1417,17 @@ static BOOL ov6_0223EE5C(UnkStruct_ov6_0223EA98 *param0)
 
     if (param0->unk_1C != 0) {
         if (param0->unk_1C == 20) {
-            MapObject_Face(param0->unk_10C, 1);
+            MapObject_Face(param0->unk_10C, DIR_SOUTH);
             LocalMapObj_SetAnimationCode(param0->unk_110, MOVEMENT_ACTION_FACE_SOUTH);
         }
 
         if (param0->unk_1C == 40) {
-            MapObject_Face(param0->unk_10C, 2);
+            MapObject_Face(param0->unk_10C, DIR_WEST);
             LocalMapObj_SetAnimationCode(param0->unk_110, MOVEMENT_ACTION_FACE_EAST);
         }
 
         if (param0->unk_1C == 50) {
-            MapObject_Face(param0->unk_10C, 0);
+            MapObject_Face(param0->unk_10C, DIR_NORTH);
             LocalMapObj_SetAnimationCode(param0->unk_110, MOVEMENT_ACTION_FACE_NORTH);
         }
 

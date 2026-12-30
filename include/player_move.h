@@ -27,7 +27,7 @@ enum AvatarMoveState PlayerAvatar_GetMoveStateFromPlayerAvatarState(PlayerAvatar
 u32 PlayerAvatar_GetMovementActionAnimCode(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys, int actionSpeed, int isRunning, int collision);
 BOOL PlayerAvatar_IsMapObjectAnimationSet(PlayerAvatar *playerAvatar);
 void PlayerAvatar_SetMapObjMovement(PlayerAvatar *playerAvatar, enum MovementAction movementAction, int speed);
-u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, int distortionDir);
+u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, enum FaceDirection dir);
 void PlayerAvatar_MoveCoordsInDirection(PlayerAvatar *playerAvatar, int direction, int *x, int *z);
 void PlayerAvatar_GetFacingTileCoords(PlayerAvatar *playerAvatar, int *x, int *z);
 void PlayerAvatar_GetStepDistortionWorldPos(PlayerAvatar *playerAvatar, int dir, int *xOut, int *yOut, int *zOut);

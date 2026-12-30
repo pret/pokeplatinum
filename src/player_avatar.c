@@ -222,7 +222,7 @@ static MapObject *MapObjectMan_GetPlayerMapObjectCheckNull(const MapObjectManage
  *
  * @return facing direction
  */
-int PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar)
+enum FaceDirection PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar)
 {
     return MapObject_GetFacingDir(PlayerAvatar_GetMapObject(playerAvatar));
 }

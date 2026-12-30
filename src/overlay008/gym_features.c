@@ -365,7 +365,7 @@ typedef struct HearthomeGymSystem HearthomeGymSystem;
 
 typedef struct HearthomeGymTrainer {
     int initialized;
-    int initialDir;
+    enum FaceDirection initialDir;
     int unk_08;
     SysTask *emptyTask;
     OverworldAnimManager *animMan;
@@ -3963,7 +3963,7 @@ BOOL HearthomeGym_CheckIfPlayerSeesTrainer(FieldSystem *fieldSystem)
         return FALSE;
     }
 
-    int playerDirOpposite;
+    enum FaceDirection playerDirOpposite;
     int objIndex = 0;
     MapObject *trainerObj = NULL;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;

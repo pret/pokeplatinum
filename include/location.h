@@ -2,6 +2,7 @@
 #define POKEPLATINUM_LOCATION_H
 
 #include "constants/fieldmap.h"
+#include "constants/map_object.h"
 
 #include "savedata.h"
 
@@ -13,10 +14,10 @@ typedef struct Location {
     int warpId;
     int x;
     int z;
-    int faceDirection;
+    enum FaceDirection faceDirection;
 } Location;
 
-static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
+static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, enum FaceDirection faceDirection)
 {
     location->mapHeaderID = mapHeaderID;
     location->warpId = warpId;

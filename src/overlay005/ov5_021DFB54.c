@@ -81,7 +81,7 @@ typedef struct RockClimbTaskEnv {
 
 typedef struct WaterfallTaskEnv {
     int state;
-    int direction;
+    enum FaceDirection direction;
     int movementCounter;
     int targetX;
     int targetY;
@@ -147,7 +147,7 @@ static BOOL FieldTask_UseSurf(FieldTask *task);
 static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
 static void ov5_021E0390(int param0, FieldSystem *param1, PlayerAvatar *playerAvatar);
 static BOOL ov5_021E03C8(FieldTask *param0);
-static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
+static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum FaceDirection dir, int param3);
 static BOOL FieldSystem_TryGetStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
 static void FieldSystem_CreateTaskStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar);
 static BOOL FieldTask_StuckInDeepMud(FieldTask *param0);
@@ -155,7 +155,7 @@ static int ov5_021E067C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, in
 static int ov5_021E06A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar);
 static void RockClimbTask_Start(FieldSystem *fieldSystem, int param1, const MonRideTask *param2);
 static BOOL FieldTask_UseRockClimb(FieldTask *param0);
-static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, int param1, const MonRideTask *monRideTask);
+static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, enum FaceDirection direction, const MonRideTask *monRideTask);
 static BOOL FieldTask_UseWaterfall(FieldTask *param0);
 static SysTask *ov5_021E0F54(FieldSystem *fieldSystem, u32 param1);
 static void ov5_021E0FC0(SysTask *param0);
@@ -841,21 +841,21 @@ static BOOL ov5_021E03C8(FieldTask *param0)
     return 0;
 }
 
-static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum FaceDirection dir, int param3)
 {
-    if ((param2 != 1) || (param3 != 1) || (PlayerAvatar_GetPlayerState(playerAvatar) != PLAYER_AVATAR_SURFING)) {
+    if (dir != DIR_SOUTH || param3 != 1 || PlayerAvatar_GetPlayerState(playerAvatar) != PLAYER_AVATAR_SURFING) {
         return 0;
     }
 
     {
-        u8 v0 = PlayerAvatar_GetTileBehaviorFromDir(playerAvatar, param2);
+        u8 v0 = PlayerAvatar_GetTileBehaviorFromDir(playerAvatar, dir);
 
         if (TileBehavior_IsWaterfall(v0) == 0) {
             return 0;
         }
     }
 
-    ov5_021E097C(fieldSystem, param2);
+    ov5_021E097C(fieldSystem, dir);
     return 1;
 }
 
@@ -1022,7 +1022,7 @@ void FieldTask_StartUseRockClimb(FieldTask *task, int direction, int partySlot)
     RockClimbTask_Start(fieldSystem, direction, &monRideTask);
 }
 
-BOOL PlayerAvatar_CanUseRockClimb(u32 metatileBehavior, int facingDir)
+BOOL PlayerAvatar_CanUseRockClimb(u32 metatileBehavior, enum FaceDirection facingDir)
 {
     switch (facingDir) {
     case DIR_NORTH:
@@ -1161,7 +1161,7 @@ static int SubTask_RockClimb_WaitFinished(RockClimbTaskEnv *taskEnv)
     return 1;
 }
 
-static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, int direction, const MonRideTask *monRideTask)
+static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, enum FaceDirection direction, const MonRideTask *monRideTask)
 {
     WaterfallTaskEnv *taskEnv = MonRideTaskEnv_New(sizeof(WaterfallTaskEnv));
 
@@ -1177,13 +1177,13 @@ static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, int dire
     return taskEnv;
 }
 
-void ov5_021E097C(FieldSystem *fieldSystem, int param1)
+void ov5_021E097C(FieldSystem *fieldSystem, enum FaceDirection direction)
 {
-    WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, param1, NULL);
+    WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, direction, NULL);
     FieldSystem_CreateTask(fieldSystem, FieldTask_UseWaterfall, taskEnv);
 }
 
-void FieldTask_StartUseWaterfall(FieldTask *task, int direction, int partySlot)
+void FieldTask_StartUseWaterfall(FieldTask *task, enum FaceDirection direction, int partySlot)
 {
     MonRideTask monRideTask;
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
@@ -1191,10 +1191,8 @@ void FieldTask_StartUseWaterfall(FieldTask *task, int direction, int partySlot)
 
     MonRideTask_Init(fieldSystem, partyMon, &monRideTask);
 
-    {
-        WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, direction, &monRideTask);
-        FieldTask_InitCall(task, FieldTask_UseWaterfall, taskEnv);
-    }
+    WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, direction, &monRideTask);
+    FieldTask_InitCall(task, FieldTask_UseWaterfall, taskEnv);
 }
 
 static BOOL FieldTask_UseWaterfall(FieldTask *param0)
