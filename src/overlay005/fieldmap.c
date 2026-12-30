@@ -183,7 +183,7 @@ static BOOL FieldMap_Init(ApplicationManager *appMan, int *state)
             }
         }
 
-        Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_FIELD1, fieldSystem->mapLoadMode->unk_04);
+        Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_FIELD1, fieldSystem->mapLoadMode->fieldHeapSize);
         GF_ASSERT(fieldSystem->unk_04 == NULL);
 
         fieldSystem->unk_04 = Heap_Alloc(HEAP_ID_FIELD1, sizeof(FieldSystem_sub2));
@@ -415,7 +415,7 @@ static BOOL FieldMap_ChangeZone(FieldSystem *fieldSystem)
     fieldSystem->location->mapHeaderID = newMapHeaderID;
 
     MapHeaderData_Load(fieldSystem, newMapHeaderID);
-    FieldMapChange_UpdateGameData(fieldSystem, 1);
+    FieldMapChange_UpdateGameData(fieldSystem, TRUE);
 
     int objEventCount = MapHeaderData_GetNumObjectEvents(fieldSystem);
     const ObjectEvent *objEventList = MapHeaderData_GetObjectEvents(fieldSystem);
@@ -454,7 +454,7 @@ void FieldMap_ChangeZoneDistortionWorld(FieldSystem *fieldSystem, enum MapHeader
     fieldSystem->location->mapHeaderID = mapHeaderID;
 
     MapHeaderData_Load(fieldSystem, mapHeaderID);
-    FieldMapChange_UpdateGameDataDistortionWorld(fieldSystem, 1);
+    FieldMapChange_UpdateGameDataDistortionWorld(fieldSystem, TRUE);
 
     u32 objEventCount = MapHeaderData_GetNumObjectEvents(fieldSystem);
     const ObjectEvent *objEventList = MapHeaderData_GetObjectEvents(fieldSystem);

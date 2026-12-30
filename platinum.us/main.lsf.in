@@ -233,7 +233,7 @@ Static main
 	Object src/berry_patch_manager.c
 	Object src/catching_show.c
 	Object src/poketch.c
-	Object src/unk_02056B30.c
+	Object src/map_transition.c
 	Object src/goods.c
 	Object src/unk_0205749C.c
 	Object src/comm_player_manager.c
@@ -464,7 +464,7 @@ Overlay overlay5
 	Object src/overlay005/field_control.c
 	Object src/overlay005/sprite_resource_manager.c
 	Object src/overlay005/map_prop_animation.c
-	Object src/overlay005/ov5_021D431C.c
+	Object src/overlay005/map_transition_animation.c
 	Object src/overlay005/area_light.c
 	Object src/overlay005/map_prop_material_shape.c
 	Object src/overlay005/fog_manager.c
@@ -482,7 +482,7 @@ Overlay overlay5
 	Object src/overlay005/field_effect_manager.c
 	Object src/overlay005/ov5_021DFB54.c
 	Object src/overlay005/ov5_021E1154.c
-	Object src/overlay005/ov5_021E135C.c
+	Object src/overlay005/warp_animation.c
 	Object src/overlay005/map_prop.c
 	Object src/overlay005/signpost.c
 	Object src/overlay005/save_info_window.c
