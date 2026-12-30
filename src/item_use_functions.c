@@ -228,7 +228,7 @@ static void ItemUseContext_InitForDistortionWorld(FieldSystem *fieldSystem, Item
     ctxOut->playerState = PlayerAvatar_GetPlayerState(fieldSystem->playerAvatar);
     ctxOut->currTileBehavior = PlayerAvatar_GetDistortionCurrTileBehaviour(fieldSystem->playerAvatar);
 
-    int distortionDir = PlayerAvatar_GetDistortionDir(fieldSystem->playerAvatar);
+    enum Direction distortionDir = PlayerAvatar_GetDistortionDir(fieldSystem->playerAvatar);
     ctxOut->facingTileBehavior = PlayerAvatar_GetDistortionFacingTileBehaviour(fieldSystem->playerAvatar, distortionDir);
 
     ctxOut->berryPatchFlags = BerryPatches_GetPatchFlags(fieldSystem, NULL);

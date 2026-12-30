@@ -102,8 +102,8 @@ BOOL DynamicMapFeatures_CheckCollision(FieldSystem *fieldSystem, const int tileX
     return FALSE;
 }
 
-BOOL DynamicMapFeatures_WillPlayerJumpEternaGymClock(FieldSystem *fieldSystem, const int tileX, const int tileZ, const fx32 unused3, int direction)
+BOOL DynamicMapFeatures_WillPlayerJumpEternaGymClock(FieldSystem *fieldSystem, const int tileX, const int tileZ, const fx32 unused3, enum Direction dir)
 {
     return fieldSystem->location->mapHeaderID == MAP_HEADER_ETERNA_CITY_GYM
-        && EternaGym_IsHourHandJumpTile(fieldSystem, tileX, tileZ, direction);
+        && EternaGym_IsHourHandJumpTile(fieldSystem, tileX, tileZ, dir);
 }

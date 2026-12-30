@@ -11,7 +11,7 @@
 void PlayerAvatar_SetTransitionState(PlayerAvatar *playerAvatar, u32 param1);
 void PlayerAvatar_RequestChangeState(PlayerAvatar *playerAvatar);
 int ov5_021DFDE0(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3);
-void FieldTask_StartUseSurf(FieldTask *task, int direction, int partySlot);
+void FieldTask_StartUseSurf(FieldTask *task, enum Direction dir, int partySlot);
 BOOL PlayerAvatar_CanUseSurf(PlayerAvatar *playerAvatar, u32 currTileBehavior, u32 nextTileBehavior);
 void FieldTask_StartUseRockClimb(FieldTask *task, int direction, int partySlot);
 BOOL PlayerAvatar_CanUseRockClimb(u32 metatileBehavior, enum Direction facingDir);

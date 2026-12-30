@@ -649,7 +649,8 @@ static int ApproachingTrainerTask_DelayNextToPlayer(ApproachingTrainerData *data
 static int ApproachingTrainerTask_TryPlayerFaceTrainer(ApproachingTrainerData *data)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(data->playerAvatar);
-    int movementAction, dir = GetDirectionBetweenPoints(MapObject_GetX(mapObj), MapObject_GetZ(mapObj), MapObject_GetX(data->mapObj), MapObject_GetZ(data->mapObj));
+    int movementAction;
+    enum Direction dir = GetDirectionBetweenPoints(MapObject_GetX(mapObj), MapObject_GetZ(mapObj), MapObject_GetX(data->mapObj), MapObject_GetZ(data->mapObj));
 
     if (PlayerAvatar_GetFacingDir(data->playerAvatar) != dir && (data->approachNum == 0 || data->approachType == APPROACH_TYPE_VS2)) {
         if (LocalMapObj_IsAnimationSet(mapObj) == TRUE) {

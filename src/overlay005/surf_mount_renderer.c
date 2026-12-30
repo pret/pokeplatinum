@@ -35,7 +35,7 @@ typedef struct SurfMountResources {
 } SurfMountResources;
 
 typedef struct SurfMountUserData {
-    int dir;
+    enum Direction dir;
     FieldEffectManager *fieldEffMan;
     SurfMountResources *resources;
     MapObject *playerMapObj;
@@ -87,7 +87,7 @@ static void SurfMountResources_Free(SurfMountResources *resources)
     Simple3D_FreeModel(&resources->surfMountModel);
 }
 
-OverworldAnimManager *SurfMountRenderer_HandleSurfBegin(MapObject *playerMapObj, int tileX, int tileZ, int dir, BOOL syncPos)
+OverworldAnimManager *SurfMountRenderer_HandleSurfBegin(MapObject *playerMapObj, int tileX, int tileZ, enum Direction dir, BOOL syncPos)
 {
     SurfMountUserData userData;
     VecFx32 mapObjPos = { 0, 0, 0 };

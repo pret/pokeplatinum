@@ -56,7 +56,7 @@ typedef struct {
 } UnkStruct_020648F4;
 
 typedef struct {
-    s8 unk_00;
+    s8 direction; // Direction
     s8 unk_01;
     s8 unk_02;
     s8 unk_03;
@@ -487,7 +487,7 @@ void sub_02064960(MapObject *mapObj)
 static void sub_0206496C(MapObject *mapObj, int param1)
 {
     UnkStruct_0206496C *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_0206496C)));
-    v0->unk_00 = param1;
+    v0->direction = param1;
 
     sub_02062A0C(mapObj, 0x0);
     sub_02062D10(mapObj);
@@ -561,11 +561,12 @@ static int sub_02064A1C(MapObject *mapObj, UnkStruct_0206496C *param1)
 
 static int sub_02064A58(MapObject *mapObj, UnkStruct_0206496C *param1)
 {
-    int v0, v1, *v2;
-    int v3[5] = { 0, 2, 1, 3, -1 };
-    int v4[5] = { 0, 3, 1, 2, -1 };
+    int i;
+    enum Direction v1, *v2;
+    enum Direction v3[5] = { DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NONE };
+    enum Direction v4[5] = { DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NONE };
 
-    if (param1->unk_00 == 2) {
+    if (param1->direction == DIR_WEST) {
         v2 = v3;
     } else {
         v2 = v4;
@@ -573,21 +574,21 @@ static int sub_02064A58(MapObject *mapObj, UnkStruct_0206496C *param1)
 
     v1 = MapObject_GetFacingDir(mapObj);
 
-    for (v0 = 0; v2[v0] != -1; v0++) {
-        if (v1 == v2[v0]) {
+    for (i = 0; v2[i] != DIR_NONE; i++) {
+        if (v1 == v2[i]) {
             break;
         }
     }
 
-    GF_ASSERT(v2[v0] != -1);
+    GF_ASSERT(v2[i] != DIR_NONE);
 
-    v0++;
+    i++;
 
-    if (v2[v0] == -1) {
-        v0 = 0;
+    if (v2[i] == DIR_NONE) {
+        i = 0;
     }
 
-    v1 = v2[v0];
+    v1 = v2[i];
 
     MapObject_TryFace(mapObj, v1);
 
@@ -653,11 +654,12 @@ static int sub_02064B5C(MapObject *mapObj, UnkStruct_0206496C *param1)
 
 static int sub_02064B74(MapObject *mapObj, UnkStruct_0206496C *param1)
 {
-    int v0, v1, *v2;
-    int v3[5] = { 0, 2, 1, 3, -1 };
-    int v4[5] = { 0, 3, 1, 2, -1 };
+    int i;
+    enum Direction v1, *v2;
+    enum Direction v3[5] = { DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NONE };
+    enum Direction v4[5] = { DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NONE };
 
-    if (param1->unk_00 == 2) {
+    if (param1->direction == DIR_WEST) {
         v2 = v3;
     } else {
         v2 = v4;
@@ -665,31 +667,26 @@ static int sub_02064B74(MapObject *mapObj, UnkStruct_0206496C *param1)
 
     v1 = MapObject_GetFacingDir(mapObj);
 
-    for (v0 = 0; v2[v0] != -1; v0++) {
-        if (v1 == v2[v0]) {
+    for (i = 0; v2[i] != DIR_NONE; i++) {
+        if (v1 == v2[i]) {
             break;
         }
     }
 
-    GF_ASSERT(v2[v0] != -1);
+    GF_ASSERT(v2[i] != DIR_NONE);
 
-    v0++;
+    i++;
 
-    if (v2[v0] == -1) {
-        v0 = 0;
+    if (v2[i] == DIR_NONE) {
+        i = 0;
     }
 
-    v1 = v2[v0];
+    v1 = v2[i];
 
     MapObject_TryFace(mapObj, v1);
 
-    {
-        int v5 = MapObject_GetFacingDir(mapObj);
-        int v6 = MapObject_GetInitialDir(mapObj);
-
-        if (v5 == v6) {
-            param1->unk_00 = Direction_GetOpposite(param1->unk_00);
-        }
+    if (MapObject_GetFacingDir(mapObj) == MapObject_GetInitialDir(mapObj)) {
+        param1->direction = Direction_GetOpposite(param1->direction);
     }
 
     param1->unk_02 = 0;
@@ -750,43 +747,42 @@ static int sub_02064CA8(MapObject *mapObj, UnkStruct_02064C28 *param1)
         v3 = MapObject_GetZ(mapObj);
 
         if ((v0 == v2) && (v1 == v3)) {
-            int v4 = Direction_GetOpposite(MapObject_GetMovingDir(mapObj));
+            enum Direction oppositeDir = Direction_GetOpposite(MapObject_GetMovingDir(mapObj));
 
-            MapObject_Turn(mapObj, v4);
+            MapObject_Turn(mapObj, oppositeDir);
 
             if (sub_0206553C(mapObj) == 0) {
-                MapObject_TryFace(mapObj, v4);
+                MapObject_TryFace(mapObj, oppositeDir);
             }
 
             param1->unk_02 = 0;
         }
     }
 
-    {
-        int dir, v6;
-        u32 v7;
+    enum Direction dir;
+    int v6;
+    u32 v7;
 
-        dir = MapObject_GetMovingDir(mapObj);
+    dir = MapObject_GetMovingDir(mapObj);
+    v7 = sub_02063EBC(mapObj, dir);
+
+    if (v7 & (1 << 0)) {
+        param1->unk_02 = 1;
+        dir = Direction_GetOpposite(dir);
         v7 = sub_02063EBC(mapObj, dir);
+    }
 
-        if (v7 & (1 << 0)) {
-            param1->unk_02 = 1;
-            dir = Direction_GetOpposite(dir);
-            v7 = sub_02063EBC(mapObj, dir);
-        }
+    v6 = 0xc;
 
-        v6 = 0xc;
+    if (v7 != 0) {
+        v6 = 0x20;
+    }
 
-        if (v7 != 0) {
-            v6 = 0x20;
-        }
+    v6 = MovementAction_TurnActionTowardsDir(dir, v6);
+    sub_02065668(mapObj, v6);
 
-        v6 = MovementAction_TurnActionTowardsDir(dir, v6);
-        sub_02065668(mapObj, v6);
-
-        if (sub_0206553C(mapObj) == 1) {
-            sub_02065568(mapObj, &param1->unk_04);
-        }
+    if (sub_0206553C(mapObj) == 1) {
+        sub_02065568(mapObj, &param1->unk_04);
     }
 
     sub_02062D04(mapObj);

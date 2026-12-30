@@ -1551,10 +1551,10 @@ void CommPlayer_SetBattleDir(void)
     int code;
 
     if (CommPlayer_GetXIfActive(netId) > 8) {
-        CommPlayer_SetDir(2);
+        CommPlayer_SetDir(DIR_WEST);
         code = MovementAction_TurnActionTowardsDir(DIR_WEST, MOVEMENT_ACTION_WALK_ON_SPOT_FAST_NORTH);
     } else {
-        CommPlayer_SetDir(3);
+        CommPlayer_SetDir(DIR_EAST);
         code = MovementAction_TurnActionTowardsDir(DIR_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_FAST_NORTH);
     }
 
@@ -1637,23 +1637,23 @@ int CommPlayer_GetMovementTimerServer(int netId)
     return sCommPlayerManager->moveTimerServer[netId];
 }
 
-void CommPlayer_SetDir(int dir)
+void CommPlayer_SetDir(enum Direction dir)
 {
     PlayerAvatar_TryFace(sCommPlayerManager->fieldSystem->playerAvatar, dir);
     sCommPlayerManager->playerLocation[CommSys_CurNetId()].dir = dir;
     CommPlayer_SendPos(FALSE);
 }
 
-void CommPlayer_SetDirClient(int netId, int dir)
+void CommPlayer_SetDirClient(int netId, enum Direction dir)
 {
     sCommPlayerManager->playerLocation[netId].dir = dir;
     PlayerAvatar_TryFace(sCommPlayerManager->playerAvatar[netId], dir);
 }
 
-int CommPlayer_DirClient(int netId)
+enum Direction CommPlayer_DirClient(int netId)
 {
     if (!sCommPlayerManager->playerAvatar[netId]) {
-        return -1;
+        return DIR_NONE;
     }
 
     return PlayerAvatar_GetFacingDir(sCommPlayerManager->playerAvatar[netId]);

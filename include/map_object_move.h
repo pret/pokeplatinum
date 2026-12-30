@@ -11,12 +11,12 @@
 
 void MapObject_InitMove(MapObject *mapObj);
 void MapObject_Move(MapObject *mapObj);
-u32 sub_02063E18(const MapObject *mapObj, const VecFx32 *pos, int x, int y, int z, int dir);
-u32 sub_02063E94(const MapObject *mapObj, int x, int y, int z, int dir);
+u32 sub_02063E18(const MapObject *mapObj, const VecFx32 *pos, int x, int y, int z, enum Direction dir);
+u32 sub_02063E94(const MapObject *mapObj, int x, int y, int z, enum Direction dir);
 u32 sub_02063EBC(const MapObject *mapObj, enum Direction dir);
 int sub_02063F00(const MapObject *mapObj, int x, int y, int z);
 int MapObject_IsOutOfRange(const MapObject *mapObj, int x, int y, int z);
-int sub_02064004(const MapObject *mapObj, int x, int z, int dir);
+int sub_02064004(const MapObject *mapObj, int x, int z, enum Direction dir);
 int MapObject_IsOnWater(MapObject *mapObj, u32 tileBehavior);
 int MapObject_IsOnSand(MapObject *mapObj, u32 tileBehavior);
 int MapObject_IsOnSnow(MapObject *mapObj, u32 tileBehavior);

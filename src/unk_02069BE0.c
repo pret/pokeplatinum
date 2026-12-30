@@ -229,7 +229,7 @@ static int sub_02069D8C(MapObject *mapObj)
 
     if (xCur != xPrev || zCur != zPrev) {
         u32 v6 = sub_02069D50(mapObj);
-        int dir = GetDirectionBetweenPoints(xCur, zCur, xPrev, zPrev);
+        enum Direction dir = GetDirectionBetweenPoints(xCur, zCur, xPrev, zPrev);
 
         v6 = MovementAction_TurnActionTowardsDir(dir, v6);
         sub_02065668(mapObj, v6);
@@ -395,20 +395,20 @@ static int sub_0206A034(MapObject *mapObj, UnkStruct_02069F48 *param1)
     int v3 = MapObject_GetZ(param1->unk_08);
     int v4 = MapObject_GetXPrev(param1->unk_08);
     int v5 = MapObject_GetZPrev(param1->unk_08);
-    int v6;
+    enum Direction dir;
 
     if ((v0 == v2) && (v1 == v3)) {
         return 0;
     }
 
-    v6 = GetDirectionBetweenPoints(v0, v1, v4, v5);
-    v0 += MapObject_GetDxFromDir(v6);
-    v1 += MapObject_GetDzFromDir(v6);
+    dir = GetDirectionBetweenPoints(v0, v1, v4, v5);
+    v0 += MapObject_GetDxFromDir(dir);
+    v1 += MapObject_GetDzFromDir(dir);
 
     if ((v0 != v2) || (v1 != v3)) {
         u32 v7 = 0xc;
 
-        v7 = MovementAction_TurnActionTowardsDir(v6, v7);
+        v7 = MovementAction_TurnActionTowardsDir(dir, v7);
         sub_02065668(mapObj, v7);
         return 1;
     }
@@ -549,7 +549,7 @@ static void sub_0206A23C(MapObject *mapObj, int param1, u32 param2)
     v0->direction = DIR_NONE;
     v0->unk_02 = param2;
 
-    MapObject_TryFace(mapObj, 0);
+    MapObject_TryFace(mapObj, DIR_NORTH);
 }
 
 void sub_0206A25C(MapObject *mapObj)

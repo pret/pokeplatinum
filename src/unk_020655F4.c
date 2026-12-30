@@ -310,7 +310,7 @@ static BOOL MovementAnimation_End(MoveAnimData *data)
     return FALSE;
 }
 
-enum MovementAction MovementAction_TurnActionTowardsDir(int targetDir, enum MovementAction movementAction)
+enum MovementAction MovementAction_TurnActionTowardsDir(enum Direction targetDir, enum MovementAction movementAction)
 {
     int dir;
     GF_ASSERT(targetDir < MAX_DIR);
@@ -399,7 +399,7 @@ static BOOL MovementAction_End(MapObject *mapObj)
     return FALSE;
 }
 
-static void MovementAction_InitFace(MapObject *mapObj, int dir)
+static void MovementAction_InitFace(MapObject *mapObj, enum Direction dir)
 {
     MapObject_TryFace(mapObj, dir);
     sub_02062A0C(mapObj, MAP_OBJ_UNK_A0_00);
@@ -635,7 +635,7 @@ static BOOL MovementAction_RunEast_Step0(MapObject *mapObj)
     return TRUE;
 }
 
-static void MovementAction_InitWalkOnSpot(MapObject *mapObj, int dir, s16 duration, u16 param3)
+static void MovementAction_InitWalkOnSpot(MapObject *mapObj, enum Direction dir, s16 duration, u16 param3)
 {
     // the extra 8 bytes are needed only for matching
     WalkOnSpotMovementData *data = MapObject_InitMovementData(mapObj, sizeof(WalkOnSpotMovementData) + 8);
@@ -1463,7 +1463,7 @@ static BOOL MovementAction_PlayerGiveReceive_Step1(MapObject *mapObj)
     return TRUE;
 }
 
-static void sub_02066824(MapObject *mapObj, const VecFx32 *param1, int param2, int param3, int param4, u8 param5)
+static void sub_02066824(MapObject *mapObj, const VecFx32 *param1, enum Direction param2, enum Direction param3, int param4, u8 param5)
 {
     UnkStruct_02066824 *data = MapObject_InitMovementData(mapObj, sizeof(UnkStruct_02066824));
     data->duration = param4;
@@ -1522,7 +1522,7 @@ static BOOL sub_02066934(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, FX32_CONST(2), 0 };
 
-    sub_02066824(mapObj, &v0, 2, 0, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_NORTH, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1530,7 +1530,7 @@ static BOOL sub_02066968(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, -FX32_CONST(2), 0 };
 
-    sub_02066824(mapObj, &v0, 3, 1, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_SOUTH, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1538,7 +1538,7 @@ static BOOL sub_02066998(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(2) };
 
-    sub_02066824(mapObj, &v0, 1, 2, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_WEST, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1546,7 +1546,7 @@ static BOOL sub_020669CC(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(2) };
 
-    sub_02066824(mapObj, &v0, 0, 3, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_EAST, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1554,7 +1554,7 @@ static BOOL sub_020669FC(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, FX32_CONST(2), 0 };
 
-    sub_02066824(mapObj, &v0, 3, 0, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_NORTH, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1562,7 +1562,7 @@ static BOOL sub_02066A2C(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, -FX32_CONST(2), 0 };
 
-    sub_02066824(mapObj, &v0, 2, 1, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_SOUTH, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1570,7 +1570,7 @@ static BOOL sub_02066A60(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(2) };
 
-    sub_02066824(mapObj, &v0, 0, 2, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_WEST, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1578,7 +1578,7 @@ static BOOL sub_02066A94(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(2) };
 
-    sub_02066824(mapObj, &v0, 1, 2, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_WEST, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1586,7 +1586,7 @@ static BOOL sub_02066AC8(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(2) };
 
-    sub_02066824(mapObj, &v0, 1, 0, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_NORTH, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1594,7 +1594,7 @@ static BOOL sub_02066AFC(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(2) };
 
-    sub_02066824(mapObj, &v0, 0, 1, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_SOUTH, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1602,7 +1602,7 @@ static BOOL sub_02066B30(MapObject *mapObj)
 {
     VecFx32 v0 = { -FX32_CONST(2), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 3, 2, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_WEST, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1610,7 +1610,7 @@ static BOOL sub_02066B60(MapObject *mapObj)
 {
     VecFx32 v0 = { FX32_CONST(2), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 2, 3, 8, MAP_OBJ_UNK_A0_03);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_EAST, 8, MAP_OBJ_UNK_A0_03);
     return TRUE;
 }
 
@@ -1618,7 +1618,7 @@ static BOOL sub_02066B90(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 1, 0, 4, MAP_OBJ_UNK_A0_04);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_NORTH, 4, MAP_OBJ_UNK_A0_04);
     return TRUE;
 }
 
@@ -1626,7 +1626,7 @@ static BOOL sub_02066BC0(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 0, 1, 4, MAP_OBJ_UNK_A0_04);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_SOUTH, 4, MAP_OBJ_UNK_A0_04);
     return TRUE;
 }
 
@@ -1634,7 +1634,7 @@ static BOOL sub_02066BF0(MapObject *mapObj)
 {
     VecFx32 v0 = { -FX32_CONST(4), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 3, 2, 4, MAP_OBJ_UNK_A0_04);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_WEST, 4, MAP_OBJ_UNK_A0_04);
     return TRUE;
 }
 
@@ -1642,7 +1642,7 @@ static BOOL sub_02066C20(MapObject *mapObj)
 {
     VecFx32 v0 = { FX32_CONST(4), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 2, 3, 4, MAP_OBJ_UNK_A0_04);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_EAST, 4, MAP_OBJ_UNK_A0_04);
     return TRUE;
 }
 
@@ -1650,7 +1650,7 @@ static BOOL sub_02066C50(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(8) };
 
-    sub_02066824(mapObj, &v0, 1, 0, 2, MAP_OBJ_UNK_A0_05);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_NORTH, 2, MAP_OBJ_UNK_A0_05);
     return TRUE;
 }
 
@@ -1658,7 +1658,7 @@ static BOOL sub_02066C84(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(8) };
 
-    sub_02066824(mapObj, &v0, 0, 1, 2, MAP_OBJ_UNK_A0_05);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_SOUTH, 2, MAP_OBJ_UNK_A0_05);
     return TRUE;
 }
 
@@ -1666,7 +1666,7 @@ static BOOL sub_02066CB8(MapObject *mapObj)
 {
     VecFx32 v0 = { -FX32_CONST(8), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 3, 2, 2, MAP_OBJ_UNK_A0_05);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_WEST, 2, MAP_OBJ_UNK_A0_05);
     return TRUE;
 }
 
@@ -1674,7 +1674,7 @@ static BOOL sub_02066CE8(MapObject *mapObj)
 {
     VecFx32 v0 = { FX32_CONST(8), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 2, 3, 2, MAP_OBJ_UNK_A0_05);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_EAST, 2, MAP_OBJ_UNK_A0_05);
     return TRUE;
 }
 
@@ -1682,7 +1682,7 @@ static BOOL sub_02066D18(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, FX32_CONST(4), 0 };
 
-    sub_02066824(mapObj, &v0, 2, 0, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_NORTH, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1690,7 +1690,7 @@ static BOOL sub_02066D4C(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, -FX32_CONST(4), 0 };
 
-    sub_02066824(mapObj, &v0, 3, 1, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_SOUTH, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1698,7 +1698,7 @@ static BOOL sub_02066D80(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 1, 2, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_WEST, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1706,7 +1706,7 @@ static BOOL sub_02066DB4(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 0, 3, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_EAST, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1714,7 +1714,7 @@ static BOOL sub_02066DE8(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, FX32_CONST(4), 0 };
 
-    sub_02066824(mapObj, &v0, 3, 0, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_NORTH, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1722,7 +1722,7 @@ static BOOL sub_02066E1C(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, -FX32_CONST(4), 0 };
 
-    sub_02066824(mapObj, &v0, 2, 1, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_SOUTH, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1730,7 +1730,7 @@ static BOOL sub_02066E50(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 0, 2, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_WEST, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1738,7 +1738,7 @@ static BOOL sub_02066E84(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 1, 2, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_WEST, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1746,7 +1746,7 @@ static BOOL sub_02066EB8(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 1, 0, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_SOUTH, DIR_NORTH, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1754,7 +1754,7 @@ static BOOL sub_02066EEC(MapObject *mapObj)
 {
     VecFx32 v0 = { 0, 0, -FX32_CONST(4) };
 
-    sub_02066824(mapObj, &v0, 0, 1, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_NORTH, DIR_SOUTH, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1762,7 +1762,7 @@ static BOOL sub_02066F20(MapObject *mapObj)
 {
     VecFx32 v0 = { -FX32_CONST(4), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 3, 2, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_EAST, DIR_WEST, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
@@ -1770,11 +1770,11 @@ static BOOL sub_02066F54(MapObject *mapObj)
 {
     VecFx32 v0 = { FX32_CONST(4), 0, 0 };
 
-    sub_02066824(mapObj, &v0, 2, 3, 4, MAP_OBJ_UNK_A0_09);
+    sub_02066824(mapObj, &v0, DIR_WEST, DIR_EAST, 4, MAP_OBJ_UNK_A0_09);
     return TRUE;
 }
 
-static void sub_02066F88(MapObject *mapObj, fx32 distance, int facingDir, int movingDir, u8 duration, u8 param5, u8 param6, u8 param7, u8 param8)
+static void sub_02066F88(MapObject *mapObj, fx32 distance, enum Direction facingDir, int movingDir, u8 duration, u8 param5, u8 param6, u8 param7, u8 param8)
 {
     int v0 = 1;
     UnkStruct_02066F88 *v1 = MapObject_InitMovementData(mapObj, sizeof(UnkStruct_02066F88));

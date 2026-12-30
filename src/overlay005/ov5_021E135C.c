@@ -22,27 +22,27 @@ typedef struct {
     BOOL *unk_04;
     int unk_08;
     int unk_0C;
-    int unk_10;
+    int direction;
 } UnkStruct_ov5_021E135C;
 
 static void ov5_021E135C(UnkStruct_ov5_021E135C *param0)
 {
-    switch (param0->unk_10) {
-    case 0:
-        param0->unk_10 = 2;
+    switch (param0->direction) {
+    case DIR_NORTH:
+        param0->direction = DIR_WEST;
         break;
-    case 2:
-        param0->unk_10 = 1;
+    case DIR_WEST:
+        param0->direction = DIR_SOUTH;
         break;
-    case 1:
-        param0->unk_10 = 3;
+    case DIR_SOUTH:
+        param0->direction = DIR_EAST;
         break;
-    case 3:
-        param0->unk_10 = 0;
+    case DIR_EAST:
+        param0->direction = DIR_NORTH;
         break;
     }
 
-    PlayerAvatar_TryFace(param0->fieldSystem->playerAvatar, param0->unk_10);
+    PlayerAvatar_TryFace(param0->fieldSystem->playerAvatar, param0->direction);
 }
 
 static void ov5_021E139C(SysTask *param0, void *param1)
@@ -118,7 +118,7 @@ static void ov5_021E1470(SysTask *param0, void *param1)
         break;
     case 2:
         if (IsScreenFadeDone()) {
-            PlayerAvatar_TryFace(v0->fieldSystem->playerAvatar, 1);
+            PlayerAvatar_TryFace(v0->fieldSystem->playerAvatar, DIR_SOUTH);
             *v0->unk_04 = 1;
             Heap_Free(v0);
             SysTask_Done(param0);
@@ -135,7 +135,7 @@ void FieldSystem_StartWarpAnimation(FieldSystem *fieldSystem, BOOL param1, BOOL 
 
     v0->fieldSystem = fieldSystem;
     v0->unk_04 = param2;
-    v0->unk_10 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    v0->direction = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
     if (param1) {
         SysTask_Start(ov5_021E139C, v0, 100);

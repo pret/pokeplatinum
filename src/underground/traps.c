@@ -5007,7 +5007,7 @@ static void Traps_LinkSpinTask(SysTask *sysTask, void *data)
     }
 
     int netID = ctx->netID;
-    int dir = CommPlayer_DirClient(netID);
+    enum Direction dir = CommPlayer_DirClient(netID);
 
     if (ctx->doneSpinning == TRUE || dir == DIR_NONE) {
         trapsEnv->spinCtx[netID] = NULL;

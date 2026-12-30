@@ -2,6 +2,7 @@
 #define POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
 
 enum Direction {
+    DIR_CANARY = 0xFFFF,
     DIR_NONE = -1,
     DIR_NORTH,
     DIR_SOUTH,

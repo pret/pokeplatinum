@@ -292,7 +292,7 @@ typedef struct GoodInteractionEvent {
 static void SecretBases_CalculateBaseCollision(SecretBase *secretBase, u32 *baseCollision);
 static void SecretBases_SendBaseEntrancesBuffer(void);
 static void SecretBases_ClearAllBaseEntranceProps(void);
-static void SecretBases_SetBaseEntrancePropLocation(int x, int z, int dir, int netID);
+static void SecretBases_SetBaseEntrancePropLocation(int x, int z, enum Direction dir, int netID);
 static void SecretBases_StartMoveToFromSecretBaseTask(FieldSystem *fieldSystem, int x, int z, int dir, int netID, BOOL forceExit);
 static void SecretBases_StartExitBasePromptTask(FieldSystem *fieldSystem, int x, int z, int dir, int baseOwnerNetID, int netID);
 static void SecretBases_StartEnterBasePromptTask(FieldSystem *fieldSystem, int x, int z, int dir, int baseOwnerNetID, int netID);
@@ -1491,7 +1491,7 @@ int CommPacketSizeOf_BaseEntrancesBuffer(void)
     return sizeof(secretBasesEnv->baseEntrancesBuffer);
 }
 
-static void SecretBases_SetBaseEntrancePropLocation(int x, int z, int dir, int netID)
+static void SecretBases_SetBaseEntrancePropLocation(int x, int z, enum Direction dir, int netID)
 {
     secretBasesEnv->baseEntrancePropDirs[netID] = dir;
     secretBasesEnv->baseEntrancePropXCoords[netID] = x;

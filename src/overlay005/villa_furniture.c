@@ -103,7 +103,7 @@ BOOL Villa_DynamicMapFeaturesCheckCollision(FieldSystem *fieldSystem, const int 
     return FALSE;
 }
 
-BOOL FieldSystem_TrySetVillaFurnitureScript(FieldSystem *fieldSystem, const int tileX, const int tileZ, const int direction)
+BOOL FieldSystem_TrySetVillaFurnitureScript(FieldSystem *fieldSystem, const int tileX, const int tileZ, const enum Direction dir)
 {
     PersistedMapFeatures *persistedDatas = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
 
@@ -115,7 +115,7 @@ BOOL FieldSystem_TrySetVillaFurnitureScript(FieldSystem *fieldSystem, const int 
             if (CheckFurnitureCollision(tileX, tileZ, furniture, fieldSystem) == TRUE) {
                 u32 furnitureScript = sVillaFurnitureScriptIDs[furniture->furnitureType];
 
-                if (furnitureScript == SCRIPT_ID_OFFSET_TV_BROADCAST && direction != DIR_NORTH) {
+                if (furnitureScript == SCRIPT_ID_OFFSET_TV_BROADCAST && dir != DIR_NORTH) {
                     continue;
                 }
 

@@ -1281,7 +1281,7 @@ void MapObject_SetInitialDir(MapObject *mapObj, enum Direction initialDir)
     mapObj->initialDir = initialDir;
 }
 
-u32 MapObject_GetInitialDir(const MapObject *mapObj)
+enum Direction MapObject_GetInitialDir(const MapObject *mapObj)
 {
     return mapObj->initialDir;
 }

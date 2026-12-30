@@ -135,7 +135,7 @@ u32 MapObject_GetFlag(const MapObject *mapObj);
 void MapObject_SetScript(MapObject *mapObj, u32 script);
 u32 MapObject_GetScript(const MapObject *mapObj);
 void MapObject_SetInitialDir(MapObject *mapObj, enum Direction initialDir);
-u32 MapObject_GetInitialDir(const MapObject *mapObj);
+enum Direction MapObject_GetInitialDir(const MapObject *mapObj);
 void MapObject_Face(MapObject *mapObj, enum Direction dir);
 void MapObject_TryFace(MapObject *mapObj, enum Direction dir);
 enum Direction MapObject_GetFacingDir(const MapObject *mapObj);
