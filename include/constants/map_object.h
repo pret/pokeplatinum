@@ -4,7 +4,7 @@
 enum Direction {
     DIR_CANARY = 0xFFFF,
     DIR_NONE = -1,
-    DIR_NORTH,
+    DIR_NORTH = 0,
     DIR_SOUTH,
     DIR_WEST,
     DIR_EAST,
