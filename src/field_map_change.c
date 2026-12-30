@@ -1436,11 +1436,11 @@ static BOOL FieldTask_ChangeMapUnionRoom_Exit(FieldTask *task)
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     MapChangeUnionData *mapChangeData = FieldTask_GetEnv(task);
     int *state = FieldTask_GetState(task);
-    Location *v3 = &mapChangeData->location;
+    Location *newLocation = &mapChangeData->location;
 
     switch (*state) {
     case 0:
-        FieldBGM_TryFadeIn(fieldSystem, v3->mapHeaderID);
+        FieldBGM_TryFadeIn(fieldSystem, newLocation->mapHeaderID);
         FieldSystem_StartWarpAnimation(fieldSystem, TRUE, &mapChangeData->warpFinished);
         (*state)++;
         break;
@@ -1459,7 +1459,7 @@ static BOOL FieldTask_ChangeMapUnionRoom_Exit(FieldTask *task)
             break;
         }
 
-        FieldBGM_PlayForMapHeader(fieldSystem, v3->mapHeaderID);
+        FieldBGM_PlayForMapHeader(fieldSystem, newLocation->mapHeaderID);
         FieldTransition_StartMap(task);
         (*state)++;
         break;
@@ -1496,11 +1496,11 @@ static BOOL FieldTask_ChangeMapUnionRoom_Enter(FieldTask *task)
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     MapChangeUnionData *mapChangeData = FieldTask_GetEnv(task);
     int *state = FieldTask_GetState(task);
-    Location *v3 = &mapChangeData->location;
+    Location *newLocation = &mapChangeData->location;
 
     switch (*state) {
     case 0:
-        FieldBGM_TryFadeIn(fieldSystem, v3->mapHeaderID);
+        FieldBGM_TryFadeIn(fieldSystem, newLocation->mapHeaderID);
         FieldTransition_FadeOut(task);
         (*state)++;
         break;
@@ -1517,7 +1517,7 @@ static BOOL FieldTask_ChangeMapUnionRoom_Enter(FieldTask *task)
             break;
         }
 
-        FieldBGM_PlayForMapHeader(fieldSystem, v3->mapHeaderID);
+        FieldBGM_PlayForMapHeader(fieldSystem, newLocation->mapHeaderID);
         FieldTransition_StartMap(task);
         (*state)++;
         break;

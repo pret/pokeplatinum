@@ -476,7 +476,7 @@ static BOOL ScrCmd_144(ScriptContext *ctx);
 static BOOL sub_020439F4(ScriptContext *ctx);
 static BOOL ScrCmd_145(ScriptContext *ctx);
 static BOOL sub_02043A4C(ScriptContext *ctx);
-static BOOL ScrCmd_153(ScriptContext *ctx);
+static BOOL ScrCmd_WarpToUnionRoom(ScriptContext *ctx);
 static BOOL ScrCmd_LoadTrainerAppearances(ScriptContext *ctx);
 static BOOL ScrCmd_GetTrainerInfoTrainerClass(ScriptContext *ctx);
 static BOOL ScrCmd_CalculateTrainerInfoAppearance(ScriptContext *ctx);
@@ -4433,7 +4433,7 @@ static BOOL sub_02043A4C(ScriptContext *ctx)
     return FALSE;
 }
 
-static BOOL ScrCmd_153(ScriptContext *ctx)
+static BOOL ScrCmd_WarpToUnionRoom(ScriptContext *ctx)
 {
     FieldTask_StartChangeMapUnionRoom_Enter(ctx->fieldSystem->task);
     return TRUE;

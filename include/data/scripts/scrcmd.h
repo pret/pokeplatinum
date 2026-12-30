@@ -344,7 +344,7 @@ ScriptCommand(SCRCMD_DUMMY14F,                                             ScrCm
 ScriptCommand(SCRCMD_ENDCOMMUNICATION,                                     ScrCmd_EndCommunication)
 ScriptCommand(SCRCMD_FIELDCOMMENTERBATTLEROOM,                             ScrCmd_FieldCommEnterBattleRoom)
 ScriptCommand(SCRCMD_SETCOMMPLAYERDIR,                                     ScrCmd_SetCommPlayerDir)
-ScriptCommand(SCRCMD_153,                                                  ScrCmd_153)
+ScriptCommand(SCRCMD_WARPTOUNIONROOM,                                      ScrCmd_WarpToUnionRoom)
 ScriptCommand(SCRCMD_LOADTRAINERAPPEARANCES,                               ScrCmd_LoadTrainerAppearances)
 ScriptCommand(SCRCMD_GETTRAINERINFOTRAINERCLASS,                           ScrCmd_GetTrainerInfoTrainerClass)
 ScriptCommand(SCRCMD_SETTRAINERINFOAPPEARANCE,                             ScrCmd_SetTrainerInfoAppearance)

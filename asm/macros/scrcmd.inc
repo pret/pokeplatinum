@@ -1995,8 +1995,8 @@
     .short \dir
     .endm
 
-    .macro ScrCmd_153
-    .short SCRCMD_153
+    .macro WarpToUnionRoom
+    .short SCRCMD_WARPTOUNIONROOM
     .endm
 
     .macro LoadTrainerAppearances
