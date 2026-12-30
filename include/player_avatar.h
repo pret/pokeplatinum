@@ -3,6 +3,7 @@
 
 #include <nitro/fx/fx.h>
 
+#include "constants/map_object.h"
 #include "constants/player_avatar.h"
 
 #include "struct_decls/map_object.h"
@@ -11,7 +12,6 @@
 
 #include "field/field_system_decl.h"
 
-#include "location.h"
 #include "overworld_anim_manager.h"
 
 enum PlayerAvatarMovementFlag {

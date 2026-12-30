@@ -72,7 +72,7 @@ void Location_InitFly(int flyDestination, Location *location)
     location->warpId = WARP_ID_NONE;
     location->x = sSpawnLocations[flyDestination].flyX;
     location->z = sSpawnLocations[flyDestination].flyZ;
-    location->faceDirection = FACE_DOWN;
+    location->faceDirection = DIR_SOUTH;
 }
 
 void Location_InitBlackOut(int blackOutDestination, Location *location)
@@ -83,7 +83,7 @@ void Location_InitBlackOut(int blackOutDestination, Location *location)
     location->warpId = WARP_ID_NONE;
     location->x = sSpawnLocations[blackOutDestination].blackOutX;
     location->z = sSpawnLocations[blackOutDestination].blackOutZ;
-    location->faceDirection = FACE_UP;
+    location->faceDirection = DIR_NORTH;
 }
 
 int GetMapBlackOutWarpId(enum MapHeaderID mapHeaderID)

@@ -3650,7 +3650,7 @@ static BOOL ScrCmd_UseFly(ScriptContext *ctx)
     u16 x = ScriptContext_GetVar(ctx);
     u16 z = ScriptContext_GetVar(ctx);
 
-    FieldTask_StartMapChangeFly(ctx->fieldSystem, mapID, -1, x, z, FACE_DOWN);
+    FieldTask_StartMapChangeFly(ctx->fieldSystem, mapID, -1, x, z, DIR_SOUTH);
     return TRUE;
 }
 
@@ -6503,7 +6503,7 @@ static BOOL ScrCmd_2B5(ScriptContext *ctx)
     location->x = x;
     location->z = z;
     location->warpId = WARP_ID_NONE;
-    location->faceDirection = FACE_DOWN;
+    location->faceDirection = DIR_SOUTH;
 
     return FALSE;
 }

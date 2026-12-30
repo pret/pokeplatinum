@@ -1,13 +1,14 @@
 #ifndef POKEPLATINUM_OV9_02249960_H
 #define POKEPLATINUM_OV9_02249960_H
 
+#include "constants/map_object.h"
+
 #include "struct_decls/map_object.h"
 
 #include "field/field_system_decl.h"
 
 #include "billboard.h"
 #include "field_task.h"
-#include "location.h"
 
 #define GHOST_PROP_GROUP_MAX_COUNT 24
 

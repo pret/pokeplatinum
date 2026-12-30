@@ -1,13 +1,14 @@
 #ifndef POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
 #define POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
 
-// Facing Direction
-#define DIR_NORTH 0
-#define DIR_SOUTH 1
-#define DIR_WEST  2
-#define DIR_EAST  3
-#define MAX_DIR   4
-#define DIR_NONE  -1
+enum FaceDirection {
+    DIR_NONE = -1,
+    DIR_NORTH,
+    DIR_SOUTH,
+    DIR_WEST,
+    DIR_EAST,
+    MAX_DIR
+};
 
 #define DISTANCE_INVALID -1
 

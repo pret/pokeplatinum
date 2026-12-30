@@ -270,13 +270,13 @@ static BOOL BerryPatches_CheckCollision(FieldSystem *fieldSystem, BerryWateringT
     int playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
     int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
 
-    if (direction == FACE_LEFT) {
+    if (direction == DIR_WEST) {
         playerX--;
-    } else if (direction == FACE_RIGHT) {
+    } else if (direction == DIR_EAST) {
         playerX++;
-    } else if (direction == FACE_UP) {
+    } else if (direction == DIR_NORTH) {
         playerZ--;
-    } else if (direction == FACE_DOWN) {
+    } else if (direction == DIR_SOUTH) {
         playerZ++;
     } else {
         GF_ASSERT(FALSE);
@@ -295,9 +295,9 @@ static MapObject *BerryPatches_GetAdjacentObject(FieldSystem *fieldSystem, enum 
     int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
     playerZ -= 1;
 
-    if (direction == FACE_LEFT) {
+    if (direction == DIR_WEST) {
         playerX -= 1;
-    } else if (direction == FACE_RIGHT) {
+    } else if (direction == DIR_EAST) {
         playerX += 1;
     }
 
@@ -309,9 +309,9 @@ static MapObject *BerryPatches_GetTargetPatch(FieldSystem *fieldSystem, BerryWat
     int playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
     int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
 
-    if (task->direction == FACE_UP) {
+    if (task->direction == DIR_NORTH) {
         playerZ -= 1;
-    } else if (task->direction == FACE_DOWN) {
+    } else if (task->direction == DIR_SOUTH) {
         playerZ += 1;
     } else {
         GF_ASSERT(FALSE);
@@ -358,32 +358,32 @@ static BOOL BerryPatches_TaskMain(FieldTask *taskManager)
         task->state = BERRY_WATERING_STATE_INPUT;
     case BERRY_WATERING_STATE_INPUT:
         if (gSystem.heldKeys & PAD_KEY_LEFT) {
-            MapObject *adjacentObject = BerryPatches_GetAdjacentObject(fieldSystem, FACE_LEFT);
+            MapObject *adjacentObject = BerryPatches_GetAdjacentObject(fieldSystem, DIR_WEST);
 
             if ((adjacentObject == NULL) || !BerryPatches_IsBerryPatch(adjacentObject)) {
                 task->state = BERRY_WATERING_STATE_CLEANUP;
                 break;
-            } else if (!BerryPatches_CheckCollision(fieldSystem, task, FACE_LEFT)) {
+            } else if (!BerryPatches_CheckCollision(fieldSystem, task, DIR_WEST)) {
                 BerryPatches_StartAnimation(fieldSystem, task, BerryWatering_LeftAnimation);
                 task->state = BERRY_WATERING_STATE_ANIMATION;
                 break;
             }
         } else if (gSystem.heldKeys & PAD_KEY_RIGHT) {
-            MapObject *adjacentObject = BerryPatches_GetAdjacentObject(fieldSystem, FACE_RIGHT);
+            MapObject *adjacentObject = BerryPatches_GetAdjacentObject(fieldSystem, DIR_EAST);
 
             if ((adjacentObject == NULL) || !BerryPatches_IsBerryPatch(adjacentObject)) {
                 task->state = BERRY_WATERING_STATE_CLEANUP;
                 break;
-            } else if (!BerryPatches_CheckCollision(fieldSystem, task, FACE_RIGHT)) {
+            } else if (!BerryPatches_CheckCollision(fieldSystem, task, DIR_EAST)) {
                 BerryPatches_StartAnimation(fieldSystem, task, BerryWatering_RightAnimation);
                 task->state = BERRY_WATERING_STATE_ANIMATION;
                 break;
             }
-        } else if ((gSystem.heldKeys & PAD_KEY_UP) && (task->direction == FACE_DOWN)) {
-            PlayerAvatar_TryFace(fieldSystem->playerAvatar, FACE_UP);
+        } else if ((gSystem.heldKeys & PAD_KEY_UP) && (task->direction == DIR_SOUTH)) {
+            PlayerAvatar_TryFace(fieldSystem->playerAvatar, DIR_NORTH);
             task->state = BERRY_WATERING_STATE_CLEANUP;
             break;
-        } else if ((gSystem.heldKeys & PAD_KEY_DOWN) && (task->direction == FACE_UP)) {
+        } else if ((gSystem.heldKeys & PAD_KEY_DOWN) && (task->direction == DIR_NORTH)) {
             task->state = BERRY_WATERING_STATE_CLEANUP;
             break;
         }

@@ -8,14 +8,6 @@
 #define WARP_ID_NONE    -1
 #define WARP_ID_DYNAMIC 256
 
-enum FaceDirection {
-    FACE_NONE = -1,
-    FACE_UP = 0,
-    FACE_DOWN,
-    FACE_LEFT,
-    FACE_RIGHT,
-};
-
 typedef struct Location {
     enum MapHeaderID mapHeaderID;
     int warpId;

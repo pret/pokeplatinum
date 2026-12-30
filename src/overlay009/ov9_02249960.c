@@ -2502,12 +2502,12 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
         u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(dwSystem);
 
         if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B4F) {
-            if (playerDir == FACE_RIGHT && playerX == WATERFALL_B4F_X && playerY == WATERFALL_B4F_Y && playerZ >= WATERFALL_B4F_START_Z && playerZ <= WATERFALL_B4F_END_Z) {
+            if (playerDir == DIR_EAST && playerX == WATERFALL_B4F_X && playerY == WATERFALL_B4F_Y && playerZ >= WATERFALL_B4F_START_Z && playerZ <= WATERFALL_B4F_END_Z) {
                 RunEventCommands(dwSystem, sMapEventB4F_Waterfall);
                 return TRUE;
             }
         } else if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B5F) {
-            if (playerDir == FACE_RIGHT && playerX == WATERFALL_B5F_X && playerY == WATERFALL_B5F_Y && playerZ >= WATERFALL_B5F_START_Z && playerZ <= WATERFALL_B5F_END_Z) {
+            if (playerDir == DIR_EAST && playerX == WATERFALL_B5F_X && playerY == WATERFALL_B5F_Y && playerZ >= WATERFALL_B5F_START_Z && playerZ <= WATERFALL_B5F_END_Z) {
                 RunEventCommands(dwSystem, sMapEventB5F_Waterfall);
                 return TRUE;
             }
@@ -2524,7 +2524,7 @@ BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum FaceDirect
 
     switch (mapHeaderID) {
     case MAP_HEADER_DISTORTION_WORLD_B7F:
-        if (playerDir == FACE_UP) {
+        if (playerDir == DIR_NORTH) {
             VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
 
             if (SystemVars_GetDistortionWorldProgress(varsFlags) >= DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE) {
@@ -2543,7 +2543,7 @@ BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum FaceDirect
         break;
 
     case MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM:
-        if (playerDir == FACE_DOWN) {
+        if (playerDir == DIR_SOUTH) {
             int playerX;
             int playerY;
             int playerZ;
@@ -2588,14 +2588,14 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
     u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
 
-    if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B7F && playerDir == FACE_UP) {
+    if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B7F && playerDir == DIR_NORTH) {
         if (SystemVars_GetDistortionWorldProgress(varsFlags) >= DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE) {
             if (playerX == B7F_TELEPORT_TILE_X && playerY == B7F_TELEPORT_TILE_Y && (playerZ == B7F_TELEPORT_TILE_Z - 1 || playerZ == B7F_TELEPORT_TILE_Z)) {
                 ScriptManager_Set(fieldSystem, B7F_TELEPORT_SCRIPT_ID, NULL);
                 return TRUE;
             }
         }
-    } else if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM && playerDir == FACE_DOWN) {
+    } else if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM && playerDir == DIR_SOUTH) {
         if (playerX == GIRATINA_ROOM_TELEPORT_TILE_X && playerY == GIRATINA_ROOM_TELEPORT_TILE_Y && (playerZ == GIRATINA_ROOM_TELEPORT_TILE_Z || playerZ == GIRATINA_ROOM_TELEPORT_TILE_Z + 1)) {
             ScriptManager_Set(fieldSystem, GIRATINA_ROOM_TELEPORT_SCRIPT_ID, NULL);
             return TRUE;
@@ -2612,7 +2612,7 @@ BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection t
 
     switch (mapHeaderID) {
     case MAP_HEADER_DISTORTION_WORLD_B7F:
-        if (transitionDir == FACE_UP) {
+        if (transitionDir == DIR_NORTH) {
             VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
 
             if (SystemVars_GetDistortionWorldProgress(varsFlags) >= DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE) {
@@ -2631,7 +2631,7 @@ BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection t
         break;
 
     case MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM:
-        if (transitionDir == FACE_DOWN) {
+        if (transitionDir == DIR_SOUTH) {
             int playerX;
             int playerY;
             int playerZ;
@@ -2810,10 +2810,10 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
 
         case FLOATING_PLATFORM_KIND_WEST_WALL: {
             int newPlayerDirs[] = {
-                [FACE_UP] = FACE_LEFT,
-                [FACE_DOWN] = FACE_RIGHT,
-                [FACE_LEFT] = FACE_UP,
-                [FACE_RIGHT] = FACE_DOWN
+                [DIR_NORTH] = DIR_WEST,
+                [DIR_SOUTH] = DIR_EAST,
+                [DIR_WEST] = DIR_NORTH,
+                [DIR_EAST] = DIR_SOUTH
             };
 
             playerDir = newPlayerDirs[playerDir];
@@ -2822,10 +2822,10 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
 
         case FLOATING_PLATFORM_KIND_EAST_WALL: {
             int newPlayerDirs[] = {
-                [FACE_UP] = FACE_RIGHT,
-                [FACE_DOWN] = FACE_LEFT,
-                [FACE_LEFT] = FACE_UP,
-                [FACE_RIGHT] = FACE_DOWN
+                [DIR_NORTH] = DIR_EAST,
+                [DIR_SOUTH] = DIR_WEST,
+                [DIR_WEST] = DIR_NORTH,
+                [DIR_EAST] = DIR_SOUTH
             };
 
             playerDir = newPlayerDirs[playerDir];
@@ -2834,10 +2834,10 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
 
         case FLOATING_PLATFORM_KIND_CEILING: {
             int newPlayerDirs[] = {
-                [FACE_UP] = FACE_DOWN,
-                [FACE_DOWN] = FACE_UP,
-                [FACE_LEFT] = FACE_RIGHT,
-                [FACE_RIGHT] = FACE_LEFT
+                [DIR_NORTH] = DIR_SOUTH,
+                [DIR_SOUTH] = DIR_NORTH,
+                [DIR_WEST] = DIR_EAST,
+                [DIR_EAST] = DIR_WEST
             };
 
             playerDir = newPlayerDirs[playerDir];
@@ -8125,7 +8125,7 @@ static const DistWorldCameraAngleTemplate sCascadeDownFirstCameraAngle = {
     .angleX = 245,
     .angleY = 239,
     .angleZ = 0,
-    .playerDir = FACE_UP,
+    .playerDir = DIR_NORTH,
     .transitionSteps = CASCADE_DOWN_FIRST_CAMERA_TRANSITION_STEPS
 };
 
@@ -8141,7 +8141,7 @@ static const DistWorldCameraAngleTemplate sCascadeDownSecondCameraAngle = {
     .angleX = 0,
     .angleY = 0,
     .angleZ = 0,
-    .playerDir = FACE_UP,
+    .playerDir = DIR_NORTH,
     .transitionSteps = CASCADE_DOWN_SECOND_CAMERA_TRANSITION_STEPS
 };
 
@@ -8155,7 +8155,7 @@ static void UpdateCascadeDownCamera(DistWorldSystem *system, CmdRunDataCascadeDo
         RotateMapObject(system, playerMapObj, -32, CASCADE_DOWN_FIRST_CAMERA_TRANSITION_STEPS);
         runData->cameraAngleState++;
     } else if (runData->cameraAngleState == 1 && yOffset == CASCADE_DOWN_SECOND_CAMERA_ANGLE_Y_OFFSET) {
-        MapObject_TryFace(playerMapObj, FACE_LEFT);
+        MapObject_TryFace(playerMapObj, DIR_WEST);
         DoCameraTransition(system, &sCascadeDownSecondCameraAngle);
         RotateMapObject(system, playerMapObj, 32, CASCADE_DOWN_SECOND_CAMERA_TRANSITION_STEPS - 1);
         runData->cameraAngleState++;
@@ -8165,7 +8165,7 @@ static void UpdateCascadeDownCamera(DistWorldSystem *system, CmdRunDataCascadeDo
         runData->cameraAngleDelay++;
 
         if (runData->cameraAngleDelay >= CASCADE_DOWN_FIRST_CAMERA_ANGLE_DELAY) {
-            MapObject_TryFace(playerMapObj, FACE_UP);
+            MapObject_TryFace(playerMapObj, DIR_NORTH);
             runData->cameraAngleDelay = -1;
         }
     }
@@ -8181,7 +8181,7 @@ static int EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u1
 
     VecFx32 playerPos;
     MapObject_GetPosPtr(playerMapObj, &playerPos);
-    MapObject_TryFace(playerMapObj, FACE_LEFT);
+    MapObject_TryFace(playerMapObj, DIR_WEST);
     CmdRunDataCascadeBase_InitFromParams(system, baseRunData, &cmdParams->base, &playerPos);
 
     baseRunData->posDelta.x >>= 1;
@@ -8197,7 +8197,7 @@ static int EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u1
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(playerAvatar);
     Simple3DRotationAngles *mountRotAngles = DistWorldSurfMountRenderer_GetSurfMountRotationAngles(mountAnimMan);
 
-    DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, FACE_LEFT, AVATAR_DISTORTION_STATE_CEILING);
+    DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, DIR_WEST, AVATAR_DISTORTION_STATE_CEILING);
 
     DistWorldSurfMountRenderer_SetFlags(
         mountAnimMan,
@@ -8405,8 +8405,8 @@ static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTas
         MapObject_SetY(playerMapObj, playerTileY);
         MapObject_SetZ(playerMapObj, playerTileZ);
         MapObject_UpdateCoords(playerMapObj);
-        MapObject_TryFace(playerMapObj, FACE_LEFT);
-        MapObject_Turn(playerMapObj, FACE_LEFT);
+        MapObject_TryFace(playerMapObj, DIR_WEST);
+        MapObject_Turn(playerMapObj, DIR_WEST);
         MapObject_SetSpriteJumpOffset(playerMapObj, &zeroVec);
         MapObject_SetSpritePosOffset(playerMapObj, &zeroVec);
         FindAndPrepareNewCurrentFloatingPlatform(system, playerTileX, playerTileY / 2, playerTileZ, FLOATING_PLATFORM_KIND_INVALID);
@@ -8420,7 +8420,7 @@ static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTas
         *mountPosFix2 = zeroVec;
 
         DistWorldSurfMountRenderer_SetOrbitAngle(mountAnimMan, CASCADE_DOWN_ORBIT_ANGLE_END);
-        DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, FACE_LEFT, AVATAR_DISTORTION_STATE_ACTIVE);
+        DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, DIR_WEST, AVATAR_DISTORTION_STATE_ACTIVE);
 
         DistWorldSurfMountRenderer_ClearFlags(
             mountAnimMan,
@@ -8478,7 +8478,7 @@ static const DistWorldCameraAngleTemplate sCascadeUpCameraAngle = {
     .angleX = 55,
     .angleY = 240,
     .angleZ = 0,
-    .playerDir = FACE_UP,
+    .playerDir = DIR_NORTH,
     .transitionSteps = 16
 };
 
@@ -8503,7 +8503,7 @@ static int EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 
 
     VecFx32 playerPos;
     MapObject_GetPosPtr(playerMapObj, &playerPos);
-    MapObject_TryFace(playerMapObj, FACE_RIGHT);
+    MapObject_TryFace(playerMapObj, DIR_EAST);
     CmdRunDataCascadeBase_InitFromParams(system, baseRunData, &cmdParams->base, &playerPos);
 
     baseRunData->posDelta.x >>= 1;
@@ -8519,7 +8519,7 @@ static int EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(playerAvatar);
     Simple3DRotationAngles *mountRotAngles = DistWorldSurfMountRenderer_GetSurfMountRotationAngles(mountAnimMan);
 
-    DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, FACE_RIGHT, AVATAR_DISTORTION_STATE_ACTIVE);
+    DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, DIR_EAST, AVATAR_DISTORTION_STATE_ACTIVE);
 
     DistWorldSurfMountRenderer_SetFlags(
         mountAnimMan,
@@ -8702,8 +8702,8 @@ static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask 
         MapObject_SetY(playerMapObj, playerTileY);
         MapObject_SetZ(playerMapObj, playerTileZ);
         MapObject_UpdateCoords(playerMapObj);
-        MapObject_TryFace(playerMapObj, FACE_RIGHT);
-        MapObject_Turn(playerMapObj, FACE_RIGHT);
+        MapObject_TryFace(playerMapObj, DIR_EAST);
+        MapObject_Turn(playerMapObj, DIR_EAST);
         MapObject_SetSpriteJumpOffset(playerMapObj, &zeroVec);
         MapObject_SetSpritePosOffset(playerMapObj, &zeroVec);
         FindAndPrepareNewCurrentFloatingPlatform(system, playerTileX, playerTileY / 2, playerTileZ, FLOATING_PLATFORM_KIND_INVALID);
@@ -8717,7 +8717,7 @@ static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask 
         *mountPosFix2 = zeroVec;
 
         DistWorldSurfMountRenderer_SetOrbitAngle(mountAnimMan, CASCADE_UP_ORBIT_ANGLE_END);
-        DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, FACE_RIGHT, AVATAR_DISTORTION_STATE_CEILING);
+        DistWorldSurfMountRenderer_SetFixedRotationAngles(mountAnimMan, DIR_EAST, AVATAR_DISTORTION_STATE_CEILING);
 
         DistWorldSurfMountRenderer_ClearFlags(
             mountAnimMan,
@@ -9397,7 +9397,7 @@ const DistWorldCameraAngleTemplate sGiratinaRoomPlatformsShownCameraAngle = {
     .angleX = 0x10,
     .angleY = 0x0,
     .angleZ = 0x0,
-    .playerDir = FACE_UP,
+    .playerDir = DIR_NORTH,
     .transitionSteps = 0x14
 };
 
@@ -12850,7 +12850,7 @@ static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaPortal = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_DOWN,
+        .dir = DIR_SOUTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -12872,7 +12872,7 @@ static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaElevator = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x5,
-        .dir = FACE_RIGHT,
+        .dir = DIR_EAST,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -12900,7 +12900,7 @@ static const DistWorldObjectEvent sMapObjectEventB1F_Mesprit = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -12927,7 +12927,7 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia1 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2,
-        .dir = FACE_DOWN,
+        .dir = DIR_SOUTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -12949,7 +12949,7 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia2 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -12977,7 +12977,7 @@ static const DistWorldObjectEvent sMapObjectEventB3F_Cyrus = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13004,7 +13004,7 @@ static const DistWorldObjectEvent sMapObjectEventB4F_Cyrus = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_LEFT,
+        .dir = DIR_WEST,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x1,
         .movementRangeZ = 0x0,
@@ -13031,7 +13031,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_MespritBoulder = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2712,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13053,7 +13053,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_AzelfBoulder = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2712,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13075,7 +13075,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_UxieBoulder = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2712,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13097,7 +13097,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_Uxie = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13119,7 +13119,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_Azelf = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13141,7 +13141,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_Mesprit = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13173,7 +13173,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderOutside = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2712,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13195,7 +13195,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderOutside = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2712,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13217,7 +13217,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderOutside = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2712,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13239,7 +13239,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Mesprit = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13261,7 +13261,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Uxie = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13283,7 +13283,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Azelf = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13305,7 +13305,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Cynthia = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13327,7 +13327,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_CynthiaElevator = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2,
-        .dir = FACE_RIGHT,
+        .dir = DIR_EAST,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13349,7 +13349,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText1 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13371,7 +13371,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText2 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13393,7 +13393,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText3 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13415,7 +13415,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText1 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13437,7 +13437,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText2 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13459,7 +13459,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText3 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13481,7 +13481,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText1 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13503,7 +13503,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText2 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13525,7 +13525,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText3 = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x8,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13547,7 +13547,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderInPit = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13569,7 +13569,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderInPit = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13591,7 +13591,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderInPit = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13637,7 +13637,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaInitial = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x6,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13659,7 +13659,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaTalking = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x6,
-        .dir = FACE_RIGHT,
+        .dir = DIR_EAST,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13681,7 +13681,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaPostBattle = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x6,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13703,7 +13703,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusInitial = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x5,
-        .dir = FACE_DOWN,
+        .dir = DIR_SOUTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13725,7 +13725,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusTalking = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x5,
-        .dir = FACE_LEFT,
+        .dir = DIR_WEST,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13756,7 +13756,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Giratina = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x5,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13778,7 +13778,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cynthia = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13800,7 +13800,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cyrus = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x0,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13822,7 +13822,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Portal = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x3,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13844,7 +13844,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_CynthiaText = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x6,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13875,7 +13875,7 @@ static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_Portal = {
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = 0x0,
         .script = 0x2,
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,
@@ -13897,7 +13897,7 @@ static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_GriseousOrbIte
         .trainerType = TRAINER_TYPE_NONE,
         .hiddenFlag = FLAG_OBTAINED_DISTORTION_WORLD_TURNBACK_CAVE_ROOM_GRISEOUS_ORB,
         .script = SCRIPT_ID(VISIBLE_ITEMS, 321),
-        .dir = FACE_UP,
+        .dir = DIR_NORTH,
         .data = { 0x0, 0x0, 0x0 },
         .movementRangeX = 0x0,
         .movementRangeZ = 0x0,

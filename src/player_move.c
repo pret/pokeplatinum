@@ -570,7 +570,7 @@ static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, int dir)
         PlayerAvatar_SetMovement(playerAvatar, mapObj, MovementAction_TurnActionTowardsDir(moveDir, MOVEMENT_ACTION_WALK_SLOW_NORTH), PLAYER_ACTION_SPEED_SLOW);
         PlayerAvatar_SetIgnoreTileBehavior(playerAvatar, 1);
         PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_MOVING);
 
         return TRUE;
@@ -590,7 +590,7 @@ static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, int dir)
         PlayerAvatar_SetMovement(playerAvatar, mapObj, MovementAction_TurnActionTowardsDir(moveDir, MOVEMENT_ACTION_WALK_SLOW_NORTH), PLAYER_ACTION_SPEED_SLOW);
         PlayerAvatar_SetIgnoreTileBehavior(playerAvatar, 1);
         PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
     } else {
         MapObject_SetStatusFlagOn(mapObj, MAP_OBJ_STATUS_LOCK_DIR | MAP_OBJ_STATUS_PAUSE_ANIMATION);
         PlayerAvatar_SetIceMovement(playerAvatar, moveDir);
@@ -632,7 +632,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
         PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
         PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_MOVING);
         PlayerAvatar_SetMoveThroughMudFlag(playerAvatar, TRUE);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         return TRUE;
     } else if (moveDir == DIR_SOUTH) {
         if (PlayerAvatar_CheckMoveThroughMudFlag(playerAvatar) == FALSE) {
@@ -643,7 +643,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
                 PlayerAvatar_SetSpeed(playerAvatar, AVATAR_MOVE_SPEED_3);
             }
 
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
             return TRUE;
         } else {
             MapObject_SetStatusFlagOn(mapObj, MAP_OBJ_STATUS_LOCK_DIR | MAP_OBJ_STATUS_PAUSE_ANIMATION);
@@ -651,7 +651,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
             PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
             PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_MOVING);
             PlayerAvatar_SetMoveThroughMudFlag(playerAvatar, TRUE);
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
             return TRUE;
         }
     }
@@ -1513,7 +1513,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAva
         dir = MapObject_GetMovingDir(mapObj);
         MapObject_Turn(mapObj, dir);
         PlayerAvatar_ClearSpeed(playerAvatar);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
     } else if (collision != PLAYER_COLLISION_NONE) {
         if (PlayerAvatar_IsOnBikeBridgeWrongDirection(playerAvatar, mapObj, dir) == FALSE) {
             movementAction = MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH;
@@ -1531,7 +1531,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAva
             dir = MapObject_GetMovingDir(mapObj);
             MapObject_Turn(mapObj, dir);
             PlayerAvatar_ClearSpeed(playerAvatar);
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         }
     } else {
         movementAction = MOVEMENT_ACTION_WALK_SLIGHTLY_FASTER_NORTH;
@@ -1756,7 +1756,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAv
         actionSpeed = PLAYER_ACTION_SPEED_NOT_MOVING;
         MapObject_Turn(mapObj, dir);
         PlayerAvatar_ClearSpeed(playerAvatar);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
     } else if (collision != PLAYER_COLLISION_NONE) {
         if (PlayerAvatar_IsOnBikeBridgeWrongDirection(playerAvatar, mapObj, dir) == FALSE) {
             movementAction = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH);
@@ -1774,7 +1774,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAv
             movementAction = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_FACE_NORTH);
             MapObject_Turn(mapObj, dir);
             PlayerAvatar_ClearSpeed(playerAvatar);
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         }
     } else {
         actionSpeed = PLAYER_ACTION_SPEED_FAST;
@@ -2346,37 +2346,37 @@ enum FaceDirection PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u1
 /**
  * Gets the facing direction, only considering left and right directions
  *
- * @return FACE_LEFT, FACE_RIGHT, or FACE_NONE
+ * @return DIR_WEST, DIR_EAST, or DIR_NONE
  */
 static enum FaceDirection Movement_FaceLeftRightFromInput(u16 pad)
 {
     if (pad & PAD_KEY_LEFT) {
-        return FACE_LEFT;
+        return DIR_WEST;
     }
 
     if (pad & PAD_KEY_RIGHT) {
-        return FACE_RIGHT;
+        return DIR_EAST;
     }
 
-    return FACE_NONE;
+    return DIR_NONE;
 }
 
 /**
  * Gets the facing direction, only considering up and down directions
  *
- * @return FACE_UP, FACE_DOWN, or FACE_NONE
+ * @return DIR_NORTH, DIR_SOUTH, or DIR_NONE
  */
 static enum FaceDirection Movement_FaceUpDownFromInput(u16 pad)
 {
     if (pad & PAD_KEY_UP) {
-        return FACE_UP;
+        return DIR_NORTH;
     }
 
     if (pad & PAD_KEY_DOWN) {
-        return FACE_DOWN;
+        return DIR_SOUTH;
     }
 
-    return FACE_NONE;
+    return DIR_NONE;
 }
 
 /**
@@ -2389,11 +2389,11 @@ static enum FaceDirection PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *p
     enum FaceDirection inputFaceLeftOrRight = Movement_FaceLeftRightFromInput(heldKeys);
     enum FaceDirection inputFaceUpOrDown = Movement_FaceUpDownFromInput(heldKeys);
 
-    if (inputFaceLeftOrRight == FACE_NONE) {
+    if (inputFaceLeftOrRight == DIR_NONE) {
         return inputFaceUpOrDown;
     }
 
-    if (inputFaceUpOrDown == FACE_NONE) {
+    if (inputFaceUpOrDown == DIR_NONE) {
         return inputFaceLeftOrRight;
     }
 

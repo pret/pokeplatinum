@@ -1590,18 +1590,18 @@ BOOL sub_0205928C(void)
 
 int CommPlayer_GetOppositeDir(int dir)
 {
-    if (dir == FACE_UP) {
-        return FACE_DOWN;
-    } else if (dir == FACE_DOWN) {
-        return FACE_UP;
-    } else if (dir == FACE_LEFT) {
-        return FACE_RIGHT;
-    } else if (dir == FACE_RIGHT) {
-        return FACE_LEFT;
+    if (dir == DIR_NORTH) {
+        return DIR_SOUTH;
+    } else if (dir == DIR_SOUTH) {
+        return DIR_NORTH;
+    } else if (dir == DIR_WEST) {
+        return DIR_EAST;
+    } else if (dir == DIR_EAST) {
+        return DIR_WEST;
     }
 
     GF_ASSERT(FALSE);
-    return FACE_LEFT;
+    return DIR_WEST;
 }
 
 void CommPlayerMan_SetPlayerAlteredMovement(int netId, int duration)
