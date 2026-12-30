@@ -33,7 +33,7 @@
 
 typedef struct BerryWateringTask {
     enum BerryWateringState state;
-    enum FaceDirection direction;
+    enum Direction direction;
     int timer;
     SysTask *animationTask;
 } BerryWateringTask;
@@ -265,7 +265,7 @@ static const MapObjectAnimCmd BerryWatering_RightAnimation[] = {
     { 0xfe, 0 } // End of animation sequence
 };
 
-static BOOL BerryPatches_CheckCollision(FieldSystem *fieldSystem, BerryWateringTask *task, enum FaceDirection direction)
+static BOOL BerryPatches_CheckCollision(FieldSystem *fieldSystem, BerryWateringTask *task, enum Direction direction)
 {
     int playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
     int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);
@@ -289,7 +289,7 @@ static BOOL BerryPatches_CheckCollision(FieldSystem *fieldSystem, BerryWateringT
     return sub_0206326C(fieldSystem->mapObjMan, playerX, playerZ, 0) != NULL;
 }
 
-static MapObject *BerryPatches_GetAdjacentObject(FieldSystem *fieldSystem, enum FaceDirection direction)
+static MapObject *BerryPatches_GetAdjacentObject(FieldSystem *fieldSystem, enum Direction direction)
 {
     int playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
     int playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);

@@ -1393,10 +1393,10 @@ static void FieldTaskContextNoOp1(DistWorldSystem *system);
 static void FieldTaskContextNoOp2(DistWorldSystem *system);
 static void *InitFieldTaskContext(DistWorldSystem *system, int ctxSize);
 static void *GetFieldTaskContext(DistWorldSystem *system);
-static BOOL ApplyCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
+static BOOL ApplyCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir);
 static void InitPlayer(DistWorldSystem *system);
 static void ResetPlayer(DistWorldSystem *system);
-static BOOL HandleFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
+static BOOL HandleFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir);
 static void CreateJumpOnFloatingPlatformTask(DistWorldSystem *system, const DistWorldFloatingPlatformJumpPointTemplate *template);
 static BOOL JumpOnFloatingPlatform(FieldTask *task);
 static BOOL TickJumpOnFloatingPlatformMovementAnimation(DistWorldFloatingPlatformJumpTaskContext *ctx, MapObject *playerMapObj);
@@ -1422,7 +1422,7 @@ static BOOL IsInactiveGhostPropGroupHidden(DistWorldSystem *system, u32 groupID)
 static void PersistActiveHiddenGhostPropGroups(DistWorldSystem *system);
 static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, int mapHeaderID);
 static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, int mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate);
-static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum FaceDirection direction);
+static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum Direction direction);
 static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propKind);
 static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animKind);
 static BOOL HasActiveGhostProp(DistWorldSystem *system, int propKind);
@@ -1483,10 +1483,10 @@ static u16 GetCurrentFloatingPlatformTileAttributesRelative(DistWorldSystem *sys
 static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int tileX, int tileY, int tileZ);
 static void InitFloatingPlatformJumpPoint(DistWorldSystem *system);
 static void ResetFloatingPlatformJumpPoint(DistWorldSystem *system);
-static const DistWorldFloatingPlatformJumpPointTemplate *FindFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
+static const DistWorldFloatingPlatformJumpPointTemplate *FindFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir);
 static void InitCameraAngleTemplates(DistWorldSystem *system);
 static void ResetCameraAngleTemplates(DistWorldSystem *system);
-static const DistWorldCameraAngleTemplate *FindCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
+static const DistWorldCameraAngleTemplate *FindCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir);
 static void DistWorldGhostPropData_InitFromFile(DistWorldMapFile *file, DistWorldGhostPropData *data);
 static void InitActiveGhostPropData(DistWorldSystem *system);
 static void InitInactiveGhostPropData(DistWorldSystem *system);
@@ -2478,7 +2478,7 @@ static void *GetFieldTaskContext(DistWorldSystem *system)
     return system->fieldTaskCtx.data;
 }
 
-BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection playerDir)
+BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum Direction playerDir)
 {
     PersistedMapFeatures *persistedMapFeatures = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
 
@@ -2517,7 +2517,7 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
     return FALSE;
 }
 
-BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum FaceDirection playerDir)
+BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum Direction playerDir)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
     u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
@@ -2569,7 +2569,7 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
         return FALSE;
     }
 
-    enum FaceDirection playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum Direction playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     int playerX;
@@ -2605,7 +2605,7 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
     return FALSE;
 }
 
-BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection transitionDir)
+BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum Direction transitionDir)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
     u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
@@ -2649,7 +2649,7 @@ BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection t
     return FALSE;
 }
 
-static BOOL ApplyCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir)
+static BOOL ApplyCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir)
 {
     const DistWorldCameraAngleTemplate *cameraAngleTemplate = FindCameraAngleForPlayerPosition(system, playerX, playerY, playerZ, playerDir);
 
@@ -2723,7 +2723,7 @@ static void InitPlayer(DistWorldSystem *system)
 
     if (playerState == PLAYER_AVATAR_SURFING) {
         OverworldAnimManager *animMan;
-        enum FaceDirection playerDir = PlayerAvatar_GetFacingDir(playerAvatar);
+        enum Direction playerDir = PlayerAvatar_GetFacingDir(playerAvatar);
 
         animMan = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, playerX, playerY, playerZ, playerDir, TRUE, floatingPlatformKind);
         PlayerAvatar_SetSurfMountAnimManager(playerAvatar, animMan);
@@ -2740,7 +2740,7 @@ static void ResetPlayer(DistWorldSystem *system)
     PlayerAvatar_ClearSpeed(playerAvatar);
 }
 
-static BOOL HandleFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir)
+static BOOL HandleFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir)
 {
     const DistWorldFloatingPlatformJumpPointTemplate *template = FindFloatingPlatformJumpPointAt(system, playerX, playerY, playerZ, playerDir);
 
@@ -2800,7 +2800,7 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
             break;
         }
 
-        enum FaceDirection playerDir = ctx->template.playerDir;
+        enum Direction playerDir = ctx->template.playerDir;
         int platformKind = GetCurrentFloatingPlatformKind2(system);
 
         switch (platformKind) {
@@ -3494,7 +3494,7 @@ static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, i
     return FieldEffectManager_InitAnimManager(system->fieldSystem->fieldEffMan, animFuncs, NULL, 0, &ghostProp, 2);
 }
 
-static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum FaceDirection direction)
+static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum Direction direction)
 {
     if (GetActiveGhostPropFileSectionSize(system)) {
         const DistWorldGhostPropHeader *header = GetActiveGhostPropHeader(system);
@@ -4500,7 +4500,7 @@ static void ResetFloatingPlatformJumpPoint(DistWorldSystem *system)
     memset(floatingPlatformJumpPoints, 0, sizeof(DistWorldMapFileFloatingPlatformJumpPointSection));
 }
 
-static const DistWorldFloatingPlatformJumpPointTemplate *FindFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir)
+static const DistWorldFloatingPlatformJumpPointTemplate *FindFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir)
 {
     DistWorldMapFileFloatingPlatformJumpPointSection *floatingPlatformJumpPoints = &system->mainArchive.floatingPlatformJumpPoints;
     DistWorldFloatingPlatformJumpPointTemplate *iter = floatingPlatformJumpPoints->templates;
@@ -4540,7 +4540,7 @@ static void ResetCameraAngleTemplates(DistWorldSystem *system)
     memset(cameraAngleTemplates, 0, sizeof(DistWorldCameraAngleTemplates));
 }
 
-static const DistWorldCameraAngleTemplate *FindCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir)
+static const DistWorldCameraAngleTemplate *FindCameraAngleForPlayerPosition(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum Direction playerDir)
 {
     DistWorldCameraAngleTemplates *cameraAngleTemplates = &system->mainArchive.cameraAngleTemplates;
     DistWorldCameraAngleTemplate *cameraAngleTemplateIter = cameraAngleTemplates->templates;
@@ -7507,7 +7507,7 @@ static BOOL FindBoulderFallLocationFlag(u32 mapHeaderID, int boulderTileX, int b
     return FALSE;
 }
 
-BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum FaceDirection boulderDir)
+BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum Direction boulderDir)
 {
     FieldSystem *fieldSystem = MapObject_FieldSystem(boulderMapObj);
     u32 mapHeaderID = fieldSystem->location->mapHeaderID;

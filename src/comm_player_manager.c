@@ -269,7 +269,7 @@ void CommPlayer_CopyPersonal(int netJd)
 void CommPlayer_SendXZPos(BOOL param0, int x, int z)
 {
     u8 data[5 + 1];
-    enum FaceDirection dir = PlayerAvatar_GetFacingDir(sCommPlayerManager->fieldSystem->playerAvatar);
+    enum Direction dir = PlayerAvatar_GetFacingDir(sCommPlayerManager->fieldSystem->playerAvatar);
 
     data[0] = x;
     data[1] = x >> 8;
@@ -1001,7 +1001,7 @@ static void CommPlayer_MoveClient(int netId)
     if (playerAvatar) {
         int dx = PlayerAvatar_GetXPos(playerAvatar) - playerLocation->x;
         int dy = PlayerAvatar_GetZPos(playerAvatar) - playerLocation->z;
-        enum FaceDirection dir = PlayerAvatar_GetFacingDir(playerAvatar);
+        enum Direction dir = PlayerAvatar_GetFacingDir(playerAvatar);
 
         if ((dx == 0) && (dy == 0)) {
             pad = 0;
@@ -1158,7 +1158,7 @@ static BOOL CommPlayer_MoveSlide(int netId, int speed)
     return TRUE;
 }
 
-void CommPlayer_StartSlide(int netId, enum FaceDirection dir, BOOL isHurlTrap)
+void CommPlayer_StartSlide(int netId, enum Direction dir, BOOL isHurlTrap)
 {
     CommPlayerLocation *playerLocation = &sCommPlayerManager->playerLocationServer[netId];
 
@@ -1392,7 +1392,7 @@ int CommPlayer_DirServer(int netId)
 
 void CommPlayer_LookTowardsServer(int netIdTarget, int netIdSet)
 {
-    enum FaceDirection dir = CommPlayer_GetOppositeDir(sCommPlayerManager->playerLocationServer[netIdTarget].dir);
+    enum Direction dir = CommPlayer_GetOppositeDir(sCommPlayerManager->playerLocationServer[netIdTarget].dir);
 
     sCommPlayerManager->playerLocationServer[netIdSet].dir = dir;
     sCommPlayerManager->movementChanged[netIdSet] = TRUE;
@@ -1400,7 +1400,7 @@ void CommPlayer_LookTowardsServer(int netIdTarget, int netIdSet)
 
 void CommPlayer_LookTowards(int netIdTarget, int netIdSet)
 {
-    enum FaceDirection dir = CommPlayer_GetOppositeDir(sCommPlayerManager->playerLocation[netIdTarget].dir);
+    enum Direction dir = CommPlayer_GetOppositeDir(sCommPlayerManager->playerLocation[netIdTarget].dir);
     sCommPlayerManager->playerLocation[netIdSet].dir = dir;
 }
 
@@ -1576,7 +1576,7 @@ BOOL sub_0205928C(void)
     for (netId = 0; netId < connectedPlayers; netId++) {
         CommPlayerLocation *playerLocation = &sCommPlayerManager->playerLocationServer[netId];
 
-        enum FaceDirection dir = CommPlayer_GetOppositeDir(playerLocation->dir);
+        enum Direction dir = CommPlayer_GetOppositeDir(playerLocation->dir);
         playerLocation->x += MapObject_GetDxFromDir(dir);
         playerLocation->z += MapObject_GetDzFromDir(dir);
         playerLocation->moveSpeed = 2;
@@ -1588,7 +1588,7 @@ BOOL sub_0205928C(void)
     return 1;
 }
 
-enum FaceDirection CommPlayer_GetOppositeDir(enum FaceDirection dir)
+enum Direction CommPlayer_GetOppositeDir(enum Direction dir)
 {
     if (dir == DIR_NORTH) {
         return DIR_SOUTH;

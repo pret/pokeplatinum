@@ -365,7 +365,7 @@ typedef struct HearthomeGymSystem HearthomeGymSystem;
 
 typedef struct HearthomeGymTrainer {
     int initialized;
-    enum FaceDirection initialDir;
+    enum Direction initialDir;
     int unk_08;
     SysTask *emptyTask;
     OverworldAnimManager *animMan;
@@ -3552,7 +3552,7 @@ BOOL VeilstoneGym_HitPunchingBag(FieldSystem *fieldSystem)
     }
 
     int x, z, bagTravelDistance;
-    enum FaceDirection playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum Direction playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     VeilstoneGymSystem *gymSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     PlayerAvatar_MoveCoordsInDirection(fieldSystem->playerAvatar, playerDir, &x, &z);
@@ -3963,7 +3963,7 @@ BOOL HearthomeGym_CheckIfPlayerSeesTrainer(FieldSystem *fieldSystem)
         return FALSE;
     }
 
-    enum FaceDirection playerDirOpposite;
+    enum Direction playerDirOpposite;
     int objIndex = 0;
     MapObject *trainerObj = NULL;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;

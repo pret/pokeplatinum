@@ -638,7 +638,7 @@ static int sub_0206A324(MapObject *mapObj, UnkStruct_0206A23C *param1)
     return 1;
 }
 
-static u32 sub_0206A354(MapObject *mapObj, enum FaceDirection dir)
+static u32 sub_0206A354(MapObject *mapObj, enum Direction dir)
 {
     u32 v0 = MapObject_GetTileBehaviorFromDir(mapObj, dir);
 
@@ -650,7 +650,7 @@ static u32 sub_0206A354(MapObject *mapObj, enum FaceDirection dir)
     return v0;
 }
 
-static void sub_0206A37C(MapObject *mapObj, enum FaceDirection dir, int param2, u32 param3)
+static void sub_0206A37C(MapObject *mapObj, enum Direction dir, int param2, u32 param3)
 {
     u32 v0;
 
@@ -674,7 +674,7 @@ static int sub_0206A3BC(MapObject *mapObj, UnkStruct_0206A23C *param1)
 {
     int v0;
     FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
-    enum FaceDirection dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum Direction dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     u32 v3 = PlayerAvatar_GetMovementActionSpeed(fieldSystem->playerAvatar);
 
     switch (v3) {
@@ -883,7 +883,7 @@ static int sub_0206A5A4(MapObject *mapObj, int param1, int param2)
     return v3;
 }
 
-static enum FaceDirection sub_0206A5D4(MapObject *mapObj, int param1, int param2)
+static enum Direction sub_0206A5D4(MapObject *mapObj, int param1, int param2)
 {
     if (sub_0206A574(mapObj, param1, param2) == 0) {
         if (sub_0206A5A4(mapObj, param1, param2) == 0) {
@@ -896,7 +896,7 @@ static enum FaceDirection sub_0206A5D4(MapObject *mapObj, int param1, int param2
     return param1;
 }
 
-static u32 sub_0206A60C(MapObject *mapObj, enum FaceDirection *dir, int param2)
+static u32 sub_0206A60C(MapObject *mapObj, enum Direction *dir, int param2)
 {
     u32 v0;
 
@@ -914,7 +914,7 @@ static int sub_0206A630(MapObject *mapObj, UnkStruct_0206A47C *param1, int param
 {
     u32 v0;
     int v1 = param1->unk_08;
-    enum FaceDirection dir = MapObject_GetFacingDir(mapObj);
+    enum Direction dir = MapObject_GetFacingDir(mapObj);
 
     v0 = sub_0206A60C(mapObj, &dir, v1);
 

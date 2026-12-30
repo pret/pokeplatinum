@@ -37,7 +37,7 @@ enum { F_EVENTS_NAIX, F_GROUPS_NAIX, F_HEADERS_H, F_ENCOUNTER_RATES_H, F_LOCALS_
 #define L_MOVEMENT_TYPE     "enum MovementType"
 #define L_TRAINER_TYPE      "enum TrainerType"
 #define L_VAR_FLAG          "enum VarFlag"
-#define L_MAP_OBJECT_DIR    "enum FaceDirection"
+#define L_MAP_OBJECT_DIR    "enum Direction"
 #define L_MAP_HEADER        "enum MapHeaderID"
 #define L_MAP_FILE          "enum MapFileID"
 #define L_TRAINER_ID        "enum TrainerID"

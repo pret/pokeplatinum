@@ -195,7 +195,7 @@ void ItemUseContext_Init(FieldSystem *fieldSystem, ItemUseContext *ctxOut)
 
     ctxOut->currTileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, x, z);
 
-    enum FaceDirection playerDirection = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum Direction playerDirection = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
     switch (playerDirection) {
     case DIR_NORTH:

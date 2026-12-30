@@ -102,9 +102,9 @@ static BOOL PlayerAvatar_CheckBikeCollision(PlayerAvatar *playerAvatar, MapObjec
 static BOOL PlayerAvatar_WillBeOnWaterDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
 static int PlayerAvatar_CheckDistortionMapObjectCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
 static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static enum FaceDirection Movement_FaceLeftRightFromInput(u16 pad);
-static enum FaceDirection Movement_FaceUpDownFromInput(u16 pad);
-static enum FaceDirection PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys);
+static enum Direction Movement_FaceLeftRightFromInput(u16 pad);
+static enum Direction Movement_FaceUpDownFromInput(u16 pad);
+static enum Direction PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys);
 static BOOL MovementAction_IsWalkOnSpotSlow(enum MovementAction pamovementActionram0);
 static void PlayerAvatar_IncrementStepsRecord(PlayerAvatar *playerAvatar);
 static BOOL PlayerAvatar_IsOnBikeBridgeWrongDirection(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
@@ -2336,9 +2336,9 @@ static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, Map
 /**
  * Calculates the player's direction based on their most recent movement. Wrapper for the internal function.
  *
- * @return enum FaceDirection
+ * @return enum Direction
  */
-enum FaceDirection PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
+enum Direction PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
 {
     return PlayerAvatar_CalcFaceDirectionInternal(playerAvatar, pressedKeys, heldKeys);
 }
@@ -2348,7 +2348,7 @@ enum FaceDirection PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u1
  *
  * @return DIR_WEST, DIR_EAST, or DIR_NONE
  */
-static enum FaceDirection Movement_FaceLeftRightFromInput(u16 pad)
+static enum Direction Movement_FaceLeftRightFromInput(u16 pad)
 {
     if (pad & PAD_KEY_LEFT) {
         return DIR_WEST;
@@ -2366,7 +2366,7 @@ static enum FaceDirection Movement_FaceLeftRightFromInput(u16 pad)
  *
  * @return DIR_NORTH, DIR_SOUTH, or DIR_NONE
  */
-static enum FaceDirection Movement_FaceUpDownFromInput(u16 pad)
+static enum Direction Movement_FaceUpDownFromInput(u16 pad)
 {
     if (pad & PAD_KEY_UP) {
         return DIR_NORTH;
@@ -2382,12 +2382,12 @@ static enum FaceDirection Movement_FaceUpDownFromInput(u16 pad)
 /**
  * Internal function to calculate the player's facing direction based on their most recent movement direction
  *
- * @return enum FaceDirection
+ * @return enum Direction
  */
-static enum FaceDirection PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
+static enum Direction PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
 {
-    enum FaceDirection inputFaceLeftOrRight = Movement_FaceLeftRightFromInput(heldKeys);
-    enum FaceDirection inputFaceUpOrDown = Movement_FaceUpDownFromInput(heldKeys);
+    enum Direction inputFaceLeftOrRight = Movement_FaceLeftRightFromInput(heldKeys);
+    enum Direction inputFaceUpOrDown = Movement_FaceUpDownFromInput(heldKeys);
 
     if (inputFaceLeftOrRight == DIR_NONE) {
         return inputFaceUpOrDown;
@@ -2398,8 +2398,8 @@ static enum FaceDirection PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *p
     }
 
     int dir = PlayerAvatar_GetMovingDir(playerAvatar);
-    enum FaceDirection avatarFaceLeftOrRight = PlayerAvatar_GetFaceLeftOrRight(playerAvatar);
-    enum FaceDirection avatarFaceUpOrDown = PlayerAvatar_GetFaceUpOrDown(playerAvatar);
+    enum Direction avatarFaceLeftOrRight = PlayerAvatar_GetFaceLeftOrRight(playerAvatar);
+    enum Direction avatarFaceUpOrDown = PlayerAvatar_GetFaceUpOrDown(playerAvatar);
 
     if (dir != DIR_NONE) {
         if (inputFaceLeftOrRight == avatarFaceLeftOrRight && inputFaceUpOrDown == avatarFaceUpOrDown) {
@@ -2617,7 +2617,7 @@ void PlayerAvatar_SetMapObjMovement(PlayerAvatar *playerAvatar, enum MovementAct
  *
  * @return Tile behavior as specified by TILE_BEHAVIOR_ enum
  */
-u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, enum FaceDirection dir)
+u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     return MapObject_GetTileBehaviorFromDir(mapObj, dir);

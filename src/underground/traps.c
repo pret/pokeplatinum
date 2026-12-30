@@ -298,7 +298,7 @@ typedef struct MoveTrapContext {
     int printerID;
     FieldSystem *fieldSystem;
     int netID;
-    enum FaceDirection dir;
+    enum Direction dir;
     int timer;
     BOOL isHurlTrap;
 } MoveTrapContext;
@@ -557,7 +557,7 @@ static void Traps_EndLeafTrapEffectClient(int netID, BOOL allowToolStepBack);
 static void Traps_EndAlterMovementTrapEffectClient(int netID, BOOL unused);
 static void Traps_ForceEndAlterMovementTrapEffectClient(int netID, BOOL unused);
 static BuriedTrap *Traps_Dummy(BuriedTrap *trap);
-static void Traps_StartMoveTrapClientTask(FieldSystem *fieldSystem, int netID, enum FaceDirection dir, BOOL isHurlTrap);
+static void Traps_StartMoveTrapClientTask(FieldSystem *fieldSystem, int netID, enum Direction dir, BOOL isHurlTrap);
 static void Traps_StartSmokeTrapClientTask(FieldSystem *fieldSystem, BOOL isTool, int toolInitialDir);
 static BOOL Traps_ClearSmoke(int x, int y, u8 *tilemap);
 static void Traps_SmokeTrapClientTask(SysTask *sysTask, void *data);
@@ -1944,7 +1944,7 @@ static void Traps_StartTrapEffectClient(int netID, enum Trap trapID, BOOL isTool
 
 static void Traps_StepBackFromTool(int dir)
 {
-    enum FaceDirection oppositeDir = CommPlayer_GetOppositeDir(dir);
+    enum Direction oppositeDir = CommPlayer_GetOppositeDir(dir);
 
     PlayerAvatar_TryFace(trapsEnv->fieldSystem->playerAvatar, oppositeDir);
 
@@ -1960,7 +1960,7 @@ static BOOL Traps_CheckPlayerPosRelativeToTrap(int dir, enum TrapRelativePositio
 {
     int playerX = PlayerAvatar_GetXPos(trapsEnv->fieldSystem->playerAvatar);
     int playerZ = PlayerAvatar_GetZPos(trapsEnv->fieldSystem->playerAvatar);
-    enum FaceDirection oppositeDir = CommPlayer_GetOppositeDir(dir);
+    enum Direction oppositeDir = CommPlayer_GetOppositeDir(dir);
     int trapX = trapsEnv->triggeredTraps[CommSys_CurNetId()].trap.x;
     int trapZ = trapsEnv->triggeredTraps[CommSys_CurNetId()].trap.z;
 
@@ -2207,7 +2207,7 @@ static void Traps_MoveTrapClientTask(SysTask *sysTask, void *data)
     }
 }
 
-static void Traps_StartMoveTrapClientTask(FieldSystem *fieldSystem, int netID, enum FaceDirection dir, BOOL isHurlTrap)
+static void Traps_StartMoveTrapClientTask(FieldSystem *fieldSystem, int netID, enum Direction dir, BOOL isHurlTrap)
 {
     MoveTrapContext *ctx = Heap_AllocAtEnd(HEAP_ID_FIELD1, sizeof(MoveTrapContext));
     MI_CpuFill8(ctx, 0, sizeof(MoveTrapContext));

@@ -14,10 +14,10 @@ typedef struct Location {
     int warpId;
     int x;
     int z;
-    enum FaceDirection faceDirection;
+    enum Direction faceDirection;
 } Location;
 
-static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, enum FaceDirection faceDirection)
+static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, enum Direction faceDirection)
 {
     location->mapHeaderID = mapHeaderID;
     location->warpId = warpId;

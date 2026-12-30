@@ -40,8 +40,8 @@ typedef struct {
 
 static void ov5_021F1CF8(UnkStruct_021F1CF8 *param0);
 static void ov5_021F1D80(UnkStruct_021F1CF8 *param0);
-static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, enum FaceDirection facingDir, enum FaceDirection prevFacingDir);
-static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, enum FaceDirection facingDir, enum FaceDirection prevFacingDir);
+static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir);
+static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir);
 static OverworldAnimManager *ov5_021F1ECC(const MapObject *param0, int param1);
 
 static const u32 Unk_ov5_0220039C[10];
@@ -91,7 +91,7 @@ static void ov5_021F1D80(UnkStruct_021F1CF8 *param0)
     }
 }
 
-static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, enum FaceDirection facingDir, enum FaceDirection prevFacingDir)
+static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir)
 {
     int v0;
     Simple3DRenderObj *v1 = NULL;
@@ -120,7 +120,7 @@ static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, e
     return v1;
 }
 
-static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, enum FaceDirection facingDir, enum FaceDirection prevFacingDir)
+static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir)
 {
     int v0 = 0;
     Simple3DModel *v1 = NULL;
@@ -187,8 +187,8 @@ static OverworldAnimManager *ov5_021F1ECC(const MapObject *param0, int param1)
     int v3 = MapObject_GetXPrev(param0);
     int v4 = MapObject_GetZPrev(param0);
     fx32 v5 = MapObject_GetPosY(param0);
-    enum FaceDirection facingDir = MapObject_GetFacingDir(param0);
-    enum FaceDirection prevFacingDir = MapObject_GetPrevFacingDir(param0);
+    enum Direction facingDir = MapObject_GetFacingDir(param0);
+    enum Direction prevFacingDir = MapObject_GetPrevFacingDir(param0);
     int v8 = MapObject_CalculateTaskPriority(param0, 2);
     FieldEffectManager *v9 = MapObject_GetFieldEffectManager(param0);
     UnkStruct_021F1CF8 *v10 = FieldEffectManager_GetRendererContext(v9, 11);

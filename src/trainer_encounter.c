@@ -33,7 +33,7 @@
 
 typedef struct ApproachingTrainerTemplate {
     int distance;
-    enum FaceDirection direction;
+    enum Direction direction;
     int script;
     int trainerID;
     BOOL isDoubleBattle;
@@ -43,7 +43,7 @@ typedef struct ApproachingTrainerTemplate {
 typedef struct ApproachingTrainerData {
     int state;
     BOOL done;
-    enum FaceDirection direction;
+    enum Direction direction;
     int sightRange;
     int unused;
     int approachType;
@@ -56,14 +56,14 @@ typedef struct ApproachingTrainerData {
 } ApproachingTrainerData;
 
 static BOOL FindUndefeatedTrainerInSight(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, PlayerAvatar *playerAvatar, const MapObject *knownTrainer, ApproachingTrainerTemplate *apprTrTemplate);
-static void ApproachingTrainer_Init(ApproachingTrainerTemplate *apprTrTemplate, MapObject *trainerMapObj, int distance, enum FaceDirection direction);
+static void ApproachingTrainer_Init(ApproachingTrainerTemplate *apprTrTemplate, MapObject *trainerMapObj, int distance, enum Direction direction);
 static int GetTrainerType(const MapObject *trainerMapObj);
-static int GetTrainerDistToPlayer(const MapObject *trainerMapObj, PlayerAvatar *playerAvatar, enum FaceDirection *direction);
-static int GetDistanceToPlayerFromDir(const MapObject *mapObj, enum FaceDirection direction, int range, int playerX, int playerZ, int unused);
-static BOOL IsPathInterrupted(const MapObject *mapObj, enum FaceDirection direction, int distance);
+static int GetTrainerDistToPlayer(const MapObject *trainerMapObj, PlayerAvatar *playerAvatar, enum Direction *direction);
+static int GetDistanceToPlayerFromDir(const MapObject *mapObj, enum Direction direction, int range, int playerX, int playerZ, int unused);
+static BOOL IsPathInterrupted(const MapObject *mapObj, enum Direction direction, int distance);
 static int GetTrainerIDFromMapObj(MapObject *mapObj);
 static MapObject *FindTrainerPartner(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, MapObject *trainerMapObj, int trainerID);
-static SysTask *StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum FaceDirection direction, int sightRange, int unused, int approachType, int approachNum);
+static SysTask *StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum Direction direction, int sightRange, int unused, int approachType, int approachNum);
 static BOOL IsApproachingTrainerTaskDone(SysTask *task);
 static void FreeApproachingTrainerTask(SysTask *task);
 static void SysTask_ApproachingTrainer(SysTask *task, void *inData);
@@ -133,7 +133,7 @@ BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL ha
 static BOOL FindUndefeatedTrainerInSight(FieldSystem *fieldSystem, MapObjectManager *mapObjMan, PlayerAvatar *playerAvatar, const MapObject *knownTrainer, ApproachingTrainerTemplate *apprTrTemplate)
 {
     int startIdx = 0;
-    enum FaceDirection direction;
+    enum Direction direction;
     MapObject *trainerMapObj = NULL;
     int distance = DISTANCE_INVALID;
 
@@ -153,7 +153,7 @@ static BOOL FindUndefeatedTrainerInSight(FieldSystem *fieldSystem, MapObjectMana
     return FALSE;
 }
 
-static void ApproachingTrainer_Init(ApproachingTrainerTemplate *apprTrTemplate, MapObject *trainerMapObj, int distance, enum FaceDirection direction)
+static void ApproachingTrainer_Init(ApproachingTrainerTemplate *apprTrTemplate, MapObject *trainerMapObj, int distance, enum Direction direction)
 {
     apprTrTemplate->distance = distance;
     apprTrTemplate->direction = direction;
@@ -180,10 +180,10 @@ static int GetTrainerType(const MapObject *trainerMapObj)
     return trainerType;
 }
 
-static int GetTrainerDistToPlayer(const MapObject *trainerMapObj, PlayerAvatar *playerAvatar, enum FaceDirection *direction)
+static int GetTrainerDistToPlayer(const MapObject *trainerMapObj, PlayerAvatar *playerAvatar, enum Direction *direction)
 {
     int trainerSightRange;
-    enum FaceDirection trainerFaceDir;
+    enum Direction trainerFaceDir;
     int playerX, playerZ, distance;
 
     int trainerType = GetTrainerType(trainerMapObj);
@@ -230,7 +230,7 @@ static int GetTrainerDistToPlayer(const MapObject *trainerMapObj, PlayerAvatar *
     return DISTANCE_INVALID;
 }
 
-int MapObject_GetDistanceToPlayer(const MapObject *mapObj, PlayerAvatar *playerAvatar, enum FaceDirection direction, int range)
+int MapObject_GetDistanceToPlayer(const MapObject *mapObj, PlayerAvatar *playerAvatar, enum Direction direction, int range)
 {
     int playerX = PlayerAvatar_GetXPos(playerAvatar);
     int playerZ = PlayerAvatar_GetZPos(playerAvatar);
@@ -245,7 +245,7 @@ int MapObject_GetDistanceToPlayer(const MapObject *mapObj, PlayerAvatar *playerA
     return distance;
 }
 
-static int GetDistanceToPlayerFromDir(const MapObject *mapObj, enum FaceDirection direction, int range, int playerX, int playerZ, int unused)
+static int GetDistanceToPlayerFromDir(const MapObject *mapObj, enum Direction direction, int range, int playerX, int playerZ, int unused)
 {
     return sGetMapObjDistToPlayerFuncs[direction](mapObj, range, playerX, playerZ, unused);
 }
@@ -310,7 +310,7 @@ static int GetDistanceEast(const MapObject *mapObj, int range, int playerX, int 
     return DISTANCE_INVALID;
 }
 
-static BOOL IsPathInterrupted(const MapObject *mapObj, enum FaceDirection direction, int distance)
+static BOOL IsPathInterrupted(const MapObject *mapObj, enum Direction direction, int distance)
 {
     u32 collisionFlags;
 
@@ -390,7 +390,7 @@ BOOL FieldSystem_IsTrainerDefeated(FieldSystem *fieldSystem, MapObject *mapObj)
     return FALSE;
 }
 
-SysTask *TrainerEncounter_StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum FaceDirection direction, int sightRange, int unused, int approachType, int approachNum)
+SysTask *TrainerEncounter_StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum Direction direction, int sightRange, int unused, int approachType, int approachNum)
 {
     return StartApproachingTrainerTask(fieldSystem, mapObj, playerAvatar, direction, sightRange, unused, approachType, approachNum);
 }
@@ -406,7 +406,7 @@ void TrainerEncounter_FreeApproachingTrainerTask(SysTask *task)
     FreeApproachingTrainerTask(task);
 }
 
-static SysTask *StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum FaceDirection direction, int sightRange, int unused, int approachType, int approachNum)
+static SysTask *StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum Direction direction, int sightRange, int unused, int approachType, int approachNum)
 {
     SysTask *task;
     ApproachingTrainerData *data = Heap_AllocAtEnd(HEAP_ID_FIELD1, sizeof(ApproachingTrainerData));

@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
 #define POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
 
-enum FaceDirection {
+enum Direction {
     DIR_NONE = -1,
     DIR_NORTH,
     DIR_SOUTH,

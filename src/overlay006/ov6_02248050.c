@@ -105,7 +105,7 @@ static void ov6_022480BC(PlayerAvatar *const playerAvatar, Easy3DObject *param1)
 
     int xPos = PlayerAvatar_GetXPos(playerAvatar);
     int yPos = PlayerAvatar_GetZPos(playerAvatar);
-    enum FaceDirection dir = PlayerAvatar_GetFacingDir(playerAvatar);
+    enum Direction dir = PlayerAvatar_GetFacingDir(playerAvatar);
 
     switch (dir) {
     case DIR_NORTH:

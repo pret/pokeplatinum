@@ -34,9 +34,9 @@ enum DistWorldSurfMountRendererFlagMask {
 
 void *DistWorldSurfMountRenderer_New(FieldEffectManager *fieldEffMan);
 void DistWorldSurfMountRenderer_Free(void *context);
-OverworldAnimManager *DistWorldSurfMountRenderer_HandleSurfBegin(PlayerAvatar *playerAvatar, int mountTileX, int mountTileY, int mountTileZ, enum FaceDirection dir, BOOL syncPos, enum AvatarDistortionState avatarDistortionState);
+OverworldAnimManager *DistWorldSurfMountRenderer_HandleSurfBegin(PlayerAvatar *playerAvatar, int mountTileX, int mountTileY, int mountTileZ, enum Direction dir, BOOL syncPos, enum AvatarDistortionState avatarDistortionState);
 Simple3DRotationAngles *DistWorldSurfMountRenderer_GetSurfMountRotationAngles(OverworldAnimManager *animMan);
-void DistWorldSurfMountRenderer_SetFixedRotationAngles(OverworldAnimManager *animMan, enum FaceDirection dir, enum AvatarDistortionState avatarDistortionState);
+void DistWorldSurfMountRenderer_SetFixedRotationAngles(OverworldAnimManager *animMan, enum Direction dir, enum AvatarDistortionState avatarDistortionState);
 void DistWorldSurfMountRenderer_SetFlags(OverworldAnimManager *animMan, int mask);
 void DistWorldSurfMountRenderer_ClearFlags(OverworldAnimManager *animMan, int mask);
 VecFx32 *DistWorldSurfMountRenderer_GetExternalSpritePosOffsetPtr(OverworldAnimManager *animMan);

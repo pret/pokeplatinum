@@ -723,7 +723,7 @@ void sub_02064C48(MapObject *mapObj)
 
 static int sub_02064C6C(MapObject *mapObj, UnkStruct_02064C28 *param1)
 {
-    enum FaceDirection dir = MapObject_GetInitialDir(mapObj);
+    enum Direction dir = MapObject_GetInitialDir(mapObj);
 
     if (param1->unk_02 == 1) {
         dir = Direction_GetOpposite(dir);
@@ -1097,7 +1097,7 @@ static int sub_02065124(MapObject *mapObj, UnkStruct_0206502C *param1)
     if (MapObject_GetTrainerType(mapObj) == 0xa) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
         PlayerAvatar *playerAvatar = FieldSystem_GetPlayerAvatar(fieldSystem);
-        enum FaceDirection dir = MapObject_GetFacingDir(mapObj);
+        enum Direction dir = MapObject_GetFacingDir(mapObj);
         int v3 = MapObject_GetDataAt(mapObj, 0);
         int v4 = MapObject_GetDistanceToPlayer(mapObj, playerAvatar, dir, v3);
 
