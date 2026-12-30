@@ -482,7 +482,7 @@ Overlay overlay5
 	Object src/overlay005/field_effect_manager.c
 	Object src/overlay005/ov5_021DFB54.c
 	Object src/overlay005/ov5_021E1154.c
-	Object src/overlay005/ov5_021E135C.c
+	Object src/overlay005/field_warp_animation.c
 	Object src/overlay005/map_prop.c
 	Object src/overlay005/signpost.c
 	Object src/overlay005/save_info_window.c

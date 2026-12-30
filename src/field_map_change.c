@@ -15,8 +15,8 @@
 
 #include "field/field_system.h"
 #include "overlay005/field_bottom_screen.h"
+#include "overlay005/field_warp_animation.h"
 #include "overlay005/map_name_popup.h"
-#include "overlay005/ov5_021E135C.h"
 #include "overlay005/save_info_window.h"
 #include "overlay005/struct_ov5_021D432C_decl.h"
 #include "overlay006/field_warp.h"
@@ -117,7 +117,7 @@ typedef struct MapChangeWarpData {
 
 typedef struct MapChangeUnionData {
     int state;
-    BOOL unk_04;
+    BOOL warpFinished;
     Location location;
 } MapChangeUnionData;
 
@@ -634,7 +634,7 @@ static BOOL FieldTask_LoadMapFromError(FieldTask *task)
         break;
     case 3:
         errorData->finishedFlag = FALSE;
-        FieldSystem_StartWarpAnimation(fieldSystem, 0, &errorData->finishedFlag);
+        FieldSystem_StartWarpAnimation(fieldSystem, FALSE, &errorData->finishedFlag);
         (*state)++;
         break;
     case 4:
@@ -1077,7 +1077,7 @@ static BOOL FieldTask_MapChangeWarp(FieldTask *task)
 
     switch (mapChangeWarpData->state) {
     case 0:
-        FieldSystem_StartWarpAnimation(fieldSystem, 1, &mapChangeWarpData->warpFinished);
+        FieldSystem_StartWarpAnimation(fieldSystem, TRUE, &mapChangeWarpData->warpFinished);
         mapChangeWarpData->state++;
         break;
     case 1:
@@ -1102,7 +1102,7 @@ static BOOL FieldTask_MapChangeWarp(FieldTask *task)
         break;
     case 4:
         mapChangeWarpData->warpFinished = FALSE;
-        FieldSystem_StartWarpAnimation(fieldSystem, 0, &mapChangeWarpData->warpFinished);
+        FieldSystem_StartWarpAnimation(fieldSystem, FALSE, &mapChangeWarpData->warpFinished);
         mapChangeWarpData->state++;
         break;
     case 5:
@@ -1441,11 +1441,11 @@ static BOOL FieldTask_ChangeMapUnionRoom_Exit(FieldTask *task)
     switch (*state) {
     case 0:
         FieldBGM_TryFadeIn(fieldSystem, v3->mapHeaderID);
-        FieldSystem_StartWarpAnimation(fieldSystem, 1, &mapChangeData->unk_04);
+        FieldSystem_StartWarpAnimation(fieldSystem, TRUE, &mapChangeData->warpFinished);
         (*state)++;
         break;
     case 1:
-        if (mapChangeData->unk_04) {
+        if (mapChangeData->warpFinished) {
             FieldTransition_FinishMap(task);
             (*state)++;
         }
@@ -1522,12 +1522,12 @@ static BOOL FieldTask_ChangeMapUnionRoom_Enter(FieldTask *task)
         (*state)++;
         break;
     case 4:
-        mapChangeData->unk_04 = 0;
-        FieldSystem_StartWarpAnimation(fieldSystem, 0, &mapChangeData->unk_04);
+        mapChangeData->warpFinished = FALSE;
+        FieldSystem_StartWarpAnimation(fieldSystem, FALSE, &mapChangeData->warpFinished);
         (*state)++;
         break;
     case 5:
-        if (mapChangeData->unk_04) {
+        if (mapChangeData->warpFinished) {
             (*state)++;
         }
         break;
