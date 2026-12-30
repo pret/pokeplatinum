@@ -583,7 +583,7 @@ static BOOL ScrCmd_GetPreviousMapID(ScriptContext *ctx);
 static BOOL ScrCmd_GetCurrentMapID(ScriptContext *ctx);
 static BOOL ScrCmd_StartEndSafariGame(ScriptContext *ctx);
 static BOOL ScrCmd_WarpToColosseum(ScriptContext *ctx);
-static BOOL ScrCmd_204(ScriptContext *ctx);
+static BOOL ScrCmd_WarpOutOfColosseum(ScriptContext *ctx);
 static BOOL ScrCmd_205(ScriptContext *ctx);
 static BOOL ScrCmd_StartLibraryTV(ScriptContext *ctx);
 static BOOL ScrCmd_StartGreatMarshLookout(ScriptContext *ctx);
@@ -3584,16 +3584,16 @@ static BOOL ScrCmd_WarpToColosseum(ScriptContext *ctx)
     u16 x = ScriptContext_GetVar(ctx);
     u16 z = ScriptContext_GetVar(ctx);
     u16 dir = ScriptContext_ReadHalfWord(ctx);
-    warpID = -1;
+    warpID = WARP_ID_NONE;
 
-    FieldTask_StartChangeMapColosseum(ctx->fieldSystem->task, mapID, warpID, x, z, dir);
+    FieldTask_StartChangeMapColosseum_Enter(ctx->fieldSystem->task, mapID, warpID, x, z, dir);
 
     return TRUE;
 }
 
-static BOOL ScrCmd_204(ScriptContext *ctx)
+static BOOL ScrCmd_WarpOutOfColosseum(ScriptContext *ctx)
 {
-    sub_02054864(ctx->fieldSystem->task);
+    FieldTask_StartChangeMapColosseum_Exit(ctx->fieldSystem->task);
     return TRUE;
 }
 
@@ -4435,7 +4435,7 @@ static BOOL sub_02043A4C(ScriptContext *ctx)
 
 static BOOL ScrCmd_153(ScriptContext *ctx)
 {
-    sub_02054708(ctx->fieldSystem->task);
+    FieldTask_StartChangeMapUnionRoom_Enter(ctx->fieldSystem->task);
     return TRUE;
 }
 
@@ -5015,7 +5015,7 @@ static BOOL ScrCmd_GiveJournal(ScriptContext *ctx)
 
     SystemFlag_HandleJournalAcquired(SaveData_GetVarsFlags(fieldSystem->saveData), HANDLE_FLAG_SET);
     fieldSystem->journalEntry = Journal_GetSavedPage(SaveData_GetJournal(fieldSystem->saveData), 1);
-    sub_02053494(fieldSystem);
+    FieldSystem_CreateJournalEntryTitle(fieldSystem);
 
     return FALSE;
 }

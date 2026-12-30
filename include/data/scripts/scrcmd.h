@@ -521,7 +521,7 @@ ScriptCommand(SCRCMD_GETPREVIOUSMAPID,                                     ScrCm
 ScriptCommand(SCRCMD_GETCURRENTMAPID,                                      ScrCmd_GetCurrentMapID)
 ScriptCommand(SCRCMD_STARTENDSAFARIGAME,                                   ScrCmd_StartEndSafariGame)
 ScriptCommand(SCRCMD_WARPTOCOLOSSEUM,                                      ScrCmd_WarpToColosseum)
-ScriptCommand(SCRCMD_204,                                                  ScrCmd_204)
+ScriptCommand(SCRCMD_WARPOUTOFCOLOSSEUM,                                   ScrCmd_WarpOutOfColosseum)
 ScriptCommand(SCRCMD_205,                                                  ScrCmd_205)
 ScriptCommand(SCRCMD_STARTGREATMARSHLOOKOUT,                               ScrCmd_StartGreatMarshLookout)
 ScriptCommand(SCRCMD_GETCURNETID,                                          ScrCmd_GetCurNetID)

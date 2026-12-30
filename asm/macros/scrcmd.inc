@@ -2994,8 +2994,8 @@
     .short \dir
     .endm
 
-    .macro ScrCmd_204
-    .short SCRCMD_204
+    .macro WarpOutOfColosseum
+    .short SCRCMD_WARPOUTOFCOLOSSEUM
     .endm
 
     .macro ScrCmd_205

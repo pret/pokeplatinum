@@ -25,7 +25,7 @@ CommunicationClub_EndCommunication:
     ScrCmd_135 94
     CloseMessage
     ScrCmd_2BB
-    ScrCmd_204
+    WarpOutOfColosseum
     ReleaseAll
     End
 
