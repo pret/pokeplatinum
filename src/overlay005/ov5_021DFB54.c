@@ -299,7 +299,7 @@ static void PlayerAvatar_RequestStateCycle(PlayerAvatar *playerAvatar)
 
 static void PlayerAvatar_RequestStateSurf(PlayerAvatar *playerAvatar)
 {
-    int v0, v1;
+    int v0, dir;
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
     enum AvatarDistortionState distortionState = PlayerAvatar_MapDistortionState(playerAvatar);
@@ -312,16 +312,16 @@ static void PlayerAvatar_RequestStateSurf(PlayerAvatar *playerAvatar)
     PlayerAvatar_SetSurfMountAnimManager(playerAvatar, NULL);
 
     if (PlayerAvatar_DistortionStateOnFloor(playerAvatar) == TRUE) {
-        v1 = PlayerAvatar_GetFacingDir(playerAvatar);
+        dir = PlayerAvatar_GetFacingDir(playerAvatar);
     } else {
-        v1 = PlayerAvatar_GetMovingDir(playerAvatar);
+        dir = PlayerAvatar_GetMovingDir(playerAvatar);
     }
 
     if (distortionState == AVATAR_DISTORTION_STATE_NONE) {
-        v5 = SurfMountRenderer_HandleSurfBegin(mapObj, 0, 0, v1, TRUE);
+        v5 = SurfMountRenderer_HandleSurfBegin(mapObj, 0, 0, dir, TRUE);
         v0 = PLAYER_AVATAR_SURFING;
     } else {
-        v5 = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, 0, 0, 0, v1, 1, distortionState);
+        v5 = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, 0, 0, 0, dir, 1, distortionState);
         v0 = PLAYER_AVATAR_DISTORTION_WORLD_SURF;
     }
 

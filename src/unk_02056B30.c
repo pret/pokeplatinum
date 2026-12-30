@@ -340,13 +340,13 @@ static BOOL sub_02056F1C(FieldTask *taskMan)
 
     switch (v1->unk_04) {
     case 0: {
-        int v3 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+        int dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
         v2 = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
 
-        if (v3 == 2) {
+        if (dir == DIR_WEST) {
             LocalMapObj_SetAnimationCode(v2, MOVEMENT_ACTION_WALK_SLOW_WEST);
-        } else if (v3 == 3) {
+        } else if (dir == DIR_EAST) {
             LocalMapObj_SetAnimationCode(v2, MOVEMENT_ACTION_WALK_SLOW_EAST);
         } else {
             GF_ASSERT(FALSE);
@@ -544,13 +544,11 @@ static BOOL sub_02057218(FieldTask *taskMan)
         v2 = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
 
         if (1) {
-            int v3;
+            int direction = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
-            v3 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
-
-            if (v3 == 2) {
+            if (direction == DIR_WEST) {
                 LocalMapObj_SetAnimationCode(v2, MOVEMENT_ACTION_WALK_SLOW_WEST);
-            } else if (v3 == 3) {
+            } else if (direction == DIR_EAST) {
                 LocalMapObj_SetAnimationCode(v2, MOVEMENT_ACTION_WALK_SLOW_EAST);
             } else {
                 GF_ASSERT(FALSE);
@@ -604,13 +602,13 @@ static BOOL sub_020572B8(FieldTask *taskMan)
 
 static void sub_02057300(FieldSystem *fieldSystem)
 {
-    int v0;
+    int dir;
     VecFx32 v1;
 
-    v0 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     PlayerAvatar_GetPosPtr(fieldSystem->playerAvatar, &v1);
 
-    if (v0 == 3) {
+    if (dir == DIR_EAST) {
         v1.x -= (FX32_ONE * 16);
     } else {
         v1.x += (FX32_ONE * 16);
@@ -618,18 +616,18 @@ static void sub_02057300(FieldSystem *fieldSystem)
 
     v1.y = TerrainCollisionManager_GetHeight(fieldSystem, v1.y, v1.x, v1.z, NULL);
 
-    PlayerAvatar_SetPosDirFromVec(fieldSystem->playerAvatar, &v1, v0);
+    PlayerAvatar_SetPosDirFromVec(fieldSystem->playerAvatar, &v1, dir);
     Camera_SetTargetAndUpdatePosition(PlayerAvatar_GetPos(fieldSystem->playerAvatar), fieldSystem->camera);
     Camera_TrackTarget(PlayerAvatar_GetPos(fieldSystem->playerAvatar), fieldSystem->camera);
 }
 
 static void sub_02057368(FieldSystem *fieldSystem)
 {
-    int v0, v1, v2;
+    int v0, v1, dir;
     VecFx32 v3;
     u8 v4;
 
-    v2 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     PlayerAvatar_GetPosPtr(fieldSystem->playerAvatar, &v3);
 
     v0 = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
@@ -638,17 +636,17 @@ static void sub_02057368(FieldSystem *fieldSystem)
 
     if (TileBehavior_IsWarpStairsEast(v4)) {
         v3.x += (FX32_ONE * 16);
-        v2 = 2;
+        dir = DIR_WEST;
     } else if (TileBehavior_IsWarpStairsWest(v4)) {
         v3.x -= (FX32_ONE * 16);
-        v2 = 3;
+        dir = DIR_EAST;
     } else {
         (void)0;
     }
 
     v3.y = TerrainCollisionManager_GetHeight(fieldSystem, v3.y, v3.x, v3.z, NULL);
 
-    PlayerAvatar_SetPosDirFromVec(fieldSystem->playerAvatar, &v3, v2);
+    PlayerAvatar_SetPosDirFromVec(fieldSystem->playerAvatar, &v3, dir);
     Camera_SetTargetAndUpdatePosition(PlayerAvatar_GetPos(fieldSystem->playerAvatar), fieldSystem->camera);
     Camera_TrackTarget(PlayerAvatar_GetPos(fieldSystem->playerAvatar), fieldSystem->camera);
 }

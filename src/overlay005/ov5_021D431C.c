@@ -593,7 +593,7 @@ BOOL ov5_021D4858(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, cons
     return 0;
 }
 
-BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, const u8 param2)
+BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, const u8 dir)
 {
     MapObject *v0;
 
@@ -610,7 +610,7 @@ BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, cons
             pokecenter_stair_down_right_nsbmd
         };
 
-        if (param2 == 2) {
+        if (dir == DIR_WEST) {
             TerrainCollisionHitbox_Init(param1->unk_14, param1->unk_18, -1, 0, 2, 1, &v3);
         } else {
             TerrainCollisionHitbox_Init(param1->unk_14, param1->unk_18, 0, 0, 2, 1, &v3);
@@ -647,7 +647,7 @@ BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, cons
         if (LocalMapObj_IsAnimationSet(v0) == 1) {
             int v8;
 
-            if (param2 == 2) {
+            if (dir == DIR_WEST) {
                 v8 = 0xa;
             } else {
                 v8 = 0xb;
@@ -882,7 +882,7 @@ BOOL ov5_021D4E10(FieldTask *param0)
     case 0:
         v0 = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
 
-        if (PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar) == 1) {
+        if (PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar) == DIR_SOUTH) {
             MapObject_SetHidden(v0, 1);
             (v2->unk_00) = 1;
         } else {
@@ -1006,13 +1006,13 @@ BOOL ov5_021D5020(FieldTask *param0)
 
     switch (v2->unk_00) {
     case 0: {
-        u8 v3;
+        u8 dir;
         u8 v4;
 
         v0 = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        v3 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+        dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
-        if (v3 == 1) {
+        if (dir == DIR_SOUTH) {
             MapObject_SetHidden(v0, 1);
             (v2->unk_00) = 1;
         } else {
@@ -1028,17 +1028,17 @@ BOOL ov5_021D5020(FieldTask *param0)
             Camera_AdjustFOV(-96, fieldSystem->camera);
         }
 
-        switch (v3) {
-        case 0:
+        switch (dir) {
+        case DIR_NORTH:
             v4 = 3;
             break;
-        case 1:
+        case DIR_SOUTH:
             v4 = 5;
             break;
-        case 2:
+        case DIR_WEST:
             v4 = 7;
             break;
-        case 3:
+        case DIR_EAST:
             v4 = 39;
             break;
         default:
@@ -1085,13 +1085,13 @@ BOOL ov5_021D5150(FieldTask *param0)
 
     switch (v2->unk_00) {
     case 0: {
-        u8 v3;
+        u8 dir;
         u8 v4;
 
         v0 = PlayerAvatar_GetMapObject(fieldSystem->playerAvatar);
-        v3 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+        dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
-        if (v3 == 1) {
+        if (dir == DIR_SOUTH) {
             MapObject_SetHidden(v0, 1);
             (v2->unk_00) = 1;
         } else {

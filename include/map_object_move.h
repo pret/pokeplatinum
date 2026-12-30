@@ -34,7 +34,7 @@ int MapObject_SetTileBehaviors(MapObject *mapObj);
 void VecFx32_StepDirection(int param0, VecFx32 *vec, fx32 val);
 void VecFx32_SetPosFromMapCoords(int x, int z, VecFx32 *outVec);
 void sub_02064464(MapObject *mapObj);
-int Direction_GetOpposite(int param0);
+int Direction_GetOpposite(int dir);
 int GetDirectionBetweenPoints(int xSrc, int zSrc, int xDst, int zDst);
 int MapObject_RecalculatePositionHeight(FieldSystem *fieldSystem, VecFx32 *pos);
 int MapObject_RecalculatePositionHeightEx(FieldSystem *fieldSystem, VecFx32 *pos, int dynamicHeightCalculationEnabled);

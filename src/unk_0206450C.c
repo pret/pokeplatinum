@@ -283,7 +283,7 @@ static void sub_02064668(MapObject *mapObj, int param1, int param2, int param3)
 
 void sub_02064690(MapObject *mapObj)
 {
-    int v0;
+    int dir;
     UnkStruct_02064668 *v1 = sub_02062A78(mapObj);
 
     switch (v1->unk_00) {
@@ -291,10 +291,10 @@ void sub_02064690(MapObject *mapObj)
         sub_02062D10(mapObj);
         MapObject_SetEndMovementOff(mapObj);
 
-        v0 = MapObject_GetFacingDir(mapObj);
-        v0 = MovementAction_TurnActionTowardsDir(v0, MOVEMENT_ACTION_FACE_NORTH);
+        dir = MapObject_GetFacingDir(mapObj);
+        dir = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_FACE_NORTH);
 
-        sub_02065668(mapObj, v0);
+        sub_02065668(mapObj, dir);
 
         v1->unk_00++;
         break;
@@ -314,18 +314,18 @@ void sub_02064690(MapObject *mapObj)
 
         v1->unk_00++;
     case 3:
-        v0 = sub_02065330(v1->unk_0C, -1);
-        MapObject_TryFaceAndTurn(mapObj, v0);
+        dir = sub_02065330(v1->unk_0C, -1);
+        MapObject_TryFaceAndTurn(mapObj, dir);
 
         if (v1->unk_04 == 1) {
-            if (sub_0206489C(mapObj, v0) == 0) {
+            if (sub_0206489C(mapObj, dir) == 0) {
                 v1->unk_00 = 0;
                 break;
             }
         }
 
         {
-            u32 v2 = sub_02063EBC(mapObj, v0);
+            u32 v2 = sub_02063EBC(mapObj, dir);
 
             if (v2 != 0) {
                 if (v1->unk_04 == 2) {
@@ -340,9 +340,9 @@ void sub_02064690(MapObject *mapObj)
             }
         }
 
-        v0 = MovementAction_TurnActionTowardsDir(v0, v1->unk_08);
+        dir = MovementAction_TurnActionTowardsDir(dir, v1->unk_08);
 
-        sub_02065668(mapObj, v0);
+        sub_02065668(mapObj, dir);
         sub_02062D04(mapObj);
 
         v1->unk_00++;
@@ -764,16 +764,16 @@ static int sub_02064CA8(MapObject *mapObj, UnkStruct_02064C28 *param1)
     }
 
     {
-        int v5, v6;
+        int dir, v6;
         u32 v7;
 
-        v5 = MapObject_GetMovingDir(mapObj);
-        v7 = sub_02063EBC(mapObj, v5);
+        dir = MapObject_GetMovingDir(mapObj);
+        v7 = sub_02063EBC(mapObj, dir);
 
         if (v7 & (1 << 0)) {
             param1->unk_02 = 1;
-            v5 = Direction_GetOpposite(v5);
-            v7 = sub_02063EBC(mapObj, v5);
+            dir = Direction_GetOpposite(dir);
+            v7 = sub_02063EBC(mapObj, dir);
         }
 
         v6 = 0xc;
@@ -782,7 +782,7 @@ static int sub_02064CA8(MapObject *mapObj, UnkStruct_02064C28 *param1)
             v6 = 0x20;
         }
 
-        v6 = MovementAction_TurnActionTowardsDir(v5, v6);
+        v6 = MovementAction_TurnActionTowardsDir(dir, v6);
         sub_02065668(mapObj, v6);
 
         if (sub_0206553C(mapObj) == 1) {
@@ -951,31 +951,31 @@ static int sub_02064EEC(MapObject *mapObj, UnkStruct_02064D98 *param1)
 
     {
         const int *v8;
-        int v9, v10;
+        int dir, v10;
         u32 v11;
 
         v8 = sub_02065358(param1->unk_04);
-        v9 = v8[param1->unk_01];
+        dir = v8[param1->unk_01];
 
-        MapObject_Turn(mapObj, v9);
+        MapObject_Turn(mapObj, dir);
 
         if (sub_0206553C(mapObj) == 0) {
-            MapObject_TryFace(mapObj, v9);
+            MapObject_TryFace(mapObj, dir);
         }
 
-        v11 = sub_02063EBC(mapObj, v9);
+        v11 = sub_02063EBC(mapObj, dir);
 
         if (v11 & (1 << 0)) {
             param1->unk_01++;
-            v9 = v8[param1->unk_01];
+            dir = v8[param1->unk_01];
 
-            MapObject_Turn(mapObj, v9);
+            MapObject_Turn(mapObj, dir);
 
             if (sub_0206553C(mapObj) == 0) {
-                MapObject_TryFace(mapObj, v9);
+                MapObject_TryFace(mapObj, dir);
             }
 
-            v11 = sub_02063EBC(mapObj, v9);
+            v11 = sub_02063EBC(mapObj, dir);
         }
 
         v10 = 0xc;
@@ -984,7 +984,7 @@ static int sub_02064EEC(MapObject *mapObj, UnkStruct_02064D98 *param1)
             v10 = 0x20;
         }
 
-        v10 = MovementAction_TurnActionTowardsDir(v9, v10);
+        v10 = MovementAction_TurnActionTowardsDir(dir, v10);
         sub_02065668(mapObj, v10);
 
         if (sub_0206553C(mapObj) == 1) {

@@ -48,7 +48,7 @@ typedef struct {
 
 typedef struct {
     u8 unk_00;
-    s8 unk_01;
+    s8 direction;
     u8 unk_02;
     u8 unk_03;
 } UnkStruct_0206A23C;
@@ -546,7 +546,7 @@ static void sub_0206A23C(MapObject *mapObj, int param1, u32 param2)
 {
     UnkStruct_0206A23C *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_0206A23C)));
 
-    v0->unk_01 = -1;
+    v0->direction = DIR_NONE;
     v0->unk_02 = param2;
 
     MapObject_TryFace(mapObj, 0);
@@ -627,10 +627,10 @@ static int sub_0206A30C(MapObject *mapObj, UnkStruct_0206A23C *param1)
 
 static int sub_0206A324(MapObject *mapObj, UnkStruct_0206A23C *param1)
 {
-    if (param1->unk_01 == -1) {
+    if (param1->direction == DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
 
-        param1->unk_01 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+        param1->direction = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     }
 
     sub_02062D10(mapObj);
@@ -640,32 +640,32 @@ static int sub_0206A324(MapObject *mapObj, UnkStruct_0206A23C *param1)
     return 1;
 }
 
-static u32 sub_0206A354(MapObject *mapObj, int param1)
+static u32 sub_0206A354(MapObject *mapObj, int dir)
 {
-    u32 v0 = MapObject_GetTileBehaviorFromDir(mapObj, param1);
+    u32 v0 = MapObject_GetTileBehaviorFromDir(mapObj, dir);
 
     if (TileBehavior_IsVeryTallGrass(v0) == 0) {
         v0 = (1 << 1);
     }
 
-    v0 |= sub_02063EBC(mapObj, param1);
+    v0 |= sub_02063EBC(mapObj, dir);
     return v0;
 }
 
-static void sub_0206A37C(MapObject *mapObj, int param1, int param2, u32 param3)
+static void sub_0206A37C(MapObject *mapObj, int dir, int param2, u32 param3)
 {
     u32 v0;
 
     if (param3 == 0) {
-        v0 = sub_02063EBC(mapObj, param1);
+        v0 = sub_02063EBC(mapObj, dir);
     } else {
-        v0 = sub_0206A354(mapObj, param1);
+        v0 = sub_0206A354(mapObj, dir);
     }
 
     if (v0 != 0) {
-        param2 = MovementAction_TurnActionTowardsDir(param1, MOVEMENT_ACTION_FACE_NORTH);
+        param2 = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_FACE_NORTH);
     } else {
-        param2 = MovementAction_TurnActionTowardsDir(param1, param2);
+        param2 = MovementAction_TurnActionTowardsDir(dir, param2);
         sub_02062D04(mapObj);
     }
 
@@ -676,29 +676,29 @@ static int sub_0206A3BC(MapObject *mapObj, UnkStruct_0206A23C *param1)
 {
     int v0;
     FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
-    int v2 = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    int dir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     u32 v3 = PlayerAvatar_GetMovementActionSpeed(fieldSystem->playerAvatar);
 
     switch (v3) {
     case PLAYER_ACTION_SPEED_NONE:
     case PLAYER_ACTION_SPEED_NOT_MOVING:
-        v0 = MovementAction_TurnActionTowardsDir(v2, MOVEMENT_ACTION_FACE_NORTH);
+        v0 = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_FACE_NORTH);
         sub_02065668(mapObj, v0);
         break;
     case PLAYER_ACTION_SPEED_SLOWER:
-        sub_0206A37C(mapObj, v2, MOVEMENT_ACTION_WALK_SLOWER_NORTH, param1->unk_02);
+        sub_0206A37C(mapObj, dir, MOVEMENT_ACTION_WALK_SLOWER_NORTH, param1->unk_02);
         break;
     case PLAYER_ACTION_SPEED_SLOW:
-        sub_0206A37C(mapObj, v2, MOVEMENT_ACTION_WALK_SLOW_NORTH, param1->unk_02);
+        sub_0206A37C(mapObj, dir, MOVEMENT_ACTION_WALK_SLOW_NORTH, param1->unk_02);
         break;
     case PLAYER_ACTION_SPEED_NORMAL:
-        sub_0206A37C(mapObj, v2, MOVEMENT_ACTION_WALK_NORMAL_NORTH, param1->unk_02);
+        sub_0206A37C(mapObj, dir, MOVEMENT_ACTION_WALK_NORMAL_NORTH, param1->unk_02);
         break;
     case PLAYER_ACTION_SPEED_FAST:
-        sub_0206A37C(mapObj, v2, MOVEMENT_ACTION_WALK_FAST_NORTH, param1->unk_02);
+        sub_0206A37C(mapObj, dir, MOVEMENT_ACTION_WALK_FAST_NORTH, param1->unk_02);
         break;
     case PLAYER_ACTION_SPEED_FASTER:
-        sub_0206A37C(mapObj, v2, MOVEMENT_ACTION_WALK_FASTER_NORTH, param1->unk_02);
+        sub_0206A37C(mapObj, dir, MOVEMENT_ACTION_WALK_FASTER_NORTH, param1->unk_02);
         break;
     }
 
@@ -898,14 +898,14 @@ static int sub_0206A5D4(MapObject *mapObj, int param1, int param2)
     return param1;
 }
 
-static u32 sub_0206A60C(MapObject *mapObj, int *param1, int param2)
+static u32 sub_0206A60C(MapObject *mapObj, int *dir, int param2)
 {
     u32 v0;
 
-    *param1 = sub_0206A5D4(mapObj, *param1, param2);
+    *dir = sub_0206A5D4(mapObj, *dir, param2);
 
-    if (*param1 != -1) {
-        v0 = sub_02063EBC(mapObj, *param1);
+    if (*dir != -1) {
+        v0 = sub_02063EBC(mapObj, *dir);
         return v0;
     }
 
