@@ -3552,7 +3552,7 @@ BOOL VeilstoneGym_HitPunchingBag(FieldSystem *fieldSystem)
     }
 
     int x, z, bagTravelDistance;
-    int playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum FaceDirection playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     VeilstoneGymSystem *gymSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     PlayerAvatar_MoveCoordsInDirection(fieldSystem->playerAvatar, playerDir, &x, &z);
