@@ -1376,7 +1376,7 @@ static void InitMapObjectFlags(DistWorldSystem *system);
 static void Dummy02249F98(DistWorldSystem *system);
 static void CameraInit(DistWorldSystem *system);
 static void CameraFree(DistWorldSystem *system);
-static void CameraTransitionTask(SysTask *sysTask, void *sysTaskParam);
+static void Task_CameraTransition(SysTask *sysTask, void *sysTaskParam);
 static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAngleTemplate *cameraAngleTemplate);
 static void InitMapObjectRotatorManager(DistWorldSystem *system, int rotatorCount);
 static void DistWorldMapObjectRotatorManager_PrepareRotator(DistWorldMapObjectRotatorManager *mapObjRotatorMan, DistWorldMapObjectRotator *mapObjRotator, Billboard *billboard);
@@ -1398,7 +1398,7 @@ static void InitPlayer(DistWorldSystem *system);
 static void ResetPlayer(DistWorldSystem *system);
 static BOOL HandleFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
 static void CreateJumpOnFloatingPlatformTask(DistWorldSystem *system, const DistWorldFloatingPlatformJumpPointTemplate *template);
-static BOOL JumpOnFloatingPlatform(FieldTask *task);
+static BOOL FieldTask_JumpOnFloatingPlatform(FieldTask *task);
 static BOOL TickJumpOnFloatingPlatformMovementAnimation(DistWorldFloatingPlatformJumpTaskContext *ctx, MapObject *playerMapObj);
 static void InitSkyBackground(DistWorldSystem *system);
 static void FinishSkyBackground(DistWorldSystem *system);
@@ -1513,7 +1513,7 @@ static void LoadFloor(DistWorldSystem *system, DistWorldMovingPlatformPropAnimat
 static BOOL IsFloorLoaderActive(DistWorldSystem *system);
 static BOOL HandleElevatorPlatformPropAnimatorAt(DistWorldSystem *system, int playerX, int playerY, int playerZ);
 static void CreateElevatorPlatformHandlerTask(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
-static BOOL CallElevatorPlatformHandler(FieldTask *task);
+static BOOL FieldTask_CallElevatorPlatformHandler(FieldTask *task);
 static const DistWorldMapConnections *GetConnectionsForMap(int mapHeaderID);
 static void InitPropRenderBuffers(DistWorldSystem *system);
 static void LoadProp3DModel(DistWorldSystem *system, u32 propType);
@@ -2109,7 +2109,7 @@ static void CameraInit(DistWorldSystem *system)
         Camera_AdjustFOV(DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST, cameraMan->camera);
     }
 
-    cameraMan->transitionTask = SysTask_Start(CameraTransitionTask, system, 0);
+    cameraMan->transitionTask = SysTask_Start(Task_CameraTransition, system, 0);
 }
 
 static void CameraFree(DistWorldSystem *system)
@@ -2123,7 +2123,7 @@ static void CameraFree(DistWorldSystem *system)
     }
 }
 
-static void CameraTransitionTask(SysTask *sysTask, void *sysTaskParam)
+static void Task_CameraTransition(SysTask *sysTask, void *sysTaskParam)
 {
     DistWorldSystem *system = sysTaskParam;
     DistWorldCameraManager *cameraMan = &system->cameraMan;
@@ -2778,10 +2778,10 @@ static void CreateJumpOnFloatingPlatformTask(DistWorldSystem *system, const Dist
         ctx->positionIncrementVecAbs.z = -ctx->positionIncrementVecAbs.z;
     }
 
-    FieldSystem_CreateTask(system->fieldSystem, JumpOnFloatingPlatform, system);
+    FieldSystem_CreateTask(system->fieldSystem, FieldTask_JumpOnFloatingPlatform, system);
 }
 
-static BOOL JumpOnFloatingPlatform(FieldTask *task)
+static BOOL FieldTask_JumpOnFloatingPlatform(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     DistWorldSystem *system = FieldTask_GetEnv(task);
@@ -5172,10 +5172,10 @@ static void CreateElevatorPlatformHandlerTask(DistWorldSystem *system, DistWorld
     DistWorldElevatorPlatform *elevatorPlatform = InitFieldTaskContext(system, sizeof(DistWorldElevatorPlatform));
     elevatorPlatform->animator = animator;
 
-    FieldSystem_CreateTask(system->fieldSystem, CallElevatorPlatformHandler, system);
+    FieldSystem_CreateTask(system->fieldSystem, FieldTask_CallElevatorPlatformHandler, system);
 }
 
-static BOOL CallElevatorPlatformHandler(FieldTask *task)
+static BOOL FieldTask_CallElevatorPlatformHandler(FieldTask *task)
 {
     int handlerRes;
     DistWorldSystem *system = FieldTask_GetEnv(task);
