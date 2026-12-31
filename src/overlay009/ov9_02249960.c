@@ -3556,7 +3556,7 @@ static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animType)
     GF_ASSERT(animType != PROP_ANIM_TYPE_COUNT);
 
     for (int i = 0; i < ghostPropMan->templateCount; i++) {
-        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == 1) {
+        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
             u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
             const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
@@ -3569,7 +3569,7 @@ static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animType)
     ghostPropMan = &system->inactiveGhostPropMan;
 
     for (int i = 0; i < ghostPropMan->templateCount; i++) {
-        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == 1) {
+        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
             u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
             const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
@@ -4407,11 +4407,9 @@ static u32 GetCurrentFloatingPlatformTypeSafely(DistWorldSystem *system, int til
 
     const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
 
-    if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds) == FALSE) {
-        return FLOATING_PLATFORM_TYPE_FLOOR;
-    }
-
-    return currentFloatingPlatform->type;
+    return !DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds)
+        ? FLOATING_PLATFORM_TYPE_FLOOR
+        : currentFloatingPlatform->type;
 }
 
 static void LoadFloatingPlatformTerrainAttributes(DistWorldSystem *system, u32 distortionWorldAttrID)
@@ -4449,7 +4447,7 @@ static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int
 
     DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
 
-    if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds) == 0) {
+    if (!DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds)) {
         return OUT_OF_BOUNDS_TERRAIN_ATTRIBUTES;
     }
 
@@ -5955,7 +5953,7 @@ static DistWorldMovingPlatformPropAnimator *FindUnusedMovingPlatformPropAnimator
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
 
     while (i < MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT) {
-        if (movingPlatformPropMan->animators[i].valid == FALSE) {
+        if (!movingPlatformPropMan->animators[i].valid) {
             return &movingPlatformPropMan->animators[i];
         }
 
@@ -6228,7 +6226,7 @@ static int DistWorldMovingPlatformProp_AnimInit(OverworldAnimManager *animMan, v
     if (userData->isGiratinaRoomElevator == TRUE) {
         VarsFlags *varsFlags = SaveData_GetVarsFlags(userData->system->fieldSystem->saveData);
 
-        if (SystemFlag_CheckDistortionWorldSteppingStones(varsFlags) == FALSE) {
+        if (!SystemFlag_CheckDistortionWorldSteppingStones(varsFlags)) {
             movingPlatformProp->opacity = GHOST_PROP_OPACITY_MIN;
             movingPlatformProp->animated = TRUE;
             movingPlatformProp->hidden = TRUE;
@@ -6280,7 +6278,7 @@ static void DistWorldMovingPlatformProp_AnimRender(OverworldAnimManager *animMan
 {
     DistWorldMovingPlatformProp *movingPlatformProp = context;
 
-    if (movingPlatformProp->hidden == FALSE) {
+    if (!movingPlatformProp->hidden) {
         if (movingPlatformProp->animated == TRUE) {
             const DistWorldMovingPlatformPropUserData *userData = &movingPlatformProp->userData;
 
@@ -6716,7 +6714,7 @@ static void LoadGiratinaShadowPropRenderer(DistWorldSystem *system)
     int rendererAlreadyInit;
     DistWorldGiratinaShadowPropRenderer *giratinaRenderer = &system->giratinaShadowPropRenderer;
 
-    if (giratinaRenderer->valid == FALSE) {
+    if (!giratinaRenderer->valid) {
         giratinaRenderer->renderer = DistWorldPropRenderer_Init(system, PROP_TYPE_GIRATINA_SHADOW, &rendererAlreadyInit);
 
         if (!rendererAlreadyInit) {
@@ -7924,7 +7922,7 @@ static void RecalculateSkyBackgroundDarkness(DistWorldSystem *system)
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     const VecFx32 *playerPos = PlayerAvatar_GetPos(playerAvatar);
 
-    if (skyBg->darknessCalculationDisabled == FALSE) {
+    if (!skyBg->darknessCalculationDisabled) {
         skyBg->darknessLevel = (playerPos->y - MAP_OBJECT_COORD_EDGE_TO_FX32(DISTORTION_WORLD_MIN_Y)) / (MAP_OBJECT_COORD_EDGE_TO_FX32(DISTORTION_WORLD_MAX_Y - DISTORTION_WORLD_MIN_Y) / SKY_BACKGROUND_MAX_DARKNESS);
     }
 

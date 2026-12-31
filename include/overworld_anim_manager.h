@@ -73,7 +73,7 @@ OverworldAnimManager *OverworldAnimManagerList_InitManager(OverworldAnimManagerL
 void OverworldAnimManager_Finish(OverworldAnimManager *manager);
 void OverworldAnimManagerList_Finish(OverworldAnimManagerList *managerList);
 void OverworldAnimManagerList_Render(OverworldAnimManagerList *managerList);
-int OverworldAnimManager_IsActive(const OverworldAnimManager *manager);
+BOOL OverworldAnimManager_IsActive(const OverworldAnimManager *manager);
 void OverworldAnimManager_SetInitFunc(OverworldAnimManager *manager, OverworldAnimManager_InitFunc initFunc);
 int OverworldAnimManager_CallInitFunc(OverworldAnimManager *manager);
 void OverworldAnimManager_SetTickFunc(OverworldAnimManager *manager, OverworldAnimManager_TickFunc tickFunc);
