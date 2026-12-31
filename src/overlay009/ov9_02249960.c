@@ -705,7 +705,7 @@ typedef struct DistWorldGhostPropTrigger {
 } DistWorldGhostPropTrigger;
 
 typedef struct DistWorldFloatingPlatformManager {
-    int currentPlatformIndex;
+    int currPlatformIndex;
     int platformCount;
     DistWorldFloatingPlatformTemplate *templates;
     u32 terrainAttributesSize;
@@ -770,14 +770,14 @@ typedef struct DistWorldMainArchive {
 typedef struct DistWorldCameraTransition {
     BOOL isActive;
     int stepsRemaining;
-    VecFx32 currentAngle;
+    VecFx32 currAngle;
     VecFx32 angleStep;
 } DistWorldCameraTransition;
 
 typedef struct DistWorldCameraManager {
     Camera *camera;
     CameraAngle baseAngle;
-    CameraAngle currentAngle;
+    CameraAngle currAngle;
     CameraAngle targetAngle;
     DistWorldCameraTransition transition;
     SysTask *transitionTask;
@@ -1117,7 +1117,7 @@ typedef struct DistWorldPlatformProp {
     fx32 animDelta;
     fx32 yOffset;
     VecFx32 initialPos;
-    VecFx32 currentPos;
+    VecFx32 currPos;
     DistWorldGhostProp ghostProp;
     DistWorldPropRenderer *renderer;
 } DistWorldPlatformProp;
@@ -1606,7 +1606,7 @@ static void SetSkyBackgroundDarknessCalculationDisabled(DistWorldSystem *system,
 static void SetSkyBackgroundDarknessLevel(DistWorldSystem *system, s16 level);
 static void CalculateTintedColor(GXRgb baseRawColor, GXRgb tintRawColor, u16 tintLevel, GXRgb *outColor);
 static BOOL DistWorldBounds_AreCoordinatesInBounds(int tileX, int tileY, int tileZ, const DistWorldBounds *bounds);
-static int CalculateCameraAngleDelta(u16 currentAngleComponent, u16 targetAngleComponent);
+static int CalculateCameraAngleDelta(u16 currAngleComponent, u16 targetAngleComponent);
 static void ApplyRotationToTarget(s16 *target, s16 angle);
 static void ApplyRotationToTargetFx32(fx32 *target, fx32 angle);
 static void GetPlayerPos(DistWorldSystem *system, int *playerX, int *playerY, int *playerZ);
@@ -1941,12 +1941,12 @@ static void SetPersistedCurrentFloatingPlatformIndex(DistWorldSystem *system, u3
     DistWorldPersistedData *persistedData = system->persistedData;
 
     GF_ASSERT(floatingPlatformIndex < DIST_WORLD_PERSISTED_DATA_CURRENT_FLOATING_PLATFORM_MAX);
-    persistedData->currentFloatingPlatformIndex = floatingPlatformIndex;
+    persistedData->currFloatingPlatformIndex = floatingPlatformIndex;
 }
 
 static u32 GetPersistedCurrentFloatingPlatformIndex(DistWorldSystem *system)
 {
-    return system->persistedData->currentFloatingPlatformIndex;
+    return system->persistedData->currFloatingPlatformIndex;
 }
 
 BOOL DistWorld_DynamicMapFeaturesCheckCollision(FieldSystem *fieldSystem, const int tileX, const int tileZ, const fx32 height, BOOL *isColliding)
@@ -2046,9 +2046,9 @@ void DistWorld_UpdateCameraAngle(FieldSystem *fieldSystem)
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
     DistWorldCameraManager *cameraMan = &system->cameraMan;
 
-    cameraAngle.x = cameraMan->baseAngle.x + cameraMan->currentAngle.x;
-    cameraAngle.y = cameraMan->baseAngle.y + cameraMan->currentAngle.y;
-    cameraAngle.z = cameraMan->baseAngle.z + cameraMan->currentAngle.z;
+    cameraAngle.x = cameraMan->baseAngle.x + cameraMan->currAngle.x;
+    cameraAngle.y = cameraMan->baseAngle.y + cameraMan->currAngle.y;
+    cameraAngle.z = cameraMan->baseAngle.z + cameraMan->currAngle.z;
 
     Camera_SetAngleAroundTarget(&cameraAngle, cameraMan->camera);
 }
@@ -2100,7 +2100,7 @@ static void CameraInit(DistWorldSystem *system)
         cameraMan->targetAngle.y = angleY * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
         cameraMan->targetAngle.z = angleZ * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
 
-        cameraMan->currentAngle = cameraMan->targetAngle;
+        cameraMan->currAngle = cameraMan->targetAngle;
     }
 
     if (DistWorldSystem_GetMapHeaderID(system) != MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
@@ -2135,17 +2135,17 @@ static void Task_CameraTransition(SysTask *sysTask, void *sysTaskParam)
 
     if (transition->stepsRemaining <= 0) {
         transition->isActive = FALSE;
-        cameraMan->currentAngle = cameraMan->targetAngle;
+        cameraMan->currAngle = cameraMan->targetAngle;
         return;
     }
 
-    transition->currentAngle.x += transition->angleStep.x;
-    transition->currentAngle.y += transition->angleStep.y;
-    transition->currentAngle.z += transition->angleStep.z;
+    transition->currAngle.x += transition->angleStep.x;
+    transition->currAngle.y += transition->angleStep.y;
+    transition->currAngle.z += transition->angleStep.z;
 
-    cameraMan->currentAngle.x = transition->currentAngle.x / FX32_ONE;
-    cameraMan->currentAngle.y = transition->currentAngle.y / FX32_ONE;
-    cameraMan->currentAngle.z = transition->currentAngle.z / FX32_ONE;
+    cameraMan->currAngle.x = transition->currAngle.x / FX32_ONE;
+    cameraMan->currAngle.y = transition->currAngle.y / FX32_ONE;
+    cameraMan->currAngle.z = transition->currAngle.z / FX32_ONE;
 }
 
 static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAngleTemplate *cameraAngleTemplate)
@@ -2159,7 +2159,7 @@ static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAng
     cameraMan->targetAngle.y = cameraAngleTemplate->angleY * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
     cameraMan->targetAngle.z = cameraAngleTemplate->angleZ * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
 
-    if (cameraMan->currentAngle.x == cameraMan->targetAngle.x && cameraMan->currentAngle.y == cameraMan->targetAngle.y && cameraMan->currentAngle.z == cameraMan->targetAngle.z) {
+    if (cameraMan->currAngle.x == cameraMan->targetAngle.x && cameraMan->currAngle.y == cameraMan->targetAngle.y && cameraMan->currAngle.z == cameraMan->targetAngle.z) {
         transition->isActive = FALSE;
         return FALSE;
     }
@@ -2167,17 +2167,17 @@ static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAng
     transition->isActive = TRUE;
     transition->stepsRemaining = cameraAngleTemplate->transitionSteps;
 
-    transition->currentAngle.x = FX32_ONE * cameraMan->currentAngle.x;
-    transition->currentAngle.y = FX32_ONE * cameraMan->currentAngle.y;
-    transition->currentAngle.z = FX32_ONE * cameraMan->currentAngle.z;
+    transition->currAngle.x = FX32_ONE * cameraMan->currAngle.x;
+    transition->currAngle.y = FX32_ONE * cameraMan->currAngle.y;
+    transition->currAngle.z = FX32_ONE * cameraMan->currAngle.z;
 
-    int angleDelta = CalculateCameraAngleDelta(cameraMan->currentAngle.x, cameraMan->targetAngle.x);
+    int angleDelta = CalculateCameraAngleDelta(cameraMan->currAngle.x, cameraMan->targetAngle.x);
     transition->angleStep.x = (FX32_ONE * angleDelta) / cameraAngleTemplate->transitionSteps;
 
-    angleDelta = CalculateCameraAngleDelta(cameraMan->currentAngle.y, cameraMan->targetAngle.y);
+    angleDelta = CalculateCameraAngleDelta(cameraMan->currAngle.y, cameraMan->targetAngle.y);
     transition->angleStep.y = (FX32_ONE * angleDelta) / cameraAngleTemplate->transitionSteps;
 
-    angleDelta = CalculateCameraAngleDelta(cameraMan->currentAngle.z, cameraMan->targetAngle.z);
+    angleDelta = CalculateCameraAngleDelta(cameraMan->currAngle.z, cameraMan->targetAngle.z);
     transition->angleStep.z = (FX32_ONE * angleDelta) / cameraAngleTemplate->transitionSteps;
 
     return TRUE;
@@ -3747,9 +3747,9 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
         }
     }
 
-    platformProp->currentPos = platformProp->initialPos;
-    platformProp->currentPos.y += platformProp->yOffset;
-    platformProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propType, &platformProp->currentPos);
+    platformProp->currPos = platformProp->initialPos;
+    platformProp->currPos.y += platformProp->yOffset;
+    platformProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propType, &platformProp->currPos);
 }
 
 static void DistWorldPlatformProp_AnimRender(OverworldAnimManager *animMan, void *context)
@@ -3764,7 +3764,7 @@ static void DistWorldPlatformProp_AnimRender(OverworldAnimManager *animMan, void
         DistWorldGhostProp *ghostProp = &platformProp->ghostProp;
 
         SetPropOpacity(ghostProp->system, ghostProp->template.propType, platformProp->opacity);
-        Simple3D_DrawRenderObjWithPos(&platformProp->renderer->renderObj, &platformProp->currentPos);
+        Simple3D_DrawRenderObjWithPos(&platformProp->renderer->renderObj, &platformProp->currPos);
     }
 }
 
@@ -4301,7 +4301,7 @@ static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, in
     int i = 0;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformCount;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformCount;
     SetPersistedCurrentFloatingPlatformIndex(system, floatingPlatformCount);
 
     if (floatingPlatformMan->terrainAttributes != NULL) {
@@ -4316,7 +4316,7 @@ static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, in
     do {
         if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &floatingPlatformTemplateIter->bounds) == TRUE) {
             if (floatingPlatformType == FLOATING_PLATFORM_TYPE_INVALID || floatingPlatformType == floatingPlatformTemplateIter->type) {
-                floatingPlatformMan->currentPlatformIndex = i;
+                floatingPlatformMan->currPlatformIndex = i;
                 SetPersistedCurrentFloatingPlatformIndex(system, i);
                 LoadFloatingPlatformTerrainAttributes(system, floatingPlatformTemplateIter->distortionWorldAttrID);
 
@@ -4335,7 +4335,7 @@ static void PrepareNewCurrentFloatingPlatform(DistWorldSystem *system, u32 float
     const DistWorldFloatingPlatformTemplate *floatingPlatformTemplates = floatingPlatformMan->templates;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformCount;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformCount;
 
     if (floatingPlatformMan->terrainAttributes != NULL) {
         Heap_Free(floatingPlatformMan->terrainAttributes);
@@ -4347,7 +4347,7 @@ static void PrepareNewCurrentFloatingPlatform(DistWorldSystem *system, u32 float
         return;
     }
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformIndex;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformIndex;
 
     SetPersistedCurrentFloatingPlatformIndex(system, floatingPlatformIndex);
     LoadFloatingPlatformTerrainAttributes(system, floatingPlatformTemplates[floatingPlatformIndex].distortionWorldAttrID);
@@ -4357,7 +4357,7 @@ static void FreeFloatingPlatformManagerTerrainAttrs(DistWorldSystem *system)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformMan->platformCount;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformMan->platformCount;
     SetPersistedCurrentFloatingPlatformIndex(system, floatingPlatformMan->platformCount);
 
     if (floatingPlatformMan->terrainAttributes != NULL) {
@@ -4371,12 +4371,12 @@ static u32 GetCurrentFloatingPlatformType2(DistWorldSystem *system)
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
         return FLOATING_PLATFORM_TYPE_INVALID;
     }
 
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
-    return currentFloatingPlatform->type;
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
+    return currFloatingPlatform->type;
 }
 
 static u32 GetCurrentFloatingPlatformType(DistWorldSystem *system)
@@ -4384,12 +4384,12 @@ static u32 GetCurrentFloatingPlatformType(DistWorldSystem *system)
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
         return FLOATING_PLATFORM_TYPE_INVALID;
     }
 
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
-    return currentFloatingPlatform->type;
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
+    return currFloatingPlatform->type;
 }
 
 static u32 GetCurrentFloatingPlatformTypeSafely(DistWorldSystem *system, int tileX, int tileY, int tileZ)
@@ -4397,15 +4397,15 @@ static u32 GetCurrentFloatingPlatformTypeSafely(DistWorldSystem *system, int til
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
         return FLOATING_PLATFORM_TYPE_INVALID;
     }
 
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
 
-    return !DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds)
+    return !DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currFloatingPlatform->bounds)
         ? FLOATING_PLATFORM_TYPE_FLOOR
-        : currentFloatingPlatform->type;
+        : currFloatingPlatform->type;
 }
 
 static void LoadFloatingPlatformTerrainAttributes(DistWorldSystem *system, u32 distortionWorldAttrID)
@@ -4425,10 +4425,10 @@ static void LoadFloatingPlatformTerrainAttributes(DistWorldSystem *system, u32 d
 static u16 GetCurrentFloatingPlatformTileAttributesRelative(DistWorldSystem *system, int tileRelativeVerticalPos, int tileRelativeHorizontalPos)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
 
     GF_ASSERT(floatingPlatformMan->terrainAttributes != NULL);
-    return floatingPlatformMan->terrainAttributes[tileRelativeVerticalPos + (tileRelativeHorizontalPos * currentFloatingPlatform->tileCountVertical)];
+    return floatingPlatformMan->terrainAttributes[tileRelativeVerticalPos + (tileRelativeHorizontalPos * currFloatingPlatform->tileCountVertical)];
 }
 
 static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int tileX, int tileY, int tileZ)
@@ -4437,34 +4437,34 @@ static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int
     int tileRelativeHorizontalPos = 0;
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
         return INVALID_TERRAIN_ATTRIBUTES;
     }
 
-    DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
+    DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
 
-    if (!DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds)) {
+    if (!DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currFloatingPlatform->bounds)) {
         return OUT_OF_BOUNDS_TERRAIN_ATTRIBUTES;
     }
 
     GF_ASSERT(floatingPlatformMan->terrainAttributes != NULL);
 
-    switch (currentFloatingPlatform->type) {
+    switch (currFloatingPlatform->type) {
     case FLOATING_PLATFORM_TYPE_FLOOR:
-        tileRelativeVerticalPos = tileX - currentFloatingPlatform->bounds.startTileX;
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+        tileRelativeVerticalPos = tileX - currFloatingPlatform->bounds.startTileX;
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
     case FLOATING_PLATFORM_TYPE_WEST_WALL:
-        tileRelativeVerticalPos = currentFloatingPlatform->bounds.sizeY - (tileY - currentFloatingPlatform->bounds.startTileY);
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+        tileRelativeVerticalPos = currFloatingPlatform->bounds.sizeY - (tileY - currFloatingPlatform->bounds.startTileY);
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
     case FLOATING_PLATFORM_TYPE_EAST_WALL:
-        tileRelativeVerticalPos = tileY - currentFloatingPlatform->bounds.startTileY;
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+        tileRelativeVerticalPos = tileY - currFloatingPlatform->bounds.startTileY;
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
     case FLOATING_PLATFORM_TYPE_CEILING:
-        tileRelativeVerticalPos = currentFloatingPlatform->bounds.sizeX - (tileX - currentFloatingPlatform->bounds.startTileX);
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+        tileRelativeVerticalPos = currFloatingPlatform->bounds.sizeX - (tileX - currFloatingPlatform->bounds.startTileX);
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
     default:
         GF_ASSERT(FALSE);
@@ -6629,8 +6629,8 @@ static enum EventCmdHandlerResult EventCmdMovePlatform_EndMovement(DistWorldSyst
         finalPlayerTileY = finalPlayerTileY / 2;
 
         FindAndPrepareNewCurrentFloatingPlatform(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ, FLOATING_PLATFORM_TYPE_INVALID);
-        u32 currentFloatingPlatformType = GetCurrentFloatingPlatformTypeSafely(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ);
-        enum AvatarDistortionState avatarDistortionState = GetAvatarDistortionStateForFloatingPlatformType(currentFloatingPlatformType);
+        u32 currFloatingPlatformType = GetCurrentFloatingPlatformTypeSafely(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ);
+        enum AvatarDistortionState avatarDistortionState = GetAvatarDistortionStateForFloatingPlatformType(currFloatingPlatformType);
         PlayerAvatar_SetDistortionState(playerAvatar, avatarDistortionState);
 
         if (avatarDistortionState == AVATAR_DISTORTION_STATE_ACTIVE) {
@@ -9488,9 +9488,9 @@ static BOOL DistWorldBounds_AreCoordinatesInBounds(int tileX, int tileY, int til
     return FALSE;
 }
 
-static int CalculateCameraAngleDelta(u16 currentAngleComponent, u16 targetAngleComponent)
+static int CalculateCameraAngleDelta(u16 currAngleComponent, u16 targetAngleComponent)
 {
-    int angleComponentDelta = (s16)targetAngleComponent - (s16)currentAngleComponent;
+    int angleComponentDelta = (s16)targetAngleComponent - (s16)currAngleComponent;
     int fixedAngleComponentDelta = angleComponentDelta;
 
     if (fixedAngleComponentDelta < 0) {
@@ -9500,7 +9500,7 @@ static int CalculateCameraAngleDelta(u16 currentAngleComponent, u16 targetAngleC
     if (fixedAngleComponentDelta > S16_SIGN_MASK) {
         fixedAngleComponentDelta = (fixedAngleComponentDelta + S16_SIGN_MASK) % S16_SIGN_MASK;
 
-        if (currentAngleComponent < targetAngleComponent) {
+        if (currAngleComponent < targetAngleComponent) {
             fixedAngleComponentDelta = -fixedAngleComponentDelta;
         }
 

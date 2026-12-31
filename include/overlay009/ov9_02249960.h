@@ -57,7 +57,7 @@ enum DistWorldPersistedBoulderPuzzleFlag {
 typedef struct DistWorldPersistedData {
     u32 valid : 1;
     u32 hiddenGhostPropGroups : GHOST_PROP_GROUP_MAX_COUNT;
-    u32 currentFloatingPlatformIndex : DIST_WORLD_PERSISTED_DATA_CURRENT_FLOATING_PLATFORM_SIZE;
+    u32 currFloatingPlatformIndex : DIST_WORLD_PERSISTED_DATA_CURRENT_FLOATING_PLATFORM_SIZE;
     u32 padding : 3;
     u16 cameraAngleX;
     u16 cameraAngleY;
