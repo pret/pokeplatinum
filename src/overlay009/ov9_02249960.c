@@ -1022,7 +1022,7 @@ typedef struct DistWorldLoadedEvent {
     u8 dataBuf[RUNNING_EVENT_DATA_BUFFER_SIZE];
 } DistWorldLoadedEvent;
 
-typedef int (*DistWorldEventCmdHandler)(DistWorldSystem *, FieldTask *, u16 *, const void *);
+typedef enum EventCmdHandlerResult (*DistWorldEventCmdHandler)(DistWorldSystem *, FieldTask *, u16 *, const void *);
 
 typedef struct DistWorldEvent {
     s16 tileX;
@@ -1340,8 +1340,8 @@ typedef struct CmdRunDataGiratinaRoomPlatforms {
 } CmdRunDataGiratinaRoomPlatforms;
 
 typedef void (*FloatingPlatformJumpPointHandler)(DistWorldSystem *, const DistWorldFloatingPlatformJumpPointTemplate *);
-typedef int (*ElevatorPlatformHandler)(DistWorldSystem *, DistWorldElevatorPlatform *);
-typedef int (*FloorLoadHandler)(DistWorldSystem *, DistWorldFloorLoader *);
+typedef enum ElevatorPlatformHandlerResult (*ElevatorPlatformHandler)(DistWorldSystem *, DistWorldElevatorPlatform *);
+typedef enum FloorLoadHandlerResult (*FloorLoadHandler)(DistWorldSystem *, DistWorldFloorLoader *);
 
 static void LoadNextFloorElements(DistWorldSystem *system);
 static void LoadPreviousFloorElements(DistWorldSystem *system);
@@ -4914,7 +4914,7 @@ static BOOL IsFloorLoaderActive(DistWorldSystem *system)
     return system->floorLoader.loadDir != FLOOR_LOAD_NONE;
 }
 
-static int FloorLoadNext_PrepareUnloadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_PrepareUnloadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     SetAllLoadedMapsValid(system->fieldSystem->landDataMan, FALSE);
     PrepareUnloadingActiveFloor(system, DistWorldSystem_GetMapHeaderID(system));
@@ -4923,7 +4923,7 @@ static int FloorLoadNext_PrepareUnloadActive(DistWorldSystem *system, DistWorldF
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_MoveInactiveToActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_MoveInactiveToActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
@@ -4962,7 +4962,7 @@ static int FloorLoadNext_MoveInactiveToActive(DistWorldSystem *system, DistWorld
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_PrepareLoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_PrepareLoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     if (!floorLoader->waitingToLoadInactive) {
         DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
@@ -4987,7 +4987,7 @@ static int FloorLoadNext_PrepareLoadInactive(DistWorldSystem *system, DistWorldF
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_LoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_LoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
     LandDataManager_DistortionWorldLoadAndInvalidate(inactiveFloor->landDataMan, floorLoader->loadedMapsCount, floorLoader->mapMatrixIndexes[floorLoader->loadedMapsCount]);
@@ -5001,7 +5001,7 @@ static int FloorLoadNext_LoadInactive(DistWorldSystem *system, DistWorldFloorLoa
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
 
@@ -5029,7 +5029,7 @@ static const FloorLoadHandler sLoadNextFloorHandlers[FLOOR_LOAD_NEXT_STATE_COUNT
     [FLOOR_LOAD_NEXT_STATE_FINISH] = FloorLoadNext_Finish
 };
 
-static int FloorLoadPrevious_PrepareUnloadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_PrepareUnloadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
     inactiveFloor->ready = FALSE;
@@ -5045,7 +5045,7 @@ static int FloorLoadPrevious_PrepareUnloadInactive(DistWorldSystem *system, Dist
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadPrevious_PrepareLoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_PrepareLoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
@@ -5107,7 +5107,7 @@ static int FloorLoadPrevious_PrepareLoadActive(DistWorldSystem *system, DistWorl
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadPrevious_LoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_LoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
     LandDataManager_DistortionWorldLoadEntire(fieldSystem->landDataMan, floorLoader->loadedMapsCount, floorLoader->mapMatrixIndexes[floorLoader->loadedMapsCount]);
@@ -5121,7 +5121,7 @@ static int FloorLoadPrevious_LoadActive(DistWorldSystem *system, DistWorldFloorL
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadPrevious_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
 
@@ -5182,7 +5182,7 @@ static BOOL FieldTask_CallElevatorPlatformHandler(FieldTask *task)
     return handlerRes == ELEVATOR_PLATFORM_HANDLER_RES_FINISH;
 }
 
-static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     elevatorPlatform->dir = elevatorPlatform->animator->template.elevatorDir;
     elevatorPlatform->pathIndex = elevatorPlatform->animator->template.elevatorPathIndex;
@@ -5277,7 +5277,7 @@ static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, Dist
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -5338,7 +5338,7 @@ static int DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldE
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_MoveFirstHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_MoveFirstHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -5380,7 +5380,7 @@ static int DistWorldElevatorPlatform_MoveFirstHalf(DistWorldSystem *system, Dist
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_ChangeMaps(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_ChangeMaps(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     DistWorldMovingPlatformPropAnimator_SetPreventDeletion(elevatorPlatform->animator, TRUE);
 
@@ -5419,7 +5419,7 @@ static int DistWorldElevatorPlatform_ChangeMaps(DistWorldSystem *system, DistWor
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -5483,7 +5483,7 @@ static int DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, Dis
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_EndMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_EndMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     if (!IsFloorLoaderActive(system)) {
         MapObject *playerMapObj = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
@@ -5546,7 +5546,7 @@ static const MapObjectAnimCmd *const sCyrusB4FAnimCmds[3] = {
     sCyrusB4FRightmostAnimCmds
 };
 
-static int DistWorldElevatorPlatform_CyrusB4FStartAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_CyrusB4FStartAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     int cyrusTileX;
 
@@ -5563,7 +5563,7 @@ static int DistWorldElevatorPlatform_CyrusB4FStartAnimation(DistWorldSystem *sys
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_CyrusB4FEndAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_CyrusB4FEndAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     if (MapObject_HasAnimationEnded(elevatorPlatform->passengerAnimTask) == TRUE) {
         MapObject_FinishAnimation(elevatorPlatform->passengerAnimTask);
@@ -6420,7 +6420,7 @@ static BOOL FieldTask_CallLoadedEventHandler(FieldTask *task)
     return CallLoadedEventHandler(system, task) == TRUE;
 }
 
-static int EventCmdSetMapObjectAnimation_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetMapObjectAnimation_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataSetMapObjectAnimation *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataSetMapObjectAnimation));
 
@@ -6428,7 +6428,7 @@ static int EventCmdSetMapObjectAnimation_Init(DistWorldSystem *system, FieldTask
     return EVENT_CMD_HANDLER_RES_LOOP;
 }
 
-static int EventCmdSetMapObjectAnimation_Start(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetMapObjectAnimation_Start(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetMapObjectAnimation *cmdParams = params;
     CmdRunDataSetMapObjectAnimation *runData = GetLoadedEventDataBuffer(system);
@@ -6444,7 +6444,7 @@ static int EventCmdSetMapObjectAnimation_Start(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdSetMapObjectAnimation_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetMapObjectAnimation_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetMapObjectAnimation *cmdParams = params;
     CmdRunDataSetMapObjectAnimation *runData = GetLoadedEventDataBuffer(system);
@@ -6465,7 +6465,7 @@ static const DistWorldEventCmdHandler sSetMapObjectAnimationHandlers[] = {
     [EVENT_CMD_SET_MAP_OBJECT_ANIMATION_STATE_FINISH] = EventCmdSetMapObjectAnimation_Finish
 };
 
-static int EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsMovePlatform *cmdParams = params;
     CmdRunDataMovePlatform *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataMovePlatform));
@@ -6498,7 +6498,7 @@ static int EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdMovePlatform_Vibrate(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_Vibrate(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     MapObject *playerMapObj = NULL;
     const CmdParamsMovePlatform *cmdParams = params;
@@ -6556,7 +6556,7 @@ static int EventCmdMovePlatform_Vibrate(DistWorldSystem *system, FieldTask *task
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdMovePlatform_Move(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_Move(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     VecFx32 posDelta = { 0, 0, 0 };
     const CmdParamsMovePlatform *cmdParams = params;
@@ -6610,7 +6610,7 @@ static int EventCmdMovePlatform_Move(DistWorldSystem *system, FieldTask *task, u
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdMovePlatform_EndMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_EndMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsMovePlatform *cmdParams = params;
 
@@ -6651,7 +6651,7 @@ static const DistWorldEventCmdHandler sMovePlatformHandlers[] = {
     [EVENT_CMD_MOVE_PLATFORM_STATE_END] = EventCmdMovePlatform_EndMovement
 };
 
-static int EventCmdAddMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdAddMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsAddMapObjWithLocalID *cmdParams = params;
     AddMapObjectWithLocalID(system, cmdParams->mapHeaderID, cmdParams->mapObjLocalID);
@@ -6663,7 +6663,7 @@ static const DistWorldEventCmdHandler sAddMapObjWithLocalIDHandlers[] = {
     EventCmdAddMapObjWithLocalID_Handle
 };
 
-static int EventCmdDeleteMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdDeleteMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsDeleteMapObjWithLocalID *cmdParams = params;
     DistWorld_DeleteMapObjectWithLocalID(system->fieldSystem, cmdParams->mapObjLocalID);
@@ -8155,7 +8155,7 @@ static void UpdateCascadeDownCamera(DistWorldSystem *system, CmdRunDataCascadeDo
     }
 }
 
-static int EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataCascadeDown *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataCascadeDown));
     const CmdParamsCascadeDown *cmdParams = params;
@@ -8213,7 +8213,7 @@ static int EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u1
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
     CmdRunDataCascadeDown *runData = GetLoadedEventDataBuffer(system);
@@ -8273,7 +8273,7 @@ static int EventCmdCascadeDown_RotatePlayer(DistWorldSystem *system, FieldTask *
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_CascadeDown(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_CascadeDown(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8343,7 +8343,7 @@ static int EventCmdCascadeDown_CascadeDown(DistWorldSystem *system, FieldTask *t
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8423,7 +8423,7 @@ static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     u32 movements[2] = { MOVEMENT_ACTION_WALK_SLOW_WEST, MOVEMENT_ACTION_WALK_SLOWER_WEST };
     CmdRunDataCascadeDown *runData = GetLoadedEventDataBuffer(system);
@@ -8477,7 +8477,7 @@ static void UpdateCascadeUpCamera(DistWorldSystem *system, CmdRunDataCascadeUp *
     }
 }
 
-static int EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsCascadeUp *cmdParams = params;
     CmdRunDataCascadeUp *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataCascadeUp));
@@ -8535,7 +8535,7 @@ static int EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
     CmdRunDataCascadeUp *runData = GetLoadedEventDataBuffer(system);
@@ -8592,7 +8592,7 @@ static int EventCmdCascadeUp_RotatePlayer(DistWorldSystem *system, FieldTask *ta
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_CascadeUp(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_CascadeUp(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8640,7 +8640,7 @@ static int EventCmdCascadeUp_CascadeUp(DistWorldSystem *system, FieldTask *task,
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8717,7 +8717,7 @@ static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     u32 movements[3] = { MOVEMENT_ACTION_151, MOVEMENT_ACTION_147, MOVEMENT_ACTION_115 };
     CmdRunDataCascadeUp *runData = GetLoadedEventDataBuffer(system);
@@ -8744,7 +8744,7 @@ static const DistWorldEventCmdHandler sCascadeUpHandlers[] = {
     [EVENT_CMD_CASCADE_UP_STATE_MOVE_AWAY] = EventCmdCascadeUp_MoveAway
 };
 
-static int EventCmdStartScript_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdStartScript_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsStartScript *cmdParams = params;
     ScriptManager_Start(task, cmdParams->scriptID, NULL, NULL);
@@ -8753,7 +8753,7 @@ static int EventCmdStartScript_Handle(DistWorldSystem *system, FieldTask *task, 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdStartScript_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdStartScript_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     return EVENT_CMD_HANDLER_RES_FINISH;
 }
@@ -8763,7 +8763,7 @@ static const DistWorldEventCmdHandler sStartScriptHandlers[] = {
     EventCmdStartScript_Finish
 };
 
-static int EventCmdSetDistortionWorldProgress_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetDistortionWorldProgress_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetDistortionWorldProgress *cmdParams = params;
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -8776,7 +8776,7 @@ static const DistWorldEventCmdHandler sSetDistortionWorldProgressHandlers[] = {
     EventCmdSetDistortionWorldProgress_Handle
 };
 
-static int EventCmdSetGiratinaAnimationFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetGiratinaAnimationFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetGiratinaAnimationFlag *cmdParams = params;
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -8789,7 +8789,7 @@ static const DistWorldEventCmdHandler sSetGiratinaAnimationFlagHandlers[] = {
     EventCmdSetGiratinaAnimationFlag_Handle
 };
 
-static int EventCmdSetPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsPuzzleFlag *cmdParams = params;
     SetPersistedBoulderPuzzleFlag(system, cmdParams->flagIndex);
@@ -8801,7 +8801,7 @@ static const DistWorldEventCmdHandler sSetPuzzleFlagHandlers[] = {
     EventCmdSetPuzzleFlag_Handle
 };
 
-static int EventCmdClearPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdClearPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsPuzzleFlag *cmdParams = params;
     ClearPersistedBoulderPuzzleFlag(system, cmdParams->flagIndex);
@@ -8813,7 +8813,7 @@ static const DistWorldEventCmdHandler sClearPuzzleFlagHandlers[] = {
     EventCmdClearPuzzleFlag_Handle
 };
 
-static int EventCmdShowGiratinaShadow_Load(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaShadow_Load(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const DistWorldGiratinaShadowTemplate *giratinaTemplate = params;
     LoadGiratinaShadowPropAnimation(system, giratinaTemplate);
@@ -8822,7 +8822,7 @@ static int EventCmdShowGiratinaShadow_Load(DistWorldSystem *system, FieldTask *t
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowGiratinaShadow_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaShadow_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     if (IsGiratinaShadowAnimationFinished(system) == TRUE) {
         FinishGiratinaShadowPropRenderer(system);
@@ -8881,7 +8881,7 @@ void DistWorld_ApplyGiratinaSpritePalette(FieldSystem *fieldSystem)
     }
 }
 
-static int EventCmdPlayGiratinaArrival_InitMapObject(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_InitMapObject(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataPlayGiratinaArrival));
     runData->giratinaMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM, DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_GIRATINA);
@@ -8893,7 +8893,7 @@ static int EventCmdPlayGiratinaArrival_InitMapObject(DistWorldSystem *system, Fi
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     Billboard *billboard = ov5_021EB1A0(runData->giratinaMapObj);
@@ -8916,7 +8916,7 @@ static int EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system,
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     runData->skyDarkness += GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA;
@@ -8942,7 +8942,7 @@ static int EventCmdPlayGiratinaArrival_Descend(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_BrightenSprite(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_BrightenSprite(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     Billboard *billboard = ov5_021EB1A0(runData->giratinaMapObj);
@@ -8959,7 +8959,7 @@ static int EventCmdPlayGiratinaArrival_BrightenSprite(DistWorldSystem *system, F
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     runData->delay++;
@@ -8980,7 +8980,7 @@ static const DistWorldEventCmdHandler sPlayGiratinaArrivalHandlers[] = {
     [EVENT_CMD_PLAY_GIRATINA_ARRIVAL_STATE_WAIT] = EventCmdPlayGiratinaArrival_Wait
 };
 
-static int EventCmdShowUxieBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataShowUxieBoulderTuto));
     runData->uxieMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_B5F, DIST_WORLD_MAP_OBJECT_B5F_UXIE);
@@ -8992,7 +8992,7 @@ static int EventCmdShowUxieBoulderTuto_Init(DistWorldSystem *system, FieldTask *
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData;
     fx32 ascendYDelta = UXIE_BOULDER_TUTO_ASCEND_Y_DELTA;
@@ -9013,7 +9013,7 @@ static int EventCmdShowUxieBoulderTuto_Ascend(DistWorldSystem *system, FieldTask
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_MoveToBoulder(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_MoveToBoulder(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = GetLoadedEventDataBuffer(system);
     runData->uxieSpritePosOffset.z -= UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_DELTA;
@@ -9027,7 +9027,7 @@ static int EventCmdShowUxieBoulderTuto_MoveToBoulder(DistWorldSystem *system, Fi
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_Hover(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Hover(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData;
     fx32 yOffsets[UXIE_BOULDER_TUTO_HOVER_STEP_COUNT] = { 0, 2048, 4096, 8192, 16384, 24576, 28672, 32768 };
@@ -9054,7 +9054,7 @@ static int EventCmdShowUxieBoulderTuto_Hover(DistWorldSystem *system, FieldTask 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = GetLoadedEventDataBuffer(system);
     runData->uxieSpritePosOffset.z += UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA;
@@ -9068,7 +9068,7 @@ static int EventCmdShowUxieBoulderTuto_MoveAway(DistWorldSystem *system, FieldTa
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9110,7 +9110,7 @@ static const MapObjectAnimCmd sAzelfBoulderTutoAnimation[] = {
     { .movementAction = MOVEMENT_ACTION_END, .count = 0 }
 };
 
-static int EventCmdShowAzelfBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataShowAzelfBoulderTuto));
     runData->azelfMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_B5F, DIST_WORLD_MAP_OBJECT_B5F_AZELF);
@@ -9121,7 +9121,7 @@ static int EventCmdShowAzelfBoulderTuto_Init(DistWorldSystem *system, FieldTask 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowAzelfBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData;
     fx32 ascendYDelta = AZELF_BOULDER_TUTO_ASCEND_Y_DELTA;
@@ -9143,7 +9143,7 @@ static int EventCmdShowAzelfBoulderTuto_Ascend(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowAzelfBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9157,7 +9157,7 @@ static int EventCmdShowAzelfBoulderTuto_WaitForAnimation(DistWorldSystem *system
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowAzelfBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9276,7 +9276,7 @@ static const MapObjectAnimCmd sMespritBoulderTutoAnimationPlayerBottom[] = {
     { .movementAction = MOVEMENT_ACTION_END, .count = 0 }
 };
 
-static int EventCmdShowMespritBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataShowAzelfBoulderTuto));
     runData->mespritMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_B5F, DIST_WORLD_MAP_OBJECT_B5F_MESPRIT);
@@ -9287,7 +9287,7 @@ static int EventCmdShowMespritBoulderTuto_Init(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowMespritBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData;
     fx32 ascendYDelta = MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA;
@@ -9324,7 +9324,7 @@ static int EventCmdShowMespritBoulderTuto_Ascend(DistWorldSystem *system, FieldT
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowMespritBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9339,7 +9339,7 @@ static int EventCmdShowMespritBoulderTuto_WaitForAnimation(DistWorldSystem *syst
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowMespritBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9385,7 +9385,7 @@ const DistWorldCameraAngleTemplate sGiratinaRoomPlatformsShownCameraAngle = {
     .transitionSteps = 20
 };
 
-static int EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataGiratinaRoomPlatforms));
 
@@ -9398,7 +9398,7 @@ static int EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem 
     return EVENT_CMD_HANDLER_RES_LOOP;
 }
 
-static int EventCmdShowGiratinaRoomPlatforms_ShowPlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaRoomPlatforms_ShowPlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = GetLoadedEventDataBuffer(system);
 
@@ -9423,7 +9423,7 @@ static const DistWorldEventCmdHandler sShowGiratinaRoomPlatformsHandlers[] = {
     [EVENT_CMD_SHOW_GIRATINA_ROOM_PLATFORMS_STATE_SHOW_PLATFORMS] = EventCmdShowGiratinaRoomPlatforms_ShowPlatforms
 };
 
-static int EventCmdHideGiratinaRoomPlatforms_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdHideGiratinaRoomPlatforms_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataGiratinaRoomPlatforms));
     runData->delay = GIRATINA_ROOM_HIDE_PLATFORMS_INITIAL_DELAY;
@@ -9433,7 +9433,7 @@ static int EventCmdHideGiratinaRoomPlatforms_Init(DistWorldSystem *system, Field
     return EVENT_CMD_HANDLER_RES_LOOP;
 }
 
-static int EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = GetLoadedEventDataBuffer(system);
 
@@ -9454,7 +9454,7 @@ static int EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *syst
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdHideGiratinaRoomPlatforms_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdHideGiratinaRoomPlatforms_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = GetLoadedEventDataBuffer(system);
 
