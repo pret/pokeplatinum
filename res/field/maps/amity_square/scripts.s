@@ -202,7 +202,7 @@ AmitySquare_EnterWithFollowerMon:
     SetVar VAR_FOLLOWER_MON_ACTIVE, TRUE
     ClearAmitySquareStepCount
     Call AmitySquare_FollowerMon_SetNextPickUpType
-    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_CASE_WALK_ONLY, VAR_FOLLOWER_MON_PARTY_ID
+    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_INIT, VAR_FOLLOWER_MON_PARTY_ID
     Message AmitySquare_Text_PleaseDoEnjoyYourTimeTogether
     CloseMessage
     ApplyMovement LOCALID_PLAYER, AmitySquare_Movement_WalkNorth
@@ -372,7 +372,7 @@ AmitySquare_FollowerMon_PickUp_GiveItem:
     PlayCry VAR_FOLLOWER_MON_SPECIES
     Message AmitySquare_Text_OhPokemonIsHoldingSomething
     WaitCry
-    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_CASE_ITEM, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
+    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_PICK_UP_ITEM, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
     IncrementGameRecord RECORD_UNK_051
     CallCommonScript CommonScript_AddItemQuantityNoLineFeed
     CloseMessage
@@ -399,7 +399,7 @@ AmitySquare_FollowerMon_PickUp_GiveAccessory:
     PlayCry VAR_FOLLOWER_MON_SPECIES
     Message AmitySquare_Text_OhPokemonIsHoldingSomething
     WaitCry
-    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_CASE_ACCESSORY, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
+    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_PICK_UP_ACCESSORY, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
     IncrementGameRecord RECORD_UNK_051
     CallCommonScript CommonScript_ObtainAccessoryWaitForConfirm
     CloseMessage

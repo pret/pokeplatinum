@@ -545,7 +545,7 @@ void TVBroadcast_SetAmitySquareWatch(TVBroadcast *broadcast, Pokemon *mon, enum 
     TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
     data->unk_00 = 1;
-    data->msgCase = AMITY_SQUARE_WATCH_CASE_WALK_ONLY;
+    data->msgCase = AMITY_SQUARE_WATCH_INIT;
     data->nature = Pokemon_GetNature(mon);
 
     TVSegment_CopyPokemonValues(mon, &data->species, &data->gender, &data->language, &data->metGame);
@@ -555,11 +555,11 @@ void TVBroadcast_SetAmitySquareWatch(TVBroadcast *broadcast, Pokemon *mon, enum 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
 }
 
-void TVBroadcast_SetAmitySquareWatch_Accessory(TVBroadcast *broadcast, int accessory)
+void TVBroadcast_SetAmitySquareWatch_Accessory(TVBroadcast *broadcast, enum Accessory accessory)
 {
     TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
-    data->msgCase = AMITY_SQUARE_WATCH_CASE_ACCESSORY;
+    data->msgCase = AMITY_SQUARE_WATCH_PICK_UP_ACCESSORY;
     data->accessory = accessory;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
@@ -569,7 +569,7 @@ void TVBroadcast_SetAmitySquareWatch_Item(TVBroadcast *broadcast, enum Item item
 {
     TVSegment_AmitySquareWatch_SquareData *data = TVBroadcast_AmitySquareData(broadcast);
 
-    data->msgCase = AMITY_SQUARE_WATCH_CASE_ITEM;
+    data->msgCase = AMITY_SQUARE_WATCH_PICK_UP_ITEM;
     data->item = item;
 
     SaveData_SetChecksum(SAVE_TABLE_ENTRY_TV_BROADCAST);
@@ -1866,12 +1866,12 @@ static int TVSegment_LoadMessage_AmitySquareWatch(FieldSystem *fieldSystem, Stri
     StringTemplate_SetEasyChatWord(template, 5, watch->customWordMessage);
 
     switch (watch->data.msgCase) {
-    case AMITY_SQUARE_WATCH_CASE_WALK_ONLY:
+    case AMITY_SQUARE_WATCH_INIT:
         return TVProgramInterviews_Text_AmitySquareWatch;
-    case AMITY_SQUARE_WATCH_CASE_ACCESSORY:
+    case AMITY_SQUARE_WATCH_PICK_UP_ACCESSORY:
         StringTemplate_SetContestAccessoryName(template, 3, watch->data.accessory);
         return TVProgramInterviews_Text_AmitySquareWatch_FoundAccessory;
-    case AMITY_SQUARE_WATCH_CASE_ITEM:
+    case AMITY_SQUARE_WATCH_PICK_UP_ITEM:
         StringTemplate_SetItemName(template, 3, watch->data.item);
         return TVProgramInterviews_Text_AmitySquareWatch_FoundItem;
     }

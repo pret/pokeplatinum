@@ -190,16 +190,16 @@ BOOL ScrCmd_SaveTVSegmentAmitySquareWatch(ScriptContext *ctx)
     TVBroadcast *broadcast = SaveData_GetTVBroadcast(ctx->fieldSystem->saveData);
 
     switch (ScriptContext_ReadHalfWord(ctx)) {
-    case AMITY_SQUARE_WATCH_CASE_WALK_ONLY: {
+    case AMITY_SQUARE_WATCH_INIT: {
         Party *party = SaveData_GetParty(ctx->fieldSystem->saveData);
         Pokemon *mon = Party_GetPokemonBySlotIndex(party, ScriptContext_GetVar(ctx));
 
         TVBroadcast_SetAmitySquareWatch(broadcast, mon, HEAP_ID_FIELD1);
     } break;
-    case AMITY_SQUARE_WATCH_CASE_ITEM:
+    case AMITY_SQUARE_WATCH_PICK_UP_ITEM:
         TVBroadcast_SetAmitySquareWatch_Item(broadcast, ScriptContext_GetVar(ctx));
         break;
-    case AMITY_SQUARE_WATCH_CASE_ACCESSORY:
+    case AMITY_SQUARE_WATCH_PICK_UP_ACCESSORY:
         TVBroadcast_SetAmitySquareWatch_Accessory(broadcast, ScriptContext_GetVar(ctx));
         break;
     }
