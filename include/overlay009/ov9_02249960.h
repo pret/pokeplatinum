@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_OV9_02249960_H
 #define POKEPLATINUM_OV9_02249960_H
 
+#include "constants/fieldmap.h"
+
 #include "struct_decls/map_object.h"
 
 #include "field/field_system_decl.h"
@@ -109,7 +111,7 @@ BOOL DistWorld_IsValidTileOnCurrentFloatingPlatform(FieldSystem *fieldSystem, in
 BOOL DistWorld_AreCoordsValidOnCurrentFloatingPlatformType(FieldSystem *fieldSystem, int tileX, int tileY, int tileZ);
 void DistWorld_FindAndPrepareNewCurrentFloatingPlatform(FieldSystem *fieldSystem, int tileX, int tileY, int tileZ);
 BOOL DistWorld_GetTileBehaviorOnCurrentFloatingPlatform(FieldSystem *fieldSystem, int tileX, int tileY, int tileZ, u32 *tileBehavior);
-void DistWorld_LoadFloorOffsets(int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
+void DistWorld_LoadFloorOffsets(enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
 BOOL DistWorld_IsBlockedByCynthia(FieldSystem *fieldSystem, int tileX, int tileZ, int tileY);
 
 #endif // POKEPLATINUM_OV9_02249960_H

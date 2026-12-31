@@ -636,7 +636,7 @@ typedef struct DistWorldSkyCloudAnimator {
 } DistWorldSkyCloudAnimator;
 
 typedef struct DistWorldMapInfo {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     u16 mapFileIndex;
     s16 offsetTileX;
     s16 offsetAltitude;
@@ -747,7 +747,7 @@ typedef struct DistWorldMapFileCameraAngleSection {
 } DistWorldMapFileCameraAngleSection;
 
 typedef struct DistWorldMapFile {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     DistWorldMapFileFloatingPlatformSection *floatingPlatformSection;
     DistWorldMapFileFloatingPlatformJumpPointSection *floatingPlatformJumpPointSection;
     DistWorldMapFileCameraAngleSection *cameraAngleSection;
@@ -865,7 +865,7 @@ typedef struct DistWorldGhostPropManager {
 } DistWorldGhostPropManager;
 
 typedef struct DistWorldInactiveFloor {
-    int mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     BOOL valid;
     BOOL ready;
     NARC *dummy0C;
@@ -920,7 +920,7 @@ typedef struct DistWorldMovingPlatformTemplate {
 } DistWorldMovingPlatformTemplate;
 
 typedef struct DistWorldMovingPlatformMapTemplates {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldMovingPlatformTemplate **templates;
 } DistWorldMovingPlatformMapTemplates;
 
@@ -958,7 +958,7 @@ typedef struct DistWorldSimplePropTemplate {
 } DistWorldSimplePropTemplate;
 
 typedef struct DistWorldSimplePropMapTemplates {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldSimplePropTemplate *templates;
 } DistWorldSimplePropMapTemplates;
 
@@ -986,7 +986,7 @@ typedef struct DistWorldObjectEvent {
 } DistWorldObjectEvent;
 
 typedef struct DistWorldMapObjectEvents {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldObjectEvent **objEvents;
 } DistWorldMapObjectEvents;
 
@@ -1034,7 +1034,7 @@ typedef struct DistWorldEvent {
 } DistWorldEvent;
 
 typedef struct DistWorldMapEvents {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldEvent *events;
 } DistWorldMapEvents;
 
@@ -1071,7 +1071,7 @@ typedef struct DistWorldFloorLoader {
     u16 loadedMapsCount;
     s16 playerPosX;
     s16 playerPosZ;
-    int mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     int mapMatrixIndexes[QUADRANT_COUNT];
     BOOL waitingToLoadInactive;
     AreaDataManager *areaDataMan;
@@ -1210,7 +1210,7 @@ typedef struct DistWorldSimpleProp {
 } DistWorldSimpleProp;
 
 typedef struct DistWorldBoulderFallLocation {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     s16 tileX;
     s16 tileZ;
     u32 flagIndex;
@@ -1407,7 +1407,7 @@ static Sprite *CreateSkyCloudSprite(DistWorldSkyClouds *clouds, const VecFx32 *p
 static void InitSkyCloudAnimators(DistWorldSystem *system, FieldEffectManager *fieldEffMan, DistWorldSkyClouds *clouds);
 static void InitFog(DistWorldSystem *system);
 static void Dummy0224B3F4(DistWorldSystem *system);
-static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, int mapHeaderID, u32 hiddenGhostPropGroups);
+static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, enum MapHeaderID mapHeaderID, u32 hiddenGhostPropGroups);
 static void InitActiveGhostPropManager(DistWorldSystem *system, BOOL useDefaultVisibility);
 static void InitInactiveGhostPropManager(DistWorldSystem *system);
 static void InitAllGhostPropManagers(DistWorldSystem *system);
@@ -1418,8 +1418,8 @@ static void ShowGhostPropGroup(DistWorldSystem *system, u32 groupID);
 static BOOL IsActiveGhostPropGroupHidden(DistWorldSystem *system, u32 groupID);
 static BOOL IsInactiveGhostPropGroupHidden(DistWorldSystem *system, u32 groupID);
 static void PersistActiveHiddenGhostPropGroups(DistWorldSystem *system);
-static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, int mapHeaderID);
-static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, int mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate);
+static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, enum MapHeaderID mapHeaderID);
+static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, enum MapHeaderID mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate);
 static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum FaceDirection direction);
 static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propType);
 static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animType);
@@ -1433,8 +1433,8 @@ static void MoveInactiveGhostPropManagerToActive(DistWorldSystem *system);
 static u16 GetAnimManagerGhostPropType(OverworldAnimManager *system);
 static void InitMapElements(DistWorldSystem *system);
 static void FreeMapElements(DistWorldSystem *system);
-static void PrepareLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID);
-static void PrepareLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID);
+static void PrepareLoadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static void PrepareLoadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static void DistWorldMapInfoFile_Load(NARC *mainNARC, DistWorldMapInfoFile *mapInfoFile);
 static void DistWorldMapInfoFile_LoadSafe(DistWorldSystem *system);
 static void DistWorldMapInfoFile_Free(DistWorldMapInfoFile *mapInfoFile);
@@ -1442,8 +1442,8 @@ static void FreeMapInfoFile(DistWorldSystem *system);
 static const DistWorldMapInfo *DistWorldMapInfoFile_FindForMap(const DistWorldMapInfoFile *mapInfoFile, enum MapHeaderID mapHeaderID);
 static const DistWorldMapInfo *FindMapInfo(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static u32 FindMapFileIndex(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
-static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
-static void FindMapOffsets(DistWorldSystem *system, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
+static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
+static void FindMapOffsets(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
 static void DistWorldMapFile_Load(DistWorldSystem *system, DistWorldMapFile *file, enum MapHeaderID mapHeaderID);
 static void LoadMapFiles(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int nextMapHeaderID);
 static void LoadActiveMapFile(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
@@ -1512,7 +1512,7 @@ static BOOL IsFloorLoaderActive(DistWorldSystem *system);
 static BOOL HandleElevatorPlatformPropAnimatorAt(DistWorldSystem *system, int playerX, int playerY, int playerZ);
 static void CreateElevatorPlatformHandlerTask(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
 static BOOL FieldTask_CallElevatorPlatformHandler(FieldTask *task);
-static const DistWorldMapConnections *GetConnectionsForMap(int mapHeaderID);
+static const DistWorldMapConnections *GetConnectionsForMap(enum MapHeaderID mapHeaderID);
 static void InitPropRenderBuffers(DistWorldSystem *system);
 static void LoadProp3DModel(DistWorldSystem *system, u32 propType);
 static void FreeProp3DModel(DistWorldSystem *system, u32 propType);
@@ -1535,28 +1535,28 @@ static void InvalidateAllPropRenderersOfType(DistWorldSystem *system, int propTy
 static BOOL IsPropInView(DistWorldSystem *system, int propType, VecFx32 *pos);
 static void ResetMovingPlatformManager(DistWorldSystem *system);
 static void FinishAllMovingPlatformPropAnimators(DistWorldSystem *system);
-static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID);
+static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system);
-static void InitMovingPlatformPropsForMap(DistWorldSystem *system, u32 mapHeaderID);
-static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, u32 mapHeaderID);
-static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, u32 mapHeaderID, int index);
+static void InitMovingPlatformPropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, enum MapHeaderID mapHeaderID);
+static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int index);
 static DistWorldMovingPlatformPropAnimator *FindUnusedMovingPlatformPropAnimator(DistWorldSystem *system);
-static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, u32 mapHeaderID);
-static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(u32 mapHeaderID);
-static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(u32 mapHeaderID, u32 index);
+static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, enum MapHeaderID mapHeaderID);
+static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(enum MapHeaderID mapHeaderID);
+static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(enum MapHeaderID mapHeaderID, u32 index);
 static const DistWorldElevatorPlatformPath *GetMovingPlatformElevatorPath(u32 index);
-static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, u32 mapHeaderID);
+static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, enum MapHeaderID mapHeaderID);
 static void DistWorldMovingPlatformPropAnimator_InitFromMapObject(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, MapObject *mapObj);
 static OverworldAnimManager *InitAnimManagerForMovingPlatform(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
-static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, u32 mapHeaderID);
+static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, enum MapHeaderID mapHeaderID);
 static void DistWorldMovingPlatformPropAnimator_Finish(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
 static void DistWorldMovingPlatformPropAnimator_FinishAndDeleteMapObject(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
-static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, u32 mapHeaderID);
+static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, enum MapHeaderID mapHeaderID);
 static void DistWorldMovingPlatformPropAnimator_SetPreventDeletion(DistWorldMovingPlatformPropAnimator *animator, BOOL preventDeletion);
 static BOOL HasActiveMovingPlatformProp2(DistWorldSystem *system, u32 propType);
 static BOOL HasActiveMovingPlatformPropAnim(DistWorldSystem *system, u32 animType);
 static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propType);
-static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, u32 mapHeaderID);
+static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum MapHeaderID mapHeaderID);
 static VecFx32 *GetMovingPlatformPropPos(OverworldAnimManager *animMan);
 static void UnloadEvent(DistWorldSystem *system);
 static void Dummy0224E34C(DistWorldSystem *system);
@@ -1581,9 +1581,9 @@ static void InitSimplePropsForCurrentAndNextMaps(DistWorldSystem *system);
 static void FinishAllSimplePropAnimators(DistWorldSystem *system);
 static void DistWorldMapSimplePropAnimator_Finish(DistWorldSimplePropAnimator *animator);
 static void InitSimplePropsFromTemplates(DistWorldSystem *system, const DistWorldSimplePropMapTemplates *mapTemplates);
-static void InitSimplePropsForMap(DistWorldSystem *system, u32 mapHeaderID);
+static void InitSimplePropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static DistWorldSimplePropAnimator *FindUnusedSimplePropAnimator(DistWorldSystem *system);
-static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID);
+static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static BOOL HasActiveSimpleProp(DistWorldSystem *system, int propType);
 static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propType);
 static BOOL HasActiveSimplePropAnim(DistWorldSystem *system, u32 animType);
@@ -1592,11 +1592,11 @@ static void Dummy0224EE6C(DistWorldSystem *system);
 static void DeleteMapObject(DistWorldSystem *system, MapObject *mapObj);
 static MapObject **FindFreeMapObjectSlot(DistWorldSystem *system);
 static BOOL CheckFlagConditionForObjectEvent(DistWorldSystem *system, const DistWorldObjectEvent *objEvent, BOOL isManual);
-static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, u32 mapHeaderID, u16 isManual);
-static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, u32 mapHeaderID);
-static void AddMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID);
-static void DeleteMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID);
-static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeaderID, u16 mapObjLocalID);
+static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, enum MapHeaderID mapHeaderID, u16 isManual);
+static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, enum MapHeaderID mapHeaderID);
+static void AddMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static void DeleteMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, enum MapHeaderID mapHeaderID, u16 mapObjLocalID);
 static BOOL IsMapObjectManaged(DistWorldSystem *system, MapObject *mapObj);
 static void InitSkyBackgroundDarkness(DistWorldSystem *system);
 static void Dummy0224F760(DistWorldSystem *system);
@@ -1727,7 +1727,7 @@ void DistWorld_DynamicMapFeaturesFree(FieldSystem *fieldSystem)
 
 static void LoadNextFloorElements(DistWorldSystem *system)
 {
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     FinishActiveGhostPropManager(system);
@@ -1745,7 +1745,7 @@ static void LoadNextFloorElements(DistWorldSystem *system)
 
 static void LoadPreviousFloorElements(DistWorldSystem *system)
 {
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
     mapConnections = GetConnectionsForMap(mapConnections->nextID);
 
@@ -1762,7 +1762,7 @@ static void LoadPreviousFloorElements(DistWorldSystem *system)
     AddMapObjectsForMap(system, mapHeaderID);
 }
 
-static void PrepareUnloadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareUnloadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     FinishActiveGhostPropManager(system);
     SetPersistedHiddenGhostPropGroups(system, 0);
@@ -1772,7 +1772,7 @@ static void PrepareUnloadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID
     FreeUnusedPropRenderers(system);
 }
 
-static void FinishLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishLoadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     InitInactiveGhostPropManager(system);
     InitSimplePropsForMap(system, mapHeaderID);
@@ -1780,7 +1780,7 @@ static void FinishLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
     AddMapObjectsForMap(system, mapHeaderID);
 }
 
-static void PrepareUnloadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareUnloadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     FinishInactiveGhostPropManager(system);
     SetPersistedHiddenGhostPropGroups(system, 0);
@@ -1790,7 +1790,7 @@ static void PrepareUnloadingInactiveFloor(DistWorldSystem *system, u32 mapHeader
     FreeUnusedPropRenderers(system);
 }
 
-static void FinishLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishLoadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     InitActiveGhostPropManager(system, TRUE);
     InitSimplePropsForMap(system, mapHeaderID);
@@ -2497,7 +2497,7 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
             return TRUE;
         }
 
-        u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+        enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
         if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B4F) {
             if (playerDir == FACE_RIGHT && playerX == WATERFALL_B4F_X && playerY == WATERFALL_B4F_Y && playerZ >= WATERFALL_B4F_START_Z && playerZ <= WATERFALL_B4F_END_Z) {
@@ -2518,7 +2518,7 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
 BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum FaceDirection playerDir)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     switch (mapHeaderID) {
     case MAP_HEADER_DISTORTION_WORLD_B7F:
@@ -2583,7 +2583,7 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
         return TRUE;
     }
 
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
 
     if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B7F && playerDir == FACE_UP) {
@@ -2606,7 +2606,7 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
 BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection transitionDir)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     switch (mapHeaderID) {
     case MAP_HEADER_DISTORTION_WORLD_B7F:
@@ -3304,7 +3304,7 @@ static void Dummy0224B3F4(DistWorldSystem *system)
 {
 }
 
-static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, int mapHeaderID, u32 hiddenGhostPropGroups)
+static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, enum MapHeaderID mapHeaderID, u32 hiddenGhostPropGroups)
 {
     GF_ASSERT(ghostPropMan->animMans == NULL);
 
@@ -3324,7 +3324,7 @@ static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropMana
 
 static void InitActiveGhostPropManager(DistWorldSystem *system, BOOL useDefaultVisibility)
 {
-    int mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     if (GetActiveGhostPropFileSectionSize(system)) {
@@ -3468,7 +3468,7 @@ static void PersistActiveHiddenGhostPropGroups(DistWorldSystem *system)
     SetPersistedHiddenGhostPropGroups(system, system->ghostPropMan.hiddenGhostPropGroups);
 }
 
-static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, int mapHeaderID)
+static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, enum MapHeaderID mapHeaderID)
 {
     if (ghostPropMan->templateCount) {
         for (int i = 0; i < ghostPropMan->templateCount; i++, iter++) {
@@ -3477,7 +3477,7 @@ static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhost
     }
 }
 
-static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, int mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate)
+static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, enum MapHeaderID mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate)
 {
     DistWorldGhostProp ghostProp;
     const OverworldAnimManagerFuncs *animFuncs = sPropAnimFuncsByType[ghostPropTemplate->propType];
@@ -3689,7 +3689,7 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
     DistWorldGhostProp *ghostProp = &platformProp->ghostProp;
     DistWorldGhostPropTemplate *ghostPropTemplate = &ghostProp->template;
     BOOL slowDownAnimation = FALSE;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(ghostProp->system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(ghostProp->system);
 
     if (ghostProp->template.propType == PROP_TYPE_SMALL_PLATFORM && mapHeaderID == ghostProp->mapHeaderID) {
         int startIdx = 0;
@@ -3940,7 +3940,7 @@ static void FreeMapElements(DistWorldSystem *system)
     FreeMapInfoFile(system);
 }
 
-static void PrepareLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareLoadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     ResetInactiveGhostPropData(system);
     FreeInactiveMapFile(system);
@@ -3959,7 +3959,7 @@ static void PrepareLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
     InitActiveGhostPropData(system);
 }
 
-static void PrepareLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareLoadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     ResetCameraAngleTemplates(system);
     ResetFloatingPlatformJumpPoint(system);
@@ -4041,7 +4041,7 @@ static u32 FindMapFileIndex(DistWorldSystem *system, enum MapHeaderID mapHeaderI
     return mapInfo->mapFileIndex + 1;
 }
 
-static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
+static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
 {
     const DistWorldMapInfo *mapInfo = DistWorldMapInfoFile_FindForMap(mapInfoFile, mapHeaderID);
 
@@ -4050,7 +4050,7 @@ static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapI
     *offsetTileZ = mapInfo->offsetTileZ;
 }
 
-static void FindMapOffsets(DistWorldSystem *system, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
+static void FindMapOffsets(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
 {
     DistWorldMapInfoFile_FindMapOffsets(&system->mainArchive.mapInfoFile, mapHeaderID, offsetTileX, offsetAltitude, offsetTileZ);
 }
@@ -5187,7 +5187,7 @@ static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, Dist
     elevatorPlatform->dir = elevatorPlatform->animator->template.elevatorDir;
     elevatorPlatform->pathIndex = elevatorPlatform->animator->template.elevatorPathIndex;
 
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     if (elevatorPlatform->dir == MOVING_PLATFORM_ELEVATOR_DIR_DOWN) {
@@ -5590,7 +5590,7 @@ static const ElevatorPlatformHandler sElevatorPlatformHandlers[ELEVATOR_PLATFORM
     [ELEVATOR_PLATFORM_STATE_CYRUS_B4F_END_ANIMATION] = DistWorldElevatorPlatform_CyrusB4FEndAnimation
 };
 
-static const DistWorldMapConnections *GetConnectionsForMap(int mapHeaderID)
+static const DistWorldMapConnections *GetConnectionsForMap(enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     const DistWorldMapConnections *iter = sDistWorldMapConnectionList;
@@ -5871,7 +5871,7 @@ static void FinishAllMovingPlatformPropAnimators(DistWorldSystem *system)
     }
 }
 
-static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
 
@@ -5897,7 +5897,7 @@ static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system
             }
         }
     } else {
-        u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+        enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
         const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
         InitMovingPlatformPropsForMap(system, mapHeaderID);
@@ -5905,7 +5905,7 @@ static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system
     }
 }
 
-static void InitMovingPlatformPropsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void InitMovingPlatformPropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     const DistWorldMovingPlatformMapTemplates *mapTemplates = GetMovingPlatformsTemplatesForMap(mapHeaderID);
 
@@ -5914,7 +5914,7 @@ static void InitMovingPlatformPropsForMap(DistWorldSystem *system, u32 mapHeader
     }
 }
 
-static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, u32 mapHeaderID)
+static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     GF_ASSERT(mapTemplates != NULL);
@@ -5931,7 +5931,7 @@ static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistW
     }
 }
 
-static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, u32 mapHeaderID, int index)
+static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int index)
 {
     const DistWorldMovingPlatformMapTemplates *mapTemplates = GetMovingPlatformsTemplatesForMap(mapHeaderID);
 
@@ -5958,7 +5958,7 @@ static DistWorldMovingPlatformPropAnimator *FindUnusedMovingPlatformPropAnimator
     return NULL;
 }
 
-static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, u32 mapHeaderID)
+static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
@@ -5974,7 +5974,7 @@ static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWor
     return NULL;
 }
 
-static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(u32 mapHeaderID)
+static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     const DistWorldMovingPlatformMapTemplates *iter = sMovingPlatformsMapTemplates;
@@ -5991,7 +5991,7 @@ static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesFor
     return NULL;
 }
 
-static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(u32 mapHeaderID, u32 index)
+static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(enum MapHeaderID mapHeaderID, u32 index)
 {
     const DistWorldMovingPlatformMapTemplates *mapTemplates = GetMovingPlatformsTemplatesForMap(mapHeaderID);
     return mapTemplates->templates[index];
@@ -6015,7 +6015,7 @@ static const DistWorldElevatorPlatformPath *GetMovingPlatformElevatorPath(u32 in
     return NULL;
 }
 
-static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, u32 mapHeaderID)
+static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, enum MapHeaderID mapHeaderID)
 {
     MapObject *mapObj = MapObjectMan_AddMapObject(system->fieldSystem->mapObjMan, tileX, tileZ, 0, OBJ_EVENT_GFX_INVISIBLE, MOVEMENT_TYPE_NONE, DistWorldSystem_GetMapHeaderID(system));
 
@@ -6035,7 +6035,7 @@ static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX,
 static void DistWorldMovingPlatformPropAnimator_InitFromMapObject(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, MapObject *mapObj)
 {
     u32 index = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_INDEX);
-    u32 mapHeaderID = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_MAP_HEADER_ID);
+    enum MapHeaderID mapHeaderID = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_MAP_HEADER_ID);
     u32 elevatorPathIndex = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_EVELATOR_PATH_INDEX);
     const DistWorldMovingPlatformTemplate *movingPlatformTemplate = GetMovingPlatformTemplateForMap(mapHeaderID, index);
 
@@ -6073,7 +6073,7 @@ static OverworldAnimManager *InitAnimManagerForMovingPlatform(DistWorldSystem *s
     return FieldEffectManager_InitAnimManager(system->fieldSystem->fieldEffMan, &sMovingPlatformPropAnimFuncs, NULL, 0, &userData, 0);
 }
 
-static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, u32 mapHeaderID)
+static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, enum MapHeaderID mapHeaderID)
 {
     animator->valid = TRUE;
     animator->mapHeaderID = mapHeaderID;
@@ -6100,7 +6100,7 @@ static void DistWorldMovingPlatformPropAnimator_FinishAndDeleteMapObject(DistWor
     DistWorldMovingPlatformPropAnimator_Finish(system, animator);
 }
 
-static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, u32 mapHeaderID)
+static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, enum MapHeaderID mapHeaderID)
 {
     animator->mapHeaderID = mapHeaderID;
 
@@ -6172,7 +6172,7 @@ static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propType)
     return FALSE;
 }
 
-static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, u32 mapHeaderID)
+static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum MapHeaderID mapHeaderID)
 {
     int i = MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT;
     DistWorldMovingPlatformPropAnimator *iter = system->movingPlatformPropMan.animators;
@@ -6369,7 +6369,7 @@ static BOOL CallLoadedEventHandler(DistWorldSystem *system, FieldTask *task)
     return TRUE;
 }
 
-static const DistWorldEvent *GetEventsForMap(u32 mapHeaderID)
+static const DistWorldEvent *GetEventsForMap(enum MapHeaderID mapHeaderID)
 {
     const DistWorldMapEvents *iter = sMapEvents;
 
@@ -6903,7 +6903,7 @@ static const OverworldAnimManagerFuncs sGiratinaShadowPropAnimFuncs = {
 
 static void InitSimplePropsForCurrentAndNextMaps(DistWorldSystem *system)
 {
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     InitSimplePropsForMap(system, mapHeaderID);
@@ -6938,7 +6938,7 @@ static void DistWorldMapSimplePropAnimator_Finish(DistWorldSimplePropAnimator *a
     animator->animMan = NULL;
 }
 
-static void InitSimplePropAnimation(DistWorldSystem *system, DistWorldSimplePropAnimator *animator, const DistWorldSimplePropTemplate *simplePropTemplate, u32 mapHeaderID)
+static void InitSimplePropAnimation(DistWorldSystem *system, DistWorldSimplePropAnimator *animator, const DistWorldSimplePropTemplate *simplePropTemplate, enum MapHeaderID mapHeaderID)
 {
     animator->mapHeaderID = mapHeaderID;
     animator->template = *simplePropTemplate;
@@ -6965,7 +6965,7 @@ static void InitSimplePropsFromTemplates(DistWorldSystem *system, const DistWorl
     }
 }
 
-static void InitSimplePropsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void InitSimplePropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     const DistWorldSimplePropMapTemplates *iter = sSimplePropsMapTemplates;
 
@@ -6998,7 +6998,7 @@ static DistWorldSimplePropAnimator *FindUnusedSimplePropAnimator(DistWorldSystem
     return NULL;
 }
 
-static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
@@ -7146,7 +7146,7 @@ static const OverworldAnimManagerFuncs sSimplePropAnimFuncs = {
 static void AddMapObjectsForCurrentAndNextMap(DistWorldSystem *system)
 {
     DistWorldMapObjectManager *dwMapObjMan = &system->mapObjMan;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     AddMapObjectsForMap(system, mapHeaderID);
@@ -7191,7 +7191,7 @@ static MapObject **FindFreeMapObjectSlot(DistWorldSystem *system)
     return NULL;
 }
 
-static MapObject *FindExistingMapObjectByEvent(DistWorldSystem *system, const ObjectEvent *objEvent, u32 mapHeaderID)
+static MapObject *FindExistingMapObjectByEvent(DistWorldSystem *system, const ObjectEvent *objEvent, enum MapHeaderID mapHeaderID)
 {
     int startIdx = 0;
     MapObject *mapObj;
@@ -7224,7 +7224,7 @@ static BOOL CheckFlagConditionForObjectEvent(DistWorldSystem *system, const Dist
     return TRUE;
 }
 
-static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, u32 mapHeaderID, u16 isManual)
+static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, enum MapHeaderID mapHeaderID, u16 isManual)
 {
     MapObject *existingMapObj = FindExistingMapObjectByEvent(system, &objEvent->objEvent, mapHeaderID);
 
@@ -7267,7 +7267,7 @@ static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, c
     return TRUE;
 }
 
-static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, u32 mapHeaderID)
+static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, enum MapHeaderID mapHeaderID)
 {
     while (*objEventsIter != NULL) {
         MapObject **mapObj = FindFreeMapObjectSlot(system);
@@ -7278,7 +7278,7 @@ static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObject
     return FALSE;
 }
 
-static void AddMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void AddMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     const DistWorldMapObjectEvents *iter = sMapObjectEvents;
 
@@ -7292,7 +7292,7 @@ static void AddMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
     }
 }
 
-static void DeleteMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void DeleteMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     int i;
     DistWorldMapObjectManager *dwMapObjMan = &system->mapObjMan;
@@ -7308,7 +7308,7 @@ static void DeleteMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
     }
 }
 
-static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeaderID, u16 mapObjLocalID)
+static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, enum MapHeaderID mapHeaderID, u16 mapObjLocalID)
 {
     MapObject **mapObj = NULL;
     const DistWorldMapObjectEvents *mapObjEventsIter = sMapObjectEvents;
@@ -7344,7 +7344,7 @@ static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeader
 
 void DistWorld_AddMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID)
 {
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     AddMapObjectWithLocalID(system, mapHeaderID, mapObjLocalID);
@@ -7354,7 +7354,7 @@ void DistWorld_DeleteMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLo
 {
     int startIdx = 0;
     MapObject *mapObj;
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
@@ -7481,7 +7481,7 @@ static const DistWorldBoulderFallLocation sBoulderFallLocations[] = {
     }
 };
 
-static BOOL FindBoulderFallLocationFlag(u32 mapHeaderID, int boulderTileX, int boulderTileZ, u32 *flagIndex)
+static BOOL FindBoulderFallLocationFlag(enum MapHeaderID mapHeaderID, int boulderTileX, int boulderTileZ, u32 *flagIndex)
 {
     const DistWorldBoulderFallLocation *iter = sBoulderFallLocations;
 
@@ -7500,7 +7500,7 @@ static BOOL FindBoulderFallLocationFlag(u32 mapHeaderID, int boulderTileX, int b
 BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum FaceDirection boulderDir)
 {
     FieldSystem *fieldSystem = MapObject_FieldSystem(boulderMapObj);
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
 
     int boulderTileX = MapObject_GetX(boulderMapObj);
     int boulderTileZ = MapObject_GetZ(boulderMapObj);
@@ -7514,7 +7514,7 @@ BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum 
 static BOOL FindMapObjectBoulderFallLocationFlag(const MapObject *boulderMapObj, u32 *flagIndex)
 {
     FieldSystem *fieldSystem = MapObject_FieldSystem(boulderMapObj);
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
 
     int boulderTileX = MapObject_GetX(boulderMapObj);
     int boulderTileZ = MapObject_GetZ(boulderMapObj);
@@ -7890,7 +7890,7 @@ BOOL DistWorldFallingBoulder_Tick(DistWorldFallingBoulder *boulder)
 static void InitSkyBackgroundDarkness(DistWorldSystem *system)
 {
     DistWorldSkyBackground *skyBg = &system->skyBg;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
         VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -9618,7 +9618,7 @@ BOOL DistWorld_GetTileBehaviorOnCurrentFloatingPlatform(FieldSystem *fieldSystem
     return TRUE;
 }
 
-void DistWorld_LoadFloorOffsets(int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
+void DistWorld_LoadFloorOffsets(enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
 {
     DistWorldMapInfoFile file;
     NARC *narc = NARC_ctor(NARC_INDEX_FIELDDATA__TORNWORLD__TW_ARC, HEAP_ID_FIELD1);
