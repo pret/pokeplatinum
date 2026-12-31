@@ -5893,7 +5893,7 @@ static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system
         MapObjectManager *mapObjMan = system->fieldSystem->mapObjMan;
 
         while (MapObjectMan_FindObjectWithStatus(mapObjMan, &mapObj, &startIdx, MAP_OBJ_STATUS_0) == TRUE) {
-            if (MapObject_GetLocalID(mapObj) == 0xFD) {
+            if (MapObject_GetLocalID(mapObj) == DIST_WORLD_MAP_OBJECT_MOVING_PLATFORM) {
                 animator = FindUnusedMovingPlatformPropAnimator(system);
                 DistWorldMovingPlatformPropAnimator_InitFromMapObject(system, animator, mapObj);
             }
@@ -6019,10 +6019,10 @@ static const DistWorldElevatorPlatformPath *GetMovingPlatformElevatorPath(u32 in
 
 static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, u32 mapHeaderID)
 {
-    MapObject *mapObj = MapObjectMan_AddMapObject(system->fieldSystem->mapObjMan, tileX, tileZ, 0, OBJ_EVENT_GFX_INVISIBLE, 0x0, DistWorldSystem_GetMapHeaderID(system));
+    MapObject *mapObj = MapObjectMan_AddMapObject(system->fieldSystem->mapObjMan, tileX, tileZ, 0, OBJ_EVENT_GFX_INVISIBLE, MOVEMENT_TYPE_NONE, DistWorldSystem_GetMapHeaderID(system));
 
     MapObject_SetY(mapObj, tileY);
-    MapObject_SetLocalID(mapObj, 0xFD);
+    MapObject_SetLocalID(mapObj, DIST_WORLD_MAP_OBJECT_MOVING_PLATFORM);
     MapObject_SetDataAt(mapObj, index, MOVING_PLATFORM_MAP_OBJ_DATA_INDEX);
     MapObject_SetDataAt(mapObj, mapHeaderID, MOVING_PLATFORM_MAP_OBJ_DATA_MAP_HEADER_ID);
     MapObject_SetDataAt(mapObj, elevatorPathIndex, MOVING_PLATFORM_MAP_OBJ_DATA_EVELATOR_PATH_INDEX);
