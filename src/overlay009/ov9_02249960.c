@@ -82,13 +82,13 @@
 #define DISTORTION_WORLD_CAMERA_BASE_ANGLE_X            -10750
 #define DISTORTION_WORLD_CAMERA_BASE_ANGLE_Y            0
 #define DISTORTION_WORLD_CAMERA_BASE_ANGLE_Z            0
-#define DISTORTION_WORLD_CAMERA_BASE_DISTANCE           0x29AEC1
+#define DISTORTION_WORLD_CAMERA_BASE_DISTANCE           2731713
 #define DISTORTION_WORLD_CAMERA_BASE_PROJECTION_MTX     0
 #define DISTORTION_WORLD_CAMERA_BASE_FOVY               1473
-#define DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST   (0x681 - 0x5c1)
+#define DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST   (1665 - 1473)
 #define DISTORTION_WORLD_CAMERA_BASE_NEAR_CLIP          (FX32_ONE * 150)
 #define DISTORTION_WORLD_CAMERA_BASE_FAR_CLIP           (FX32_ONE * 1700)
-#define DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR 0x100
+#define DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR 256
 #define DISTORTION_WORLD_MIN_Y                          65
 #define DISTORTION_WORLD_MAX_Y                          289
 
@@ -113,7 +113,7 @@
 #define GHOST_PROP_OPACITY_MAX    31
 
 #define PLATFORM_PROP_ANIM_TIMING_COUNT 8
-#define PLATFORM_PROP_ANIM_DELTA        0x800
+#define PLATFORM_PROP_ANIM_DELTA        2048
 
 #define GIRATINA_SHADOW_EXTERNAL_COUNT 1
 
@@ -141,17 +141,17 @@
 #define UXIE_BOULDER_TUTO_HOVER_REPEAT_COUNT        3
 #define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA         (FX32_ONE * 1)
 #define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_TARGET        1
-#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 0x200
+#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
 #define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
 
 #define AZELF_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
 #define AZELF_BOULDER_TUTO_ASCEND_Y_TARGET           13
-#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 0x200
+#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
 #define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
 
 #define MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
 #define MESPRIT_BOULDER_TUTO_ASCEND_Y_TARGET           9
-#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 0x200
+#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
 #define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
 
 #define GIRATINA_ROOM_PLATFORMS_FIRST_GHOST_PROP_GROUP 1
@@ -183,8 +183,8 @@
 #define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA        ((FX32_ONE * 8) / (3 * 30))
 #define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_TARGET       (FX32_ONE * SKY_BACKGROUND_MAX_DARKNESS)
 #define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_THRESHOLD  MAP_OBJECT_COORD_EDGE_TO_FX32(1)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_DECREMENT  0x800
-#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_FAST_DECREMENT  0x1000
+#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_DECREMENT  2048
+#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_FAST_DECREMENT  4096
 #define GIRATINA_ROOM_PLAY_ARRIVAL_SPRITE_DARKNESS_DECREMENT ((FX32_ONE * 16) / (3 * 30))
 #define GIRATINA_ROOM_PLAY_ARRIVAL_WAIT_DELAY                30
 
@@ -272,7 +272,7 @@
 #define CASCADE_UP_BOBBING_DELTA                          512
 #define CASCADE_UP_BOBBING_MAX                            (FX32_ONE * 4)
 
-#define FOG_OFFSET  0x7600
+#define FOG_OFFSET  30208
 #define FOG_COLOR   COLOR_BLACK
 #define FOG_ALPHA   16
 #define FOG_DENSITY 88
@@ -3246,13 +3246,13 @@ static void DistWorldSkyCloudAnimator_AnimTick(OverworldAnimManager *animMan, vo
     fx32 expectedRotAngleDelta = sSkyCloudsRotAngleDeltas[animator->userData.system->skyType][animator->userData.template.group];
 
     if (expectedRotAngleDelta < animator->rotAngleDelta) {
-        animator->rotAngleDelta -= 0x200;
+        animator->rotAngleDelta -= 512;
 
         if (expectedRotAngleDelta > animator->rotAngleDelta) {
             animator->rotAngleDelta = expectedRotAngleDelta;
         }
     } else if (expectedRotAngleDelta > animator->rotAngleDelta) {
-        animator->rotAngleDelta += 0x200;
+        animator->rotAngleDelta += 512;
 
         if (expectedRotAngleDelta < animator->rotAngleDelta) {
             animator->rotAngleDelta = expectedRotAngleDelta;
@@ -3675,14 +3675,14 @@ static void DistWorldPlatformProp_AnimExit(OverworldAnimManager *animMan, void *
 }
 
 static const fx32 sPlatformPropAnimOffsets[PLATFORM_PROP_ANIM_TIMING_COUNT] = {
-    0x0,
-    -0x1000,
-    -0x2000,
-    -0x4000,
-    -0x5000,
-    -0x5800,
-    -0x5c00,
-    -0x6000
+    0,
+    -4096,
+    -8192,
+    -16384,
+    -20480,
+    -22528,
+    -23552,
+    -24576
 };
 
 static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *context)
@@ -7395,93 +7395,93 @@ static BOOL IsMapObjectManaged(DistWorldSystem *system, MapObject *mapObj)
 static const DistWorldBoulderFallLocation sBoulderFallLocations[] = {
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .tileX = 0x4C,
-        .tileZ = 0x44,
+        .tileX = 76,
+        .tileZ = 68,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_INVALID,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .tileX = 0x61,
-        .tileZ = 0x43,
+        .tileX = 97,
+        .tileZ = 67,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_INVALID,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .tileX = 0x56,
-        .tileZ = 0x39,
+        .tileX = 86,
+        .tileZ = 57,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_INVALID,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x44,
-        .tileZ = 0x43,
+        .tileX = 68,
+        .tileZ = 67,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B6F_PIT,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x4B,
-        .tileZ = 0x43,
+        .tileX = 75,
+        .tileZ = 67,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x4F,
-        .tileZ = 0x43,
+        .tileX = 79,
+        .tileZ = 67,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x60,
-        .tileZ = 0x44,
+        .tileX = 96,
+        .tileZ = 68,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B6F_PIT,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x64,
-        .tileZ = 0x44,
+        .tileX = 100,
+        .tileZ = 68,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x69,
-        .tileZ = 0x44,
+        .tileX = 105,
+        .tileZ = 68,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x3C,
+        .tileX = 85,
+        .tileZ = 60,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B6F_PIT,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x38,
+        .tileX = 85,
+        .tileZ = 56,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x39,
+        .tileX = 85,
+        .tileZ = 57,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x34,
+        .tileX = 85,
+        .tileZ = 52,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x35,
+        .tileX = 85,
+        .tileZ = 53,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_INVALID,
-        .tileX = 0x0,
-        .tileZ = 0x0,
-        .flagIndex = 0x0,
+        .tileX = 0,
+        .tileZ = 0,
+        .flagIndex = 0,
     }
 };
 
@@ -8877,7 +8877,7 @@ void DistWorld_ApplyGiratinaSpritePalette(FieldSystem *fieldSystem)
         CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(dwSystem);
         UnkStruct_ov5_021ED0A4 *v2 = sub_0206285C(dwSystem->fieldSystem->mapObjMan);
         TextureResourceManager *texMgr = ov5_021EDCB0(v2);
-        TextureResource *texResource = TextureResourceManager_FindTextureResource(texMgr, 0xe6);
+        TextureResource *texResource = TextureResourceManager_FindTextureResource(texMgr, 0xE6);
         NNSGfdPlttKey paletteKey = TextureResource_GetPaletteKey(texResource);
         u32 paletteKeyAddr = NNS_GfdGetPlttKeyAddr(paletteKey);
 
@@ -9375,18 +9375,18 @@ static const DistWorldEventCmdHandler sShowMespritBoulderTutoHandlers[] = {
 
 const DistWorldCameraAngleTemplate sGiratinaRoomPlatformsShownCameraAngle = {
     .bounds = {
-        .startTileX = 0x0,
-        .startTileY = 0x0,
-        .startTileZ = 0x0,
-        .sizeX = 0x0,
-        .sizeY = 0x0,
-        .sizeZ = 0x0,
+        .startTileX = 0,
+        .startTileY = 0,
+        .startTileZ = 0,
+        .sizeX = 0,
+        .sizeY = 0,
+        .sizeZ = 0,
     },
-    .angleX = 0x10,
-    .angleY = 0x0,
-    .angleZ = 0x0,
+    .angleX = 16,
+    .angleY = 0,
+    .angleZ = 0,
     .playerDir = FACE_UP,
-    .transitionSteps = 0x14
+    .transitionSteps = 20
 };
 
 static int EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
@@ -9777,138 +9777,138 @@ static const FloatingPlatformJumpPointHandler sFloatingPlatformJumpPointHandlers
 };
 
 static const int sSkyCloudsCharNARCIndexes[SKY_CLOUD_RESOURCE_COUNT] = {
-    0x4,
-    0x7,
-    0xA,
-    0xD,
-    0x10,
-    0x13,
-    0x16
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22
 };
 
 static const int sSkyCloudsCellNARCIndexes[SKY_CLOUD_RESOURCE_COUNT] = {
-    0x3,
-    0x6,
-    0x9,
-    0xC,
-    0xF,
-    0x12,
-    0x15
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21
 };
 
 static const int sSkyCloudsAnimNARCIndexes[SKY_CLOUD_RESOURCE_COUNT] = {
-    0x5,
-    0x8,
-    0xB,
-    0xE,
-    0x11,
-    0x14,
-    0x17
+    5,
+    8,
+    11,
+    14,
+    17,
+    20,
+    23
 };
 
 static const int sSkyCloudsPlttNARCIndexes[1] = {
-    0x18
+    24
 };
 
 static const DistWorldSkyCloudResourceIDs sSkyCloudsResIDs[SKY_CLOUD_RESOURCE_COUNT] = {
-    { .charResID = 0x0, .plttResID = 0x0, .cellResID = 0x0, .animResID = 0x0 },
-    { .charResID = 0x1, .plttResID = 0x0, .cellResID = 0x1, .animResID = 0x1 },
-    { .charResID = 0x2, .plttResID = 0x0, .cellResID = 0x2, .animResID = 0x2 },
-    { .charResID = 0x3, .plttResID = 0x0, .cellResID = 0x3, .animResID = 0x3 },
-    { .charResID = 0x4, .plttResID = 0x0, .cellResID = 0x4, .animResID = 0x4 },
-    { .charResID = 0x5, .plttResID = 0x0, .cellResID = 0x5, .animResID = 0x5 },
-    { .charResID = 0x6, .plttResID = 0x0, .cellResID = 0x6, .animResID = 0x6 }
+    { .charResID = 0, .plttResID = 0, .cellResID = 0, .animResID = 0 },
+    { .charResID = 1, .plttResID = 0, .cellResID = 1, .animResID = 1 },
+    { .charResID = 2, .plttResID = 0, .cellResID = 2, .animResID = 2 },
+    { .charResID = 3, .plttResID = 0, .cellResID = 3, .animResID = 3 },
+    { .charResID = 4, .plttResID = 0, .cellResID = 4, .animResID = 4 },
+    { .charResID = 5, .plttResID = 0, .cellResID = 5, .animResID = 5 },
+    { .charResID = 6, .plttResID = 0, .cellResID = 6, .animResID = 6 }
 };
 
 static const DistWorldSkyCloudTemplate sSkyCloudsTemplates[SKY_CLOUD_COUNT] = {
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
+        .resIDsIndex = 6,
+        .group = 3,
         .initialRotAngle = FX32_ONE * 0,
         .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
         .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
     },
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
+        .resIDsIndex = 6,
+        .group = 3,
         .initialRotAngle = FX32_ONE * 180,
         .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
         .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
     },
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
+        .resIDsIndex = 6,
+        .group = 3,
         .initialRotAngle = FX32_ONE * 90,
         .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
         .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
     },
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
+        .resIDsIndex = 6,
+        .group = 3,
         .initialRotAngle = FX32_ONE * 270,
         .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
         .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
     },
     {
-        .resIDsIndex = 0x1,
-        .group = 0x2,
+        .resIDsIndex = 1,
+        .group = 2,
         .initialRotAngle = FX32_ONE * 0,
         .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x3C,
+        .distToCenter = 60,
         .baseRotAngleDelta = FX32_CONST(1),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x2,
-        .group = 0x2,
+        .resIDsIndex = 2,
+        .group = 2,
         .initialRotAngle = FX32_ONE * 180,
         .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x3C,
+        .distToCenter = 60,
         .baseRotAngleDelta = FX32_CONST(1),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x3,
-        .group = 0x1,
+        .resIDsIndex = 3,
+        .group = 1,
         .initialRotAngle = FX32_ONE * 315,
         .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x2A,
+        .distToCenter = 42,
         .baseRotAngleDelta = FX32_CONST(0.75),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x4,
-        .group = 0x1,
+        .resIDsIndex = 4,
+        .group = 1,
         .initialRotAngle = FX32_ONE * 135,
         .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x2A,
+        .distToCenter = 42,
         .baseRotAngleDelta = FX32_CONST(0.75),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x5,
-        .group = 0x0,
+        .resIDsIndex = 5,
+        .group = 0,
         .initialRotAngle = FX32_ONE * 0,
         .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x0,
+        .distToCenter = 0,
         .baseRotAngleDelta = FX32_CONST(0.5),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     }
 };
@@ -10086,31 +10086,31 @@ static const DistWorldPropAnimInfo sPropAnimInfoByType[PROP_TYPE_COUNT] = {
 // clang-format on
 
 static const VecFx32 sPropInitialPosOffsetByType[PROP_TYPE_COUNT] = {
-    [PROP_TYPE_SMALL_PLATFORM] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_FLOATING_BLUE_ROCK] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_SMALL_PLATFORM] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 8 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_VERTICAL_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_VERTICAL_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_ROTATED_PLATFORM_EAST] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_ROTATED_PLATFORM_WEST] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 8 },
-    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 16 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_GIRATINA_SHADOW] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_WATERFALL] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_LAND_VINE_FLOWER] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_LAND_ROCK] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_PORTAL] = { 0x0, -FX32_ONE * 14, FX32_ONE * 8 }
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
+    [PROP_TYPE_GIRATINA_SHADOW] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
+    [PROP_TYPE_WATERFALL] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
+    [PROP_TYPE_LAND_VINE_FLOWER] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
+    [PROP_TYPE_LAND_ROCK] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
+    [PROP_TYPE_PORTAL] = { 0, -FX32_ONE * 14, FX32_ONE * 8 }
 };
 
 static const VecFx32 sPropScaleByType[PROP_TYPE_COUNT] = {
@@ -10137,8 +10137,8 @@ static const VecFx32 sPropScaleByType[PROP_TYPE_COUNT] = {
     [PROP_TYPE_GIRATINA_SHADOW] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
     [PROP_TYPE_WATERFALL] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
     [PROP_TYPE_LAND_VINE_FLOWER] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 8 },
-    [PROP_TYPE_LAND_ROCK] = { 0x0, 0x0, 0x0 },
-    [PROP_TYPE_PORTAL] = { 0x0, 0x0, 0x0 }
+    [PROP_TYPE_LAND_ROCK] = { 0, 0, 0 },
+    [PROP_TYPE_PORTAL] = { 0, 0, 0 }
 };
 
 static const OverworldAnimManagerFuncs sPlatformPropAnimFuncs = {
@@ -10241,13 +10241,13 @@ static const DistWorldMapConnections sDistWorldMapConnectionList[DISTORTION_WORL
 // clang-format on
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplate1F_1 = {
-    .index = 0x0,
-    .tileX = 0x28,
-    .tileY = 0x121,
-    .tileZ = 0x36,
-    .elevatorPathIndex = 0x0,
+    .index = 0,
+    .tileX = 40,
+    .tileY = 289,
+    .tileZ = 54,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
@@ -10258,25 +10258,25 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplates1F[] =
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB1F_1 = {
-    .index = 0x0,
-    .tileX = 0x28,
-    .tileY = 0x101,
-    .tileZ = 0x36,
-    .elevatorPathIndex = 0x1,
+    .index = 0,
+    .tileX = 40,
+    .tileY = 257,
+    .tileZ = 54,
+    .elevatorPathIndex = 1,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B1F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB1F_2 = {
-    .index = 0x1,
-    .tileX = 0x21,
-    .tileY = 0x101,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x2,
+    .index = 1,
+    .tileX = 33,
+    .tileY = 257,
+    .tileZ = 45,
+    .elevatorPathIndex = 2,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
@@ -10288,217 +10288,217 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB1F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_1 = {
-    .index = 0x0,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x3,
+    .index = 0,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 45,
+    .elevatorPathIndex = 3,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B2F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_2 = {
-    .index = 0x1,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x26,
-    .elevatorPathIndex = 0x0,
+    .index = 1,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 38,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_3 = {
-    .index = 0x2,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x17,
-    .elevatorPathIndex = 0x0,
+    .index = 2,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 23,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_4 = {
-    .index = 0x3,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x8,
-    .elevatorPathIndex = 0x0,
+    .index = 3,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 8,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_5 = {
-    .index = 0x4,
-    .tileX = 0x31,
-    .tileY = 0xE1,
-    .tileZ = 0x8,
-    .elevatorPathIndex = 0x0,
+    .index = 4,
+    .tileX = 49,
+    .tileY = 225,
+    .tileZ = 8,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_6 = {
-    .index = 0x5,
-    .tileX = 0x38,
-    .tileY = 0xE1,
-    .tileZ = 0x8,
-    .elevatorPathIndex = 0x0,
+    .index = 5,
+    .tileX = 56,
+    .tileY = 225,
+    .tileZ = 8,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_7 = {
-    .index = 0x6,
-    .tileX = 0x31,
-    .tileY = 0xE1,
-    .tileZ = 0x1F,
-    .elevatorPathIndex = 0x0,
+    .index = 6,
+    .tileX = 49,
+    .tileY = 225,
+    .tileZ = 31,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_8 = {
-    .index = 0x7,
-    .tileX = 0x41,
-    .tileY = 0xE1,
-    .tileZ = 0x1F,
-    .elevatorPathIndex = 0x4,
+    .index = 7,
+    .tileX = 65,
+    .tileY = 225,
+    .tileZ = 31,
+    .elevatorPathIndex = 4,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_9 = {
-    .index = 0x8,
-    .tileX = 0x38,
-    .tileY = 0xE1,
-    .tileZ = 0x34,
-    .elevatorPathIndex = 0x0,
+    .index = 8,
+    .tileX = 56,
+    .tileY = 225,
+    .tileZ = 52,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_10 = {
-    .index = 0x9,
-    .tileX = 0x21,
-    .tileY = 0xE9,
-    .tileZ = 0xF,
-    .elevatorPathIndex = 0x0,
+    .index = 9,
+    .tileX = 33,
+    .tileY = 233,
+    .tileZ = 15,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_11 = {
-    .index = 0xA,
-    .tileX = 0x31,
-    .tileY = 0xE9,
-    .tileZ = 0xF,
-    .elevatorPathIndex = 0x0,
+    .index = 10,
+    .tileX = 49,
+    .tileY = 233,
+    .tileZ = 15,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_12 = {
-    .index = 0xB,
-    .tileX = 0x41,
-    .tileY = 0xE9,
-    .tileZ = 0xF,
-    .elevatorPathIndex = 0x0,
+    .index = 11,
+    .tileX = 65,
+    .tileY = 233,
+    .tileZ = 15,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_13 = {
-    .index = 0xC,
-    .tileX = 0x41,
-    .tileY = 0xE9,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x0,
+    .index = 12,
+    .tileX = 65,
+    .tileY = 233,
+    .tileZ = 45,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_14 = {
-    .index = 0xD,
-    .tileX = 0x41,
-    .tileY = 0xE9,
-    .tileZ = 0x34,
-    .elevatorPathIndex = 0x0,
+    .index = 13,
+    .tileX = 65,
+    .tileY = 233,
+    .tileZ = 52,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_15 = {
-    .index = 0xE,
-    .tileX = 0x29,
-    .tileY = 0xE9,
-    .tileZ = 0x34,
-    .elevatorPathIndex = 0x0,
+    .index = 14,
+    .tileX = 41,
+    .tileY = 233,
+    .tileZ = 52,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_16 = {
-    .index = 0xF,
-    .tileX = 0x31,
-    .tileY = 0xE9,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x0,
+    .index = 15,
+    .tileX = 49,
+    .tileY = 233,
+    .tileZ = 45,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_17 = {
-    .index = 0x10,
-    .tileX = 0x1A,
-    .tileY = 0xE9,
-    .tileZ = 0x26,
-    .elevatorPathIndex = 0x0,
+    .index = 16,
+    .tileX = 26,
+    .tileY = 233,
+    .tileZ = 38,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_18 = {
-    .index = 0x11,
-    .tileX = 0x31,
-    .tileY = 0xE9,
-    .tileZ = 0x26,
-    .elevatorPathIndex = 0x0,
+    .index = 17,
+    .tileX = 49,
+    .tileY = 233,
+    .tileZ = 38,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
@@ -10526,49 +10526,49 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB2F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_1 = {
-    .index = 0x0,
-    .tileX = 0x41,
-    .tileY = 0xC1,
-    .tileZ = 0x1F,
-    .elevatorPathIndex = 0x5,
+    .index = 0,
+    .tileX = 65,
+    .tileY = 193,
+    .tileZ = 31,
+    .elevatorPathIndex = 5,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x7,
+    .destIndex = 7,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B3F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_2 = {
-    .index = 0x1,
-    .tileX = 0x4F,
-    .tileY = 0xC1,
-    .tileZ = 0x3E,
-    .elevatorPathIndex = 0x6,
+    .index = 1,
+    .tileX = 79,
+    .tileY = 193,
+    .tileZ = 62,
+    .elevatorPathIndex = 6,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B3F_2
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_3 = {
-    .index = 0x2,
-    .tileX = 0x5F,
-    .tileY = 0xC1,
-    .tileZ = 0x46,
-    .elevatorPathIndex = 0x7,
+    .index = 2,
+    .tileX = 95,
+    .tileY = 193,
+    .tileZ = 70,
+    .elevatorPathIndex = 7,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_4 = {
-    .index = 0x3,
-    .tileX = 0x60,
-    .tileY = 0xC1,
-    .tileZ = 0x2B,
-    .elevatorPathIndex = 0x8,
+    .index = 3,
+    .tileX = 96,
+    .tileY = 193,
+    .tileZ = 43,
+    .elevatorPathIndex = 8,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x2,
+    .destIndex = 2,
     .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
@@ -10582,37 +10582,37 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB3F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB4F_1 = {
-    .index = 0x0,
-    .tileX = 0x4F,
-    .tileY = 0xA1,
-    .tileZ = 0x3E,
-    .elevatorPathIndex = 0xA,
+    .index = 0,
+    .tileX = 79,
+    .tileY = 161,
+    .tileZ = 62,
+    .elevatorPathIndex = 10,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B4F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB4F_2 = {
-    .index = 0x1,
-    .tileX = 0x5F,
-    .tileY = 0xA1,
-    .tileZ = 0x46,
-    .elevatorPathIndex = 0xB,
+    .index = 1,
+    .tileX = 95,
+    .tileY = 161,
+    .tileZ = 70,
+    .elevatorPathIndex = 11,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x2,
+    .destIndex = 2,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B4F_2
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB4F_3 = {
-    .index = 0x2,
-    .tileX = 0x4E,
-    .tileY = 0xA1,
-    .tileZ = 0x4D,
-    .elevatorPathIndex = 0xC,
+    .index = 2,
+    .tileX = 78,
+    .tileY = 161,
+    .tileZ = 77,
+    .elevatorPathIndex = 12,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B4F_3
 };
@@ -10625,37 +10625,37 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB4F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB5F_1 = {
-    .index = 0x0,
-    .tileX = 0x4E,
-    .tileY = 0x81,
-    .tileZ = 0x4D,
-    .elevatorPathIndex = 0xD,
+    .index = 0,
+    .tileX = 78,
+    .tileY = 129,
+    .tileZ = 77,
+    .elevatorPathIndex = 13,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x2,
+    .destIndex = 2,
     .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B5F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB5F_2 = {
-    .index = 0x1,
-    .tileX = 0x57,
-    .tileY = 0x81,
-    .tileZ = 0x43,
-    .elevatorPathIndex = 0xE,
+    .index = 1,
+    .tileX = 87,
+    .tileY = 129,
+    .tileZ = 67,
+    .elevatorPathIndex = 14,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB5F_3 = {
-    .index = 0x2,
-    .tileX = 0x60,
-    .tileY = 0x81,
-    .tileZ = 0x2B,
-    .elevatorPathIndex = 0xF,
+    .index = 2,
+    .tileX = 96,
+    .tileY = 129,
+    .tileZ = 43,
+    .elevatorPathIndex = 15,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x3,
+    .destIndex = 3,
     .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B5F_3
 };
@@ -10668,25 +10668,25 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB5F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB6F_1 = {
-    .index = 0x0,
-    .tileX = 0x57,
-    .tileY = 0x73,
-    .tileZ = 0x43,
-    .elevatorPathIndex = 0x11,
+    .index = 0,
+    .tileX = 87,
+    .tileY = 115,
+    .tileZ = 67,
+    .elevatorPathIndex = 17,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B6F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB6F_2 = {
-    .index = 0x1,
-    .tileX = 0x55,
-    .tileY = 0x73,
-    .tileZ = 0x56,
-    .elevatorPathIndex = 0x12,
+    .index = 1,
+    .tileX = 85,
+    .tileY = 115,
+    .tileZ = 86,
+    .elevatorPathIndex = 18,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
+    .destIndex = 0,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
@@ -10698,13 +10698,13 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB6F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB7F_1 = {
-    .index = 0x0,
-    .tileX = 0x55,
-    .tileY = 0x41,
-    .tileZ = 0x56,
-    .elevatorPathIndex = 0x13,
+    .index = 0,
+    .tileX = 85,
+    .tileY = 65,
+    .tileZ = 86,
+    .elevatorPathIndex = 19,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
+    .destIndex = 1,
     .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B7F_1
 };
@@ -10727,288 +10727,288 @@ static const DistWorldMovingPlatformMapTemplates sMovingPlatformsMapTemplates[MO
 
 static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATFORM_PATH_COUNT] = {
     {
-        .index = 0x0,
+        .index = 0,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x10,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -16,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B1F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x1,
+        .index = 1,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B1F_1,
     },
     {
-        .index = 0x2,
+        .index = 2,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x1C,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -28,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B2F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x3,
+        .index = 3,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B2F_1,
     },
     {
-        .index = 0x4,
+        .index = 4,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B3F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x5,
+        .index = 5,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B3F_1,
     },
     {
-        .index = 0x6,
+        .index = 6,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B3F_2,
     },
     {
-        .index = 0x7,
+        .index = 7,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_2,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x8,
-        .nextIndex = 0x9,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .index = 8,
+        .nextIndex = 9,
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B5F_3,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x9,
+        .index = 9,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0xA,
+        .index = 10,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B3F_2,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_1,
     },
     {
-        .index = 0xB,
+        .index = 11,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_2,
     },
     {
-        .index = 0xC,
+        .index = 12,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B5F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_3,
     },
     {
-        .index = 0xD,
+        .index = 13,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_3,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B5F_1,
     },
     {
-        .index = 0xE,
+        .index = 14,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0xE,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xC,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -14,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -12,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B6F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0xF,
-        .nextIndex = 0x10,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .index = 15,
+        .nextIndex = 16,
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B5F_3,
     },
     {
-        .index = 0x10,
+        .index = 16,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0xA,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 10,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x11,
+        .index = 17,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0xE,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x1,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 14,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 1,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B6F_1,
     },
     {
-        .index = 0x12,
+        .index = 18,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x32,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x11,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -50,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -17,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * -4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B7F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x13,
+        .index = 19,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x32,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 50,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B7F_1,
     },
     {
-        .index = 0x14,
+        .index = 20,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x15,
+        .index = 21,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_ONE * 4, 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -11036,7 +11036,7 @@ static const DistWorldEventCmdHandler *sEventCmdHandlers[EVENT_CMD_TYPE_COUNT] =
 };
 
 static const CmdParamsStartScript sMapEventCmdParams1F_CynthiaElevatorText_1 = {
-    .scriptID = 0x4
+    .scriptID = 4
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParams1F_CynthiaElevatorText_2 = {
@@ -11057,18 +11057,18 @@ static const DistWorldEventCmd sMapEvent1F_CynthiaElevatorText[] = {
 
 static const DistWorldEvent sMapEvents1F[] = {
     {
-        .tileX = 0x28,
-        .tileY = 0x121,
-        .tileZ = 0x34,
+        .tileX = 40,
+        .tileY = 289,
+        .tileZ = 52,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_1F,
         .cmds = sMapEvent1F_CynthiaElevatorText,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsB1F_Mesprit_1 = {
-    .scriptID = 0x3
+    .scriptID = 3
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB1F_Mesprit_2 = {
@@ -11098,24 +11098,24 @@ static const DistWorldEventCmd sMapEventB1F_Mesprit[] = {
 
 static const DistWorldEvent sMapEventsB1F[] = {
     {
-        .tileX = 0xF,
-        .tileY = 0x101,
-        .tileZ = 0x3A,
+        .tileX = 15,
+        .tileY = 257,
+        .tileZ = 58,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B1F,
         .cmds = sMapEventB1F_Mesprit,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2N_1 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2N_2 = {
@@ -11124,13 +11124,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2N_3 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P2N[] = {
@@ -11150,13 +11150,13 @@ static const DistWorldEventCmd sMapEventB2F_P2N[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3S_1 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3S_2 = {
@@ -11165,13 +11165,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3S_3 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P3S[] = {
@@ -11191,13 +11191,13 @@ static const DistWorldEventCmd sMapEventB2F_P3S[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3N_1 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3N_2 = {
@@ -11206,13 +11206,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3N_3 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P3N[] = {
@@ -11232,13 +11232,13 @@ static const DistWorldEventCmd sMapEventB2F_P3N[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4S_1 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4S_2 = {
@@ -11247,13 +11247,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4S_3 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P4S[] = {
@@ -11273,13 +11273,13 @@ static const DistWorldEventCmd sMapEventB2F_P4S[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4E_1 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4E_2 = {
@@ -11288,13 +11288,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4E_3 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P4E[] = {
@@ -11314,13 +11314,13 @@ static const DistWorldEventCmd sMapEventB2F_P4E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P5W_1 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P5W_2 = {
@@ -11329,13 +11329,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P5W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P5W_3 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P5W[] = {
@@ -11355,13 +11355,13 @@ static const DistWorldEventCmd sMapEventB2F_P5W[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P6S_1 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 37,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P6S_2 = {
@@ -11370,13 +11370,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P6S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P6S_3 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -37,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P6S[] = {
@@ -11396,13 +11396,13 @@ static const DistWorldEventCmd sMapEventB2F_P6S[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P9N_1 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 37,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P9N_2 = {
@@ -11411,13 +11411,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P9N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P9N_3 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -37,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P9N[] = {
@@ -11437,13 +11437,13 @@ static const DistWorldEventCmd sMapEventB2F_P9N[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7E_1 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7E_2 = {
@@ -11452,13 +11452,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7E_3 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P7E[] = {
@@ -11478,13 +11478,13 @@ static const DistWorldEventCmd sMapEventB2F_P7E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P8W_1 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P8W_2 = {
@@ -11493,13 +11493,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P8W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P8W_3 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P8W[] = {
@@ -11519,13 +11519,13 @@ static const DistWorldEventCmd sMapEventB2F_P8W[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P10E_1 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P10E_2 = {
@@ -11534,13 +11534,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P10E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P10E_3 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P10E[] = {
@@ -11560,13 +11560,13 @@ static const DistWorldEventCmd sMapEventB2F_P10E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11W_1 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11W_2 = {
@@ -11575,13 +11575,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11W_3 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P11W[] = {
@@ -11601,13 +11601,13 @@ static const DistWorldEventCmd sMapEventB2F_P11W[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11E_1 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11E_2 = {
@@ -11616,13 +11616,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11E_3 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P11E[] = {
@@ -11642,13 +11642,13 @@ static const DistWorldEventCmd sMapEventB2F_P11E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12W_1 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12W_2 = {
@@ -11657,13 +11657,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12W_3 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P12W[] = {
@@ -11683,13 +11683,13 @@ static const DistWorldEventCmd sMapEventB2F_P12W[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12S_1 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 23,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12S_2 = {
@@ -11698,13 +11698,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12S_3 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -23,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P12S[] = {
@@ -11724,13 +11724,13 @@ static const DistWorldEventCmd sMapEventB2F_P12S[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13N_1 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 23,
+    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13N_2 = {
@@ -11739,13 +11739,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13N_3 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -23,
+    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P13N[] = {
@@ -11765,13 +11765,13 @@ static const DistWorldEventCmd sMapEventB2F_P13N[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13W_1 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13W_2 = {
@@ -11780,13 +11780,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13W_3 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P13W[] = {
@@ -11806,13 +11806,13 @@ static const DistWorldEventCmd sMapEventB2F_P13W[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P16E_1 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P16E_2 = {
@@ -11821,13 +11821,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P16E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P16E_3 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P16E[] = {
@@ -11847,13 +11847,13 @@ static const DistWorldEventCmd sMapEventB2F_P16E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P14W_1 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P14W_2 = {
@@ -11862,13 +11862,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P14W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P14W_3 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P14W[] = {
@@ -11888,13 +11888,13 @@ static const DistWorldEventCmd sMapEventB2F_P14W[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P15E_1 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P15E_2 = {
@@ -11903,13 +11903,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P15E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P15E_3 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P15E[] = {
@@ -11929,13 +11929,13 @@ static const DistWorldEventCmd sMapEventB2F_P15E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P18N_1 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P18N_2 = {
@@ -11944,13 +11944,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P18N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P18N_3 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P18N[] = {
@@ -11970,13 +11970,13 @@ static const DistWorldEventCmd sMapEventB2F_P18N[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7S_1 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7S_2 = {
@@ -11985,13 +11985,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7S_3 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P7S[] = {
@@ -12011,13 +12011,13 @@ static const DistWorldEventCmd sMapEventB2F_P7S[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P17E_1 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P17E_2 = {
@@ -12026,13 +12026,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P17E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P17E_3 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P17E[] = {
@@ -12052,13 +12052,13 @@ static const DistWorldEventCmd sMapEventB2F_P17E[] = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2W_1 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2W_2 = {
@@ -12067,13 +12067,13 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2W_3 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P2W[] = {
@@ -12106,202 +12106,202 @@ static const DistWorldEventCmd sMapEventB2F_P2W[] = {
 //                 trigger is located on the platform
 static const DistWorldEvent sMapEventsB2F[] = {
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0x24,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 36,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P2N,
     },
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0x19,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 25,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P3S,
     },
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0x15,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 21,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P3N,
     },
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0xA,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 10,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P4S,
     },
     {
-        .tileX = 0x23,
-        .tileY = 0xE1,
-        .tileZ = 0x8,
+        .tileX = 35,
+        .tileY = 225,
+        .tileZ = 8,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P4E,
     },
     {
-        .tileX = 0x2F,
-        .tileY = 0xE1,
-        .tileZ = 0x8,
+        .tileX = 47,
+        .tileY = 225,
+        .tileZ = 8,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P5W,
     },
     {
-        .tileX = 0x38,
-        .tileY = 0xE1,
-        .tileZ = 0xA,
+        .tileX = 56,
+        .tileY = 225,
+        .tileZ = 10,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P6S,
     },
     {
-        .tileX = 0x38,
-        .tileY = 0xE1,
-        .tileZ = 0x32,
+        .tileX = 56,
+        .tileY = 225,
+        .tileZ = 50,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P9N,
     },
     {
-        .tileX = 0x33,
-        .tileY = 0xE1,
-        .tileZ = 0x1F,
+        .tileX = 51,
+        .tileY = 225,
+        .tileZ = 31,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P7E,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE1,
-        .tileZ = 0x1F,
+        .tileX = 63,
+        .tileY = 225,
+        .tileZ = 31,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P8W,
     },
     {
-        .tileX = 0x23,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 35,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P10E,
     },
     {
-        .tileX = 0x2F,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 47,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P11W,
     },
     {
-        .tileX = 0x33,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 51,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P11E,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 63,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P12W,
     },
     {
-        .tileX = 0x41,
-        .tileY = 0xE9,
-        .tileZ = 0x11,
+        .tileX = 65,
+        .tileY = 233,
+        .tileZ = 17,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P12S,
     },
     {
-        .tileX = 0x41,
-        .tileY = 0xE9,
-        .tileZ = 0x2B,
+        .tileX = 65,
+        .tileY = 233,
+        .tileZ = 43,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P13N,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE9,
-        .tileZ = 0x2D,
+        .tileX = 63,
+        .tileY = 233,
+        .tileZ = 45,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P13W,
     },
     {
-        .tileX = 0x33,
-        .tileY = 0xE9,
-        .tileZ = 0x2D,
+        .tileX = 51,
+        .tileY = 233,
+        .tileZ = 45,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P16E,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE9,
-        .tileZ = 0x34,
+        .tileX = 63,
+        .tileY = 233,
+        .tileZ = 52,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P14W,
     },
     {
-        .tileX = 0x2B,
-        .tileY = 0xE9,
-        .tileZ = 0x34,
+        .tileX = 43,
+        .tileY = 233,
+        .tileZ = 52,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P15E,
     },
     {
-        .tileX = 0x31,
-        .tileY = 0xE9,
-        .tileZ = 0x24,
+        .tileX = 49,
+        .tileY = 233,
+        .tileZ = 36,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P18N,
     },
     {
-        .tileX = 0x31,
-        .tileY = 0xE1,
-        .tileZ = 0x21,
+        .tileX = 49,
+        .tileY = 225,
+        .tileZ = 33,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P7S,
     },
     {
-        .tileX = 0x1C,
-        .tileY = 0xE9,
-        .tileZ = 0x26,
+        .tileX = 28,
+        .tileY = 233,
+        .tileZ = 38,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P17E,
     },
     {
-        .tileX = 0x1F,
-        .tileY = 0xE1,
-        .tileZ = 0x26,
+        .tileX = 31,
+        .tileY = 225,
+        .tileZ = 38,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P2W,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsB3F_Cyrus_1 = {
-    .scriptID = 0x2
+    .scriptID = 2
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB3F_Cyrus_2 = {
@@ -12322,38 +12322,38 @@ static const DistWorldEventCmd sMapEventB3F_Cyrus[] = {
 
 static const DistWorldEvent sMapEventsB3F[] = {
     {
-        .tileX = 0x41,
-        .tileY = 0xC1,
-        .tileZ = 0x29,
+        .tileX = 65,
+        .tileY = 193,
+        .tileZ = 41,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_SAW_B1F_MESPRIT,
         .cmds = sMapEventB3F_Cyrus,
     },
     {
-        .tileX = 0x41,
-        .tileY = 0xC1,
-        .tileZ = 0x29,
+        .tileX = 65,
+        .tileY = 193,
+        .tileZ = 41,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_TALKED_TO_B2F_CYNTHIA,
         .cmds = sMapEventB3F_Cyrus,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsCascadeDown sMapEventCmdParamsB4F_Waterfall = {
     {
         .movementAxis = AXIS_Y,
         .movementDir = CASCADE_MOVEMENT_DIR_DOWN,
-        .finishingPosFixTileX = 0x0,
-        .finishingPosFixTileY = -0x2A,
-        .finishingPosFixTileZ = 0x0,
-        .finalPosOffsetTileX = 0x0,
-        .finalPosOffsetTileY = -0x298,
-        .finalPosOffsetTileZ = 0x0,
-        .mapLoadPosOffsetTileX = 0x0,
-        .mapLoadPosOffsetTileY = -0x15,
-        .mapLoadPosOffsetTileZ = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -1, 0x0 },
+        .finishingPosFixTileX = 0,
+        .finishingPosFixTileY = -42,
+        .finishingPosFixTileZ = 0,
+        .finalPosOffsetTileX = 0,
+        .finalPosOffsetTileY = -664,
+        .finalPosOffsetTileZ = 0,
+        .mapLoadPosOffsetTileX = 0,
+        .mapLoadPosOffsetTileY = -21,
+        .mapLoadPosOffsetTileZ = 0,
+        .posDelta = { 0, FX32_ONE * -1, 0 },
     },
 };
 
@@ -12421,46 +12421,46 @@ static const DistWorldEventCmd sMapEventB4F_Giratina2[] = {
 
 static const DistWorldEvent sMapEventsB4F[] = {
     {
-        .tileX = 0x41,
-        .tileY = 0xA1,
-        .tileZ = 0x39,
+        .tileX = 65,
+        .tileY = 161,
+        .tileZ = 57,
         .flagCond = FLAG_COND_GIRATINA_SHADOW,
         .flagCondVal = GIRATINA_SHADOW_ANIM_B4F_1,
         .cmds = sMapEventB4F_Giratina1,
     },
     {
-        .tileX = 0x62,
-        .tileY = 0xA1,
-        .tileZ = 0x38,
+        .tileX = 98,
+        .tileY = 161,
+        .tileZ = 56,
         .flagCond = FLAG_COND_GIRATINA_SHADOW,
         .flagCondVal = GIRATINA_SHADOW_ANIM_B4F_2,
         .cmds = sMapEventB4F_Giratina2,
     },
     {
-        .tileX = 0x62,
-        .tileY = 0xA1,
-        .tileZ = 0x39,
+        .tileX = 98,
+        .tileY = 161,
+        .tileZ = 57,
         .flagCond = FLAG_COND_GIRATINA_SHADOW,
         .flagCondVal = GIRATINA_SHADOW_ANIM_B4F_2,
         .cmds = sMapEventB4F_Giratina2,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsCascadeUp sMapEventCmdParamsB5F_Waterfall = {
     {
         .movementAxis = AXIS_Y,
         .movementDir = CASCADE_MOVEMENT_DIR_UP,
-        .finishingPosFixTileX = 0x0,
-        .finishingPosFixTileY = 0x2A,
-        .finishingPosFixTileZ = 0x0,
-        .finalPosOffsetTileX = 0x0,
-        .finalPosOffsetTileY = 0x298,
-        .finalPosOffsetTileZ = 0x0,
-        .mapLoadPosOffsetTileX = 0x0,
-        .mapLoadPosOffsetTileY = 0x14,
-        .mapLoadPosOffsetTileZ = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 8, 0x0 },
+        .finishingPosFixTileX = 0,
+        .finishingPosFixTileY = 42,
+        .finishingPosFixTileZ = 0,
+        .finalPosOffsetTileX = 0,
+        .finalPosOffsetTileY = 664,
+        .finalPosOffsetTileZ = 0,
+        .mapLoadPosOffsetTileX = 0,
+        .mapLoadPosOffsetTileY = 20,
+        .mapLoadPosOffsetTileZ = 0,
+        .posDelta = { 0, FX32_ONE * 8, 0 },
     },
 };
 
@@ -12498,58 +12498,58 @@ static const DistWorldEventCmd sMapEventB5F_MespritTuto[] = {
 
 static const DistWorldEvent sMapEventsB5F[] = {
     {
-        .tileX = 0x56,
-        .tileY = 0x81,
-        .tileZ = 0x35,
+        .tileX = 86,
+        .tileY = 129,
+        .tileZ = 53,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_TUTO_SEEN,
         .cmds = sMapEventB5F_UxieTuto,
     },
     {
-        .tileX = 0x57,
-        .tileY = 0x81,
-        .tileZ = 0x35,
+        .tileX = 87,
+        .tileY = 129,
+        .tileZ = 53,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_TUTO_SEEN,
         .cmds = sMapEventB5F_UxieTuto,
     },
     {
-        .tileX = 0x64,
-        .tileY = 0x81,
-        .tileZ = 0x43,
+        .tileX = 100,
+        .tileY = 129,
+        .tileZ = 67,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_TUTO_SEEN,
         .cmds = sMapEventB5F_AzelfTuto,
     },
     {
-        .tileX = 0x64,
-        .tileY = 0x81,
-        .tileZ = 0x44,
+        .tileX = 100,
+        .tileY = 129,
+        .tileZ = 68,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_TUTO_SEEN,
         .cmds = sMapEventB5F_AzelfTuto,
     },
     {
-        .tileX = 0x50,
-        .tileY = 0x81,
-        .tileZ = 0x43,
+        .tileX = 80,
+        .tileY = 129,
+        .tileZ = 67,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_TUTO_SEEN,
         .cmds = sMapEventB5F_MespritTuto,
     },
     {
-        .tileX = 0x50,
-        .tileY = 0x81,
-        .tileZ = 0x44,
+        .tileX = 80,
+        .tileY = 129,
+        .tileZ = 68,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_TUTO_SEEN,
         .cmds = sMapEventB5F_MespritTuto,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsB7F_CynthiaCyrus_1 = {
-    .scriptID = 0x4
+    .scriptID = 4
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB7F_CynthiaCyrus_2 = {
@@ -12570,30 +12570,30 @@ static const DistWorldEventCmd sMapEventB7F_CynthiaCyrus[] = {
 
 static const DistWorldEvent sMapEventsB7F[] = {
     {
-        .tileX = 0x54,
-        .tileY = 0x41,
-        .tileZ = 0x4C,
+        .tileX = 84,
+        .tileY = 65,
+        .tileZ = 76,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
         .cmds = sMapEventB7F_CynthiaCyrus,
     },
     {
-        .tileX = 0x55,
-        .tileY = 0x41,
-        .tileZ = 0x4C,
+        .tileX = 85,
+        .tileY = 65,
+        .tileZ = 76,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
         .cmds = sMapEventB7F_CynthiaCyrus,
     },
     {
-        .tileX = 0x56,
-        .tileY = 0x41,
-        .tileZ = 0x4C,
+        .tileX = 86,
+        .tileY = 65,
+        .tileZ = 76,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
         .cmds = sMapEventB7F_CynthiaCyrus,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsPuzzleFlag sMapEventCmdParamsGiratinaRoom_ShowPlatforms_2 = {
@@ -12629,7 +12629,7 @@ static const DistWorldEventCmd sMapEventGiratinaRoom_HidePlatforms[] = {
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsGiratinaRoom_FirstShadow_1 = {
-    .scriptID = 0x7
+    .scriptID = 7
 };
 
 static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsGiratinaRoom_FirstShadow_2 = {
@@ -12695,7 +12695,7 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsGiratinaRoom_
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsGiratinaRoom_Arrival_3 = {
-    .scriptID = 0x8
+    .scriptID = 8
 };
 
 static const DistWorldEventCmd sMapEventGiratinaRoom_Arrival[] = {
@@ -12716,46 +12716,46 @@ static const DistWorldEventCmd sMapEventGiratinaRoom_Arrival[] = {
 
 static const DistWorldEvent sMapEventsGiratinaRoom[] = {
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x17,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 23,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_GIRATINA_ROOM_PLATFORMS_VISIBLE,
         .cmds = sMapEventGiratinaRoom_ShowPlatforms,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x18,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 24,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_GIRATINA_ROOM_PLATFORMS_VISIBLE,
         .cmds = sMapEventGiratinaRoom_HidePlatforms,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x18,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 24,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE,
         .cmds = sMapEventGiratinaRoom_FirstShadow,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x11,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 17,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_GIRATINA_ROOM_FIRST_SHADOW,
         .cmds = sMapEventGiratinaRoom_SecondShadow,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0xE,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 14,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_GIRATINA_ROOM_SECOND_SHADOW,
         .cmds = sMapEventGiratinaRoom_Arrival,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const DistWorldMapEvents sMapEvents[] = {
@@ -12828,22 +12828,22 @@ static const DistWorldSimplePropMapTemplates sSimplePropsMapTemplates[] = {
 
 static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaPortal = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_1F_CYNTHIA_PORTAL,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_DOWN,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x37,
-        .z = 0x28,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 55,
+        .z = 40,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(289),
     },
 };
@@ -12852,20 +12852,20 @@ static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaElevator = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_LEQ,
     .flagCondVal = DIST_WORLD_PROGRESS_JUMPED_ON_1F_ELEVATOR,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_1F_CYNTHIA_ELEVATOR,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_RIGHT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x27,
-        .z = 0x34,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 39,
+        .z = 52,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(289),
     },
 };
@@ -12878,22 +12878,22 @@ static const DistWorldObjectEvent *sMapObjectEvents1F[] = {
 
 static const DistWorldObjectEvent sMapObjectEventB1F_Mesprit = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B1F_MESPRIT,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B1F_MESPRIT,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xC,
-        .z = 0x39,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 12,
+        .z = 57,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(257),
     },
 };
@@ -12907,20 +12907,20 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia1 = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_SAW_B1F_MESPRIT,
     .rotated = TRUE,
-    .rotationAngle = 0x5A,
+    .rotationAngle = 90,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B2F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_DOWN,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x1E,
-        .z = 0x14,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 30,
+        .z = 20,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(233),
     },
 };
@@ -12929,20 +12929,20 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia2 = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_TALKED_TO_B2F_CYNTHIA,
     .rotated = TRUE,
-    .rotationAngle = 0x5A,
+    .rotationAngle = 90,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B2F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x1E,
-        .z = 0x14,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 30,
+        .z = 20,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(232),
     },
 };
@@ -12955,22 +12955,22 @@ static const DistWorldObjectEvent *sMapObjectEventsB2F[] = {
 
 static const DistWorldObjectEvent sMapObjectEventB3F_Cyrus = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B3F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x41,
-        .z = 0x31,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 65,
+        .z = 49,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(193),
     },
 };
@@ -12982,22 +12982,22 @@ static const DistWorldObjectEvent *sMapObjectEventsB3F[] = {
 
 static const DistWorldObjectEvent sMapObjectEventB4F_Cyrus = {
     .flagCond = FLAG_COND_CYRUS_APPEARANCE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B4F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_067,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_LEFT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x1,
-        .movementRangeZ = 0x0,
-        .x = 0x59,
-        .z = 0x40,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 1,
+        .movementRangeZ = 0,
+        .x = 89,
+        .z = 64,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(161),
     },
 };
@@ -13011,20 +13011,20 @@ static const DistWorldObjectEvent sMapObjectEventB5F_MespritBoulder = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B5F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_MESPRIT_BOULDER,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4B,
-        .z = 0x44,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 75,
+        .z = 68,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
@@ -13033,20 +13033,20 @@ static const DistWorldObjectEvent sMapObjectEventB5F_AzelfBoulder = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B5F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_AZELF_BOULDER,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x62,
-        .z = 0x43,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 98,
+        .z = 67,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
@@ -13055,86 +13055,86 @@ static const DistWorldObjectEvent sMapObjectEventB5F_UxieBoulder = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B5F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_UXIE_BOULDER,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x56,
-        .z = 0x38,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 86,
+        .z = 56,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB5F_Uxie = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_UXIE,
         .graphicsID = OBJ_EVENT_GFX_UXIE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x56,
-        .z = 0x3A,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 86,
+        .z = 58,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB5F_Azelf = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_AZELF,
         .graphicsID = OBJ_EVENT_GFX_AZELF,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x43,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 67,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(117),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB5F_Mesprit = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_MESPRIT,
         .graphicsID = OBJ_EVENT_GFX_MESPRIT,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4D,
-        .z = 0x44,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 77,
+        .z = 68,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(121),
     },
 };
@@ -13153,20 +13153,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderOutside = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B6F_OUTSIDE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_OUTSIDE,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4B,
-        .z = 0x44,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 75,
+        .z = 68,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13175,20 +13175,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderOutside = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B6F_OUTSIDE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_OUTSIDE,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x62,
-        .z = 0x43,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 98,
+        .z = 67,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13197,20 +13197,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderOutside = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B6F_OUTSIDE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_OUTSIDE,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x56,
-        .z = 0x38,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 86,
+        .z = 56,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13219,20 +13219,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Mesprit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_IN_B6F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B6F_MESPRIT,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x44,
-        .z = 0x40,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 68,
+        .z = 64,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13241,20 +13241,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Uxie = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_IN_B6F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B6F_UXIE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x52,
-        .z = 0x3C,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 82,
+        .z = 60,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13263,20 +13263,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Azelf = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_IN_B6F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B6F_AZELF,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x47,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 71,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13285,20 +13285,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Cynthia = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_TALKED_TO_B3F_CYRUS,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x50,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 80,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13307,218 +13307,218 @@ static const DistWorldObjectEvent sMapObjectEventB6F_CynthiaElevator = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_FINISHED_BOULDER_PUZZLE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_RIGHT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x54,
-        .z = 0x54,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 84,
+        .z = 84,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText1 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_PIT_TEXT_1,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x44,
-        .z = 0x43,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 68,
+        .z = 67,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText2 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_PIT_TEXT_2,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4B,
-        .z = 0x43,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 75,
+        .z = 67,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText3 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_PIT_TEXT_3,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4F,
-        .z = 0x43,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 79,
+        .z = 67,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText1 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_PIT_TEXT_1,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x34,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 52,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText2 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_PIT_TEXT_2,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x38,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 56,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText3 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_PIT_TEXT_3,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x3C,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 60,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText1 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_PIT_TEXT_1,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x44,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 68,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText2 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_PIT_TEXT_2,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x64,
-        .z = 0x44,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 100,
+        .z = 68,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText3 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_PIT_TEXT_3,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x69,
-        .z = 0x44,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 105,
+        .z = 68,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
@@ -13527,20 +13527,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderInPit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B6F_PIT,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_IN_PIT,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x44,
-        .z = 0x42,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 68,
+        .z = 66,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
@@ -13549,20 +13549,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderInPit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B6F_PIT,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_IN_PIT,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x45,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 69,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
@@ -13571,20 +13571,20 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderInPit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B6F_PIT,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_IN_PIT,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x54,
-        .z = 0x3C,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 84,
+        .z = 60,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
@@ -13617,20 +13617,20 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaInitial = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x4A,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 74,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
@@ -13639,20 +13639,20 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaTalking = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_LISTENED_TO_CYNTHIA_CYRUS,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_RIGHT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x54,
-        .z = 0x4A,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 84,
+        .z = 74,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
@@ -13661,20 +13661,20 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaPostBattle = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_GEQ,
     .flagCondVal = DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x59,
-        .z = 0x45,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 89,
+        .z = 69,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
@@ -13683,20 +13683,20 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusInitial = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_LEQ,
     .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_DOWN,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x46,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 70,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
@@ -13705,20 +13705,20 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusTalking = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_LISTENED_TO_CYNTHIA_CYRUS,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_LEFT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x4A,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 74,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
@@ -13736,64 +13736,64 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Giratina = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_GIRATINA_ARRIVED,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_GIRATINA,
         .graphicsID = OBJ_EVENT_GFX_GIRATINA_ORIGIN,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0xD,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 13,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cynthia = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0x17,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 23,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cyrus = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0x17,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 23,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
@@ -13802,20 +13802,20 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Portal = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_BATTLED_GIRATINA,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_PORTAL,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x3,
+        .hiddenFlag = 0,
+        .script = 3,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0xD,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 13,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
@@ -13824,18 +13824,18 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_CynthiaText = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_BATTLED_GIRATINA,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA_TEXT,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
         .x = GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_X,
         .z = GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Z,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Y),
@@ -13853,31 +13853,31 @@ static const DistWorldObjectEvent *sMapObjectEventsGiratinaRoom[] = {
 
 static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_Portal = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_TURNBACK_CAVE_PORTAL,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x74,
-        .z = 0x4A,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 116,
+        .z = 74,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_GriseousOrbItem = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_TURNBACK_CAVE_GRISEOUS_ORB_ITEM,
         .graphicsID = OBJ_EVENT_GFX_POKEBALL,
@@ -13886,11 +13886,11 @@ static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_GriseousOrbIte
         .hiddenFlag = FLAG_OBTAINED_DISTORTION_WORLD_TURNBACK_CAVE_ROOM_GRISEOUS_ORB,
         .script = SCRIPT_ID(VISIBLE_ITEMS, 321),
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x59,
-        .z = 0x37,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 89,
+        .z = 55,
         .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
