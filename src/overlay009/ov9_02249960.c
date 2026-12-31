@@ -178,11 +178,11 @@
 
 #define SPRITE_PALETTE_MAX_TINT_LEVEL 16
 
-#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_Y_OFFSET          ((10 << 4) * FX32_ONE)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_Y_OFFSET          MAP_OBJECT_COORD_EDGE_TO_FX32(10)
 #define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_SPRITE_DARKNESS   (FX32_ONE * SPRITE_PALETTE_MAX_TINT_LEVEL)
 #define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA        ((FX32_ONE * 8) / (3 * 30))
 #define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_TARGET       (FX32_ONE * SKY_BACKGROUND_MAX_DARKNESS)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_THRESHOLD  ((1 << 4) * FX32_ONE)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_THRESHOLD  MAP_OBJECT_COORD_EDGE_TO_FX32(1)
 #define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_DECREMENT  0x800
 #define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_FAST_DECREMENT  0x1000
 #define GIRATINA_ROOM_PLAY_ARRIVAL_SPRITE_DARKNESS_DECREMENT ((FX32_ONE * 16) / (3 * 30))
@@ -5247,12 +5247,12 @@ static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, Dist
     elevatorPlatform->finalPlayerTileY += elevatorPath->finalTileYOffset * 2;
     elevatorPlatform->finalPlayerTileZ = MapObject_GetZ(playerMapObj);
     elevatorPlatform->finalPlayerTileZ += elevatorPath->finalTileZOffset;
-    elevatorPlatform->finalPosOffset.x = (elevatorPath->finalTileXOffset << 4) * FX32_ONE;
-    elevatorPlatform->finalPosOffset.y = (elevatorPath->finalTileYOffset << 4) * FX32_ONE;
-    elevatorPlatform->finalPosOffset.z = (elevatorPath->finalTileZOffset << 4) * FX32_ONE;
-    elevatorPlatform->changeMapsPosOffset.x = (elevatorPath->changeMapsTileXOffset << 4) * FX32_ONE;
-    elevatorPlatform->changeMapsPosOffset.y = (elevatorPath->changeMapsTileYOffset << 4) * FX32_ONE;
-    elevatorPlatform->changeMapsPosOffset.z = (elevatorPath->changeMapsTileZOffset << 4) * FX32_ONE;
+    elevatorPlatform->finalPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->finalTileXOffset);
+    elevatorPlatform->finalPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->finalTileYOffset);
+    elevatorPlatform->finalPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->finalTileZOffset);
+    elevatorPlatform->changeMapsPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->changeMapsTileXOffset);
+    elevatorPlatform->changeMapsPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->changeMapsTileYOffset);
+    elevatorPlatform->changeMapsPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->changeMapsTileZOffset);
     elevatorPlatform->posDelta = elevatorPath->posDelta;
     elevatorPlatform->nextPathIndex = elevatorPath->nextIndex;
 
@@ -6482,9 +6482,9 @@ static int EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask
     runData->animator = GetAnimatorForMovingPlatform(system, cmdParams->platformIndex, DistWorldSystem_GetMapHeaderID(system));
     GF_ASSERT(runData->animator != NULL);
 
-    runData->finalPosOffset.x = (cmdParams->finalTileXOffset << 4) * FX32_ONE;
-    runData->finalPosOffset.y = (cmdParams->finalTileYOffset << 4) * FX32_ONE;
-    runData->finalPosOffset.z = (cmdParams->finalTileZOffset << 4) * FX32_ONE;
+    runData->finalPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(cmdParams->finalTileXOffset);
+    runData->finalPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(cmdParams->finalTileYOffset);
+    runData->finalPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(cmdParams->finalTileZOffset);
     runData->posDelta = cmdParams->posDelta;
     runData->vibrationYDelta = MOVING_PLATFORM_VIBRATION_Y_DELTA;
 
@@ -6820,9 +6820,9 @@ static BOOL DistWorldGiratinaShadowProp_AnimInit(OverworldAnimManager *animMan, 
     giratinaProp->rotAngles = sGiratinaShadowPropRotAngles[template->rotAnglesIndex];
 
     VecFx32 pos;
-    pos.x = (template->initialTileX << 4) * FX32_ONE;
-    pos.y = (template->initialTileY << 4) * FX32_ONE;
-    pos.z = (template->initialTileZ << 4) * FX32_ONE;
+    pos.x = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileX);
+    pos.y = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileY);
+    pos.z = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileZ);
 
     if (template->rotAnglesIndex == 4) {
         pos.x += FX32_ONE * 8;
@@ -8013,9 +8013,9 @@ static void CmdRunDataCascadeBase_InitFromParams(DistWorldSystem *system, CmdRun
     runData->finalPosOffset.x = FX32_ONE * params->finalPosOffsetTileX;
     runData->finalPosOffset.y = FX32_ONE * params->finalPosOffsetTileY;
     runData->finalPosOffset.z = FX32_ONE * params->finalPosOffsetTileZ;
-    runData->mapLoadPosOffset.x = (params->mapLoadPosOffsetTileX << 4) * FX32_ONE;
-    runData->mapLoadPosOffset.y = (params->mapLoadPosOffsetTileY << 4) * FX32_ONE;
-    runData->mapLoadPosOffset.z = (params->mapLoadPosOffsetTileZ << 4) * FX32_ONE;
+    runData->mapLoadPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(params->mapLoadPosOffsetTileX);
+    runData->mapLoadPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(params->mapLoadPosOffsetTileY);
+    runData->mapLoadPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(params->mapLoadPosOffsetTileZ);
     runData->posDelta = params->posDelta;
     runData->playerPos = *playerPos;
 }
@@ -12856,7 +12856,7 @@ static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaPortal = {
         .movementRangeZ = 0x0,
         .x = 0x37,
         .z = 0x28,
-        .y = (289 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(289),
     },
 };
 
@@ -12878,7 +12878,7 @@ static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaElevator = {
         .movementRangeZ = 0x0,
         .x = 0x27,
         .z = 0x34,
-        .y = (289 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(289),
     },
 };
 
@@ -12906,7 +12906,7 @@ static const DistWorldObjectEvent sMapObjectEventB1F_Mesprit = {
         .movementRangeZ = 0x0,
         .x = 0xC,
         .z = 0x39,
-        .y = (257 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(257),
     },
 };
 
@@ -12933,7 +12933,7 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia1 = {
         .movementRangeZ = 0x0,
         .x = 0x1E,
         .z = 0x14,
-        .y = (233 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(233),
     },
 };
 
@@ -12955,7 +12955,7 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia2 = {
         .movementRangeZ = 0x0,
         .x = 0x1E,
         .z = 0x14,
-        .y = (232 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(232),
     },
 };
 
@@ -12983,7 +12983,7 @@ static const DistWorldObjectEvent sMapObjectEventB3F_Cyrus = {
         .movementRangeZ = 0x0,
         .x = 0x41,
         .z = 0x31,
-        .y = (193 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(193),
     },
 };
 
@@ -13010,7 +13010,7 @@ static const DistWorldObjectEvent sMapObjectEventB4F_Cyrus = {
         .movementRangeZ = 0x0,
         .x = 0x59,
         .z = 0x40,
-        .y = (161 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(161),
     },
 };
 
@@ -13037,7 +13037,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_MespritBoulder = {
         .movementRangeZ = 0x0,
         .x = 0x4B,
         .z = 0x44,
-        .y = (129 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
@@ -13059,7 +13059,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_AzelfBoulder = {
         .movementRangeZ = 0x0,
         .x = 0x62,
         .z = 0x43,
-        .y = (129 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
@@ -13081,7 +13081,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_UxieBoulder = {
         .movementRangeZ = 0x0,
         .x = 0x56,
         .z = 0x38,
-        .y = (129 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
@@ -13103,7 +13103,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_Uxie = {
         .movementRangeZ = 0x0,
         .x = 0x56,
         .z = 0x3A,
-        .y = (113 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13125,7 +13125,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_Azelf = {
         .movementRangeZ = 0x0,
         .x = 0x60,
         .z = 0x43,
-        .y = (117 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(117),
     },
 };
 
@@ -13147,7 +13147,7 @@ static const DistWorldObjectEvent sMapObjectEventB5F_Mesprit = {
         .movementRangeZ = 0x0,
         .x = 0x4D,
         .z = 0x44,
-        .y = (121 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(121),
     },
 };
 
@@ -13179,7 +13179,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderOutside = {
         .movementRangeZ = 0x0,
         .x = 0x4B,
         .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13201,7 +13201,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderOutside = {
         .movementRangeZ = 0x0,
         .x = 0x62,
         .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13223,7 +13223,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderOutside = {
         .movementRangeZ = 0x0,
         .x = 0x56,
         .z = 0x38,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13245,7 +13245,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Mesprit = {
         .movementRangeZ = 0x0,
         .x = 0x44,
         .z = 0x40,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13267,7 +13267,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Uxie = {
         .movementRangeZ = 0x0,
         .x = 0x52,
         .z = 0x3C,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13289,7 +13289,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Azelf = {
         .movementRangeZ = 0x0,
         .x = 0x60,
         .z = 0x47,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13311,7 +13311,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Cynthia = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x50,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13333,7 +13333,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_CynthiaElevator = {
         .movementRangeZ = 0x0,
         .x = 0x54,
         .z = 0x54,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13355,7 +13355,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText1 = {
         .movementRangeZ = 0x0,
         .x = 0x44,
         .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13377,7 +13377,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText2 = {
         .movementRangeZ = 0x0,
         .x = 0x4B,
         .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13399,7 +13399,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText3 = {
         .movementRangeZ = 0x0,
         .x = 0x4F,
         .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13421,7 +13421,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText1 = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x34,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13443,7 +13443,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText2 = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x38,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13465,7 +13465,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText3 = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x3C,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13487,7 +13487,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText1 = {
         .movementRangeZ = 0x0,
         .x = 0x60,
         .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13509,7 +13509,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText2 = {
         .movementRangeZ = 0x0,
         .x = 0x64,
         .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13531,7 +13531,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText3 = {
         .movementRangeZ = 0x0,
         .x = 0x69,
         .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13553,7 +13553,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderInPit = {
         .movementRangeZ = 0x0,
         .x = 0x44,
         .z = 0x42,
-        .y = (113 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13575,7 +13575,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderInPit = {
         .movementRangeZ = 0x0,
         .x = 0x60,
         .z = 0x45,
-        .y = (113 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13597,7 +13597,7 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderInPit = {
         .movementRangeZ = 0x0,
         .x = 0x54,
         .z = 0x3C,
-        .y = (113 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13643,7 +13643,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaInitial = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13665,7 +13665,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaTalking = {
         .movementRangeZ = 0x0,
         .x = 0x54,
         .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13687,7 +13687,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaPostBattle = {
         .movementRangeZ = 0x0,
         .x = 0x59,
         .z = 0x45,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13709,7 +13709,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusInitial = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x46,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13731,7 +13731,7 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusTalking = {
         .movementRangeZ = 0x0,
         .x = 0x55,
         .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13762,7 +13762,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Giratina = {
         .movementRangeZ = 0x0,
         .x = 0xF,
         .z = 0xD,
-        .y = (1 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
@@ -13784,7 +13784,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cynthia = {
         .movementRangeZ = 0x0,
         .x = 0xF,
         .z = 0x17,
-        .y = (1 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
@@ -13806,7 +13806,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cyrus = {
         .movementRangeZ = 0x0,
         .x = 0xF,
         .z = 0x17,
-        .y = (1 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
@@ -13828,7 +13828,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Portal = {
         .movementRangeZ = 0x0,
         .x = 0xF,
         .z = 0xD,
-        .y = (1 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
@@ -13850,7 +13850,7 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_CynthiaText = {
         .movementRangeZ = 0x0,
         .x = GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_X,
         .z = GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Z,
-        .y = (GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Y << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Y),
     },
 };
 
@@ -13881,7 +13881,7 @@ static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_Portal = {
         .movementRangeZ = 0x0,
         .x = 0x74,
         .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13903,7 +13903,7 @@ static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_GriseousOrbIte
         .movementRangeZ = 0x0,
         .x = 0x59,
         .z = 0x37,
-        .y = (65 << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
