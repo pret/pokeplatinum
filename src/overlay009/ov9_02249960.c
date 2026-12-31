@@ -1649,79 +1649,79 @@ void DistWorld_DynamicMapFeaturesInit(FieldSystem *fieldSystem)
 {
     PersistedMapFeatures *persistedMapFeatures = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
     DistWorldPersistedData *data = PersistedMapFeatures_GetBuffer(persistedMapFeatures, DYNAMIC_MAP_FEATURES_DISTORTION_WORLD);
-    DistWorldSystem *dwSystem = Heap_Alloc(HEAP_ID_FIELD1, sizeof(DistWorldSystem));
+    DistWorldSystem *system = Heap_Alloc(HEAP_ID_FIELD1, sizeof(DistWorldSystem));
 
-    memset(dwSystem, 0, sizeof(DistWorldSystem));
+    memset(system, 0, sizeof(DistWorldSystem));
 
-    dwSystem->fieldSystem = fieldSystem;
-    dwSystem->persistedData = data;
+    system->fieldSystem = fieldSystem;
+    system->persistedData = data;
 
-    fieldSystem->unk_04->dynamicMapFeaturesData = dwSystem;
+    fieldSystem->unk_04->dynamicMapFeaturesData = system;
 
-    OpenArchives(dwSystem);
+    OpenArchives(system);
 
     if (!data->valid) {
-        InitPersistedData(dwSystem);
+        InitPersistedData(system);
     }
 
-    InitMapElements(dwSystem);
-    InitEdgeColors(dwSystem);
-    InitMapObjectFlags(dwSystem);
-    InitMapObjectRotatorManager(dwSystem, 6);
-    InitPropRenderBuffers(dwSystem);
-    InitSkyBackground(dwSystem);
-    InitFog(dwSystem);
-    InitSkyClouds(dwSystem, &dwSystem->skyClouds, dwSystem->etcNARC);
-    InitSkyBackgroundDarkness(dwSystem);
-    CameraInit(dwSystem);
-    FieldTaskContextNoOp1(dwSystem);
-    InitPlayer(dwSystem);
-    AddMapObjectsForCurrentAndNextMap(dwSystem);
-    InitSimplePropsForCurrentAndNextMaps(dwSystem);
-    InitAllGhostPropManagers(dwSystem);
-    ResetMovingPlatformManager(dwSystem);
-    UnloadEvent(dwSystem);
-    StartCalculateTask(dwSystem);
-    InitialLoadInactiveFloor(dwSystem);
-    StartLoadFloorTask(dwSystem);
-    InitMovingPlatformPropsForCurrentAndNextMaps(dwSystem);
-    InitSkyCloudAnimators(dwSystem, dwSystem->fieldSystem->fieldEffMan, &dwSystem->skyClouds);
-    Dummy0224E984(dwSystem);
-    ov5_021F34B8(dwSystem->fieldSystem->fieldEffMan);
-    StartSkyPalettesUpdateTask(dwSystem);
+    InitMapElements(system);
+    InitEdgeColors(system);
+    InitMapObjectFlags(system);
+    InitMapObjectRotatorManager(system, 6);
+    InitPropRenderBuffers(system);
+    InitSkyBackground(system);
+    InitFog(system);
+    InitSkyClouds(system, &system->skyClouds, system->etcNARC);
+    InitSkyBackgroundDarkness(system);
+    CameraInit(system);
+    FieldTaskContextNoOp1(system);
+    InitPlayer(system);
+    AddMapObjectsForCurrentAndNextMap(system);
+    InitSimplePropsForCurrentAndNextMaps(system);
+    InitAllGhostPropManagers(system);
+    ResetMovingPlatformManager(system);
+    UnloadEvent(system);
+    StartCalculateTask(system);
+    InitialLoadInactiveFloor(system);
+    StartLoadFloorTask(system);
+    InitMovingPlatformPropsForCurrentAndNextMaps(system);
+    InitSkyCloudAnimators(system, system->fieldSystem->fieldEffMan, &system->skyClouds);
+    Dummy0224E984(system);
+    ov5_021F34B8(system->fieldSystem->fieldEffMan);
+    StartSkyPalettesUpdateTask(system);
 
     data->valid = TRUE;
 }
 
 void DistWorld_DynamicMapFeaturesFree(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
-    FinishSkyPalettesUpdateTask(dwSystem);
-    FinishGiratinaShadowPropRenderer(dwSystem);
-    FinishLoadFloorTask(dwSystem);
-    FreeInactiveFloor(dwSystem);
-    FinishCalculateTask(dwSystem);
-    Dummy0224E34C(dwSystem);
-    FinishAllMovingPlatformPropAnimators(dwSystem);
-    FinishAllGhostPropManagers(dwSystem);
-    FinishAllSimplePropAnimators(dwSystem);
-    Dummy0224EE6C(dwSystem);
-    ResetPlayer(dwSystem);
-    FieldTaskContextNoOp2(dwSystem);
-    CameraFree(dwSystem);
-    Dummy0224F760(dwSystem);
-    FreeSkyClouds(&dwSystem->skyClouds);
-    Dummy0224B3F4(dwSystem);
-    FinishSkyBackground(dwSystem);
-    FreePropRenderBuffers(dwSystem);
-    FreeMapObjectRotatorManager(dwSystem);
-    Dummy02249F98(dwSystem);
-    Dummy02249F84(dwSystem);
-    FreeMapElements(dwSystem);
-    CloseArchives(dwSystem);
+    FinishSkyPalettesUpdateTask(system);
+    FinishGiratinaShadowPropRenderer(system);
+    FinishLoadFloorTask(system);
+    FreeInactiveFloor(system);
+    FinishCalculateTask(system);
+    Dummy0224E34C(system);
+    FinishAllMovingPlatformPropAnimators(system);
+    FinishAllGhostPropManagers(system);
+    FinishAllSimplePropAnimators(system);
+    Dummy0224EE6C(system);
+    ResetPlayer(system);
+    FieldTaskContextNoOp2(system);
+    CameraFree(system);
+    Dummy0224F760(system);
+    FreeSkyClouds(&system->skyClouds);
+    Dummy0224B3F4(system);
+    FinishSkyBackground(system);
+    FreePropRenderBuffers(system);
+    FreeMapObjectRotatorManager(system);
+    Dummy02249F98(system);
+    Dummy02249F84(system);
+    FreeMapElements(system);
+    CloseArchives(system);
 
-    Heap_Free(dwSystem);
+    Heap_Free(system);
     fieldSystem->unk_04->dynamicMapFeaturesData = NULL;
 }
 
@@ -1951,8 +1951,8 @@ static u32 GetPersistedCurrentFloatingPlatformIndex(DistWorldSystem *system)
 
 BOOL DistWorld_DynamicMapFeaturesCheckCollision(FieldSystem *fieldSystem, const int tileX, const int tileZ, const fx32 height, BOOL *isColliding)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(dwSystem);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
         if (tileX == GIRATINA_ROOM_TELEPORT_TILE_X && tileZ == GIRATINA_ROOM_TELEPORT_TILE_Z + 1) {
@@ -2043,8 +2043,8 @@ static void Dummy02249F98(DistWorldSystem *system)
 void DistWorld_UpdateCameraAngle(FieldSystem *fieldSystem)
 {
     CameraAngle cameraAngle;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    DistWorldCameraManager *cameraMan = &dwSystem->cameraMan;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldCameraManager *cameraMan = &system->cameraMan;
 
     cameraAngle.x = cameraMan->baseAngle.x + cameraMan->currentAngle.x;
     cameraAngle.y = cameraMan->baseAngle.y + cameraMan->currentAngle.y;
@@ -2423,8 +2423,8 @@ static void RotateMapObject(DistWorldSystem *system, MapObject *mapObj, int angl
 int DistWorld_GetMapObjectRotatorAnimFrame(FieldSystem *fieldSystem, MapObject *mapObj)
 {
     int i = 0;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    DistWorldMapObjectRotatorManager *mapObjRotatorMan = &dwSystem->mapObjRotatorMan;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldMapObjectRotatorManager *mapObjRotatorMan = &system->mapObjRotatorMan;
     DistWorldMapObjectRotator *iter = mapObjRotatorMan->rotators;
 
     while (i < mapObjRotatorMan->count) {
@@ -2441,14 +2441,14 @@ int DistWorld_GetMapObjectRotatorAnimFrame(FieldSystem *fieldSystem, MapObject *
 
 void DistWorld_BindMapObjectRotator(FieldSystem *fieldSystem, Billboard *billboard, int initialAngle)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    BindMapObjectRotatorWithBillboard(dwSystem, billboard, initialAngle);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    BindMapObjectRotatorWithBillboard(system, billboard, initialAngle);
 }
 
 void DistWorld_UnbindMapObjectRotator(FieldSystem *fieldSystem, const Billboard *billboard)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    UnbindMapObjectRotatorWithBillboard(dwSystem, billboard);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    UnbindMapObjectRotatorWithBillboard(system, billboard);
 }
 
 static void FieldTaskContextNoOp1(DistWorldSystem *system)
@@ -2481,32 +2481,32 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
     PersistedMapFeatures *persistedMapFeatures = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
 
     if (PersistedMapFeatures_GetID(persistedMapFeatures) == DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) {
-        DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+        DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
         int v4 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(fieldSystem->playerAvatar, playerDir);
 
         int playerX, playerY, playerZ;
-        GetPlayerPos(dwSystem, &playerX, &playerY, &playerZ);
+        GetPlayerPos(system, &playerX, &playerY, &playerZ);
 
         if (v4 == 1) {
-            HandleGhostPropTriggerAt(dwSystem, playerX, playerY, playerZ, playerDir);
+            HandleGhostPropTriggerAt(system, playerX, playerY, playerZ, playerDir);
         }
 
-        ApplyCameraAngleForPlayerPosition(dwSystem, playerX, playerY, playerZ, playerDir);
+        ApplyCameraAngleForPlayerPosition(system, playerX, playerY, playerZ, playerDir);
 
-        if (HandleFloatingPlatformJumpPointAt(dwSystem, playerX, playerY, playerZ, playerDir) == TRUE) {
+        if (HandleFloatingPlatformJumpPointAt(system, playerX, playerY, playerZ, playerDir) == TRUE) {
             return TRUE;
         }
 
-        u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(dwSystem);
+        u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
         if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B4F) {
             if (playerDir == FACE_RIGHT && playerX == WATERFALL_B4F_X && playerY == WATERFALL_B4F_Y && playerZ >= WATERFALL_B4F_START_Z && playerZ <= WATERFALL_B4F_END_Z) {
-                RunEventCommands(dwSystem, sMapEventB4F_Waterfall);
+                RunEventCommands(system, sMapEventB4F_Waterfall);
                 return TRUE;
             }
         } else if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B5F) {
             if (playerDir == FACE_RIGHT && playerX == WATERFALL_B5F_X && playerY == WATERFALL_B5F_Y && playerZ >= WATERFALL_B5F_START_Z && playerZ <= WATERFALL_B5F_END_Z) {
-                RunEventCommands(dwSystem, sMapEventB5F_Waterfall);
+                RunEventCommands(system, sMapEventB5F_Waterfall);
                 return TRUE;
             }
         }
@@ -4742,20 +4742,20 @@ static void RenderInactiveFloor(DistWorldSystem *system)
 
 void DistWorld_RenderInactiveFloor(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    RenderInactiveFloor(dwSystem);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    RenderInactiveFloor(system);
 }
 
 void DistWorld_TickInactiveFloor(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    DistWorldInactiveFloor *inactiveFloor = &dwSystem->inactiveFloor;
-    DistWorldInactiveFloorLoader *inactiveFloorLoader = &dwSystem->inactiveFloorLoader;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
+    DistWorldInactiveFloorLoader *inactiveFloorLoader = &system->inactiveFloorLoader;
 
     if (inactiveFloorLoader->loadDir == FLOOR_LOAD_PREVIOUS) {
-        LoadInactiveFloorPrevious(dwSystem);
+        LoadInactiveFloorPrevious(system);
     } else if (inactiveFloorLoader->loadDir == FLOOR_LOAD_NEXT) {
-        LoadInactiveFloorNext(dwSystem);
+        LoadInactiveFloorNext(system);
     }
 
     if (inactiveFloor->ready == TRUE) {
@@ -6692,14 +6692,14 @@ void DistWorld_StartGiratinaShadowEvent(FieldSystem *fieldSystem, u16 eventIndex
 {
     GF_ASSERT(eventIndex < GIRATINA_SHADOW_EXTERNAL_COUNT);
 
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    LoadGiratinaShadowPropAnimation(dwSystem, &sGiratinaShadowExternal[eventIndex]);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    LoadGiratinaShadowPropAnimation(system, &sGiratinaShadowExternal[eventIndex]);
 }
 
 void DistWorld_FinishGiratinaShadowEvent(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    FinishGiratinaShadowPropRenderer(dwSystem);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    FinishGiratinaShadowPropRenderer(system);
 }
 
 static void LoadGiratinaShadowPropRenderer(DistWorldSystem *system)
@@ -7345,9 +7345,9 @@ static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeader
 void DistWorld_AddMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID)
 {
     u32 mapHeaderID = fieldSystem->location->mapHeaderID;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
-    AddMapObjectWithLocalID(dwSystem, mapHeaderID, mapObjLocalID);
+    AddMapObjectWithLocalID(system, mapHeaderID, mapObjLocalID);
 }
 
 void DistWorld_DeleteMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID)
@@ -7356,11 +7356,11 @@ void DistWorld_DeleteMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLo
     MapObject *mapObj;
     u32 mapHeaderID = fieldSystem->location->mapHeaderID;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     while (MapObjectMan_FindObjectWithStatus(mapObjMan, &mapObj, &startIdx, MAP_OBJ_STATUS_0) == TRUE) {
         if (MapObject_GetLocalID(mapObj) == mapObjLocalID && MapObject_GetMapHeaderID(mapObj) == mapHeaderID) {
-            DeleteMapObject(dwSystem, mapObj);
+            DeleteMapObject(system, mapObj);
             return;
         }
     }
@@ -8867,11 +8867,11 @@ static void CmdRunDataPlayGiratinaArrival_UpdateSpritePalette(CmdRunDataPlayGira
 
 void DistWorld_ApplyGiratinaSpritePalette(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
-    if (dwSystem->playingGiratinaArrival == TRUE) {
-        CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(dwSystem);
-        UnkStruct_ov5_021ED0A4 *v2 = sub_0206285C(dwSystem->fieldSystem->mapObjMan);
+    if (system->playingGiratinaArrival == TRUE) {
+        CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
+        UnkStruct_ov5_021ED0A4 *v2 = sub_0206285C(system->fieldSystem->mapObjMan);
         TextureResourceManager *texMgr = ov5_021EDCB0(v2);
         TextureResource *texResource = TextureResourceManager_FindTextureResource(texMgr, 0xE6);
         NNSGfdPlttKey paletteKey = TextureResource_GetPaletteKey(texResource);
