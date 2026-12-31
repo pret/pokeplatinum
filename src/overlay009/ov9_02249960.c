@@ -6311,7 +6311,6 @@ static void UnloadEvent(DistWorldSystem *system)
 
 static void Dummy0224E34C(DistWorldSystem *system)
 {
-    return;
 }
 
 static void LoadEvent(DistWorldSystem *system, const DistWorldEventCmd *cmds)
@@ -7161,7 +7160,6 @@ static void AddMapObjectsForCurrentAndNextMap(DistWorldSystem *system)
 
 static void Dummy0224EE6C(DistWorldSystem *system)
 {
-    return;
 }
 
 static void DeleteMapObject(DistWorldSystem *system, MapObject *mapObj)
