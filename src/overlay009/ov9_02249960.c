@@ -12,6 +12,7 @@
 #include "constants/graphics.h"
 #include "constants/heap.h"
 #include "constants/map_object.h"
+#include "constants/player_avatar.h"
 #include "constants/quadrant.h"
 #include "constants/scrcmd.h"
 #include "constants/types.h"
@@ -2482,12 +2483,12 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
 
     if (PersistedMapFeatures_GetID(persistedMapFeatures) == DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) {
         DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-        int v4 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(fieldSystem->playerAvatar, playerDir);
+        enum AvatarMoveState moveState = PlayerAvatar_GetMoveStateFromPlayerAvatarState(fieldSystem->playerAvatar, playerDir);
 
         int playerX, playerY, playerZ;
         GetPlayerPos(system, &playerX, &playerY, &playerZ);
 
-        if (v4 == 1) {
+        if (moveState == AVATAR_MOVE_STATE_MOVING) {
             HandleGhostPropTriggerAt(system, playerX, playerY, playerZ, playerDir);
         }
 
@@ -2664,7 +2665,7 @@ static void InitPlayer(DistWorldSystem *system)
     int playerX;
     int playerY;
     int playerZ;
-    int playerState;
+    enum PlayerAvatarState playerState;
     int rotAngles[6] = { 0, 0, 0, 90, 270, 180 };
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
