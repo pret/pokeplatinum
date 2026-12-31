@@ -3293,13 +3293,11 @@ static void InitFog(DistWorldSystem *system)
     FogManager_ApplyParameters(fogMan, FOG_PARAMETER_ALL, TRUE, GX_FOGBLEND_COLOR_ALPHA, GX_FOGSLOPE_0x0200, FOG_OFFSET);
     FogManager_ApplyColor(fogMan, FOG_PARAMETER_ALL, FOG_COLOR, FOG_ALPHA);
 
-    int i = 0;
     char densityTable[G3X_FOG_DENSITY_TABLE_SIZE];
 
-    do {
+    for (int i = 0; i < G3X_FOG_DENSITY_TABLE_SIZE; i++) {
         densityTable[i] = (FOG_DENSITY / G3X_FOG_DENSITY_TABLE_SIZE) * i;
-        i++;
-    } while (i < G3X_FOG_DENSITY_TABLE_SIZE);
+    }
 
     FogManager_ApplyDensityTable(fogMan, densityTable);
 }
@@ -4852,11 +4850,9 @@ static const FloorLoadHandler sLoadPreviousFloorHandlers[FLOOR_LOAD_PREVIOUS_STA
 
 static void SetAllLoadedMapsValid(LandDataManager *landDataMan, BOOL valid)
 {
-    int i = 0;
-
-    do {
-        LandDataManager_SetLoadedMapValid(landDataMan, i++, valid);
-    } while (i < QUADRANT_COUNT);
+    for (int i = 0; i < QUADRANT_COUNT; i++) {
+        LandDataManager_SetLoadedMapValid(landDataMan, i, valid);
+    }
 }
 
 static void StartLoadFloorTask(DistWorldSystem *system)
@@ -6992,14 +6988,14 @@ static DistWorldSimplePropAnimator *FindUnusedSimplePropAnimator(DistWorldSystem
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
     DistWorldSimplePropAnimator *iter = simplePropMan->animators;
 
-    do {
+    while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT) {
         if (iter->animMan == NULL) {
             return iter;
         }
 
         iter++;
         i++;
-    } while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT);
+    }
 
     GF_ASSERT(FALSE);
     return NULL;
@@ -7384,14 +7380,14 @@ static BOOL IsMapObjectManaged(DistWorldSystem *system, MapObject *mapObj)
 
     GF_ASSERT(mapObj != NULL);
 
-    do {
+    while (i < MAP_OBJECT_MANAGER_OBJECT_COUNT) {
         if (*iter == mapObj) {
             return TRUE;
         }
 
         iter++;
         i++;
-    } while (i < MAP_OBJECT_MANAGER_OBJECT_COUNT);
+    }
 
     return FALSE;
 }
@@ -7933,19 +7929,13 @@ static void RecalculateSkyBackgroundDarkness(DistWorldSystem *system)
     }
 
     if (skyBg->darknessLevel != skyBg->renderedDarknessLevel) {
-        int i = 0;
-
-        do {
+        for (int i = 0; i < PALETTE_SIZE; i++) {
             CalculateTintedColor(skyBg->basePalette[i], GX_RGB(4, 4, 8), skyBg->darknessLevel, &skyBg->currPalette[i]);
-            i++;
-        } while (i < PALETTE_SIZE);
+        }
 
-        i = 0;
-
-        do {
+        for (int i = 0; i < PALETTE_SIZE * SKY_CLOUD_PALETTE_COUNT; i++) {
             CalculateTintedColor(skyBg->baseCloudPalettes[i], GX_RGB(6, 6, 8), skyBg->darknessLevel, &skyBg->currCloudPalettes[i]);
-            i++;
-        } while (i < PALETTE_SIZE * SKY_CLOUD_PALETTE_COUNT);
+        }
 
         skyBg->dirty = TRUE;
         skyBg->renderedDarknessLevel = skyBg->darknessLevel;
