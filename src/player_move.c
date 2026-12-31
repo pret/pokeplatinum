@@ -230,7 +230,7 @@ static BOOL PlayerAvatar_CheckStartMoveInternal(PlayerAvatar *playerAvatar, int 
                 PlayerAvatar_GetStepDistortionWorldPos(playerAvatar, dir, &xOut, &yOut, &zOut);
 
                 if (DistWorld_IsValidTileOnCurrentFloatingPlatform(fieldSystem, xOut, yOut, zOut) == FALSE) {
-                    if (DistWorld_AreCoordsValidOnCurrentFloatingPlatformKind(fieldSystem, xOut, yOut, zOut) == TRUE) {
+                    if (DistWorld_AreCoordsValidOnCurrentFloatingPlatformType(fieldSystem, xOut, yOut, zOut) == TRUE) {
                         DistWorld_FindAndPrepareNewCurrentFloatingPlatform(fieldSystem, xOut, yOut, zOut);
                         collision = PlayerAvatar_CheckDistortionCollision(playerAvatar, mapObj, dir);
                         DistWorld_FindAndPrepareNewCurrentFloatingPlatform(fieldSystem, x, y, z);
@@ -1098,7 +1098,7 @@ static void PlayerAvatar_SetMovement_DistortionFloor(PlayerAvatar *playerAvatar,
         PlayerAvatar_GetStepDistortionWorldPos(playerAvatar, dir, &x, &y, &z);
 
         if (DistWorld_IsValidTileOnCurrentFloatingPlatform(fieldSystem, x, y, z) == FALSE) {
-            if (DistWorld_AreCoordsValidOnCurrentFloatingPlatformKind(fieldSystem, x, y, z) == TRUE) {
+            if (DistWorld_AreCoordsValidOnCurrentFloatingPlatformType(fieldSystem, x, y, z) == TRUE) {
                 DistWorld_FindAndPrepareNewCurrentFloatingPlatform(fieldSystem, x, y, z);
                 collision = PlayerAvatar_CheckDistortionCollision(playerAvatar, mapObject, dir);
             }
