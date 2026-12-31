@@ -9955,135 +9955,133 @@ static const u32 sPropAnimSetNARCIndexByType[PROP_ANIM_TYPE_COUNT] = {
     [PROP_ANIM_TYPE_PORTAL] = distortion_world_portal_nsbca
 };
 
-// clang-format off
 static const DistWorldPropAnimInfo sPropAnimInfoByType[PROP_TYPE_COUNT] = {
     [PROP_TYPE_SMALL_PLATFORM] = {
         .propType = PROP_TYPE_SMALL_PLATFORM,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_FLOATING_BLUE_ROCK] = {
         .propType = PROP_TYPE_FLOATING_BLUE_ROCK,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = {
         .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = {
         .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = {
         .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = {
         .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = {
         .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = {
         .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = {
         .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = {
         .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_HORIZONTAL_PLATFORM_1] = {
         .propType = PROP_TYPE_HORIZONTAL_PLATFORM_1,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_VERTICAL_PLATFORM_1] = {
         .propType = PROP_TYPE_VERTICAL_PLATFORM_1,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_VERTICAL_PLATFORM_2] = {
         .propType = PROP_TYPE_VERTICAL_PLATFORM_2,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_HORIZONTAL_PLATFORM_2] = {
         .propType = PROP_TYPE_HORIZONTAL_PLATFORM_2,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_ROTATED_PLATFORM_EAST] = {
         .propType = PROP_TYPE_ROTATED_PLATFORM_EAST,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_ROTATED_PLATFORM_WEST] = {
         .propType = PROP_TYPE_ROTATED_PLATFORM_WEST,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = {
         .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = {
         .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = {
         .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = {
         .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
         .animType = PROP_ANIM_TYPE_INVALID,
-        .isStatic = TRUE
+        .isStatic = TRUE,
     },
     [PROP_TYPE_GIRATINA_SHADOW] = {
         .propType = PROP_TYPE_GIRATINA_SHADOW,
         .animType = PROP_ANIM_TYPE_GIRATINA_SHADOW,
-        .isStatic = FALSE
+        .isStatic = FALSE,
     },
     [PROP_TYPE_WATERFALL] = {
         .propType = PROP_TYPE_WATERFALL,
         .animType = PROP_ANIM_TYPE_WATERFALL,
-        .isStatic = FALSE
+        .isStatic = FALSE,
     },
     [PROP_TYPE_LAND_VINE_FLOWER] = {
         .propType = PROP_TYPE_LAND_VINE_FLOWER,
         .animType = PROP_ANIM_TYPE_LAND_VINE_FLOWER,
-        .isStatic = FALSE
+        .isStatic = FALSE,
     },
     [PROP_TYPE_LAND_ROCK] = {
         .propType = PROP_TYPE_LAND_ROCK,
         .animType = PROP_ANIM_TYPE_LAND_ROCK,
-        .isStatic = FALSE
+        .isStatic = FALSE,
     },
     [PROP_TYPE_PORTAL] = {
         .propType = PROP_TYPE_PORTAL,
         .animType = PROP_ANIM_TYPE_PORTAL,
-        .isStatic = FALSE
+        .isStatic = FALSE,
     }
 };
-// clang-format on
 
 static const VecFx32 sPropInitialPosOffsetByType[PROP_TYPE_COUNT] = {
     [PROP_TYPE_SMALL_PLATFORM] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
@@ -10185,60 +10183,58 @@ static const OverworldAnimManagerFuncs *const sPropAnimFuncsByType[PROP_TYPE_COU
     [PROP_TYPE_PORTAL] = &sSimplePropAnimFuncs
 };
 
-// clang-format off
 static const DistWorldMapConnections sDistWorldMapConnectionList[DISTORTION_WORLD_MAP_COUNT] = {
     {
         .prevID = MAP_HEADER_INVALID,
         .currID = MAP_HEADER_DISTORTION_WORLD_1F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B1F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B1F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_1F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B1F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B2F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B2F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B1F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B2F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B3F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B3F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B2F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B3F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B4F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B4F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B3F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B4F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B5F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B5F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B4F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B6F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B6F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B5F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B7F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B7F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B6F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B7F,
-        .nextID = MAP_HEADER_INVALID
+        .nextID = MAP_HEADER_INVALID,
     },
     {
         .prevID = MAP_HEADER_INVALID,
         .currID = MAP_HEADER_DISTORTION_WORLD_TURNBACK_CAVE_ROOM,
-        .nextID = MAP_HEADER_INVALID
+        .nextID = MAP_HEADER_INVALID,
     },
     {
         .prevID = MAP_HEADER_INVALID,
         .currID = MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM,
-        .nextID = MAP_HEADER_INVALID
-     }
+        .nextID = MAP_HEADER_INVALID,
+    }
 };
-// clang-format on
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplate1F_1 = {
     .index = 0,
