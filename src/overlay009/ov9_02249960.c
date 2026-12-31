@@ -86,8 +86,8 @@
 #define DISTORTION_WORLD_CAMERA_BASE_PROJECTION_MTX     0
 #define DISTORTION_WORLD_CAMERA_BASE_FOVY               1473
 #define DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST   (1665 - 1473)
-#define DISTORTION_WORLD_CAMERA_BASE_NEAR_CLIP          (FX32_ONE * 150)
-#define DISTORTION_WORLD_CAMERA_BASE_FAR_CLIP           (FX32_ONE * 1700)
+#define DISTORTION_WORLD_CAMERA_BASE_NEAR_CLIP          FX32_CONST(150)
+#define DISTORTION_WORLD_CAMERA_BASE_FAR_CLIP           FX32_CONST(1700)
 #define DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR 256
 #define DISTORTION_WORLD_MIN_Y                          65
 #define DISTORTION_WORLD_MAX_Y                          289
@@ -123,36 +123,36 @@
 
 #define MOVING_PLATFORM_MAP_COUNT              8
 #define MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT 32
-#define MOVING_PLATFORM_VIBRATION_Y_DELTA      (FX32_ONE * 3)
+#define MOVING_PLATFORM_VIBRATION_Y_DELTA      FX32_CONST(3)
 
 #define ELEVATOR_PLATFORM_PATH_COUNT        22
 #define ELEVATOR_PLATFORM_PATH_INVALID      ELEVATOR_PLATFORM_PATH_COUNT
-#define ELEVATOR_PLATFORM_VIBRATION_Y_DELTA (FX32_ONE * 6)
+#define ELEVATOR_PLATFORM_VIBRATION_Y_DELTA FX32_CONST(6)
 
 #define RUNNING_EVENT_DATA_BUFFER_SIZE 160
 
 #define MAP_OBJECT_MANAGER_OBJECT_COUNT 19
 
-#define UXIE_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
+#define UXIE_BOULDER_TUTO_ASCEND_Y_DELTA            FX32_CONST(2)
 #define UXIE_BOULDER_TUTO_ASCEND_Y_TARGET           17
-#define UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_DELTA   (FX32_ONE * 1)
+#define UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_DELTA   FX32_CONST(1)
 #define UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_TARGET  -2
 #define UXIE_BOULDER_TUTO_HOVER_STEP_COUNT          8
 #define UXIE_BOULDER_TUTO_HOVER_REPEAT_COUNT        3
-#define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA         (FX32_ONE * 1)
+#define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA         FX32_CONST(1)
 #define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_TARGET        1
 #define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
-#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
+#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    FX32_CONST(2)
 
-#define AZELF_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
+#define AZELF_BOULDER_TUTO_ASCEND_Y_DELTA            FX32_CONST(2)
 #define AZELF_BOULDER_TUTO_ASCEND_Y_TARGET           13
 #define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
-#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
+#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    FX32_CONST(2)
 
-#define MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
+#define MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA            FX32_CONST(2)
 #define MESPRIT_BOULDER_TUTO_ASCEND_Y_TARGET           9
 #define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
-#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
+#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    FX32_CONST(2)
 
 #define GIRATINA_ROOM_PLATFORMS_FIRST_GHOST_PROP_GROUP 1
 #define GIRATINA_ROOM_PLATFORMS_LAST_GHOST_PROP_GROUP  3
@@ -173,19 +173,19 @@
 #define SKY_CLOUD_PALETTE_COUNT        5
 #define SKY_CLOUD_COUNT                9
 #define SKY_CLOUD_GROUP_COUNT          4
-#define SKY_CLOUD_VIEW_RECT_X          (FX32_ONE * 0)
-#define SKY_CLOUD_VIEW_RECT_Y          (FX32_ONE * -512)
+#define SKY_CLOUD_VIEW_RECT_X          FX32_CONST(0)
+#define SKY_CLOUD_VIEW_RECT_Y          FX32_CONST(-512)
 
 #define SPRITE_PALETTE_MAX_TINT_LEVEL 16
 
 #define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_Y_OFFSET          MAP_OBJECT_COORD_EDGE_TO_FX32(10)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_SPRITE_DARKNESS   (FX32_ONE * SPRITE_PALETTE_MAX_TINT_LEVEL)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA        ((FX32_ONE * 8) / (3 * 30))
-#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_TARGET       (FX32_ONE * SKY_BACKGROUND_MAX_DARKNESS)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_SPRITE_DARKNESS   FX32_CONST(SPRITE_PALETTE_MAX_TINT_LEVEL)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA        (FX32_CONST(8) / (3 * 30))
+#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_TARGET       FX32_CONST(SKY_BACKGROUND_MAX_DARKNESS)
 #define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_THRESHOLD  MAP_OBJECT_COORD_EDGE_TO_FX32(1)
 #define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_DECREMENT  2048
 #define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_FAST_DECREMENT  4096
-#define GIRATINA_ROOM_PLAY_ARRIVAL_SPRITE_DARKNESS_DECREMENT ((FX32_ONE * 16) / (3 * 30))
+#define GIRATINA_ROOM_PLAY_ARRIVAL_SPRITE_DARKNESS_DECREMENT (FX32_CONST(16) / (3 * 30))
 #define GIRATINA_ROOM_PLAY_ARRIVAL_WAIT_DELAY                30
 
 #define WATERFALL_B4F_X       104
@@ -197,7 +197,7 @@
 #define WATERFALL_B5F_START_Z 76
 #define WATERFALL_B5F_END_Z   79
 
-#define CASCADE_FINISHING_THRESHOLD (16 * FX32_ONE)
+#define CASCADE_FINISHING_THRESHOLD FX32_CONST(16)
 
 #define CASCADE_DOWN_FIRST_CAMERA_ANGLE_Y_OFFSET         -20
 #define CASCADE_DOWN_SECOND_CAMERA_ANGLE_Y_OFFSET        -36
@@ -206,71 +206,71 @@
 #define CASCADE_DOWN_FIRST_CAMERA_TRANSITION_STEPS       72
 #define CASCADE_DOWN_SECOND_CAMERA_TRANSITION_STEPS      32
 #define CASCADE_DOWN_FINAL_SPRITE_ROTATION_STEPS         16
-#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_X              (FX32_ONE * -90)
-#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Y              (FX32_ONE * 180)
-#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Z              (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_X        (FX32_ONE * -90)
-#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Y        (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Z        (FX32_ONE * 0)
-#define CASCADE_DOWN_ORBIT_ANGLE_START                   (FX32_ONE * 90)
-#define CASCADE_DOWN_ORBIT_ANGLE                         (FX32_ONE * -70)
-#define CASCADE_DOWN_FINAL_ORBIT_ANGLE                   (FX32_ONE * -110)
+#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_X              FX32_CONST(-90)
+#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Y              FX32_CONST(180)
+#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Z              FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_X        FX32_CONST(-90)
+#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Y        FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Z        FX32_CONST(0)
+#define CASCADE_DOWN_ORBIT_ANGLE_START                   FX32_CONST(90)
+#define CASCADE_DOWN_ORBIT_ANGLE                         FX32_CONST(-70)
+#define CASCADE_DOWN_FINAL_ORBIT_ANGLE                   FX32_CONST(-110)
 #define CASCADE_DOWN_ORBIT_ANGLE_END                     270
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X_START   (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y_START   (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z_START   (FX32_ONE * 6)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X         (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y         (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z         (FX32_ONE * 4)
-#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_X_START  (FX32_ONE * 0)
-#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Y_START  (FX32_ONE * 0)
-#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Z_START  (FX32_ONE * 10)
-#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_X  (FX32_ONE * 0)
-#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Y  (FX32_ONE * 0)
-#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Z  (FX32_ONE * -16)
-#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_X (FX32_ONE * 0)
-#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Y (FX32_ONE * 0)
-#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Z (FX32_ONE * 6)
-#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_X          (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Y          (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Z          (FX32_ONE * -7)
-#define CASCADE_DOWN_FIRST_CASCADE_BOBBING_FIX           (FX32_ONE * -4)
-#define CASCADE_DOWN_SECOND_CASCADE_BOBBING_FIX          (FX32_ONE * 4)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X_START   FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y_START   FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z_START   FX32_CONST(6)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X         FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y         FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z         FX32_CONST(4)
+#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_X_START  FX32_CONST(0)
+#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Y_START  FX32_CONST(0)
+#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Z_START  FX32_CONST(10)
+#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_X  FX32_CONST(0)
+#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Y  FX32_CONST(0)
+#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Z  FX32_CONST(-16)
+#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_X FX32_CONST(0)
+#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Y FX32_CONST(0)
+#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Z FX32_CONST(6)
+#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_X          FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Y          FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Z          FX32_CONST(-7)
+#define CASCADE_DOWN_FIRST_CASCADE_BOBBING_FIX           FX32_CONST(-4)
+#define CASCADE_DOWN_SECOND_CASCADE_BOBBING_FIX          FX32_CONST(4)
 #define CASCADE_DOWN_BOBBING_DELTA                       1024
-#define CASCADE_DOWN_BOBBING_MAX                         (FX32_ONE * 4)
+#define CASCADE_DOWN_BOBBING_MAX                         FX32_CONST(4)
 
 #define CASCADE_UP_CAMERA_ANGLE_Y_OFFSET                  20
 #define CASCADE_UP_INITIAL_SPRITE_ROTATION_STEPS          4
 #define CASCADE_UP_CASCADE_STEPS                          16
 #define CASCADE_UP_FINAL_SPRITE_ROTATION_STEPS            2
-#define CASCADE_UP_MOUNT_ROTATION_ANGLE_X                 (FX32_ONE * -90)
-#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Y                 (FX32_ONE * 180)
-#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Z                 (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_X           (FX32_ONE * 90)
-#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Y           (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Z           (FX32_ONE * 0)
-#define CASCADE_UP_ORBIT_ANGLE_START                      (FX32_ONE * 270)
-#define CASCADE_UP_ORBIT_ANGLE                            (FX32_ONE * 110)
-#define CASCADE_UP_FINAL_ORBIT_ANGLE                      (FX32_ONE * 70)
+#define CASCADE_UP_MOUNT_ROTATION_ANGLE_X                 FX32_CONST(-90)
+#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Y                 FX32_CONST(180)
+#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Z                 FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_X           FX32_CONST(90)
+#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Y           FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Z           FX32_CONST(0)
+#define CASCADE_UP_ORBIT_ANGLE_START                      FX32_CONST(270)
+#define CASCADE_UP_ORBIT_ANGLE                            FX32_CONST(110)
+#define CASCADE_UP_FINAL_ORBIT_ANGLE                      FX32_CONST(70)
 #define CASCADE_UP_ORBIT_ANGLE_END                        90
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X_START      (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y_START      (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z_START      (FX32_ONE * -7)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X            (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y            (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z            (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X_START     (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y_START     (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_START     (FX32_ONE * -7)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X           (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y           (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z           (FX32_ONE * 17)
-#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_X             (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Y             (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Z             (FX32_ONE * -4)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_THRESHOLD (FX32_ONE * 10)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X_START      FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y_START      FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z_START      FX32_CONST(-7)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X            FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y            FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z            FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X_START     FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y_START     FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_START     FX32_CONST(-7)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X           FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y           FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z           FX32_CONST(17)
+#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_X             FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Y             FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Z             FX32_CONST(-4)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_THRESHOLD FX32_CONST(10)
 #define CASCADE_UP_BOBBING_DELTA                          512
-#define CASCADE_UP_BOBBING_MAX                            (FX32_ONE * 4)
+#define CASCADE_UP_BOBBING_MAX                            FX32_CONST(4)
 
 #define FOG_OFFSET  30208
 #define FOG_COLOR   COLOR_BLACK
@@ -3652,7 +3652,7 @@ static BOOL DistWorldPlatformProp_AnimInit(OverworldAnimManager *animMan, void *
     platformProp->initialPos.y += initialPosOffset->y;
     platformProp->initialPos.z += initialPosOffset->z;
 
-    platformProp->animProgress = LCRNG_Next() % (FX32_ONE * 8);
+    platformProp->animProgress = LCRNG_Next() % FX32_CONST(8);
     platformProp->animDelta = PLATFORM_PROP_ANIM_DELTA;
 
     if (platformProp->animProgress & 0x1) {
@@ -3718,8 +3718,8 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
     if (platformProp->animProgress < 0) {
         platformProp->animProgress = 0;
         platformProp->animDelta = PLATFORM_PROP_ANIM_DELTA;
-    } else if (platformProp->animProgress >= FX32_ONE * 8) {
-        platformProp->animProgress = FX32_ONE * 8 - PLATFORM_PROP_ANIM_DELTA;
+    } else if (platformProp->animProgress >= FX32_CONST(8)) {
+        platformProp->animProgress = FX32_CONST(8) - PLATFORM_PROP_ANIM_DELTA;
         platformProp->animDelta = -PLATFORM_PROP_ANIM_DELTA;
     }
 
@@ -3849,7 +3849,7 @@ static void DistWorldObstacleProp_AnimTick(OverworldAnimManager *animMan, void *
     }
 
     if (ghostPropGroupHidden == TRUE) {
-        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, -FX32_ONE * 2, FALSE);
+        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, FX32_CONST(-2), FALSE);
         fx32 animFrame = Simple3D_GetAnimFrame(&obstacleProp->renderer->animation);
 
         if (obstacleProp->opacity >= animFrame / FX32_ONE) {
@@ -3884,7 +3884,7 @@ static void DistWorldObstacleProp_AnimTick(OverworldAnimManager *animMan, void *
             obstacleProp->opacity = GHOST_PROP_OPACITY_MAX;
         }
 
-        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, FX32_ONE * 2, FALSE);
+        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, FX32_CONST(2), FALSE);
     }
 
     obstacleProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propType, &obstacleProp->pos);
@@ -5309,15 +5309,15 @@ static int DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldE
     elevatorPlatform->vibrationYDelta = -elevatorPlatform->vibrationYDelta;
 
     if (elevatorPlatform->vibrationYDelta >= 0) {
-        if (elevatorPlatform->vibrationYDelta >= FX32_ONE * 4) {
-            elevatorPlatform->vibrationYDelta -= FX32_ONE * 2;
-        } else if (elevatorPlatform->vibrationYDelta > FX32_ONE * 1) {
-            elevatorPlatform->vibrationYDelta -= FX32_ONE * 1;
+        if (elevatorPlatform->vibrationYDelta >= FX32_CONST(4)) {
+            elevatorPlatform->vibrationYDelta -= FX32_CONST(2);
+        } else if (elevatorPlatform->vibrationYDelta > FX32_CONST(1)) {
+            elevatorPlatform->vibrationYDelta -= FX32_CONST(1);
         } else {
             elevatorPlatform->vibrationAnimStep++;
 
             if (elevatorPlatform->vibrationAnimStep >= 8) {
-                elevatorPlatform->vibrationYDelta -= FX32_ONE * 1;
+                elevatorPlatform->vibrationYDelta -= FX32_CONST(1);
             }
         }
 
@@ -6686,7 +6686,7 @@ static const DistWorldGiratinaShadowTemplate sGiratinaShadowExternal[GIRATINA_SH
         .rotAnglesIndex = 3,
         .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
-        .posDelta = { FX32_ONE * 48, 0, 0 },
+        .posDelta = { FX32_CONST(48), 0, 0 },
         .movementAnimSteps = 64,
     },
 };
@@ -6819,7 +6819,7 @@ static BOOL DistWorldGiratinaShadowProp_AnimInit(OverworldAnimManager *animMan, 
     pos.z = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileZ);
 
     if (template->rotAnglesIndex == 4) {
-        pos.x += FX32_ONE * 8;
+        pos.x += FX32_CONST(8);
     }
 
     OverworldAnimManager_SetPosition(animMan, &pos);
@@ -7571,7 +7571,7 @@ static BOOL DistWorldFallingBoulder_TickToB6F(DistWorldFallingBoulder *boulder)
 
     VecFx32 boulderPos;
     MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-    boulderPos.y -= FX32_ONE * 8;
+    boulderPos.y -= FX32_CONST(8);
     MapObject_SetPos(boulderMapObj, &boulderPos);
 
     if (boulderPos.y > MAP_OBJECT_COORD_EDGE_TO_FX32(115)) {
@@ -7617,9 +7617,9 @@ static BOOL DistWorldFallingBoulder_TickToCorrectPit(DistWorldFallingBoulder *bo
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 2;
+        boulderPos.y -= FX32_CONST(2);
         MapObject_SetPos(boulderMapObj, &boulderPos);
-        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_ONE * 2);
+        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_CONST(2));
 
         boulder->animStep++;
 
@@ -7638,7 +7638,7 @@ static BOOL DistWorldFallingBoulder_TickToCorrectPit(DistWorldFallingBoulder *bo
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 4;
+        boulderPos.y -= FX32_CONST(4);
         MapObject_SetPos(boulderMapObj, &boulderPos);
 
         boulder->animStep++;
@@ -7781,9 +7781,9 @@ static BOOL DistWorldFallingBoulder_TickToWrongPit(DistWorldFallingBoulder *boul
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 2;
+        boulderPos.y -= FX32_CONST(2);
         MapObject_SetPos(boulderMapObj, &boulderPos);
-        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_ONE * 2);
+        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_CONST(2));
 
         boulder->animStep++;
 
@@ -7802,7 +7802,7 @@ static BOOL DistWorldFallingBoulder_TickToWrongPit(DistWorldFallingBoulder *boul
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 4;
+        boulderPos.y -= FX32_CONST(4);
         MapObject_SetPos(boulderMapObj, &boulderPos);
 
         boulder->animStep++;
@@ -7822,7 +7822,7 @@ static BOOL DistWorldFallingBoulder_TickToWrongPit(DistWorldFallingBoulder *boul
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 8;
+        boulderPos.y -= FX32_CONST(8);
         MapObject_SetPos(boulderMapObj, &boulderPos);
 
         boulder->animStep++;
@@ -9533,10 +9533,10 @@ static void ApplyRotationToTargetFx32(fx32 *target, fx32 angle)
 
     if (*target < 0) {
         do {
-            *target += FX32_ONE * 360;
+            *target += FX32_CONST(360);
         } while (*target < 0);
     } else {
-        *target %= FX32_ONE * 360;
+        *target %= FX32_CONST(360);
     }
 }
 
@@ -9754,22 +9754,22 @@ static void SetMapObjectPos(MapObject *mapObj, const VecFx32 *pos)
 }
 
 static const fx32 sFloatingPlatformJumpOffsets[MAP_OBJECT_TILE_SIZE / FX32_ONE] = {
-    4 * FX32_ONE,
-    6 * FX32_ONE,
-    8 * FX32_ONE,
-    10 * FX32_ONE,
-    11 * FX32_ONE,
-    12 * FX32_ONE,
-    12 * FX32_ONE,
-    12 * FX32_ONE,
-    11 * FX32_ONE,
-    10 * FX32_ONE,
-    9 * FX32_ONE,
-    8 * FX32_ONE,
-    6 * FX32_ONE,
-    4 * FX32_ONE,
-    0 * FX32_ONE,
-    0 * FX32_ONE
+    FX32_CONST(4),
+    FX32_CONST(6),
+    FX32_CONST(8),
+    FX32_CONST(10),
+    FX32_CONST(11),
+    FX32_CONST(12),
+    FX32_CONST(12),
+    FX32_CONST(12),
+    FX32_CONST(11),
+    FX32_CONST(10),
+    FX32_CONST(9),
+    FX32_CONST(8),
+    FX32_CONST(6),
+    FX32_CONST(4),
+    FX32_CONST(0),
+    FX32_CONST(0)
 };
 
 static const FloatingPlatformJumpPointHandler sFloatingPlatformJumpPointHandlers[1] = {
@@ -9824,91 +9824,91 @@ static const DistWorldSkyCloudTemplate sSkyCloudsTemplates[SKY_CLOUD_COUNT] = {
     {
         .resIDsIndex = 6,
         .group = 3,
-        .initialRotAngle = FX32_ONE * 0,
-        .rotAngleOffset = FX32_ONE * 135,
+        .initialRotAngle = FX32_CONST(0),
+        .rotAngleOffset = FX32_CONST(135),
         .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
         .resIDsIndex = 6,
         .group = 3,
-        .initialRotAngle = FX32_ONE * 180,
-        .rotAngleOffset = FX32_ONE * 135,
+        .initialRotAngle = FX32_CONST(180),
+        .rotAngleOffset = FX32_CONST(135),
         .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
         .resIDsIndex = 6,
         .group = 3,
-        .initialRotAngle = FX32_ONE * 90,
-        .rotAngleOffset = FX32_ONE * 135,
+        .initialRotAngle = FX32_CONST(90),
+        .rotAngleOffset = FX32_CONST(135),
         .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
         .resIDsIndex = 6,
         .group = 3,
-        .initialRotAngle = FX32_ONE * 270,
-        .rotAngleOffset = FX32_ONE * 135,
+        .initialRotAngle = FX32_CONST(270),
+        .rotAngleOffset = FX32_CONST(135),
         .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
         .resIDsIndex = 1,
         .group = 2,
-        .initialRotAngle = FX32_ONE * 0,
-        .rotAngleOffset = FX32_ONE * 90,
+        .initialRotAngle = FX32_CONST(0),
+        .rotAngleOffset = FX32_CONST(90),
         .distToCenter = 60,
         .baseRotAngleDelta = FX32_CONST(1),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
         .resIDsIndex = 2,
         .group = 2,
-        .initialRotAngle = FX32_ONE * 180,
-        .rotAngleOffset = FX32_ONE * 90,
+        .initialRotAngle = FX32_CONST(180),
+        .rotAngleOffset = FX32_CONST(90),
         .distToCenter = 60,
         .baseRotAngleDelta = FX32_CONST(1),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
         .resIDsIndex = 3,
         .group = 1,
-        .initialRotAngle = FX32_ONE * 315,
-        .rotAngleOffset = FX32_ONE * 90,
+        .initialRotAngle = FX32_CONST(315),
+        .rotAngleOffset = FX32_CONST(90),
         .distToCenter = 42,
         .baseRotAngleDelta = FX32_CONST(0.75),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
         .resIDsIndex = 4,
         .group = 1,
-        .initialRotAngle = FX32_ONE * 135,
-        .rotAngleOffset = FX32_ONE * 90,
+        .initialRotAngle = FX32_CONST(135),
+        .rotAngleOffset = FX32_CONST(90),
         .distToCenter = 42,
         .baseRotAngleDelta = FX32_CONST(0.75),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
         .resIDsIndex = 5,
         .group = 0,
-        .initialRotAngle = FX32_ONE * 0,
-        .rotAngleOffset = FX32_ONE * 90,
+        .initialRotAngle = FX32_CONST(0),
+        .rotAngleOffset = FX32_CONST(90),
         .distToCenter = 0,
         .baseRotAngleDelta = FX32_CONST(0.5),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     }
 };
@@ -10086,31 +10086,31 @@ static const DistWorldPropAnimInfo sPropAnimInfoByType[PROP_TYPE_COUNT] = {
 // clang-format on
 
 static const VecFx32 sPropInitialPosOffsetByType[PROP_TYPE_COUNT] = {
-    [PROP_TYPE_SMALL_PLATFORM] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_FLOATING_BLUE_ROCK] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 8 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_VERTICAL_PLATFORM_1] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_VERTICAL_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_ROTATED_PLATFORM_EAST] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_ROTATED_PLATFORM_WEST] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 8 },
-    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 16 },
-    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = { 0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_TYPE_GIRATINA_SHADOW] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_WATERFALL] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_LAND_VINE_FLOWER] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_LAND_ROCK] = { 0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_TYPE_PORTAL] = { 0, -FX32_ONE * 14, FX32_ONE * 8 }
+    [PROP_TYPE_SMALL_PLATFORM] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = { 0 + FX32_CONST(-8), FX32_CONST(-25), FX32_CONST(-6) + FX32_CONST(8) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = { 0 + FX32_CONST(-8), FX32_CONST(-25), FX32_CONST(-6) + FX32_CONST(8) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = { 0 + FX32_CONST(-8), FX32_CONST(-25), FX32_CONST(-6) + FX32_CONST(16) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_GIRATINA_SHADOW] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_WATERFALL] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_LAND_VINE_FLOWER] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_LAND_ROCK] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_PORTAL] = { 0, FX32_CONST(-14), FX32_CONST(8) }
 };
 
 static const VecFx32 sPropScaleByType[PROP_TYPE_COUNT] = {
@@ -10735,7 +10735,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -16,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B1F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10748,7 +10748,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B1F_1,
     },
@@ -10761,7 +10761,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -28,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B2F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10774,7 +10774,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B2F_1,
     },
@@ -10787,7 +10787,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -14,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B3F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10800,7 +10800,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B3F_1,
     },
@@ -10813,7 +10813,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B3F_2,
     },
@@ -10826,7 +10826,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -14,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_2,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10839,7 +10839,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B5F_3,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10852,7 +10852,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -14,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10865,7 +10865,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B3F_2,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_1,
     },
@@ -10878,7 +10878,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_2,
     },
@@ -10891,7 +10891,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -14,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B5F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_3,
     },
@@ -10904,7 +10904,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_3,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B5F_1,
     },
@@ -10917,7 +10917,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -12,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B6F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10930,7 +10930,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B5F_3,
     },
@@ -10943,7 +10943,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 10,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10956,7 +10956,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 1,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B6F_1,
     },
@@ -10969,7 +10969,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -17,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * -4, 0 },
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B7F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -10982,7 +10982,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B7F_1,
     },
@@ -10995,7 +10995,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = 18,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -11008,7 +11008,7 @@ static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATF
         .changeMapsTileXOffset = 0,
         .changeMapsTileYOffset = -14,
         .changeMapsTileZOffset = 0,
-        .posDelta = { 0, FX32_ONE * 4, 0 },
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
@@ -11114,7 +11114,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2N_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -8,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 1,
 };
 
@@ -11129,7 +11129,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2N_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 8,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 0,
 };
 
@@ -11155,7 +11155,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3S_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -8,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 0,
 };
 
@@ -11170,7 +11170,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3S_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 8,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 1,
 };
 
@@ -11196,7 +11196,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3N_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -8,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 1,
 };
 
@@ -11211,7 +11211,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3N_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 8,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 0,
 };
 
@@ -11237,7 +11237,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4S_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -8,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 0,
 };
 
@@ -11252,7 +11252,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4S_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 8,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 1,
 };
 
@@ -11278,7 +11278,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4E_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 1,
 };
 
@@ -11293,7 +11293,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4E_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 0,
 };
 
@@ -11319,7 +11319,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P5W_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 0,
 };
 
@@ -11334,7 +11334,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P5W_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 1,
 };
 
@@ -11360,7 +11360,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P6S_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 37,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 1,
 };
 
@@ -11375,7 +11375,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P6S_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -37,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 0,
 };
 
@@ -11401,7 +11401,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P9N_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 37,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 0,
 };
 
@@ -11416,7 +11416,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P9N_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -37,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 1,
 };
 
@@ -11442,7 +11442,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7E_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 1,
 };
 
@@ -11457,7 +11457,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7E_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 0,
 };
 
@@ -11483,7 +11483,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P8W_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 0,
 };
 
@@ -11498,7 +11498,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P8W_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 1,
 };
 
@@ -11524,7 +11524,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P10E_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11539,7 +11539,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P10E_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11565,7 +11565,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11W_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11580,7 +11580,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11W_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11606,7 +11606,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11E_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11621,7 +11621,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11E_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11647,7 +11647,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12W_1 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11662,7 +11662,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12W_3 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11688,7 +11688,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12S_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 23,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 2,
 };
 
@@ -11703,7 +11703,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12S_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -23,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 2,
 };
 
@@ -11729,7 +11729,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13N_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = 23,
-    .posDelta = { 0, 0, FX32_ONE * 4 },
+    .posDelta = { 0, 0, FX32_CONST(4) },
     .dummy04 = 2,
 };
 
@@ -11744,7 +11744,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13N_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 0,
     .finalTileZOffset = -23,
-    .posDelta = { 0, 0, FX32_ONE * -4 },
+    .posDelta = { 0, 0, FX32_CONST(-4) },
     .dummy04 = 2,
 };
 
@@ -11770,7 +11770,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13W_1 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11785,7 +11785,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13W_3 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11811,7 +11811,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P16E_1 = {
     .finalTileXOffset = -9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11826,7 +11826,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P16E_3 = {
     .finalTileXOffset = 9,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11852,7 +11852,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P14W_1 = {
     .finalTileXOffset = -17,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11867,7 +11867,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P14W_3 = {
     .finalTileXOffset = 17,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11893,7 +11893,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P15E_1 = {
     .finalTileXOffset = -17,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * -4, 0, 0 },
+    .posDelta = { FX32_CONST(-4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11908,7 +11908,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P15E_3 = {
     .finalTileXOffset = 17,
     .finalTileYOffset = 0,
     .finalTileZOffset = 0,
-    .posDelta = { FX32_ONE * 4, 0, 0 },
+    .posDelta = { FX32_CONST(4), 0, 0 },
     .dummy04 = 2,
 };
 
@@ -11934,7 +11934,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P18N_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = -8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .posDelta = { 0, FX32_CONST(-2), 0 },
     .dummy04 = 1,
 };
 
@@ -11949,7 +11949,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P18N_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .posDelta = { 0, FX32_CONST(2), 0 },
     .dummy04 = 1,
 };
 
@@ -11975,7 +11975,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7S_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = -8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .posDelta = { 0, FX32_CONST(-2), 0 },
     .dummy04 = 1,
 };
 
@@ -11990,7 +11990,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7S_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .posDelta = { 0, FX32_CONST(2), 0 },
     .dummy04 = 1,
 };
 
@@ -12016,7 +12016,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P17E_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = -8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .posDelta = { 0, FX32_CONST(-2), 0 },
     .dummy04 = 1,
 };
 
@@ -12031,7 +12031,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P17E_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .posDelta = { 0, FX32_CONST(2), 0 },
     .dummy04 = 1,
 };
 
@@ -12057,7 +12057,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2W_1 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = -8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * -2, 0 },
+    .posDelta = { 0, FX32_CONST(-2), 0 },
     .dummy04 = 1,
 };
 
@@ -12072,7 +12072,7 @@ static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2W_3 = {
     .finalTileXOffset = 0,
     .finalTileYOffset = 8,
     .finalTileZOffset = 0,
-    .posDelta = { 0, FX32_ONE * 2, 0 },
+    .posDelta = { 0, FX32_CONST(2), 0 },
     .dummy04 = 1,
 };
 
@@ -12353,7 +12353,7 @@ static const CmdParamsCascadeDown sMapEventCmdParamsB4F_Waterfall = {
         .mapLoadPosOffsetTileX = 0,
         .mapLoadPosOffsetTileY = -21,
         .mapLoadPosOffsetTileZ = 0,
-        .posDelta = { 0, FX32_ONE * -1, 0 },
+        .posDelta = { 0, FX32_CONST(-1), 0 },
     },
 };
 
@@ -12372,7 +12372,7 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsB4F_Giratina1_1 =
     .rotAnglesIndex = 1,
     .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
     .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
-    .posDelta = { 0, 0, FX32_ONE * 48 },
+    .posDelta = { 0, 0, FX32_CONST(48) },
     .movementAnimSteps = 64,
 };
 
@@ -12399,7 +12399,7 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsB4F_Giratina2_1 =
     .rotAnglesIndex = 3,
     .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
     .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
-    .posDelta = { FX32_ONE * 48, 0, 0 },
+    .posDelta = { FX32_CONST(48), 0, 0 },
     .movementAnimSteps = 72
 };
 
@@ -12460,7 +12460,7 @@ static const CmdParamsCascadeUp sMapEventCmdParamsB5F_Waterfall = {
         .mapLoadPosOffsetTileX = 0,
         .mapLoadPosOffsetTileY = 20,
         .mapLoadPosOffsetTileZ = 0,
-        .posDelta = { 0, FX32_ONE * 8, 0 },
+        .posDelta = { 0, FX32_CONST(8), 0 },
     },
 };
 
@@ -12639,7 +12639,7 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsGiratinaRoom_Firs
     .rotAnglesIndex = 3,
     .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_NONE,
     .scale = { FX32_ONE / 4, FX32_ONE / 4, FX32_ONE / 4 },
-    .posDelta = { FX32_ONE * 16, 0, 0 },
+    .posDelta = { FX32_CONST(16), 0, 0 },
     .movementAnimSteps = 48
 };
 
@@ -12670,7 +12670,7 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsGiratinaRoom_Seco
     .rotAnglesIndex = 4,
     .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_FLEE,
     .scale = { FX32_ONE / 2, FX32_ONE / 2, FX32_ONE / 2 },
-    .posDelta = { 0, FX32_ONE * 32, FX32_ONE * 2 },
+    .posDelta = { 0, FX32_CONST(32), FX32_CONST(2) },
     .movementAnimSteps = 32
 };
 
