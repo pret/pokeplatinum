@@ -1059,7 +1059,6 @@ typedef struct DistWorldInactiveFloorLoader {
     u8 loadDir;
     u8 state;
     u8 loadedMapsCount;
-    u8 dummy03;
     int playerPosX;
     int playerPosZ;
     int mapMatrixIndexes[QUADRANT_COUNT];
@@ -1277,7 +1276,6 @@ typedef struct CmdRunDataCascadeUp {
     s16 spriteRotationAnimStepsLeft;
     u16 moveAwayAnimStep;
     u16 cameraAngleState;
-    s16 dummy06;
     VecFx32 mountRotAngles;
     VecFx32 mountRotAnglesDelta;
     VecFx32 mountPosFixDelta;
