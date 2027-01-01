@@ -1232,7 +1232,7 @@ static BOOL ov76_0223E950(CapsuleAppManager *appMan)
         appMan->stateID++;
         break;
     case CAPSULE_FADE_IN_STATE_ID:
-        if (JOY_NEW(PAD_KEY | PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) {
+        if (JOY_NEW(PAD_KEY | PAD_BUTTON_FRONT)) {
             appMan->stateID++;
         }
         break;
@@ -1281,7 +1281,7 @@ static BOOL CapsuleManager_HandleSpritesAndInputs(CapsuleAppManager *appMan)
         }
     } break;
     case CAPSULE_FADE_IN_WAIT_STATE_ID:
-        if (JOY_NEW(PAD_KEY | PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) {
+        if (JOY_NEW(PAD_KEY | PAD_BUTTON_FRONT)) {
             appMan->stateID = CAPSULE_CAPSULE_SELECTION_STATE_ID;
         }
         break;

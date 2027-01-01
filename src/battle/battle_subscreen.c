@@ -3340,7 +3340,7 @@ static int BattleSystem_MenuKeys(BattleSubscreen *btlSubscreen)
     }
 
     if (!cursor->isActive) { // Check if the cursor is inactive
-        if (btlSubscreen->suppressActivationSfx == TRUE || JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y | PAD_KEY)) {
+        if (btlSubscreen->suppressActivationSfx == TRUE || JOY_NEW(PAD_BUTTON_FRONT | PAD_KEY)) {
             if (btlSubscreen->suppressActivationSfx == 0) { // If a key was pressed, play sfx
                 Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
