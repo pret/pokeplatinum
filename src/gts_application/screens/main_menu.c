@@ -396,11 +396,11 @@ static int GTSMainMenu_SetupBottomWindowQuestion(GTSApplicationState *appState)
 
 static int GTSMainMenu_HandleInput(GTSApplicationState *appState)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         GTSMainMenu_ShowConfirmationWindow(appState, GTS_Text_IsItOKToDisconnect, GTSApplication_GetTextFrameDelay(appState), 0, 0xf0f);
         GTSApplication_SetCurrentAndNextScreenInstruction(appState, GTS_MAINMENU_WAIT_FOR_TEXT_PRINTER, GTS_MAINMENU_SHOW_CONFIRMATION_MENU);
         Sprite_SetAnimateFlag(appState->cursorSprite, FALSE);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         switch (appState->mainMenuSelectedOption) {
         case GTS_MAIN_MENU_OPTION_DEPOSIT:
             if (appState->isPokemonListed == FALSE) {
@@ -435,13 +435,13 @@ static int GTSMainMenu_HandleInput(GTSApplicationState *appState)
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             break;
         }
-    } else if (gSystem.pressedKeys & PAD_KEY_UP) {
+    } else if (JOY_NEW(PAD_KEY_UP)) {
         if (appState->mainMenuSelectedOption != 0) {
             appState->mainMenuSelectedOption--;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             GTSApplication_SetSpritePosition(appState->cursorSprite, sMainMenuCursorPositions[appState->mainMenuSelectedOption][0], sMainMenuCursorPositions[appState->mainMenuSelectedOption][1]);
         }
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         if (appState->mainMenuSelectedOption < 2) {
             appState->mainMenuSelectedOption++;
             Sound_PlayEffect(SEQ_SE_CONFIRM);

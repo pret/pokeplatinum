@@ -83,7 +83,7 @@ static BOOL Task_UseVistaLighthouseBinoculars(FieldTask *taskMan)
         binoculars->state++;
         break;
     case 5:
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             binoculars->state++;
         }
         break;

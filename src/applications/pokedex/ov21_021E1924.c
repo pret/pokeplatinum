@@ -1059,12 +1059,12 @@ static void ov21_021E2864(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A
 
 static void ov21_021E28A8(UnkStruct_ov21_021E1E74 *param0)
 {
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         param0->unk_34 = 1;
         return;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    if (JOY_NEW(PAD_KEY_DOWN)) {
         param0->unk_34 = 0;
         return;
     }

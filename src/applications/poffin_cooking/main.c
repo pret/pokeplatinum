@@ -687,7 +687,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCookingApp
     case POFFIN_COOKING_RESULTS_STATE_4:
         app->timer--;
 
-        if ((app->timer < 0) || (gSystem.touchPressed) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (app->timer < 0 || gSystem.touchPressed || JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             (*state)++;
             break;
         }
@@ -705,7 +705,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCookingApp
     case POFFIN_COOKING_RESULTS_STATE_6:
         app->timer--;
 
-        if ((gSystem.touchPressed) || (app->timer < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (gSystem.touchPressed || app->timer < 0 || JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             (*state)++;
         }
         break;
@@ -755,7 +755,7 @@ static int ov83_0223BF74(PoffinBerrySelectionData *berrySelect, PoffinCookingApp
     case POFFIN_COOKING_RESULTS_STATE_10:
         app->timer--;
 
-        if ((gSystem.touchPressed) || (app->timer < 0) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (gSystem.touchPressed || app->timer < 0 || JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             if (app->playerCount > 1) {
                 PoffinCooking_PostResultMessage(&app->unk_6A0, POFFIN_COOKING_PRINT_POST_RESULTS_CASE_COMMUNICATING);
                 ov83_0223E9BC(&app->unk_6A0);

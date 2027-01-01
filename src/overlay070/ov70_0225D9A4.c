@@ -703,7 +703,7 @@ int ov70_0225DB90(ApplicationManager *appMan, int *param1)
         (*param1) = 4;
     } break;
     case 4:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             (*param1) = 7;
         }
         break;

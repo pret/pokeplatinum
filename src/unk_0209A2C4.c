@@ -311,7 +311,7 @@ static BOOL sub_0209A688(UnkStruct_0209A3D0 *param0, u32 param1, int param2, int
         }
         break;
     case 2:
-        if ((param2 != 0) || (gSystem.pressedKeys & PAD_BUTTON_A)) {
+        if (param2 != 0 || JOY_NEW(PAD_BUTTON_A)) {
             param0->unk_0C = 0;
             v0 = 1;
         }

@@ -417,7 +417,7 @@ BOOL WiFiPlazaNews_Main(ApplicationManager *appMan, int *state)
         }
         break;
     case WIFI_PLAZA_NEWS_MAIN_STATE_RUN:
-        if ((gSystem.pressedKeys & PAD_BUTTON_B) || (ov66_0222E12C(args->unk_08) == 1) || (ov66_02231760() == 1)) {
+        if (JOY_NEW(PAD_BUTTON_B) || (ov66_0222E12C(args->unk_08) == 1) || (ov66_02231760() == 1)) {
             if (ov66_0222E12C(args->unk_08) == 1) {
                 ov66_0222E2A4(args->unk_08);
             }

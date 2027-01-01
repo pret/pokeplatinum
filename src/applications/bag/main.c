@@ -1438,7 +1438,7 @@ static u8 DoDPadPocketSwitch(BagController *controller)
 {
     BagPocketSelector *pocketSelector = &controller->pocketSelector;
 
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         if (controller->numPockets == 1) {
             return TRUE;
         }
@@ -1471,7 +1471,7 @@ static u8 DoDPadPocketSwitch(BagController *controller)
         BagUI_StartMovingPocketHighlight(controller);
         return TRUE;
     }
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         if (controller->numPockets == 1) {
             return TRUE;
         }
@@ -1830,7 +1830,7 @@ static u8 ProcessItemListInput_MovingItem(BagController *controller)
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_SELECT) {
+    if (JOY_NEW(PAD_BUTTON_SELECT)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
         MoveItemToCurrentPosition(controller);
         return TRUE;
@@ -1860,7 +1860,7 @@ static u8 ProcessItemListInput_MovingItem(BagController *controller)
     case MENU_CANCEL:
         Sound_PlayEffect(SEQ_SE_CONFIRM);
 
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             MoveItemToCurrentPosition(controller);
         } else {
             StopMovingItem(controller);

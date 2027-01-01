@@ -1352,7 +1352,7 @@ static void ov21_021E3C34(UnkStruct_ov21_021E342C *param0)
 
     ov21_021E3C64(param0);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         ov21_021E2E00(v0);
         param0->unk_2C = 1;
         Sound_PlayEffect(SEQ_SE_DP_DECIDE);
@@ -1397,15 +1397,15 @@ static void ov21_021E3D48(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E34
         return;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         PokedexPanel_Move(param0->unk_14, 0, 1);
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         PokedexPanel_Move(param0->unk_14, 0, -1);
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         switch (PokedexPanel_GetCurrentButton(param0->unk_14)) {
         case 0:
             if (v0->unk_08 != 0) {
@@ -1510,11 +1510,11 @@ static void ov21_021E3EEC(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E34
     }
 
     if (param1->unk_30 == 0) {
-        if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+        if (JOY_NEW(PAD_KEY_DOWN)) {
             param1->unk_30 = 1;
         }
     } else {
-        if (gSystem.pressedKeys & PAD_KEY_UP) {
+        if (JOY_NEW(PAD_KEY_UP)) {
             param1->unk_30 = 0;
         }
     }

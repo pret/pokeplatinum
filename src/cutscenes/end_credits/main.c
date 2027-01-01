@@ -192,7 +192,7 @@ BOOL EndCreditsApp_Main(ApplicationManager *appMan, int *state)
         endCreditsApp->creditsScrollDone = EndCreditsStrings_ScrollCredits(endCreditsApp->mainScreenStringsManager, 1);
     }
 
-    if (endCreditsApp->clearGamePlayerInfo->gameCompleted && (gSystem.pressedKeys & PAD_BUTTON_START)) {
+    if (endCreditsApp->clearGamePlayerInfo->gameCompleted && JOY_NEW(PAD_BUTTON_START)) {
         if ((endCreditsApp->creditsSkipState == END_CREDITS_SKIP_STATE_NOT_SKIPPED) && (endCreditsApp->currentScene < END_CREDITS_SCENE_FIN)) {
             StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, HEAP_ID_END_CREDITS);
             endCreditsApp->creditsSkipState = END_CREDITS_SKIP_STATE_SKIPPING;

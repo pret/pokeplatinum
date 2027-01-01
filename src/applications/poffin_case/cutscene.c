@@ -742,7 +742,7 @@ static enum PoffinCutsceneState WaitForMessageClose(PoffinCutscene *app)
         return STATE_WAIT_MESSAGE_CLOSE;
     }
 
-    if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) == 0 && app->messageClearDelay++ < 90) {
+    if (!JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B) && app->messageClearDelay++ < 90) {
         return STATE_WAIT_MESSAGE_CLOSE;
     }
 

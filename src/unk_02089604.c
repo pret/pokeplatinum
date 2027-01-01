@@ -308,7 +308,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
     }
 
     if (param0->unk_2EC.unk_88 == TRUE) {
-        if (gSystem.pressedKeys && !TouchScreen_Touched()) {
+        if (gSystem.pressedKeys != 0 && !TouchScreen_Touched()) {
             param0->unk_2EC.unk_88 = FALSE;
             sub_0208AB2C(param0, v2);
             if (v2 == 10 || v2 == 11) {
@@ -360,7 +360,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             }
         }
         v1 = TRUE;
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         int v3;
         int v4;
         int v5;
@@ -409,7 +409,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
                 Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
             }
         }
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         sub_02089FFC(param0);
         Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
     } else if (gSystem.pressedKeysRepeatable & PAD_BUTTON_L) {

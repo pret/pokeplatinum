@@ -823,7 +823,7 @@ static void BattleAnimScriptCmd_WaitForLRX(BattleAnimSystem *system)
 
     if (gSystem.heldKeys & PAD_BUTTON_L) {
         if (gSystem.heldKeys & PAD_BUTTON_R) {
-            if (gSystem.pressedKeys & PAD_BUTTON_X) {
+            if (JOY_NEW(PAD_BUTTON_X)) {
                 BattleAnimScript_Next(system);
                 system->scriptDelay = 0;
             }

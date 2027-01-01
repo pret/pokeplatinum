@@ -1824,7 +1824,7 @@ static BOOL BtlCmd_WaitButtonABTime(BattleSystem *battleSys, BattleContext *batt
     int frames = BattleScript_Read(battleCtx);
 
     if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_LINK) == FALSE) {
-        if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) || TouchScreen_Tapped()) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y) || TouchScreen_Tapped()) {
             battleCtx->waitCounter = frames;
         }
     }
@@ -9971,7 +9971,7 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
 
     case SEQ_GET_EXP_LEVEL_UP_SUMMARY_PRINT_DIFF_WAIT:
     case SEQ_GET_EXP_LEVEL_UP_SUMMARY_PRINT_TRUE_WAIT:
-        if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) || TouchScreen_Tapped()) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y) || TouchScreen_Tapped()) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             data->seqNum++;
         }
@@ -10569,7 +10569,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
         break;
     case SEQ_CATCH_MON_START_FADE_TO_BLACK_FOR_ASK_NICKNAME:
         if (ov21_021E8DEC(data->tmpPtr[0])) {
-            if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            if (JOY_NEW(PAD_BUTTON_A)) {
                 data->seqNum = SEQ_CATCH_MON_MOVE_FOR_ASK_NICKNAME;
             } else if (TouchScreen_Tapped()) {
                 Sound_PlayEffect(SEQ_SE_CONFIRM);

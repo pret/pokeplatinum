@@ -1281,7 +1281,7 @@ static enum NamingScreenAppState NamingScreen_ProcessInputs(
 {
     NamingScreen_ProcessDirectionInputs(namingScreen);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_SELECT) {
+    if (JOY_NEW(PAD_BUTTON_SELECT)) {
         if (!Sprite_GetDrawFlag(namingScreen->uiSprites[NMS_SPRITE_CURSOR])) {
             Sprite_SetDrawFlag(namingScreen->uiSprites[NMS_SPRITE_CURSOR], TRUE);
             return appState;
@@ -1307,7 +1307,7 @@ static enum NamingScreenAppState NamingScreen_ProcessInputs(
 
         NamingScreen_LoadKeyboardLayout(namingScreen->keyboardChars, namingScreen->currentCharsIdx);
         Sound_PlayEffect(SEQ_SE_DP_SYU03);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         appState = NamingScreen_ProcessCharacterInput(
             namingScreen,
             namingScreen->keyboardChars[namingScreen->keyboardCursor.y][namingScreen->keyboardCursor.x],
@@ -1319,12 +1319,12 @@ static enum NamingScreenAppState NamingScreen_ProcessInputs(
             namingScreen->keyboardChars[namingScreen->keyboardCursor.y][namingScreen->keyboardCursor.x],
             FALSE);
         namingScreen->keyboardCursor.hasCharacterBeenEntered = FALSE;
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         appState = NamingScreen_ProcessCharacterInput(
             namingScreen,
             NMS_BUTTON_BACK,
             TRUE);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_R) {
+    } else if (JOY_NEW(PAD_BUTTON_R)) {
         appState = NamingScreen_ProcessCharacterInput(
             namingScreen,
             NMS_BUTTON_PAGE_JP_UNUSED_2,
@@ -2564,7 +2564,7 @@ static void NamingScreen_ProcessDirectionInputs(NamingScreen *namingScreen)
     }
 
     // start counts as a direction input, because it moves the cursor.
-    if (gSystem.pressedKeys & PAD_BUTTON_START) {
+    if (JOY_NEW(PAD_BUTTON_START)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
         Sprite_SetDrawFlag(namingScreen->uiSprites[NMS_SPRITE_CURSOR], TRUE);
         namingScreen->keyboardCursor.x = 12;

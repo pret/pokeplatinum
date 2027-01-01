@@ -24,7 +24,7 @@ BOOL EndCreditsFinScene_Run(EndCreditsApp *endCreditsApp, EndCreditsSceneManager
         break;
     case END_CREDITS_FIN_SCENE_STATE_WAIT_FOR_PRESS:
         if (IsScreenFadeDone() == TRUE) {
-            if ((endCreditsApp->framesElapsed > 10080) || (gSystem.pressedKeys & PAD_BUTTON_A) || (gSystem.pressedKeys & PAD_BUTTON_START)) {
+            if (endCreditsApp->framesElapsed > 10080 || JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_START)) {
                 StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 45, 1, HEAP_ID_END_CREDITS);
                 sceneManager->state++;
             }

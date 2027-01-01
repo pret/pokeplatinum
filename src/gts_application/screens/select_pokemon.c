@@ -519,11 +519,11 @@ static int GTSSelectMon_HandleInput(GTSApplicationState *appState)
     GTSSelectMon_HandleCursorInput(appState);
 
     if (appState->screenArgument == SCREEN_ARGUMENT_CHOOSE_OFFER_MON) {
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_MAIN_MENU, SCREEN_ARGUMENT_NONE);
             appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             if (appState->partySlotIndex == 30) {
                 GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_MAIN_MENU, SCREEN_ARGUMENT_NONE);
                 appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
@@ -552,11 +552,11 @@ static int GTSSelectMon_HandleInput(GTSApplicationState *appState)
             }
         }
     } else if (appState->screenArgument == SCREEN_ARGUMENT_CHOOSE_LISTED_MON) {
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_SEARCH_LISTING, SCREEN_ARGUMENT_NONE);
             appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             if (appState->partySlotIndex == 30) {
                 GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_SEARCH_LISTING, SCREEN_ARGUMENT_NONE);
                 appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
@@ -598,13 +598,13 @@ static void GTSSelectMon_HandleCursorInput(GTSApplicationState *appState)
 {
     int cursorMoved = 0, direction = 0, nextSlotIndex = 0;
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         direction = 1;
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         direction = 2;
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         direction = 3;
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         direction = 4;
     }
 

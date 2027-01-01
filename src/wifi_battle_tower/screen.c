@@ -877,7 +877,7 @@ static int WifiBattleTower_State_SelectOpponent(WifiBattleTowerAppState *appStat
 
         Window_DrawNumber(&appState->opponentWindow, appState->opponentIdxString, appState->selectedOpponentIdx, 3);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         {
             RTCTime time;
             RTCDate date;
@@ -893,7 +893,7 @@ static int WifiBattleTower_State_SelectOpponent(WifiBattleTowerAppState *appStat
 
         WifiBattleTower_SetSelectionArrowsVisible(appState, 0, 0);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         WifiBattleTower_SetSelectionArrowsVisible(appState, 0, 0);
         appState->state = BT_STATE_EXIT_PROMPT;
         Sound_PlayEffect(SEQ_SE_CONFIRM);
@@ -1142,11 +1142,11 @@ static int WifiBattleTower_State_SelectRank(WifiBattleTowerAppState *appState)
 
         Window_DrawNumber(&appState->rankWindow, appState->rankString, appState->selectedRank, 2);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         WifiBattleTower_SetSelectionArrowsVisible(appState, 0, 0);
         WifiBattleTower_SetState(appState, BT_STATE_REQUEST_ROOM_COUNT, BT_STATE_MATCH_LIST_SELECT_PROMPT);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         WifiBattleTower_SetSelectionArrowsVisible(appState, 0, 0);
         appState->state = BT_STATE_EXIT_MATCH_LIST_PROMPT;
         Sound_PlayEffect(SEQ_SE_CONFIRM);
@@ -1197,11 +1197,11 @@ static int WifiBattleTower_State_SelectMatchList(WifiBattleTowerAppState *appSta
 
         Window_DrawNumber(&appState->opponentWindow, appState->opponentIdxString, appState->selectedOpponentIdx, 3);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         WifiBattleTower_SetSelectionArrowsVisible(appState, 0, 0);
         appState->state = BT_STATE_DOWNLOAD_MATCH_LIST_PROMPT;
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         WifiBattleTower_SetSelectionArrowsVisible(appState, 0, 0);
         appState->state = BT_STATE_SELECT_RANK_PROMPT;
         Sound_PlayEffect(SEQ_SE_CONFIRM);
@@ -1556,7 +1556,7 @@ static int WifiBattleTower_State_ShowDwcError(WifiBattleTowerAppState *appState)
 
 static int WifiBattleTower_State_DwcErrorAck(WifiBattleTowerAppState *appState)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_A || gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_B)) {
         Window_EraseStandardFrame(&appState->popupWindow, 0);
         appState->state = BT_STATE_INITIAL_PROMPT;
     }

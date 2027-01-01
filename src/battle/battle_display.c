@@ -3303,7 +3303,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
         commandSetData->state = 5;
         break;
     case 5:
-        if (gSystem.pressedKeys & PAD_BUTTON_START) {
+        if (JOY_NEW(PAD_BUTTON_START)) {
             BattlerData *battlerData;
 
             for (int i = 0; i < BattleSystem_GetMaxBattlers(commandSetData->battleSys); i++) {

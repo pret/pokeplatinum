@@ -468,13 +468,13 @@ int ov17_02249760(UnkStruct_ov17_022492DC *param0)
 
     if (v1 == 0xffffffff) {
         if (v3->unk_18 == Unk_ov17_02254554) {
-            if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_KEY_RIGHT)) {
+            if (JOY_NEW(PAD_BUTTON_A | PAD_KEY_RIGHT)) {
                 v1 = 3;
-            } else if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_KEY_DOWN)) {
+            } else if (JOY_NEW(PAD_BUTTON_B | PAD_KEY_DOWN)) {
                 v1 = 1;
-            } else if (gSystem.pressedKeys & (PAD_BUTTON_X | PAD_KEY_UP)) {
+            } else if (JOY_NEW(PAD_BUTTON_X | PAD_KEY_UP)) {
                 v1 = 0;
-            } else if (gSystem.pressedKeys & (PAD_BUTTON_Y | PAD_KEY_LEFT)) {
+            } else if (JOY_NEW(PAD_BUTTON_Y | PAD_KEY_LEFT)) {
                 v1 = 2;
             }
         }

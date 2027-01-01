@@ -4381,7 +4381,7 @@ UnkEnum_ov101_021D9688 ov101_021D55D4(UnkStruct_ov101_021D13C8 *param0, UnkEnum_
 
 static int ov101_021D55F8(u32 param0)
 {
-    u32 v0 = gSystem.pressedKeys & param0;
+    u32 v0 = JOY_NEW(param0);
 
     if (v0 == param0) {
         return 2;

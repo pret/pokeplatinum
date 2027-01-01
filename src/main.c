@@ -289,7 +289,7 @@ static void HeapCanaryFailed(int resetParam, int param1)
         HandleConsoleFold();
         ReadKeypadAndTouchpad();
 
-        if (elapsed >= 30 && gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (elapsed >= 30 && JOY_NEW(PAD_BUTTON_A)) {
             break;
         }
 

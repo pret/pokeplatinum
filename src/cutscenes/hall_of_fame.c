@@ -547,7 +547,7 @@ static BOOL HallOfFame_State_ShowPartyAndPlayer(HallOfFameMan *hallOfFameMan)
         hallOfFameMan->state++;
         break;
     case 8:
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             return TRUE;
         }
         break;

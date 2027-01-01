@@ -498,7 +498,7 @@ static int GTSDeposit_WaitFadeIn(GTSApplicationState *appState)
 
 static int GTSDeposit_SetupCharpadWindows(GTSApplicationState *appState)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_SELECT_POKEMON, SCREEN_ARGUMENT_CHOOSE_OFFER_MON);
         appState->currentScreenInstruction = GTSDEPOSIT_BEGIN_EXIT;
     }

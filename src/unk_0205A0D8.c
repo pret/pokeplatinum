@@ -278,7 +278,7 @@ static BOOL sub_0205A324(FieldTask *param0)
             v0->unk_34 = 7;
             MapObjectMan_StopAllMovement(v0->fieldSystem->mapObjMan);
             v0->unk_08(1, v0->unk_50);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             v0->unk_34 = 4;
             CommTiming_StartSync(92);
             v0->unk_43 = 5;
@@ -922,17 +922,17 @@ static void sub_0205AF18(UnkStruct_0205A0D8 *param0, int param1)
 static int sub_0205AFE4(UnkStruct_0205A0D8 *param0)
 {
     do {
-        if (gSystem.pressedKeys & PAD_KEY_UP) {
+        if (JOY_NEW(PAD_KEY_UP)) {
             param0->unk_81 = ((param0->unk_81 == 0) ? (param0->unk_80 - 1) : (param0->unk_81 - 1));
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+        if (JOY_NEW(PAD_KEY_DOWN)) {
             param0->unk_81 = (param0->unk_81 == (param0->unk_80 - 1)) ? 0 : (param0->unk_81 + 1);
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
 
             if (param0->unk_81 < (param0->unk_80 - 1)) {
@@ -942,7 +942,7 @@ static int sub_0205AFE4(UnkStruct_0205A0D8 *param0)
             }
         }
 
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             return 2;
         }
@@ -1022,7 +1022,7 @@ static BOOL sub_0205B140(FieldTask *param0)
         break;
     case 1:
         if (FieldMessage_FinishedPrinting(v1->unk_20)) {
-            if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            if (JOY_NEW(PAD_BUTTON_A)) {
                 MessageLoader_Free(v1->unk_1C);
                 StringTemplate_Free(v1->unk_18);
                 String_Free(v1->unk_00);
