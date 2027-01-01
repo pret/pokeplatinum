@@ -438,7 +438,7 @@ PokemonCenter2FCommon_EnterUnionRoom:
     WaitMovement
     Call PokemonCenter2FCommon_DoorCloseAnimation
     ReleaseAll
-    ScrCmd_153
+    WarpToUnionRoom
     End
 
 PokemonCenter2FCommon_GriseousOrbCouldNotBeRemoved:

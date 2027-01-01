@@ -472,7 +472,7 @@ BOOL FieldInput_Process_UnionRoom(const FieldInput *input, FieldSystem *fieldSys
     }
 
     if (input->movement && TileBehavior_IsWarpPanel(Field_CurrentTileBehavior(fieldSystem))) {
-        sub_020545EC(fieldSystem);
+        FieldTask_StartChangeMapUnionRoom_Exit(fieldSystem);
         return TRUE;
     }
 

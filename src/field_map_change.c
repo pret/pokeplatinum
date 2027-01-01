@@ -15,8 +15,8 @@
 
 #include "field/field_system.h"
 #include "overlay005/field_bottom_screen.h"
+#include "overlay005/field_warp_animation.h"
 #include "overlay005/map_name_popup.h"
-#include "overlay005/ov5_021E135C.h"
 #include "overlay005/save_info_window.h"
 #include "overlay005/struct_ov5_021D432C_decl.h"
 #include "overlay006/field_warp.h"
@@ -117,7 +117,7 @@ typedef struct MapChangeWarpData {
 
 typedef struct MapChangeUnionData {
     int state;
-    BOOL unk_04;
+    BOOL warpFinished;
     Location location;
 } MapChangeUnionData;
 
@@ -150,10 +150,10 @@ enum ExitUndergroundState {
 
 static BOOL FieldTask_ChangeMap(FieldTask *task);
 static BOOL FieldTask_LoadNewGameSpawn(FieldTask *task);
-static void FieldMapChange_SetNewLocation(FieldSystem *fieldSystem, const Location *param1);
+static void FieldMapChange_SetNewLocation(FieldSystem *fieldSystem, const Location *nextLocation);
 static void FieldMapChange_InitTerrainCollisionManager(FieldSystem *fieldSystem);
 static void FieldMapChange_RemoveTerrainCollisionManager(FieldSystem *fieldSystem);
-static void sub_020534BC(FieldSystem *fieldSystem);
+static void FieldSystem_CreateJournalEntryTitleFromSave(FieldSystem *fieldSystem);
 static BOOL FieldTask_MapChangeFly(FieldTask *task);
 static void FieldTask_FinishFly(FieldTask *task);
 static BOOL FieldTransition_FinishMapFly(FieldTask *task);
@@ -167,15 +167,62 @@ static BOOL FieldTransition_FinishMapFieldWarp(FieldTask *task);
 static void FieldTransition_StartMapAndFadeInFieldWarp(FieldTask *task);
 static BOOL FieldTransition_StartMapAndFadeInFieldWarpSub(FieldTask *task);
 static void FieldTask_FadeInFieldWarp(FieldTask *task);
-static BOOL FieldTask_StartUndergroundMapTransition(FieldTask *task, enum UGMapTransition param1);
+static BOOL FieldTask_StartUndergroundMapTransition(FieldTask *task, enum UGMapTransition transition);
 
+// clang-format off
 static const MapLoadMode sMapLoadMode[] = {
-    { FIELD_BOTTOM_SCREEN_POKETCH, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
-    { FIELD_BOTTOM_SCREEN_UNDERGROUND, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000 },
-    { FIELD_BOTTOM_SCREEN_UNION_ROOM, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
-    { FIELD_BOTTOM_SCREEN_POKETCH_UNAVAILABLE, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000 },
-    { FIELD_BOTTOM_SCREEN_POKETCH, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000 }
+    [MAP_LOAD_TYPE_OVERWORLD] = {
+        .fieldBottomScreen = FIELD_BOTTOM_SCREEN_POKETCH,
+        .skipMapAttributes = FALSE,
+        .useSimpleTerrainCollisions = FALSE,
+        .whichScreenIs3D = DS_SCREEN_MAIN,
+        .useSeparateTerrainAttributes = FALSE,
+        .loadExtOverlay = TRUE,
+        .separateTerrainAttributesBlockCount = 0,
+        .unk_04 = 0xC4000
+    },
+    [MAP_LOAD_TYPE_UNDERGROUND] = {
+        .fieldBottomScreen = FIELD_BOTTOM_SCREEN_UNDERGROUND,
+        .skipMapAttributes = TRUE,
+        .useSimpleTerrainCollisions = TRUE,
+        .whichScreenIs3D = DS_SCREEN_SUB,
+        .useSeparateTerrainAttributes = TRUE,
+        .loadExtOverlay = FALSE,
+        .separateTerrainAttributesBlockCount = 16,
+        .unk_04 = 0xC4000
+    },
+    [MAP_LOAD_TYPE_UNION] = {
+        .fieldBottomScreen = FIELD_BOTTOM_SCREEN_UNION_ROOM,
+        .skipMapAttributes = FALSE,
+        .useSimpleTerrainCollisions = FALSE,
+        .whichScreenIs3D = DS_SCREEN_MAIN,
+        .useSeparateTerrainAttributes = FALSE,
+        .loadExtOverlay = TRUE,
+        .separateTerrainAttributesBlockCount = 0,
+        .unk_04 = 0xC4000
+    },
+    [MAP_LOAD_TYPE_COLOSSEUM] = {
+        .fieldBottomScreen = FIELD_BOTTOM_SCREEN_POKETCH_UNAVAILABLE,
+        .skipMapAttributes = TRUE,
+        .useSimpleTerrainCollisions = TRUE,
+        .whichScreenIs3D = DS_SCREEN_MAIN,
+        .useSeparateTerrainAttributes = TRUE,
+        .loadExtOverlay = TRUE,
+        .separateTerrainAttributesBlockCount = 1,
+        .unk_04 = 0xC4000
+    },
+    [MAP_LOAD_TYPE_BATTLE_TOWER] = {
+        .fieldBottomScreen = FIELD_BOTTOM_SCREEN_POKETCH,
+        .skipMapAttributes = TRUE,
+        .useSimpleTerrainCollisions = TRUE,
+        .whichScreenIs3D = DS_SCREEN_MAIN,
+        .useSeparateTerrainAttributes = TRUE,
+        .loadExtOverlay = TRUE,
+        .separateTerrainAttributesBlockCount = 1,
+        .unk_04 = 0xA0000
+    }
 };
+// clang-format on
 
 static const WindowTemplate sYesNoWindowTemplate = {
     .bgLayer = BG_LAYER_MAIN_3,
@@ -187,7 +234,7 @@ static const WindowTemplate sYesNoWindowTemplate = {
     .baseTile = BASE_TILE_YES_NO_MENU
 };
 
-static void sub_020530C8(FieldSystem *fieldSystem)
+static void FieldMapChange_SetBattleTowerMapLoadType(FieldSystem *fieldSystem)
 {
     BOOL inBattleTower;
 
@@ -233,11 +280,11 @@ static void FieldMapChange_SetNewLocation(FieldSystem *fieldSystem, const Locati
         fieldSystem->location->z = warpEvent->z;
 
         if (warpEvent->destWarpID == WARP_ID_DYNAMIC) {
-            Location *v3, *entrance;
+            Location *specialLoc, *entrance;
 
-            v3 = FieldOverworldState_GetSpecialLocation(fieldState);
+            specialLoc = FieldOverworldState_GetSpecialLocation(fieldState);
             entrance = FieldOverworldState_GetEntranceLocation(fieldState);
-            *v3 = *entrance;
+            *specialLoc = *entrance;
         }
     }
 }
@@ -245,7 +292,7 @@ static void FieldMapChange_SetNewLocation(FieldSystem *fieldSystem, const Locati
 void FieldMapChange_Set3DDisplay(FieldSystem *fieldSystem)
 {
     GF_ASSERT(fieldSystem->mapLoadType < MAP_LOAD_TYPE_MAX);
-    gSystem.whichScreenIs3D = fieldSystem->mapLoadMode->unk_00_12;
+    gSystem.whichScreenIs3D = fieldSystem->mapLoadMode->whichScreenIs3D;
 }
 
 void FieldMapChange_UpdateGameData(FieldSystem *fieldSystem, BOOL noWarp)
@@ -305,7 +352,9 @@ void FieldMapChange_UpdateGameData(FieldSystem *fieldSystem, BOOL noWarp)
     fieldSystem->wildBattleMetadata.wildMonDefeated = 0;
 }
 
-void FieldMapChange_UpdateGameDataDistortionWorld(FieldSystem *fieldSystem, BOOL param1)
+// Same as FieldMapChange_UpdateGameData, but without weather, camera and init script code.
+// Everything under (!noWarp) is never reached, as noWarp is only ever set as TRUE.
+void FieldMapChange_UpdateGameDataDistortionWorld(FieldSystem *fieldSystem, BOOL noWarp)
 {
     enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
     FieldOverworldState *fieldState = SaveData_GetFieldOverworldState(fieldSystem->saveData);
@@ -313,7 +362,7 @@ void FieldMapChange_UpdateGameDataDistortionWorld(FieldSystem *fieldSystem, BOOL
     FieldBGM_ClearOverride(fieldSystem);
     FieldSystem_ClearLocalFlags(fieldSystem);
 
-    if (!param1) {
+    if (!noWarp) {
         FieldSystem_InitFlagsWarp(fieldSystem);
     } else {
         FieldSystem_InitFlagsOnMapChange(fieldSystem);
@@ -321,15 +370,15 @@ void FieldMapChange_UpdateGameDataDistortionWorld(FieldSystem *fieldSystem, BOOL
 
     SystemVars_ResetVsSeeker(SaveData_GetVarsFlags(fieldSystem->saveData));
 
-    if (!param1) {
+    if (!noWarp) {
         sub_020559DC(fieldSystem);
     }
 
-    if (!param1) {
+    if (!noWarp) {
         PersistedMapFeatures_Init(MiscSaveBlock_GetPersistedMapFeatures(fieldSystem->saveData));
     }
 
-    if (!param1) {
+    if (!noWarp) {
         u16 warpId = GetMapBlackOutWarpId(mapHeaderID);
 
         if (warpId != 0) {
@@ -378,7 +427,7 @@ static void FieldMapChange_LoadObjects(FieldSystem *fieldSystem)
 
 static void FieldMapChange_InitTerrainCollisionManager(FieldSystem *fieldSystem)
 {
-    sub_020530C8(fieldSystem);
+    FieldMapChange_SetBattleTowerMapLoadType(fieldSystem);
     GF_ASSERT(fieldSystem->terrainCollisionMan == NULL);
     MapMatrix_Load(fieldSystem->location->mapHeaderID, fieldSystem->mapMatrix);
 
@@ -417,21 +466,21 @@ static void FieldMapChange_RemoveTerrainCollisionManager(FieldSystem *fieldSyste
     fieldSystem->mapLoadMode = NULL;
 }
 
-void sub_02053494(FieldSystem *fieldSystem)
+void FieldSystem_CreateJournalEntryTitle(FieldSystem *fieldSystem)
 {
     if (fieldSystem->journalEntry != NULL) {
-        void *v0 = JournalEntry_CreateTitle(fieldSystem->location->mapHeaderID, 11);
-        JournalEntry_SaveData(fieldSystem->journalEntry, v0, JOURNAL_TITLE);
+        void *title = JournalEntry_CreateTitle(fieldSystem->location->mapHeaderID, HEAP_ID_FIELD2);
+        JournalEntry_SaveData(fieldSystem->journalEntry, title, JOURNAL_TITLE);
     }
 }
 
-static void sub_020534BC(FieldSystem *fieldSystem)
+static void FieldSystem_CreateJournalEntryTitleFromSave(FieldSystem *fieldSystem)
 {
     if (fieldSystem->journalEntry != NULL) {
         FieldOverworldState *owState = SaveData_GetFieldOverworldState(fieldSystem->saveData);
         Location *location = FieldOverworldState_GetSpecialLocation(owState);
-        void *v2 = JournalEntry_CreateTitle(location->mapHeaderID, 11);
-        JournalEntry_SaveData(fieldSystem->journalEntry, v2, JOURNAL_TITLE);
+        void *title = JournalEntry_CreateTitle(location->mapHeaderID, HEAP_ID_FIELD2);
+        JournalEntry_SaveData(fieldSystem->journalEntry, title, JOURNAL_TITLE);
     }
 }
 
@@ -464,7 +513,7 @@ static BOOL FieldTask_LoadNewGameSpawn(FieldTask *task)
     case 0:
         FieldMapChange_SetNewLocation(fieldSystem, fieldSystem->location);
         FieldMapChange_InitTerrainCollisionManager(fieldSystem);
-        FieldMapChange_UpdateGameData(fieldSystem, 0);
+        FieldMapChange_UpdateGameData(fieldSystem, FALSE);
         FieldMapChange_CreateObjects(fieldSystem);
         (*state)++;
         break;
@@ -519,7 +568,7 @@ static BOOL FieldTask_LoadSavedGameMap(FieldTask *task)
             SystemFlag_ClearCommunicationClubAccessible(varsFlags);
             FieldMapChange_SetNewLocation(fieldSystem, FieldOverworldState_GetSpecialLocation(fieldState));
             FieldMapChange_InitTerrainCollisionManager(fieldSystem);
-            FieldMapChange_UpdateGameData(fieldSystem, 0);
+            FieldMapChange_UpdateGameData(fieldSystem, FALSE);
             FieldMapChange_CreateObjects(fieldSystem);
         } else {
             FieldMapChange_SetNewLocation(fieldSystem, NULL);
@@ -528,7 +577,7 @@ static BOOL FieldTask_LoadSavedGameMap(FieldTask *task)
             FieldMapChange_LoadObjects(fieldSystem);
         }
 
-        sub_02053494(fieldSystem);
+        FieldSystem_CreateJournalEntryTitle(fieldSystem);
         FieldSystem_RandomizeRoamingPokemonLocations(fieldSystem);
         *state = 2;
         break;
@@ -572,9 +621,9 @@ static BOOL FieldTask_LoadMapFromError(FieldTask *task)
     case 1:
         FieldMapChange_SetNewLocation(fieldSystem, &errorData->location);
         FieldMapChange_InitTerrainCollisionManager(fieldSystem);
-        FieldMapChange_UpdateGameData(fieldSystem, 0);
+        FieldMapChange_UpdateGameData(fieldSystem, FALSE);
         FieldMapChange_CreateObjects(fieldSystem);
-        sub_020534BC(fieldSystem);
+        FieldSystem_CreateJournalEntryTitleFromSave(fieldSystem);
         (*state)++;
         break;
     case 2:
@@ -585,7 +634,7 @@ static BOOL FieldTask_LoadMapFromError(FieldTask *task)
         break;
     case 3:
         errorData->finishedFlag = FALSE;
-        FieldSystem_StartWarpAnimation(fieldSystem, 0, &errorData->finishedFlag);
+        FieldSystem_StartWarpAnimation(fieldSystem, FALSE, &errorData->finishedFlag);
         (*state)++;
         break;
     case 4:
@@ -681,7 +730,7 @@ static BOOL FieldTask_ChangeMapSub(FieldTask *task)
     case 1:
         FieldMapChange_SetNewLocation(fieldSystem, &mapChangeSub->nextLocation);
         FieldMapChange_InitTerrainCollisionManager(fieldSystem);
-        FieldMapChange_UpdateGameData(fieldSystem, 0);
+        FieldMapChange_UpdateGameData(fieldSystem, FALSE);
         RadarChain_Clear(fieldSystem->chain);
         mapChangeSub->state++;
         break;
@@ -1028,7 +1077,7 @@ static BOOL FieldTask_MapChangeWarp(FieldTask *task)
 
     switch (mapChangeWarpData->state) {
     case 0:
-        FieldSystem_StartWarpAnimation(fieldSystem, 1, &mapChangeWarpData->warpFinished);
+        FieldSystem_StartWarpAnimation(fieldSystem, TRUE, &mapChangeWarpData->warpFinished);
         mapChangeWarpData->state++;
         break;
     case 1:
@@ -1053,7 +1102,7 @@ static BOOL FieldTask_MapChangeWarp(FieldTask *task)
         break;
     case 4:
         mapChangeWarpData->warpFinished = FALSE;
-        FieldSystem_StartWarpAnimation(fieldSystem, 0, &mapChangeWarpData->warpFinished);
+        FieldSystem_StartWarpAnimation(fieldSystem, FALSE, &mapChangeWarpData->warpFinished);
         mapChangeWarpData->state++;
         break;
     case 5:
@@ -1069,14 +1118,14 @@ static BOOL FieldTask_MapChangeWarp(FieldTask *task)
     return FALSE;
 }
 
-void FieldSystem_StartMapChangeWarpTask(FieldSystem *fieldSystem, int param1, int param2)
+void FieldSystem_StartMapChangeWarpTask(FieldSystem *fieldSystem, enum MapHeaderID mapHeaderID, int warpID)
 {
     Location nextLocation;
     MapChangeWarpData *mapChangeWarpData = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(MapChangeWarpData));
 
     MI_CpuClear8(mapChangeWarpData, sizeof(MapChangeWarpData));
 
-    Location_Set(&nextLocation, param1, param2, 0, 0, PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
+    Location_Set(&nextLocation, mapHeaderID, warpID, 0, 0, PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
     mapChangeWarpData->nextLocation = nextLocation;
     FieldSystem_CreateTask(fieldSystem, FieldTask_MapChangeWarp, mapChangeWarpData);
 }
@@ -1382,21 +1431,21 @@ void sub_020544F0(FieldTask *task, const Location *nextLocation)
     FieldTask_InitCall(task, sub_02054494, mapChangeData);
 }
 
-static BOOL sub_02054538(FieldTask *task)
+static BOOL FieldTask_ChangeMapUnionRoom_Exit(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     MapChangeUnionData *mapChangeData = FieldTask_GetEnv(task);
     int *state = FieldTask_GetState(task);
-    Location *v3 = &mapChangeData->location;
+    Location *newLocation = &mapChangeData->location;
 
     switch (*state) {
     case 0:
-        FieldBGM_TryFadeIn(fieldSystem, v3->mapHeaderID);
-        FieldSystem_StartWarpAnimation(fieldSystem, 1, &mapChangeData->unk_04);
+        FieldBGM_TryFadeIn(fieldSystem, newLocation->mapHeaderID);
+        FieldSystem_StartWarpAnimation(fieldSystem, TRUE, &mapChangeData->warpFinished);
         (*state)++;
         break;
     case 1:
-        if (mapChangeData->unk_04) {
+        if (mapChangeData->warpFinished) {
             FieldTransition_FinishMap(task);
             (*state)++;
         }
@@ -1410,7 +1459,7 @@ static BOOL sub_02054538(FieldTask *task)
             break;
         }
 
-        FieldBGM_PlayForMapHeader(fieldSystem, v3->mapHeaderID);
+        FieldBGM_PlayForMapHeader(fieldSystem, newLocation->mapHeaderID);
         FieldTransition_StartMap(task);
         (*state)++;
         break;
@@ -1426,7 +1475,7 @@ static BOOL sub_02054538(FieldTask *task)
     return FALSE;
 }
 
-void sub_020545EC(FieldSystem *fieldSystem)
+void FieldTask_StartChangeMapUnionRoom_Exit(FieldSystem *fieldSystem)
 {
     Location *location = FieldOverworldState_GetSpecialLocation(SaveData_GetFieldOverworldState(fieldSystem->saveData));
     MapChangeUnionData *mapChangeData = Heap_AllocAtEnd(HEAP_ID_FIELD2, sizeof(MapChangeUnionData));
@@ -1438,20 +1487,20 @@ void sub_020545EC(FieldSystem *fieldSystem)
     sub_0205C2E0(fieldSystem->unk_80);
     fieldSystem->mapLoadType = MAP_LOAD_TYPE_OVERWORLD;
 
-    FieldSystem_CreateTask(fieldSystem, sub_02054538, mapChangeData);
+    FieldSystem_CreateTask(fieldSystem, FieldTask_ChangeMapUnionRoom_Exit, mapChangeData);
     fieldSystem->unionRoomMan = NULL;
 }
 
-static BOOL sub_02054648(FieldTask *task)
+static BOOL FieldTask_ChangeMapUnionRoom_Enter(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     MapChangeUnionData *mapChangeData = FieldTask_GetEnv(task);
     int *state = FieldTask_GetState(task);
-    Location *v3 = &mapChangeData->location;
+    Location *newLocation = &mapChangeData->location;
 
     switch (*state) {
     case 0:
-        FieldBGM_TryFadeIn(fieldSystem, v3->mapHeaderID);
+        FieldBGM_TryFadeIn(fieldSystem, newLocation->mapHeaderID);
         FieldTransition_FadeOut(task);
         (*state)++;
         break;
@@ -1468,17 +1517,17 @@ static BOOL sub_02054648(FieldTask *task)
             break;
         }
 
-        FieldBGM_PlayForMapHeader(fieldSystem, v3->mapHeaderID);
+        FieldBGM_PlayForMapHeader(fieldSystem, newLocation->mapHeaderID);
         FieldTransition_StartMap(task);
         (*state)++;
         break;
     case 4:
-        mapChangeData->unk_04 = 0;
-        FieldSystem_StartWarpAnimation(fieldSystem, 0, &mapChangeData->unk_04);
+        mapChangeData->warpFinished = FALSE;
+        FieldSystem_StartWarpAnimation(fieldSystem, FALSE, &mapChangeData->warpFinished);
         (*state)++;
         break;
     case 5:
-        if (mapChangeData->unk_04) {
+        if (mapChangeData->warpFinished) {
             (*state)++;
         }
         break;
@@ -1490,7 +1539,7 @@ static BOOL sub_02054648(FieldTask *task)
     return FALSE;
 }
 
-void sub_02054708(FieldTask *task)
+void FieldTask_StartChangeMapUnionRoom_Enter(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     Location *location = FieldOverworldState_GetSpecialLocation(SaveData_GetFieldOverworldState(fieldSystem->saveData));
@@ -1505,10 +1554,10 @@ void sub_02054708(FieldTask *task)
     fieldSystem->unk_80 = sub_0205C22C(fieldSystem->unionRoomMan);
     fieldSystem->mapLoadType = MAP_LOAD_TYPE_UNION;
 
-    FieldTask_InitCall(task, sub_02054648, mapChangeData);
+    FieldTask_InitCall(task, FieldTask_ChangeMapUnionRoom_Enter, mapChangeData);
 }
 
-static BOOL FieldTask_ChangeMapColosseum(FieldTask *task)
+static BOOL FieldTask_ChangeMapColosseum_Enter(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     MapChangeData *mapChangeData = FieldTask_GetEnv(task);
@@ -1542,7 +1591,7 @@ static BOOL FieldTask_ChangeMapColosseum(FieldTask *task)
     return FALSE;
 }
 
-void FieldTask_StartChangeMapColosseum(FieldTask *task, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int dir)
+void FieldTask_StartChangeMapColosseum_Enter(FieldTask *task, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int dir)
 {
     Location nextLocation;
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
@@ -1559,10 +1608,10 @@ void FieldTask_StartChangeMapColosseum(FieldTask *task, enum MapHeaderID mapHead
     mapChangeData->state = 0;
     mapChangeData->nextLocation = nextLocation;
 
-    FieldTask_InitCall(task, FieldTask_ChangeMapColosseum, mapChangeData);
+    FieldTask_InitCall(task, FieldTask_ChangeMapColosseum_Enter, mapChangeData);
 }
 
-void sub_02054864(FieldTask *task)
+void FieldTask_StartChangeMapColosseum_Exit(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     Location *location = FieldOverworldState_GetSpecialLocation(SaveData_GetFieldOverworldState(fieldSystem->saveData));
