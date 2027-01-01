@@ -262,23 +262,23 @@ static BOOL CapsuleManager_HandleCapsulePadMovement(int *capsuleIndex)
 {
     int *capsuleIndex_dupe = capsuleIndex;
 
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_RIGHT) {
+    if (JOY_REPEAT(PAD_KEY_RIGHT)) {
         (*capsuleIndex_dupe)++;
         (*capsuleIndex_dupe) %= CAPSULE_NUM;
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_LEFT) {
+    } else if (JOY_REPEAT(PAD_KEY_LEFT)) {
         if (*capsuleIndex_dupe > 0) {
             (*capsuleIndex_dupe)--;
         } else {
             *capsuleIndex_dupe = CAPSULE_NUM - 1;
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    } else if (JOY_REPEAT(PAD_KEY_UP)) {
         if ((*capsuleIndex_dupe / 4) != 0) {
             (*capsuleIndex_dupe) -= 4;
             (*capsuleIndex_dupe) %= CAPSULE_NUM;
         } else {
             return FALSE;
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         if ((*capsuleIndex_dupe / 4) != 2) {
             (*capsuleIndex_dupe) += 4;
             (*capsuleIndex_dupe) %= CAPSULE_NUM;

@@ -1447,12 +1447,12 @@ static BOOL ov64_0222EE84(UnkStruct_ov64_0222F038 *param0, UnkStruct_ov64_0222E0
         return 1;
     }
 
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    if (JOY_REPEAT(PAD_KEY_UP)) {
         if (param0->unk_00 > 0) {
             param0->unk_00--;
             v0 = 1;
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         if (param0->unk_00 < 3) {
             param0->unk_00++;
             v0 = 1;
@@ -1911,7 +1911,7 @@ static u32 ov64_0222F798(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
     v1 = 0;
     v2 = 0;
 
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    if (JOY_REPEAT(PAD_KEY_UP)) {
         if (param0->unk_04 == 8) {
             param0->unk_04 = param0->unk_06;
             v1 = 1;
@@ -1929,7 +1929,7 @@ static u32 ov64_0222F798(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
                 }
             }
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         if ((param0->unk_04 == 3) || (param0->unk_04 == 7)) {
             param0->unk_04 = 8;
             v1 = 1;
@@ -1948,7 +1948,7 @@ static u32 ov64_0222F798(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
                 }
             }
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_LEFT) {
+    } else if (JOY_REPEAT(PAD_KEY_LEFT)) {
         if (param0->unk_04 != 8) {
             if (param0->unk_04 < (8 / 2)) {
                 param0->unk_04 += (8 / 2);
@@ -1960,7 +1960,7 @@ static u32 ov64_0222F798(UnkStruct_ov64_0222F0C4 *param0, UnkStruct_ov64_0222E06
                 v1 = 1;
             }
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_RIGHT) {
+    } else if (JOY_REPEAT(PAD_KEY_RIGHT)) {
         if (param0->unk_04 != 8) {
             if (param0->unk_04 < (8 / 2)) {
                 param0->unk_04 += (8 / 2);
@@ -2693,11 +2693,11 @@ static int ov64_02230904(UnkStruct_ov64_02230904 *param0, UnkStruct_ov64_0222E06
             Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             param1->unk_04 = 6;
         } else {
-            if (gSystem.pressedKeysRepeatable & PAD_KEY_LEFT) {
+            if (JOY_REPEAT(PAD_KEY_LEFT)) {
                 ov64_02232138(param0, -1);
                 param1->unk_04 = 3;
                 param0->unk_08 = 2;
-            } else if (gSystem.pressedKeysRepeatable & PAD_KEY_RIGHT) {
+            } else if (JOY_REPEAT(PAD_KEY_RIGHT)) {
                 ov64_02232138(param0, 1);
                 param1->unk_04 = 3;
                 param0->unk_08 = 3;

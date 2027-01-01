@@ -859,7 +859,7 @@ static int WifiBattleTower_State_DrawOpponentSelect(WifiBattleTowerAppState *app
 
 static int WifiBattleTower_State_SelectOpponent(WifiBattleTowerAppState *appState)
 {
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    if (JOY_REPEAT(PAD_KEY_UP)) {
         appState->selectedOpponentIdx++;
 
         if (appState->selectedOpponentIdx > appState->matchCount) {
@@ -868,7 +868,7 @@ static int WifiBattleTower_State_SelectOpponent(WifiBattleTowerAppState *appStat
 
         Window_DrawNumber(&appState->opponentWindow, appState->opponentIdxString, appState->selectedOpponentIdx, 3);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         appState->selectedOpponentIdx--;
 
         if (appState->selectedOpponentIdx < 1) {
@@ -1124,7 +1124,7 @@ static int WifiBattleTower_State_DrawRankSelect(WifiBattleTowerAppState *appStat
 
 static int WifiBattleTower_State_SelectRank(WifiBattleTowerAppState *appState)
 {
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    if (JOY_REPEAT(PAD_KEY_UP)) {
         appState->selectedRank++;
 
         if (appState->selectedRank > 10) {
@@ -1133,7 +1133,7 @@ static int WifiBattleTower_State_SelectRank(WifiBattleTowerAppState *appState)
 
         Window_DrawNumber(&appState->rankWindow, appState->rankString, appState->selectedRank, 2);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         appState->selectedRank--;
 
         if (appState->selectedRank < 1) {
@@ -1179,7 +1179,7 @@ static int WifiBattleTower_State_DrawMatchListSelect(WifiBattleTowerAppState *ap
 
 static int WifiBattleTower_State_SelectMatchList(WifiBattleTowerAppState *appState)
 {
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    if (JOY_REPEAT(PAD_KEY_UP)) {
         appState->selectedOpponentIdx++;
 
         if (appState->selectedOpponentIdx == appState->matchCount + 1) {
@@ -1188,7 +1188,7 @@ static int WifiBattleTower_State_SelectMatchList(WifiBattleTowerAppState *appSta
 
         Window_DrawNumber(&appState->opponentWindow, appState->opponentIdxString, appState->selectedOpponentIdx, 3);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         appState->selectedOpponentIdx--;
 
         if (appState->selectedOpponentIdx < 1) {

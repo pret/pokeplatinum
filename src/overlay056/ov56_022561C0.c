@@ -667,7 +667,7 @@ static void ov56_02256C84(UnkStruct_ov56_02256468 *param0)
     if (JOY_HELD(PAD_BUTTON_L)) {
         ov56_0225718C(param0, 0);
 
-        if (gSystem.pressedKeysRepeatable & PAD_BUTTON_L) {
+        if (JOY_REPEAT(PAD_BUTTON_L)) {
             if (param0->unk_2D8.unk_04 != 0) {
                 param0->unk_2D8.unk_04--;
                 Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
@@ -676,7 +676,7 @@ static void ov56_02256C84(UnkStruct_ov56_02256468 *param0)
     } else if (JOY_HELD(PAD_BUTTON_R)) {
         ov56_0225718C(param0, 1);
 
-        if (gSystem.pressedKeysRepeatable & PAD_BUTTON_R) {
+        if (JOY_REPEAT(PAD_BUTTON_R)) {
             if (param0->unk_2D8.unk_04 < param0->unk_2D8.unk_00 - 3) {
                 param0->unk_2D8.unk_04++;
                 Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
