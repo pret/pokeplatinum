@@ -14,7 +14,7 @@
 #include "sys_task_manager.h"
 #include "system.h"
 
-#define LOCAL_TASK_PRIORIITY 1024
+#define LOCAL_TASK_PRIORITY 1024
 
 enum ScreenFadeOrder {
     ORDER_SIMULTANEOUS,
@@ -441,7 +441,7 @@ void RequestEnableScreenHBlank(ScreenFadeHBlanks *hblanks, void *data, Callback 
     template->callback = callback;
     template->screen = screen;
 
-    SysTask_ExecuteAfterVBlank(Task_EnableScreenHBlank, template, LOCAL_TASK_PRIORIITY);
+    SysTask_ExecuteAfterVBlank(Task_EnableScreenHBlank, template, LOCAL_TASK_PRIORITY);
 }
 
 void RequestDisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum DSScreen screen, enum HeapID heapID)
@@ -450,7 +450,7 @@ void RequestDisableScreenHBlank(ScreenFadeHBlanks *hblanks, enum DSScreen screen
     template->hblanks = hblanks;
     template->screen = screen;
 
-    SysTask_ExecuteAfterVBlank(Task_DisableScreenHBlank, template, LOCAL_TASK_PRIORIITY);
+    SysTask_ExecuteAfterVBlank(Task_DisableScreenHBlank, template, LOCAL_TASK_PRIORITY);
 }
 
 static void Task_EnableScreenHBlank(SysTask *task, void *data)
@@ -511,7 +511,7 @@ static void RequestResetScreenMasterBrightness(ScreenFade *fade)
     if (fade->direction == FADE_IN
         && (fade->color == COLOR_WHITE || fade->color == COLOR_BLACK)
         && fade->method == FADE_BY_WINDOW) {
-        SysTask_ExecuteAfterVBlank(Task_ResetScreenMasterBrightness, fade, LOCAL_TASK_PRIORIITY);
+        SysTask_ExecuteAfterVBlank(Task_ResetScreenMasterBrightness, fade, LOCAL_TASK_PRIORITY);
     }
 }
 
