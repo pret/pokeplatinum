@@ -1570,7 +1570,7 @@ static int ov17_02240C90(UnkStruct_ov17_0223F7E4 *param0)
     }
 
     if (v0->unk_00 == 0) {
-        if ((param0->unk_304 == 1) || (JOY_NEW(PAD_BUTTON_FRONT | PAD_KEY))) {
+        if ((param0->unk_304 == 1) || (JOY_NEW(PAD_BUTTON_FACE | PAD_KEY))) {
             if (param0->unk_304 == 0) {
                 Sound_PlayEffect(SEQ_SE_CONFIRM);
             }

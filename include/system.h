@@ -21,7 +21,7 @@ enum SleepType {
 };
 
 #define PAD_KEY                (PAD_KEY_UP | PAD_KEY_DOWN | PAD_KEY_LEFT | PAD_KEY_RIGHT)
-#define PAD_BUTTON_FRONT       (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)
+#define PAD_BUTTON_FACE        (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)
 #define JOY_NEW(buttons)       (gSystem.pressedKeys & (buttons))
 #define JOY_HELD(buttons)      (gSystem.heldKeys & (buttons))
 #define JOY_REPEAT(buttons)    (gSystem.pressedKeysRepeatable & (buttons))
