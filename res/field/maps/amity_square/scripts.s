@@ -2,6 +2,7 @@
 #include "res/text/bank/amity_square.h"
 #include "res/field/maps/locals/amity_square.h"
 #include "generated/object_events_gfx.h"
+#include "constants/tv_broadcast.h"
 
 #define LOCAL_VAR_HAS_NATIONAL_DEX        VAR_MAP_LOCAL_0x00
 #define LOCAL_VAR_FOLLOWER_MON_ID         VAR_0x8002
@@ -201,7 +202,7 @@ AmitySquare_EnterWithFollowerMon:
     SetVar VAR_FOLLOWER_MON_ACTIVE, TRUE
     ClearAmitySquareStepCount
     Call AmitySquare_FollowerMon_SetNextPickUpType
-    ScrCmd_27C 0, VAR_FOLLOWER_MON_PARTY_ID
+    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_INIT, VAR_FOLLOWER_MON_PARTY_ID
     Message AmitySquare_Text_PleaseDoEnjoyYourTimeTogether
     CloseMessage
     ApplyMovement LOCALID_PLAYER, AmitySquare_Movement_WalkNorth
@@ -371,7 +372,7 @@ AmitySquare_FollowerMon_PickUp_GiveItem:
     PlayCry VAR_FOLLOWER_MON_SPECIES
     Message AmitySquare_Text_OhPokemonIsHoldingSomething
     WaitCry
-    ScrCmd_27C 1, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
+    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_PICK_UP_ITEM, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
     IncrementGameRecord RECORD_UNK_051
     CallCommonScript CommonScript_AddItemQuantityNoLineFeed
     CloseMessage
@@ -398,7 +399,7 @@ AmitySquare_FollowerMon_PickUp_GiveAccessory:
     PlayCry VAR_FOLLOWER_MON_SPECIES
     Message AmitySquare_Text_OhPokemonIsHoldingSomething
     WaitCry
-    ScrCmd_27C 2, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
+    SaveTVSegmentAmitySquareWatch AMITY_SQUARE_WATCH_PICK_UP_ACCESSORY, LOCAL_VAR_ITEM_OR_ACCESSORY_ID
     IncrementGameRecord RECORD_UNK_051
     CallCommonScript CommonScript_ObtainAccessoryWaitForConfirm
     CloseMessage

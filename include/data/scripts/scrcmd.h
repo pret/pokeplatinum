@@ -641,7 +641,7 @@ ScriptCommand(SCRCMD_GETPARTYMONLEVEL,                                     ScrCm
 ScriptCommand(SCRCMD_REMOVEACCESSORY,                                      ScrCmd_RemoveAccessory)
 ScriptCommand(SCRCMD_USEVISTALIGHTHOUSEBINOCULARS,                         ScrCmd_UseVistaLighthouseBinoculars)
 ScriptCommand(SCRCMD_INITDAILYRANDOMLEVEL,                                 ScrCmd_InitDailyRandomLevel)
-ScriptCommand(SCRCMD_27C,                                                  ScrCmd_27C)
+ScriptCommand(SCRCMD_SAVETVSEGMENTAMITYSQUAREWATCH,                        ScrCmd_SaveTVSegmentAmitySquareWatch)
 ScriptCommand(SCRCMD_TRYBUFFERANDUNLOCKRANDOMTOUGHWORD,                    ScrCmd_TryBufferAndUnlockRandomToughWord)
 ScriptCommand(SCRCMD_CHECKISDEPARTMENTSTOREREGULAR,                        ScrCmd_CheckIsDepartmentStoreRegular)
 ScriptCommand(SCRCMD_CHECKALLTOUGHWORDSUNLOCKED,                           ScrCmd_CheckAllToughWordsUnlocked)
