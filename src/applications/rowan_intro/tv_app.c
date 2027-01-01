@@ -468,7 +468,7 @@ static BOOL RowanIntroTv_Run(RowanIntroTv *tv, int msgEntryID, int unused0, int 
         }
         break;
     case RIT_STATE_WAIT_INPUT:
-        if (JOY_NEW(PAD_BUTTON_A) == PAD_BUTTON_A || JOY_NEW(PAD_BUTTON_B) == PAD_BUTTON_B) {
+        if (JOY_NEW_ONLY(PAD_BUTTON_A) || JOY_NEW_ONLY(PAD_BUTTON_B)) {
             tv->state = RIT_STATE_EXIT;
         }
         break;
