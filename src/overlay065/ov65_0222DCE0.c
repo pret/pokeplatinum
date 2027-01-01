@@ -4985,7 +4985,7 @@ static BOOL ov65_02233208(UnkStruct_ov65_0222EBE0 *param0, u32 param1)
         return 0;
     }
 
-    if ((gSystem.heldKeys & (PAD_KEY_LEFT | PAD_KEY_RIGHT | PAD_KEY_UP | PAD_KEY_DOWN)) || (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X)) || (param1 == 2)) {
+    if (JOY_HELD(PAD_KEY) || JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X) || param1 == 2) {
         return 1;
     }
 

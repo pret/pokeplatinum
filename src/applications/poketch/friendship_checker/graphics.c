@@ -475,7 +475,7 @@ static void TapStateDoubleTap(FriendshipCheckerGraphics *graphics, const Friends
 
 static void PrintDebugLog(const char *text, ...)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_B) {
+    if (JOY_HELD(PAD_BUTTON_B)) {
         va_list args;
         va_start(args, text);
         va_end(args);

@@ -6887,11 +6887,11 @@ static BOOL ScrCmd_CheckABPress(ScriptContext *ctx)
 
     *destVar = FALSE;
 
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         *destVar = TRUE;
     }
 
-    if (gSystem.heldKeys & PAD_BUTTON_B) {
+    if (JOY_HELD(PAD_BUTTON_B)) {
         *destVar = TRUE;
     }
 

@@ -2701,18 +2701,18 @@ static int ov64_02230904(UnkStruct_ov64_02230904 *param0, UnkStruct_ov64_0222E06
                 ov64_02232138(param0, 1);
                 param1->unk_04 = 3;
                 param0->unk_08 = 3;
-            } else if (gSystem.heldKeys & PAD_KEY_UP) {
+            } else if (JOY_HELD(PAD_KEY_UP)) {
                 param1->unk_04 = 5;
                 param0->unk_08 = 0;
                 param0->unk_0C = 4;
-            } else if (gSystem.heldKeys & PAD_KEY_DOWN) {
+            } else if (JOY_HELD(PAD_KEY_DOWN)) {
                 param1->unk_04 = 5;
                 param0->unk_08 = 1;
                 param0->unk_0C = 4;
             }
         }
 
-        if ((gSystem.heldKeys & (PAD_KEY_UP | PAD_KEY_DOWN)) == 0) {
+        if (JOY_HELD(PAD_KEY_UP | PAD_KEY_DOWN) == 0) {
             param0->unk_0E = 0;
         }
         break;

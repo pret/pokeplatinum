@@ -462,7 +462,7 @@ static BOOL ov70_02263120(int param0)
         break;
     }
 
-    if (gSystem.heldKeys & v0) {
+    if (JOY_HELD(v0)) {
         return 1;
     }
 

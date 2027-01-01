@@ -3142,7 +3142,7 @@ static void ov101_021D4614(SysTask *param0, void *param1)
 
         v0 = 0x3;
 
-        if (gSystem.heldKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) {
+        if (JOY_HELD(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) {
             v0 = 0x1;
         }
 

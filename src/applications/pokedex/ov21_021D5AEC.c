@@ -1725,7 +1725,7 @@ static void ov21_021D7590(UnkStruct_ov21_021D7464 *param0, UnkStruct_ov21_021D5B
 
 static void ov21_021D75DC(UnkStruct_ov21_021D7464 *param0, UnkStruct_ov21_021D5B68 *param1)
 {
-    if (gSystem.heldKeys & PAD_KEY_UP) {
+    if (JOY_HELD(PAD_KEY_UP)) {
         if (ov21_021D6108(param1, -1)) {
             ov21_021D60FC(param1, param0, 2);
             param1->unk_20 = 1;
@@ -1738,7 +1738,7 @@ static void ov21_021D75DC(UnkStruct_ov21_021D7464 *param0, UnkStruct_ov21_021D5B
         return;
     }
 
-    if (gSystem.heldKeys & PAD_KEY_DOWN) {
+    if (JOY_HELD(PAD_KEY_DOWN)) {
         if (ov21_021D6108(param1, 1)) {
             ov21_021D60FC(param1, param0, 1);
             param1->unk_20 = 1;
