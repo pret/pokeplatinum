@@ -2,18 +2,19 @@
 
 #include <nitro.h>
 
+#include "constants/met_locations.h"
 #include "constants/versions.h"
 
 #include "struct_defs/struct_02090800.h"
 
 #include "heap.h"
 #include "message.h"
+#include "met_locations.h"
 #include "pokemon.h"
 #include "rtc.h"
 #include "string_gf.h"
 #include "string_template.h"
 #include "trainer_info.h"
-#include "unk_02017038.h"
 
 static int DeterminePokemonStatus(Pokemon *param0, BOOL param1, int param2);
 static void InitializeNatureRelatedString(PokemonInfoDisplayStruct *param0);
@@ -359,28 +360,28 @@ static void InitializeAlternateMetInfoString(PokemonInfoDisplayStruct *param0, i
 
     switch (Pokemon_GetValue(param0->unk_0C, MON_DATA_MET_GAME, NULL)) {
     default:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 7)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_EMPTY));
         break;
     case VERSION_FIRERED:
     case VERSION_LEAFGREEN:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 3)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_KANTO));
         break;
     case VERSION_HEARTGOLD:
     case VERSION_SOULSILVER:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 4)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_JOHTO));
         break;
     case VERSION_RUBY:
     case VERSION_SAPPHIRE:
     case VERSION_EMERALD:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 5)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_HOENN));
         break;
     case VERSION_GAMECUBE:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 8)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_DISTANT_LAND));
         break;
     case VERSION_DIAMOND:
     case VERSION_PEARL:
     case VERSION_PLATINUM:
-        StringTemplate_SetMetLocationName(param0->unk_08, 4, (SpecialMetLoc_GetId(1, 7)));
+        StringTemplate_SetMetLocationName(param0->unk_08, 4, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_EMPTY));
         break;
     }
 
@@ -669,7 +670,7 @@ static int DeterminePokemonStatus(Pokemon *param0, BOOL param1, int param2)
 
     if (Pokemon_GetValue(param0, MON_DATA_IS_EGG, NULL) == 0) {
         if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == 0) {
-            if (Pokemon_GetValue(param0, MON_DATA_MET_LOCATION, NULL) == (SpecialMetLoc_GetId(0, 55))) {
+            if (Pokemon_GetValue(param0, MON_DATA_MET_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_NORMAL, LocationNames_Text_PalPark)) {
                 v0 = 15;
             } else if (Pokemon_GetValue(param0, MON_DATA_FATEFUL_ENCOUNTER, NULL) == 1) {
                 if (param1 == 1) {
@@ -677,7 +678,7 @@ static int DeterminePokemonStatus(Pokemon *param0, BOOL param1, int param2)
                 } else {
                     v0 = 8;
                 }
-            } else if (Pokemon_GetValue(param0, MON_DATA_MET_LOCATION, NULL) == (SpecialMetLoc_GetId(1, 1))) {
+            } else if (Pokemon_GetValue(param0, MON_DATA_MET_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRADE)) {
                 v0 = 2;
             } else {
                 if (param1 == 1) {
@@ -688,13 +689,13 @@ static int DeterminePokemonStatus(Pokemon *param0, BOOL param1, int param2)
             }
         } else {
             if (Pokemon_GetValue(param0, MON_DATA_FATEFUL_ENCOUNTER, NULL) == 1) {
-                if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(1, 2)) {
+                if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRADE2)) {
                     if (param1 == 1) {
                         v0 = 13;
                     } else {
                         v0 = 14;
                     }
-                } else if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(2, 1)) {
+                } else if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_POKEMON_RANGER)) {
                     if (param1 == 1) {
                         v0 = 11;
                     } else {
@@ -708,7 +709,11 @@ static int DeterminePokemonStatus(Pokemon *param0, BOOL param1, int param2)
                     }
                 }
             } else {
-                if ((Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(1, 1)) || (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(1, 0)) || (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(1, 9)) || (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(1, 10)) || (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(1, 11))) {
+                if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRADE)
+                    || Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_DAYCARE)
+                    || Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRAVELING_MAN)
+                    || Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_RILEY)
+                    || Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_CYNTHIA)) {
                     if (param1 == 1) {
                         v0 = 5;
                     } else {
@@ -726,7 +731,7 @@ static int DeterminePokemonStatus(Pokemon *param0, BOOL param1, int param2)
     } else {
         if (param1 == 1) {
             if (Pokemon_GetValue(param0, MON_DATA_FATEFUL_ENCOUNTER, NULL) == 1) {
-                if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == (SpecialMetLoc_GetId(2, 1))) {
+                if (Pokemon_GetValue(param0, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_POKEMON_RANGER)) {
                     v0 = 20;
                 } else {
                     v0 = 18;
@@ -755,8 +760,8 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
 {
     switch (sel) {
     case 0:
-        if (metLocation > (SpecialMetLoc_GetId(1, 0))) {
-            metLocation = (SpecialMetLoc_GetId(2, 2));
+        if (metLocation > MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_DAYCARE)) {
+            metLocation = MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_FARAWAY_PLACE);
         }
 
         if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == FALSE) {
@@ -773,16 +778,16 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
     case 1:
         if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == FALSE) {
             BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
-            BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(1, 1)), TRUE);
+            BoxPokemon_SetMetLocationAndDate(boxMon, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRADE), TRUE);
             BoxPokemon_SetMetLevelToCurrentLevel(boxMon);
         } else {
             BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
-            BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(1, 1)), TRUE);
+            BoxPokemon_SetMetLocationAndDate(boxMon, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRADE), TRUE);
         }
         break;
     case 2:
         BoxPokemon_ResetMetLocationAndDate(boxMon, FALSE);
-        BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(0, 55)), TRUE);
+        BoxPokemon_SetMetLocationAndDate(boxMon, MetLocation_GetFromTextEntry(METLOC_TYPE_NORMAL, LocationNames_Text_PalPark), TRUE);
         BoxPokemon_SetMetLevelToCurrentLevel(boxMon);
         break;
     case 3:
@@ -817,12 +822,12 @@ void UpdateBoxMonStatusAndTrainerInfo(BoxPokemon *boxMon, TrainerInfo *trainerIn
         if (BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL) == 0) {
             (void)0;
         } else {
-            BoxPokemon_SetMetLocationAndDate(boxMon, (SpecialMetLoc_GetId(1, 2)), TRUE);
+            BoxPokemon_SetMetLocationAndDate(boxMon, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_TRADE2), TRUE);
         }
         break;
     case 6:
-        if (metLocation > (SpecialMetLoc_GetId(1, 0))) {
-            metLocation = (SpecialMetLoc_GetId(2, 2));
+        if (metLocation > MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_DAYCARE)) {
+            metLocation = MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_FARAWAY_PLACE);
         }
 
         if (sub_0207884C(boxMon, trainerInfo, heapID) == 0) {

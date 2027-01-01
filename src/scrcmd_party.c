@@ -16,13 +16,13 @@
 #include "inlines.h"
 #include "item.h"
 #include "map_header.h"
+#include "met_locations.h"
 #include "party.h"
 #include "pc_boxes.h"
 #include "pokemon.h"
 #include "ribbon.h"
 #include "save_player.h"
 #include "tv_segment.h"
-#include "unk_02017038.h"
 #include "unk_02054884.h"
 #include "unk_0205DFC4.h"
 
@@ -93,8 +93,8 @@ BOOL ScrCmd_GiveEgg(ScriptContext *ctx)
         Pokemon *egg = Pokemon_New(HEAP_ID_FIELD2);
         Pokemon_Init(egg);
 
-        int specialMetLoc = SpecialMetLoc_GetId(1, eggGiver);
-        Egg_CreateEgg(egg, species, 1, trainer, 3, specialMetLoc);
+        int metLoc = MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, eggGiver);
+        Egg_CreateEgg(egg, species, SPECIAL_METLOC_NAME_TRADE, trainer, 3, metLoc);
 
         Party_AddPokemon(party, egg);
         Heap_Free(egg);

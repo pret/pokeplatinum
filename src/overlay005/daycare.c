@@ -6,6 +6,7 @@
 #include "constants/daycare.h"
 #include "constants/game_records.h"
 #include "constants/items.h"
+#include "constants/met_locations.h"
 #include "constants/species.h"
 #include "generated/egg_groups.h"
 
@@ -22,6 +23,7 @@
 #include "math_util.h"
 #include "message.h"
 #include "message_util.h"
+#include "met_locations.h"
 #include "party.h"
 #include "pokemon.h"
 #include "save_player.h"
@@ -29,7 +31,6 @@
 #include "string_gf.h"
 #include "string_template.h"
 #include "trainer_info.h"
-#include "unk_02017038.h"
 #include "unk_020559DC.h"
 #include "unk_02092494.h"
 
@@ -665,7 +666,7 @@ static u16 Egg_DetermineEggSpeciesAndParentSlots(Daycare *daycare, u8 parentSlot
     return eggSpecies;
 }
 
-void Egg_CreateEgg(Pokemon *egg, u16 species, u8 param2, TrainerInfo *trainerInfo, int param4, int metLocation)
+void Egg_CreateEgg(Pokemon *egg, u16 species, u8 eggLocation, TrainerInfo *trainerInfo, int param4, int metLocation)
 {
     u8 metLvl, isEgg;
     u16 ball;
@@ -681,8 +682,8 @@ void Egg_CreateEgg(Pokemon *egg, u16 species, u8 param2, TrainerInfo *trainerInf
     Pokemon_SetValue(egg, MON_DATA_FRIENDSHIP, &hatchCycles);
     Pokemon_SetValue(egg, MON_DATA_MET_LEVEL, &metLvl);
 
-    if (param2) {
-        Pokemon_SetValue(egg, MON_DATA_EGG_LOCATION, &param2);
+    if (eggLocation != 0) {
+        Pokemon_SetValue(egg, MON_DATA_EGG_LOCATION, &eggLocation);
     }
 
     isEgg = TRUE;
@@ -766,7 +767,7 @@ void Daycare_GiveEggFromDaycare(Daycare *daycare, Party *party, TrainerInfo *tra
     Egg_InheritIVs(mon, daycare);
     Egg_BuildMoveset(mon, Daycare_GetBoxMon(daycare, parentSlots[1]), Daycare_GetBoxMon(daycare, parentSlots[0]));
 
-    UpdateMonStatusAndTrainerInfo(mon, trainerInfo, 3, SpecialMetLoc_GetId(1, 0), HEAP_ID_FIELD1);
+    UpdateMonStatusAndTrainerInfo(mon, trainerInfo, 3, MetLocation_GetFromTextEntry(METLOC_TYPE_SPECIAL, SPECIAL_METLOC_NAME_DAYCARE), HEAP_ID_FIELD1);
 
     if (species == SPECIES_PICHU) {
         Egg_TryGiveVoltTackle(mon, daycare);
@@ -1126,7 +1127,7 @@ static void Egg_CreateHatchedMonInternal(Pokemon *egg, enum HeapID heapID)
     form = Pokemon_GetValue(egg, MON_DATA_FORM, NULL);
 
     if (species == SPECIES_MANAPHY) {
-        if (Pokemon_GetValue(egg, MON_DATA_EGG_LOCATION, NULL) == SpecialMetLoc_GetId(2, 1)) {
+        if (Pokemon_GetValue(egg, MON_DATA_EGG_LOCATION, NULL) == MetLocation_GetFromTextEntry(METLOC_TYPE_MYSTERY_GIFT, MYSTERY_GIFT_METLOC_POKEMON_RANGER)) {
             while (Pokemon_IsPersonalityShiny(otID, personality)) {
                 personality = ARNG_Next(personality);
             }

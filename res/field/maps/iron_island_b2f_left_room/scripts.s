@@ -1,6 +1,6 @@
 #include "macros/scrcmd.inc"
+#include "constants/met_locations.h"
 #include "res/text/bank/iron_island_b2f_left_room.h"
-#include "res/text/bank/special_met_location_names.h"
 #include "res/field/maps/locals/iron_island_b2f_left_room.h"
 
 

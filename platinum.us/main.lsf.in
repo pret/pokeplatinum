@@ -64,7 +64,7 @@ Static main
 	Object src/poffin_types.c
 	Object src/yes_no_touch_menu.c
 	Object src/pokemon_anim.c
-	Object src/unk_02017038.c
+	Object src/met_locations.c
 	Object src/easy3d_object.c
 	Object src/play_time_manager.c
 	Object src/unk_02017498.c
