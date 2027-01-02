@@ -106,27 +106,27 @@ enum {
     CYRUS_SCENE_STATE_FADE_OUT_CYRUS
 };
 
-typedef struct OpeningCutscene_Battle_G3DData_sub1 {
+typedef struct OpeningCutsceneBattleG3DResource {
     NNSG3dRenderObj unk_00;
     NNSG3dResFileHeader *unk_54;
-} OpeningCutscene_Battle_G3DData_sub1;
+} OpeningCutsceneBattleG3DResource;
 
-typedef struct OpeningCutscene_Battle_G3DData {
+typedef struct OpeningCutsceneBattleG3D {
     void *unk_00;
     NNSG3dResTex *unk_04;
     Camera *camera;
-    OpeningCutscene_Battle_G3DData_sub1 unk_0C[6];
+    OpeningCutsceneBattleG3DResource unk_0C[6];
     int unk_21C;
-} OpeningCutscene_Battle_G3DData;
+} OpeningCutsceneBattleG3D;
 
-typedef struct UnkStruct_ov77_021D5308_sub1 {
+typedef struct OpeningCutsceneUnused {
     u8 unk_00;
     u8 unk_01;
     u8 unk_02;
     u8 unk_03;
-} UnkStruct_ov77_021D5308_sub1;
+} OpeningCutsceneUnused;
 
-typedef struct OpeningCutscene_GameFreakLogoWork {
+typedef struct OpeningCutsceneGameFreakLogoScene {
     u8 state;
     u8 sceneState;
     u8 initialized;
@@ -139,9 +139,9 @@ typedef struct OpeningCutscene_GameFreakLogoWork {
     SysTask *task;
     UnkStruct_ov77_021D670C *unk_14;
     u8 *pSkippable;
-} OpeningCutscene_GameFreakLogoWork;
+} OpeningCutsceneGameFreakLogoScene;
 
-typedef struct OpeningCutscene_BattleWork {
+typedef struct OpeningCutsceneBattleScene {
     u8 state;
     u8 sceneState;
     u8 initDone;
@@ -154,10 +154,10 @@ typedef struct OpeningCutscene_BattleWork {
     u8 unk_09;
     int unk_0C;
     BgConfig *bgConfig;
-    OpeningCutsceneSpriteManager *spriteWork;
+    OpeningCutsceneSpriteManager *spriteManager;
     UnkStruct_ov77_021D6734 *unk_18;
-    OpeningCutscene_SpriteParticleManager *unk_1C;
-    OpeningCutscene_Battle_G3DData g3dData;
+    OpeningCutsceneSpriteParticleManager *unk_1C;
+    OpeningCutsceneBattleG3D g3dData;
     u16 *unk_240;
     u8 unk_244;
     u8 unk_245;
@@ -178,71 +178,71 @@ typedef struct OpeningCutscene_BattleWork {
     u8 unk_25D;
     fx32 unk_260;
     fx32 unk_264;
-} OpeningCutscene_BattleWork;
+} OpeningCutsceneBattleScene;
 
-typedef struct OpeningCutscene_CyrusWork {
+typedef struct OpeningCutsceneCyrusScene {
     u8 state;
     u8 sceneState;
     u8 initDone;
     u8 loadDone;
     fx32 bgOffset;
     BgConfig *bgConfig;
-    UnkStruct_ov77_021D5308_sub1 unused;
-} OpeningCutscene_CyrusWork;
+    OpeningCutsceneUnused unused;
+} OpeningCutsceneCyrusScene;
 
-typedef struct OpeningCutsceneWork {
+typedef struct OpeningCutscene {
     enum HeapID heapID;
     int frameNum;
     BOOL skip;
     BgConfig *bgConfig;
     G3DPipelineBuffers *pipelineBuffers;
     u32 randomSeed;
-    OpeningCutscene_GameFreakLogoWork gameFreakLogoWork;
-    OpeningCutscene_BattleWork battleWork;
-    OpeningCutscene_CyrusWork cyrusWork;
+    OpeningCutsceneGameFreakLogoScene gameFreaklogoScene;
+    OpeningCutsceneBattleScene battleScene;
+    OpeningCutsceneCyrusScene cyrusScene;
     u8 isSkippable;
-} OpeningCutsceneWork;
+} OpeningCutscene;
 
 static int OpeningCutscene_Init(ApplicationManager *appMan, int *state);
 static int OpeningCutscene_Main(ApplicationManager *appMan, int *state);
 static int OpeningCutscene_Exit(ApplicationManager *appMan, int *state);
-static BOOL OpeningCutscene_GameFreakLogo(OpeningCutsceneWork *cutsceneWork);
-static BOOL OpeningCutscene_Battle(OpeningCutsceneWork *cutsceneWork);
-static BOOL OpeningCutscene_Cyrus(OpeningCutsceneWork *cutsceneWork);
+static BOOL OpeningCutscene_GameFreakLogo(OpeningCutscene *cutscene);
+static BOOL OpeningCutscene_Battle(OpeningCutscene *cutscene);
+static BOOL OpeningCutscene_Cyrus(OpeningCutscene *cutscene);
 static void OpeningCutscene_G3DSetupCallback(void);
 static void OpeningCutscene_SetWindow(void);
 static void OpeningCutscene_ResetWindow(void);
-static void OpeningCutscene_DeleteCamera(OpeningCutsceneWork *cutsceneWork);
-static void OpeningCutscene_Battle_SetEndBg(OpeningCutsceneWork *cutsceneWork, BOOL param1);
-static void OpeningCutscene_GameFreakLogo_Init(OpeningCutsceneWork *cutsceneWork);
-static void OpeningCutscene_GameFreakLogo_Load(OpeningCutscene_GameFreakLogoWork *logoWork);
-static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutscene_GameFreakLogoWork *logoWork, const int frameNum);
-static void OpeningCutscene_GameFreakLogo_End(OpeningCutsceneWork *cutsceneWork);
+static void OpeningCutscene_DeleteCamera(OpeningCutscene *cutscene);
+static void OpeningCutscene_Battle_SetEndBg(OpeningCutscene *cutscene, BOOL freeBg);
+static void OpeningCutscene_GameFreakLogo_Init(OpeningCutscene *cutscene);
+static void OpeningCutscene_GameFreakLogo_Load(OpeningCutsceneGameFreakLogoScene *logoScene);
+static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutsceneGameFreakLogoScene *logoScene, const int frameNum);
+static void OpeningCutscene_GameFreakLogo_End(OpeningCutscene *cutscene);
 static void SysTask_CopyrightFadeIn(SysTask *task, void *taskParam);
 static void SysTask_CopyrightFadeOut(SysTask *task, void *taskParam);
 static void SysTask_GameFreakLogoFadeIn(SysTask *task, void *taskParam);
 static void SysTask_GameFreakLogoFadeIn2(SysTask *task, void *taskParam);
-static void OpeningCutscene_Battle_Init(OpeningCutsceneWork *cutsceneWork);
-static void OpeningCutscene_Battle_Load2D(OpeningCutscene_BattleWork *battleWork);
-static void OpeningCutscene_Battle_LoadTrainerBG(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1);
-static void OpeningCutscene_Battle_SetBg(OpeningCutscene_BattleWork *battleWork);
-static void OpeningCutscene_Battle_LoadStarterBg(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork);
-static void OpeningCutscene_Battle_Load3D(OpeningCutscene_BattleWork *battleWork, int param1);
-static BOOL OpeningCutscene_Battle_Load3DMap(OpeningCutscene_BattleWork *battleWork, int param1);
-static void OpeningCutscene_Battle_Draw3D(OpeningCutscene_BattleWork *battleWork);
-static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork, const int frameNum);
-static void OpeningCutscene_Battle_ScrollCity(OpeningCutscene_BattleWork *battleWork);
-static void OpeningCutscene_Battle_ScrollPokeBallThrowBackground(OpeningCutscene_BattleWork *battleWork);
-static void OpeningCutscene_Battle_ScrollPokeBallThrowHand(OpeningCutscene_BattleWork *battleWork, int frameNum);
-static void OpeningCutscene_Battle_SlideInPokemon(OpeningCutscene_BattleWork *battleWork, int frameNum);
-static void OpeningCutscene_Battle_ScrollStarterAttack(OpeningCutscene_BattleWork *battleWork);
-static void OpeningCutscene_Battle_UpdateCamera(OpeningCutscene_BattleWork *battleWork, const int frameNum);
-static void OpeningCutscene_Battle_Update3DMap(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork, int frameNum);
-static void OpeningCutscene_Battle_End(OpeningCutsceneWork *cutsceneWork);
-static void OpeningCutscene_Cyrus_Init(OpeningCutsceneWork *cutsceneWork);
-static void OpeningCutscene_Cyrus_Load(OpeningCutscene_CyrusWork *cyrusWork);
-static BOOL OpeningCutscene_Cyrus_Main(OpeningCutscene_CyrusWork *cyrusWork, const int frameNum);
-static void OpeningCutscene_Cyrus_End(OpeningCutsceneWork *cutsceneWork);
+static void OpeningCutscene_Battle_Init(OpeningCutscene *cutscene);
+static void OpeningCutscene_Battle_Load2D(OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_LoadTrainerBG(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_SetBg(OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_LoadStarterBg(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_Load3D(OpeningCutsceneBattleScene *battleScene, int tableIdx);
+static BOOL OpeningCutscene_Battle_Load3DMap(OpeningCutsceneBattleScene *battleScene, int tableIdx);
+static void OpeningCutscene_Battle_Draw3D(OpeningCutsceneBattleScene *battleScene);
+static BOOL OpeningCutscene_Battle_Main(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene, const int frameNum);
+static void OpeningCutscene_Battle_ScrollCity(OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_ScrollPokeBallThrowBackground(OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_ScrollPokeBallThrowHand(OpeningCutsceneBattleScene *battleScene, int frameNum);
+static void OpeningCutscene_Battle_SlideInPokemon(OpeningCutsceneBattleScene *battleScene, int frameNum);
+static void OpeningCutscene_Battle_ScrollStarterAttack(OpeningCutsceneBattleScene *battleScene);
+static void OpeningCutscene_Battle_UpdateCamera(OpeningCutsceneBattleScene *battleScene, const int frameNum);
+static void OpeningCutscene_Battle_Update3DMap(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene, int frameNum);
+static void OpeningCutscene_Battle_End(OpeningCutscene *cutscene);
+static void OpeningCutscene_Cyrus_Init(OpeningCutscene *cutscene);
+static void OpeningCutscene_Cyrus_Load(OpeningCutsceneCyrusScene *cyrusScene);
+static BOOL OpeningCutscene_Cyrus_Main(OpeningCutsceneCyrusScene *cyrusScene, const int frameNum);
+static void OpeningCutscene_Cyrus_End(OpeningCutscene *cutscene);
 
 extern const ApplicationManagerTemplate gTitleScreenAppTemplate;
 
@@ -253,19 +253,19 @@ const ApplicationManagerTemplate gOpeningCutsceneAppTemplate = {
     FS_OVERLAY_ID_NONE
 };
 
-static const int Unk_ov77_021D7458[] = {
+static const int sOpeningCutsceneNarcTextureTable[] = {
     0x66,
     0x6D,
     0x70
 };
 
-const int Unk_ov77_021D779C[][6] = {
+const int gOpeningCutsceneNarcModelTable[][6] = {
     { 0x64, 0x65, 0x0, 0x0, 0x0, 0x0 },
     { 0x67, 0x68, 0x69, 0x6A, 0x6B, 0x6C },
     { 0x6E, 0x6F, 0x0, 0x0, 0x0, 0x0 }
 };
 
-static const CameraConfiguration Unk_ov77_021D74FC = {
+static const CameraConfiguration sOpeningCutsceneCameraConfig = {
     0x29AEC1,
     { -0x29fe, 0x0, 0x0 },
     0x0,
@@ -273,7 +273,7 @@ static const CameraConfiguration Unk_ov77_021D74FC = {
     0x0
 };
 
-static const GXRgb Unk_ov77_021D74EC[8] = {
+static const GXRgb sOpeningCutsceneEdgeColorTable[8] = {
     GX_RGB(0, 0, 0),
     GX_RGB(4, 4, 4),
     GX_RGB(4, 4, 4),
@@ -284,14 +284,14 @@ static const GXRgb Unk_ov77_021D74EC[8] = {
     GX_RGB(4, 4, 4)
 };
 
-const VecFx32 Unk_ov77_021D776C[4] = {
+const VecFx32 gOpeningCutsceneLightVector[4] = {
     { -2043, -3548, 0x6E },
     { 0x0, 0x0, 0x0 },
     { 0x0, 0x0, 0x1000 },
     { 0x0, 0x0, 0x1000 }
 };
 
-const GXRgb Unk_ov77_021D7444[4] = {
+const GXRgb gOpeningCutsceneLightColor[4] = {
     GX_RGB(24, 24, 18),
     GX_RGB(0, 0, 0),
     GX_RGB(2, 2, 12),
@@ -352,290 +352,264 @@ static void OpeningCutscene_Cyrus_SetVramBanks(void)
     GXLayers_SetBanks(&vramBanks);
 }
 
-static void OpeningCutscene_GameFreakLogo_SetBg(OpeningCutsceneWork *param0)
+static void OpeningCutscene_GameFreakLogo_SetBg(OpeningCutscene *cutscene)
 {
-    param0->bgConfig = BgConfig_New(param0->heapID);
+    cutscene->bgConfig = BgConfig_New(cutscene->heapID);
 
-    {
-        GraphicsModes v0 = {
-            GX_DISPMODE_GRAPHICS,
-            GX_BGMODE_0,
-            GX_BGMODE_0,
-            GX_BG0_AS_2D
-        };
+    GraphicsModes v0 = {
+        GX_DISPMODE_GRAPHICS,
+        GX_BGMODE_0,
+        GX_BGMODE_0,
+        GX_BG0_AS_2D
+    };
 
-        SetAllGraphicsModes(&v0);
-    }
+    SetAllGraphicsModes(&v0);
 
-    {
-        BgTemplate v1 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x800,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x0000,
-            .charBase = GX_BG_CHARBASE_0x04000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 0,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate v1 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x800,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x0000,
+        .charBase = GX_BG_CHARBASE_0x04000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 0,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_1, &v1, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_1, &v1, 0);
 
-    {
-        BgTemplate v2 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x800,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x0800,
-            .charBase = GX_BG_CHARBASE_0x08000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 1,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate v2 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x800,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x0800,
+        .charBase = GX_BG_CHARBASE_0x08000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 1,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_2, &v2, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_2, &v2, 0);
 
-    {
-        BgTemplate v3 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x800,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x1000,
-            .charBase = GX_BG_CHARBASE_0x08000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 2,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate v3 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x800,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x1000,
+        .charBase = GX_BG_CHARBASE_0x08000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 2,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_3, &v3, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_3, &v3, 0);
 
-    {
-        BgTemplate v4 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x800,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x1000,
-            .charBase = GX_BG_CHARBASE_0x08000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 0,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate v4 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x800,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x1000,
+        .charBase = GX_BG_CHARBASE_0x08000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 0,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_1, &v4, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_1, &v4, 0);
 
-    {
-        BgTemplate v5 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x800,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x0000,
-            .charBase = GX_BG_CHARBASE_0x04000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 1,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate v5 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x800,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x0000,
+        .charBase = GX_BG_CHARBASE_0x04000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 1,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_2, &v5, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_2, &v5, 0);
 
-    {
-        BgTemplate v6 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x800,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x0800,
-            .charBase = GX_BG_CHARBASE_0x04000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 2,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate v6 = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x800,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x0800,
+        .charBase = GX_BG_CHARBASE_0x04000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 2,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_3, &v6, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_3, &v6, 0);
 
     Bg_MaskPalette(BG_LAYER_MAIN_0, 0x0);
     Bg_MaskPalette(BG_LAYER_SUB_0, 0x0);
 }
 
-static void OpeningCutscene_Battle_SetupBg(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_SetupBg(OpeningCutscene *cutscene)
 {
-    param0->bgConfig = BgConfig_New(param0->heapID);
+    cutscene->bgConfig = BgConfig_New(cutscene->heapID);
 
-    {
-        GraphicsModes v0 = {
-            GX_DISPMODE_GRAPHICS,
-            GX_BGMODE_0,
-            GX_BGMODE_0,
-            GX_BG0_AS_3D
-        };
+    GraphicsModes v0 = {
+        GX_DISPMODE_GRAPHICS,
+        GX_BGMODE_0,
+        GX_BGMODE_0,
+        GX_BG0_AS_3D
+    };
 
-        SetAllGraphicsModes(&v0);
-    }
+    SetAllGraphicsModes(&v0);
 
-    {
-        BgTemplate v1 = {
+    BgTemplate main1Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_512x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x2000,
+        .charBase = GX_BG_CHARBASE_0x10000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 3,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_1, &main1Template, 0);
+
+    BgTemplate main2Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x512,
+        .colorMode = GX_BG_COLORMODE_256,
+        .screenBase = GX_BG_SCRBASE_0x4000,
+        .charBase = GX_BG_CHARBASE_0x18000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 3,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_2, &main2Template, 0);
+
+    BgTemplate main3Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x512,
+        .colorMode = GX_BG_COLORMODE_256,
+        .screenBase = GX_BG_SCRBASE_0x0000,
+        .charBase = GX_BG_CHARBASE_0x08000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 3,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_3, &main3Template, 0);
+
+    BgTemplate sub0Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x1000,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x256,
+        .colorMode = GX_BG_COLORMODE_256,
+        .screenBase = GX_BG_SCRBASE_0x6000,
+        .charBase = GX_BG_CHARBASE_0x14000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 0,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
+
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_0, &sub0Template, 0);
+
+    BgTemplate subTemplates[] = {
+        {
             .x = 0,
             .y = 0,
             .bufferSize = 0,
             .baseTile = 0,
             .screenSize = BG_SCREEN_SIZE_512x512,
             .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x2000,
-            .charBase = GX_BG_CHARBASE_0x10000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 3,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_1, &v1, 0);
-    }
-
-    {
-        BgTemplate v2 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x512,
-            .colorMode = GX_BG_COLORMODE_256,
-            .screenBase = GX_BG_SCRBASE_0x4000,
-            .charBase = GX_BG_CHARBASE_0x18000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 3,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_2, &v2, 0);
-    }
-
-    {
-        BgTemplate v3 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x512,
-            .colorMode = GX_BG_COLORMODE_256,
             .screenBase = GX_BG_SCRBASE_0x0000,
             .charBase = GX_BG_CHARBASE_0x08000,
             .bgExtPltt = GX_BG_EXTPLTT_01,
             .priority = 3,
             .areaOver = 0,
             .mosaic = FALSE,
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_3, &v3, 0);
-    }
-
-    {
-        BgTemplate v4 = {
+        },
+        {
             .x = 0,
             .y = 0,
-            .bufferSize = 0x1000,
+            .bufferSize = 0,
             .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x256,
-            .colorMode = GX_BG_COLORMODE_256,
-            .screenBase = GX_BG_SCRBASE_0x6000,
-            .charBase = GX_BG_CHARBASE_0x14000,
+            .screenSize = BG_SCREEN_SIZE_256x512,
+            .colorMode = GX_BG_COLORMODE_16,
+            .screenBase = GX_BG_SCRBASE_0x2000,
+            .charBase = GX_BG_CHARBASE_0x0c000,
             .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 0,
+            .priority = 3,
             .areaOver = 0,
             .mosaic = FALSE,
-        };
+        },
+        {
+            .x = 0,
+            .y = 0,
+            .bufferSize = 0,
+            .baseTile = 0,
+            .screenSize = BG_SCREEN_SIZE_256x512,
+            .colorMode = GX_BG_COLORMODE_16,
+            .screenBase = GX_BG_SCRBASE_0x4000,
+            .charBase = GX_BG_CHARBASE_0x10000,
+            .bgExtPltt = GX_BG_EXTPLTT_01,
+            .priority = 3,
+            .areaOver = 0,
+            .mosaic = FALSE,
+        },
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_0, &v4, 0);
-    }
-
-    {
-        BgTemplate v5[] = {
-            {
-                .x = 0,
-                .y = 0,
-                .bufferSize = 0,
-                .baseTile = 0,
-                .screenSize = BG_SCREEN_SIZE_512x512,
-                .colorMode = GX_BG_COLORMODE_16,
-                .screenBase = GX_BG_SCRBASE_0x0000,
-                .charBase = GX_BG_CHARBASE_0x08000,
-                .bgExtPltt = GX_BG_EXTPLTT_01,
-                .priority = 3,
-                .areaOver = 0,
-                .mosaic = FALSE,
-            },
-            {
-                .x = 0,
-                .y = 0,
-                .bufferSize = 0,
-                .baseTile = 0,
-                .screenSize = BG_SCREEN_SIZE_256x512,
-                .colorMode = GX_BG_COLORMODE_16,
-                .screenBase = GX_BG_SCRBASE_0x2000,
-                .charBase = GX_BG_CHARBASE_0x0c000,
-                .bgExtPltt = GX_BG_EXTPLTT_01,
-                .priority = 3,
-                .areaOver = 0,
-                .mosaic = FALSE,
-            },
-            {
-                .x = 0,
-                .y = 0,
-                .bufferSize = 0,
-                .baseTile = 0,
-                .screenSize = BG_SCREEN_SIZE_256x512,
-                .colorMode = GX_BG_COLORMODE_16,
-                .screenBase = GX_BG_SCRBASE_0x4000,
-                .charBase = GX_BG_CHARBASE_0x10000,
-                .bgExtPltt = GX_BG_EXTPLTT_01,
-                .priority = 3,
-                .areaOver = 0,
-                .mosaic = FALSE,
-            },
-        };
-
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_1, &v5[0], 0);
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_2, &v5[1], 0);
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_3, &v5[2], 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_1, &subTemplates[0], 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_2, &subTemplates[1], 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_3, &subTemplates[2], 0);
 
     Bg_MaskPalette(BG_LAYER_MAIN_1, 0x0);
     Bg_MaskPalette(BG_LAYER_SUB_0, 0x0);
 }
 
-static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_SetStarterBg(OpeningCutscene *cutscene)
 {
-    OpeningCutscene_Battle_SetEndBg(param0, 0);
+    OpeningCutscene_Battle_SetEndBg(cutscene, 0);
 
-    BgTemplate v0 = {
+    BgTemplate main3Template = {
         .x = 0,
         .y = 0,
         .bufferSize = 0,
@@ -650,9 +624,9 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
         .mosaic = FALSE,
     };
 
-    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_3, &v0, 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_3, &main3Template, 0);
 
-    BgTemplate v1 = {
+    BgTemplate main1Template = {
         .x = 0,
         .y = 0,
         .bufferSize = 0,
@@ -667,9 +641,9 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
         .mosaic = FALSE,
     };
 
-    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_1, &v1, 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_1, &main1Template, 0);
 
-    BgTemplate v2 = {
+    BgTemplate main2Template = {
         .x = 0,
         .y = 0,
         .bufferSize = 0,
@@ -684,9 +658,9 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
         .mosaic = FALSE,
     };
 
-    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_2, &v2, 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_2, &main2Template, 0);
 
-    BgTemplate v3[] = {
+    BgTemplate subTemplates[] = {
         {
             .x = 0,
             .y = 0,
@@ -731,75 +705,69 @@ static void OpeningCutscene_Battle_SetStarterBg(OpeningCutsceneWork *param0)
         },
     };
 
-    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_1, &v3[0], 0);
-    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_2, &v3[1], 0);
-    Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_3, &v3[2], 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_1, &subTemplates[0], 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_2, &subTemplates[1], 0);
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_3, &subTemplates[2], 0);
 
     Bg_MaskPalette(BG_LAYER_MAIN_1, 0x0);
     Bg_MaskPalette(BG_LAYER_SUB_0, 0x0);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 0);
 
-    param0->battleWork.unk_25A = 1;
+    cutscene->battleScene.unk_25A = 1;
 }
 
-static void OpeningCutscene_Battle_SetLightningBg(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_SetLightningBg(OpeningCutscene *cutscene)
 {
-    OpeningCutscene_DeleteCamera(param0);
-    OpeningCutscene_Battle_SetStarterBg(param0);
+    OpeningCutscene_DeleteCamera(cutscene);
+    OpeningCutscene_Battle_SetStarterBg(cutscene);
 
-    {
-        GraphicsModes v0 = {
-            GX_DISPMODE_GRAPHICS,
-            GX_BGMODE_0,
-            GX_BGMODE_0,
-            GX_BG0_AS_2D
-        };
+    GraphicsModes modes = {
+        GX_DISPMODE_GRAPHICS,
+        GX_BGMODE_0,
+        GX_BGMODE_0,
+        GX_BG0_AS_2D
+    };
 
-        SetAllGraphicsModes(&v0);
-    }
+    SetAllGraphicsModes(&modes);
 
-    {
-        BgTemplate v1 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x512,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x6000,
-            .charBase = GX_BG_CHARBASE_0x14000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 0,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate main0Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x6000,
+        .charBase = GX_BG_CHARBASE_0x14000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 0,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_0, &v1, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_0, &main0Template, 0);
 
-    {
-        BgTemplate v2 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x512,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x6000,
-            .charBase = GX_BG_CHARBASE_0x14000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 0,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate sub0Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x6000,
+        .charBase = GX_BG_CHARBASE_0x14000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 0,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_SUB_0, &v2, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_SUB_0, &sub0Template, 0);
 
-    Bg_SetOffset(param0->bgConfig, BG_LAYER_MAIN_0, 0, 0);
-    Bg_SetOffset(param0->bgConfig, BG_LAYER_MAIN_0, 3, 0);
-    Bg_SetOffset(param0->bgConfig, BG_LAYER_SUB_0, 0, 0);
-    Bg_SetOffset(param0->bgConfig, BG_LAYER_SUB_0, 3, 0);
+    Bg_SetOffset(cutscene->bgConfig, BG_LAYER_MAIN_0, 0, 0);
+    Bg_SetOffset(cutscene->bgConfig, BG_LAYER_MAIN_0, 3, 0);
+    Bg_SetOffset(cutscene->bgConfig, BG_LAYER_SUB_0, 0, 0);
+    Bg_SetOffset(cutscene->bgConfig, BG_LAYER_SUB_0, 3, 0);
 
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, 0);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 0);
@@ -812,58 +780,54 @@ static void OpeningCutscene_Battle_SetLightningBg(OpeningCutsceneWork *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_OBJ, 1);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, 1);
 
-    param0->battleWork.unk_25A = 2;
+    cutscene->battleScene.unk_25A = 2;
 }
 
-static void OpeningCutscene_Cyrus_SetBg(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Cyrus_SetBg(OpeningCutscene *cutscene)
 {
-    param0->bgConfig = BgConfig_New(param0->heapID);
+    cutscene->bgConfig = BgConfig_New(cutscene->heapID);
 
-    {
-        GraphicsModes v0 = {
-            GX_DISPMODE_GRAPHICS,
-            GX_BGMODE_0,
-            GX_BGMODE_0,
-            GX_BG0_AS_2D
-        };
+    GraphicsModes modes = {
+        GX_DISPMODE_GRAPHICS,
+        GX_BGMODE_0,
+        GX_BGMODE_0,
+        GX_BG0_AS_2D
+    };
 
-        SetAllGraphicsModes(&v0);
-    }
+    SetAllGraphicsModes(&modes);
 
-    {
-        BgTemplate v1 = {
-            .x = 0,
-            .y = 0,
-            .bufferSize = 0x1000,
-            .baseTile = 0,
-            .screenSize = BG_SCREEN_SIZE_256x512,
-            .colorMode = GX_BG_COLORMODE_16,
-            .screenBase = GX_BG_SCRBASE_0x0000,
-            .charBase = GX_BG_CHARBASE_0x08000,
-            .bgExtPltt = GX_BG_EXTPLTT_01,
-            .priority = 1,
-            .areaOver = 0,
-            .mosaic = FALSE,
-        };
+    BgTemplate main2Template = {
+        .x = 0,
+        .y = 0,
+        .bufferSize = 0x1000,
+        .baseTile = 0,
+        .screenSize = BG_SCREEN_SIZE_256x512,
+        .colorMode = GX_BG_COLORMODE_16,
+        .screenBase = GX_BG_SCRBASE_0x0000,
+        .charBase = GX_BG_CHARBASE_0x08000,
+        .bgExtPltt = GX_BG_EXTPLTT_01,
+        .priority = 1,
+        .areaOver = 0,
+        .mosaic = FALSE,
+    };
 
-        Bg_InitFromTemplate(param0->bgConfig, BG_LAYER_MAIN_2, &v1, 0);
-    }
+    Bg_InitFromTemplate(cutscene->bgConfig, BG_LAYER_MAIN_2, &main2Template, 0);
 
     Bg_MaskPalette(BG_LAYER_MAIN_2, 0x0);
 }
 
-static void OpeningCutscene_Battle_Setup3D(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_Setup3D(OpeningCutscene *cutscene)
 {
-    NNSGfdTexKey v0;
-    NNSGfdPlttKey v1;
-    u32 v2, v3;
+    NNSGfdTexKey texKey;
+    NNSGfdPlttKey plttKey;
+    u32 texKeyAddress, plttKeyAddress;
 
-    param0->pipelineBuffers = G3DPipeline_Init(param0->heapID, TEXTURE_VRAM_SIZE_128K, PALETTE_VRAM_SIZE_64K, OpeningCutscene_G3DSetupCallback);
+    cutscene->pipelineBuffers = G3DPipeline_Init(cutscene->heapID, TEXTURE_VRAM_SIZE_128K, PALETTE_VRAM_SIZE_64K, OpeningCutscene_G3DSetupCallback);
 
-    v0 = NNS_GfdAllocTexVram(0x2000 * 4, 0, 0);
-    v1 = NNS_GfdAllocPlttVram(0x20 * 4, 0, NNS_GFD_ALLOC_FROM_LOW);
-    v2 = NNS_GfdGetTexKeyAddr(v0);
-    v3 = NNS_GfdGetPlttKeyAddr(v1);
+    texKey = NNS_GfdAllocTexVram(0x2000 * 4, 0, 0);
+    plttKey = NNS_GfdAllocPlttVram(0x20 * 4, 0, NNS_GFD_ALLOC_FROM_LOW);
+    texKeyAddress = NNS_GfdGetTexKeyAddr(texKey);
+    plttKeyAddress = NNS_GfdGetPlttKeyAddr(plttKey);
 }
 
 static void OpeningCutscene_G3DSetupCallback(void)
@@ -876,7 +840,7 @@ static void OpeningCutscene_G3DSetupCallback(void)
     G3X_AlphaTest(0, 0);
     G3X_AlphaBlend(1);
     G3X_EdgeMarking(1);
-    G3X_SetEdgeColorTable(Unk_ov77_021D74EC);
+    G3X_SetEdgeColorTable(sOpeningCutsceneEdgeColorTable);
     G3X_SetFog(0, GX_FOGBLEND_COLOR_ALPHA, GX_FOGSLOPE_0x8000, 0);
     G3X_SetClearColor(GX_RGB(0, 0, 0), 0, 0x7fff, 63, 0);
     G3_ViewPort(0, 0, 255, 191);
@@ -884,17 +848,17 @@ static void OpeningCutscene_G3DSetupCallback(void)
 
 static void OpeningCutscene_GameFreakLogoVBlankCallback(void *callbackParam)
 {
-    OpeningCutsceneWork *cutsceneWork = callbackParam; // unused
+    OpeningCutscene *cutscene = callbackParam; // unused
     RenderOam_Transfer();
 }
 
 static void OpeningCutscene_BattleVBlankCallback(void *callbackParam)
 {
-    int v0;
-    OpeningCutsceneWork *cutsceneWork = callbackParam;
-    OpeningCutscene_BattleWork *battleWork = &cutsceneWork->battleWork;
+    int layer;
+    OpeningCutscene *cutscene = callbackParam;
+    OpeningCutsceneBattleScene *battleScene = &cutscene->battleScene;
 
-    if (battleWork->unk_25B == 1) {
+    if (battleScene->unk_25B == 1) {
         gSystem.whichScreenIs3D = DS_SCREEN_SUB;
 
         GXLayers_SwapDisplay();
@@ -903,45 +867,45 @@ static void OpeningCutscene_BattleVBlankCallback(void *callbackParam)
         GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, 0);
         GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, 1);
 
-        battleWork->unk_25B = 0;
+        battleScene->unk_25B = 0;
 
-        Camera_ComputeProjectionMatrix(0, battleWork->g3dData.camera);
-        Camera_SetAsActive(battleWork->g3dData.camera);
+        Camera_ComputeProjectionMatrix(0, battleScene->g3dData.camera);
+        Camera_SetAsActive(battleScene->g3dData.camera);
     }
 
-    if (cutsceneWork->bgConfig != NULL) {
-        Bg_RunScheduledUpdates(cutsceneWork->bgConfig);
+    if (cutscene->bgConfig != NULL) {
+        Bg_RunScheduledUpdates(cutscene->bgConfig);
     }
 
-    for (v0 = 0; v0 < 7 + 1; v0++) {
-        if (battleWork->unk_247 & 1) {
-            Bg_ToggleLayer(v0, 1);
+    for (layer = 0; layer < 7 + 1; layer++) {
+        if (battleScene->unk_247 & 1) {
+            Bg_ToggleLayer(layer, 1);
         }
 
-        if (battleWork->unk_248 & 1) {
-            Bg_ToggleLayer(v0, 0);
+        if (battleScene->unk_248 & 1) {
+            Bg_ToggleLayer(layer, 0);
         }
 
-        battleWork->unk_247 >>= 1;
-        battleWork->unk_248 >>= 1;
+        battleScene->unk_247 >>= 1;
+        battleScene->unk_248 >>= 1;
     }
 
-    G2_SetWnd0Position(battleWork->unk_24A, battleWork->unk_24E, battleWork->unk_24C, battleWork->unk_250);
-    G2S_SetWnd0Position(battleWork->unk_252, battleWork->unk_256, battleWork->unk_254, battleWork->unk_258);
+    G2_SetWnd0Position(battleScene->unk_24A, battleScene->unk_24E, battleScene->unk_24C, battleScene->unk_250);
+    G2S_SetWnd0Position(battleScene->unk_252, battleScene->unk_256, battleScene->unk_254, battleScene->unk_258);
 
-    if (battleWork->unk_245 == 1) {
+    if (battleScene->unk_245 == 1) {
         OpeningCutscene_SetWindow();
-        battleWork->unk_245 = 0;
+        battleScene->unk_245 = 0;
     }
 
-    if (battleWork->unk_246 == 1) {
+    if (battleScene->unk_246 == 1) {
         OpeningCutscene_ResetWindow();
-        battleWork->unk_246 = 0;
+        battleScene->unk_246 = 0;
     }
 
     VramTransfer_Process();
     RenderOam_Transfer();
-    ov77_021D6E40(cutsceneWork->battleWork.unk_1C);
+    ov77_021D6E40(cutscene->battleScene.unk_1C);
 }
 
 static void OpeningCutscene_SetWindow(void)
@@ -962,7 +926,7 @@ static void OpeningCutscene_ResetWindow(void)
 
 static int OpeningCutscene_Init(ApplicationManager *appMan, int *state)
 {
-    OpeningCutsceneWork *cutsceneWork;
+    OpeningCutscene *cutscene;
 
     BrightnessController_ResetAllControllers();
     SetScreenColorBrightness(DS_SCREEN_MAIN, COLOR_WHITE);
@@ -974,16 +938,16 @@ static int OpeningCutscene_Init(ApplicationManager *appMan, int *state)
     SetAutorepeat(4, 8);
     Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_OPENING, 0xa0000);
 
-    cutsceneWork = ApplicationManager_NewData(appMan, sizeof(OpeningCutsceneWork), HEAP_ID_OPENING);
-    memset(cutsceneWork, 0, sizeof(OpeningCutsceneWork));
+    cutscene = ApplicationManager_NewData(appMan, sizeof(OpeningCutscene), HEAP_ID_OPENING);
+    memset(cutscene, 0, sizeof(OpeningCutscene));
 
-    cutsceneWork->heapID = HEAP_ID_OPENING;
-    cutsceneWork->skip = FALSE;
-    cutsceneWork->isSkippable = 0;
+    cutscene->heapID = HEAP_ID_OPENING;
+    cutscene->skip = FALSE;
+    cutscene->isSkippable = 0;
 
     gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
     GXLayers_SwapDisplay();
-    cutsceneWork->randomSeed = LCRNG_GetSeed();
+    cutscene->randomSeed = LCRNG_GetSeed();
 
     LCRNG_SetSeed(0);
 
@@ -992,10 +956,10 @@ static int OpeningCutscene_Init(ApplicationManager *appMan, int *state)
 
 static int OpeningCutscene_Main(ApplicationManager *appMan, int *state)
 {
-    OpeningCutsceneWork *cutsceneWork = ApplicationManager_Data(appMan);
+    OpeningCutscene *cutscene = ApplicationManager_Data(appMan);
 
-    if (cutsceneWork->isSkippable && (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_START))) {
-        cutsceneWork->skip = TRUE;
+    if (cutscene->isSkippable && (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_START))) {
+        cutscene->skip = TRUE;
         gSystem.showTitleScreenIntro = FALSE;
         SetScreenColorBrightness(DS_SCREEN_MAIN, COLOR_BLACK);
         SetScreenColorBrightness(DS_SCREEN_SUB, COLOR_BLACK);
@@ -1003,26 +967,26 @@ static int OpeningCutscene_Main(ApplicationManager *appMan, int *state)
 
     switch (*state) {
     case OPENING_CUTSCENE_STATE_INIT:
-        cutsceneWork->gameFreakLogoWork.pSkippable = &cutsceneWork->isSkippable;
+        cutscene->gameFreaklogoScene.pSkippable = &cutscene->isSkippable;
         (*state)++;
         break;
     case OPENING_CUTSCENE_STATE_GAMEFREAK_LOGO:
-        if (OpeningCutscene_GameFreakLogo(cutsceneWork)) {
+        if (OpeningCutscene_GameFreakLogo(cutscene)) {
             (*state)++;
         }
         break;
     case OPENING_CUTSCENE_STATE_BATTLE:
-        if (OpeningCutscene_Battle(cutsceneWork)) {
+        if (OpeningCutscene_Battle(cutscene)) {
             (*state)++;
         }
         break;
     case OPENING_CUTSCENE_STATE_CYRUS:
-        if (OpeningCutscene_Cyrus(cutsceneWork)) {
+        if (OpeningCutscene_Cyrus(cutscene)) {
             (*state)++;
         }
         break;
     case OPENING_CUTSCENE_STATE_END:
-        if (cutsceneWork->frameNum >= 2430) {
+        if (cutscene->frameNum >= 2430) {
             return 1;
         }
         break;
@@ -1031,23 +995,23 @@ static int OpeningCutscene_Main(ApplicationManager *appMan, int *state)
         break;
     }
 
-    if (cutsceneWork->skip) {
+    if (cutscene->skip) {
         return 1;
     }
 
-    cutsceneWork->frameNum++;
+    cutscene->frameNum++;
     return 0;
 }
 
 static int OpeningCutscene_Exit(ApplicationManager *appMan, int *state)
 {
-    OpeningCutsceneWork *cutsceneWork = ApplicationManager_Data(appMan);
+    OpeningCutscene *cutscene = ApplicationManager_Data(appMan);
 
     if (IsScreenFadeDone() == FALSE) {
         FinishScreenFade();
     }
 
-    LCRNG_SetSeed(cutsceneWork->randomSeed);
+    LCRNG_SetSeed(cutscene->randomSeed);
     ApplicationManager_FreeData(appMan);
     Heap_Destroy(HEAP_ID_OPENING);
     EnqueueApplication(FS_OVERLAY_ID(game_opening), &gTitleScreenAppTemplate);
@@ -1055,68 +1019,68 @@ static int OpeningCutscene_Exit(ApplicationManager *appMan, int *state)
     return 1;
 }
 
-static BOOL OpeningCutscene_GameFreakLogo(OpeningCutsceneWork *cutsceneWork)
+static BOOL OpeningCutscene_GameFreakLogo(OpeningCutscene *cutscene)
 {
-    u8 *state = &(cutsceneWork->gameFreakLogoWork.state);
+    u8 *state = &(cutscene->gameFreaklogoScene.state);
 
-    if (cutsceneWork->skip) {
+    if (cutscene->skip) {
         (*state) = 3;
     }
 
     switch (*state) {
     case OPENING_CUTSCENE_GAMEFREAKLOGO_STATE_INITIALIZATION:
-        OpeningCutscene_GameFreakLogo_Init(cutsceneWork);
+        OpeningCutscene_GameFreakLogo_Init(cutscene);
         (*state)++;
         break;
     case OPENING_CUTSCENE_GAMEFREAKLOGO_STATE_LOAD:
-        OpeningCutscene_GameFreakLogo_Load(&cutsceneWork->gameFreakLogoWork);
+        OpeningCutscene_GameFreakLogo_Load(&cutscene->gameFreaklogoScene);
         (*state)++;
         break;
     case OPENING_CUTSCENE_GAMEFREAKLOGO_STATE_MAIN:
-        if (OpeningCutscene_GameFreakLogo_Main(&cutsceneWork->gameFreakLogoWork, cutsceneWork->frameNum)) {
+        if (OpeningCutscene_GameFreakLogo_Main(&cutscene->gameFreaklogoScene, cutscene->frameNum)) {
             (*state)++;
         }
         break;
     case OPENING_CUTSCENE_GAMEFREAKLOGO_STATE_END:
-        OpeningCutscene_GameFreakLogo_End(cutsceneWork);
+        OpeningCutscene_GameFreakLogo_End(cutscene);
         return 1;
     }
 
     return 0;
 }
 
-static void OpeningCutscene_GameFreakLogo_Init(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_GameFreakLogo_Init(OpeningCutscene *cutscene)
 {
     OpeningCutscene_GameFreakLogo_SetVramBanks();
-    OpeningCutscene_GameFreakLogo_SetBg(cutsceneWork);
+    OpeningCutscene_GameFreakLogo_SetBg(cutscene);
 
-    cutsceneWork->gameFreakLogoWork.bgConfig = cutsceneWork->bgConfig;
-    cutsceneWork->gameFreakLogoWork.unk_14 = ov77_021D670C();
+    cutscene->gameFreaklogoScene.bgConfig = cutscene->bgConfig;
+    cutscene->gameFreaklogoScene.unk_14 = ov77_021D670C();
 
-    SetVBlankCallback(OpeningCutscene_GameFreakLogoVBlankCallback, (void *)cutsceneWork);
+    SetVBlankCallback(OpeningCutscene_GameFreakLogoVBlankCallback, (void *)cutscene);
 
-    cutsceneWork->gameFreakLogoWork.initialized = 1;
+    cutscene->gameFreaklogoScene.initialized = 1;
 }
 
-static void OpeningCutscene_GameFreakLogo_Load(OpeningCutscene_GameFreakLogoWork *logoWork)
+static void OpeningCutscene_GameFreakLogo_Load(OpeningCutsceneGameFreakLogoScene *logoScene)
 {
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 16, logoWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 16, logoWork->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 17, logoWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 18, logoWork->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 16, logoScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 16, logoScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 17, logoScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 18, logoScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
 
     Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__OP_DEMO, 15, 0, 0, 0, HEAP_ID_OPENING);
     Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__OP_DEMO, 15, 4, 0, 0, HEAP_ID_OPENING);
 
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__TITLEDEMO, 15, logoWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__TITLEDEMO, 13, logoWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__TITLEDEMO, 15, logoScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__TITLEDEMO, 13, logoScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
 
     Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__TITLEDEMO, 14, 0, 0, 2 * 16 * 1, HEAP_ID_OPENING);
 
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 19, logoWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 19, logoWork->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 114, logoWork->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 113, logoWork->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 19, logoScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 19, logoScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 114, logoScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 113, logoScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
 
     Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__OP_DEMO, 115, 4, 0, 2 * 16 * 1, HEAP_ID_OPENING);
 
@@ -1133,32 +1097,32 @@ static void OpeningCutscene_GameFreakLogo_Load(OpeningCutscene_GameFreakLogoWork
     GXLayers_TurnBothDispOn();
 }
 
-static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutscene_GameFreakLogoWork *logoWork, const int frameNum)
+static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutsceneGameFreakLogoScene *logoScene, const int frameNum)
 {
-    u8 *logoState = &(logoWork->sceneState);
+    u8 *logoState = &(logoScene->sceneState);
 
-    ov77_021D69C0(logoWork->unk_14, frameNum);
+    ov77_021D69C0(logoScene->unk_14, frameNum);
 
     switch (*logoState) {
     case GAMEFREAKLOGO_SCENE_STATE_COPYRIGHT_FADE_IN:
-        logoWork->frameCount = 0;
-        logoWork->alpha = 0;
-        logoWork->fadeEnd = 0;
-        logoWork->task = SysTask_Start(SysTask_CopyrightFadeIn, logoWork, 0);
+        logoScene->frameCount = 0;
+        logoScene->alpha = 0;
+        logoScene->fadeEnd = 0;
+        logoScene->task = SysTask_Start(SysTask_CopyrightFadeIn, logoScene, 0);
         Sound_SetSceneAndPlayBGM(SOUND_SCENE_TITLE_SCREEN, SEQ_TITLE00_sseq, 1);
         (*logoState)++;
         break;
     case GAMEFREAKLOGO_SCENE_STATE_COPYRIGHT_FADE_OUT:
-        if ((logoWork->fadeEnd) && (frameNum >= 115)) {
-            logoWork->frameCount = 0;
-            logoWork->alpha = 16;
-            logoWork->fadeEnd = 0;
-            logoWork->task = SysTask_Start(SysTask_CopyrightFadeOut, logoWork, 0);
+        if ((logoScene->fadeEnd) && (frameNum >= 115)) {
+            logoScene->frameCount = 0;
+            logoScene->alpha = 16;
+            logoScene->fadeEnd = 0;
+            logoScene->task = SysTask_Start(SysTask_CopyrightFadeOut, logoScene, 0);
             (*logoState)++;
         }
         break;
     case GAMEFREAKLOGO_SCENE_STATE_LOGO_FADE_IN_TOP_SCREEN:
-        if ((logoWork->fadeEnd) && (frameNum >= 265)) {
+        if ((logoScene->fadeEnd) && (frameNum >= 265)) {
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, 0);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, 0);
 
@@ -1168,24 +1132,24 @@ static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutscene_GameFreakLogoWork
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, 1);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
 
-            logoWork->frameCount = 0;
-            logoWork->alpha = 0;
-            logoWork->fadeEnd = 0;
-            logoWork->task = SysTask_Start(SysTask_GameFreakLogoFadeIn, logoWork, 0);
+            logoScene->frameCount = 0;
+            logoScene->alpha = 0;
+            logoScene->fadeEnd = 0;
+            logoScene->task = SysTask_Start(SysTask_GameFreakLogoFadeIn, logoScene, 0);
             (*logoState)++;
         }
         break;
     case GAMEFREAKLOGO_SCENE_STATE_LOGO_FADE_IN_BOTTOM_SCREEN:
-        if (logoWork->fadeEnd) {
-            logoWork->frameCount = 0;
-            logoWork->alpha = 0;
-            logoWork->fadeEnd = 0;
-            logoWork->task = SysTask_Start(SysTask_GameFreakLogoFadeIn2, logoWork, 0);
+        if (logoScene->fadeEnd) {
+            logoScene->frameCount = 0;
+            logoScene->alpha = 0;
+            logoScene->fadeEnd = 0;
+            logoScene->task = SysTask_Start(SysTask_GameFreakLogoFadeIn2, logoScene, 0);
             (*logoState)++;
         }
         break;
     case GAMEFREAKLOGO_SCENE_STATE_FADE_OUT:
-        if ((logoWork->fadeEnd) && (frameNum >= 490)) {
+        if ((logoScene->fadeEnd) && (frameNum >= 490)) {
             StartScreenFade(FADE_SUB_THEN_MAIN, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 18, 1, HEAP_ID_OPENING);
             (*logoState)++;
         }
@@ -1199,34 +1163,34 @@ static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutscene_GameFreakLogoWork
     return 0;
 }
 
-static void OpeningCutscene_GameFreakLogo_End(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_GameFreakLogo_End(OpeningCutscene *cutscene)
 {
     SetVBlankCallback(NULL, NULL);
 
-    if (cutsceneWork->gameFreakLogoWork.initialized) {
-        ov77_021D67B0(cutsceneWork->gameFreakLogoWork.unk_14);
+    if (cutscene->gameFreaklogoScene.initialized) {
+        ov77_021D67B0(cutscene->gameFreaklogoScene.unk_14);
 
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_1);
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_2);
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_2);
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_3);
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_3);
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_1);
-        Heap_Free(cutsceneWork->bgConfig);
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_1);
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_2);
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_2);
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_3);
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_3);
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_1);
+        Heap_Free(cutscene->bgConfig);
 
-        cutsceneWork->gameFreakLogoWork.initialized = 0;
+        cutscene->gameFreaklogoScene.initialized = 0;
     }
 
-    if (cutsceneWork->gameFreakLogoWork.task != NULL) {
-        GF_ASSERT(cutsceneWork->skip);
-        SysTask_Done(cutsceneWork->gameFreakLogoWork.task);
-        cutsceneWork->gameFreakLogoWork.task = NULL;
+    if (cutscene->gameFreaklogoScene.task != NULL) {
+        GF_ASSERT(cutscene->skip);
+        SysTask_Done(cutscene->gameFreaklogoScene.task);
+        cutscene->gameFreaklogoScene.task = NULL;
     }
 }
 
 static void SysTask_CopyrightFadeIn(SysTask *task, void *taskParam)
 {
-    OpeningCutscene_GameFreakLogoWork *v0 = taskParam;
+    OpeningCutsceneGameFreakLogoScene *v0 = taskParam;
 
     v0->frameCount++;
 
@@ -1247,251 +1211,251 @@ static void SysTask_CopyrightFadeIn(SysTask *task, void *taskParam)
 
 static void SysTask_CopyrightFadeOut(SysTask *task, void *taskParam)
 {
-    OpeningCutscene_GameFreakLogoWork *logoWork = taskParam;
+    OpeningCutsceneGameFreakLogoScene *logoScene = taskParam;
 
-    logoWork->frameCount++;
+    logoScene->frameCount++;
 
-    if (logoWork->frameCount >= 4) {
-        logoWork->frameCount = 0;
-        logoWork->alpha--;
+    if (logoScene->frameCount >= 4) {
+        logoScene->frameCount = 0;
+        logoScene->alpha--;
     }
 
-    if (logoWork->alpha == 0) {
+    if (logoScene->alpha == 0) {
         SysTask_Done(task);
-        logoWork->task = NULL;
-        logoWork->fadeEnd = 1;
-        *(logoWork->pSkippable) = 1;
+        logoScene->task = NULL;
+        logoScene->fadeEnd = 1;
+        *(logoScene->pSkippable) = 1;
     }
 
-    G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG3, logoWork->alpha, 16);
-    G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG3, logoWork->alpha, 16);
+    G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG3, logoScene->alpha, 16);
+    G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG3, logoScene->alpha, 16);
 }
 
 static void SysTask_GameFreakLogoFadeIn(SysTask *task, void *taskParam)
 {
-    OpeningCutscene_GameFreakLogoWork *logoWork = taskParam;
+    OpeningCutsceneGameFreakLogoScene *logoScene = taskParam;
 
-    logoWork->frameCount++;
+    logoScene->frameCount++;
 
-    if (logoWork->frameCount >= 4) {
-        logoWork->frameCount = 0;
-        logoWork->alpha++;
+    if (logoScene->frameCount >= 4) {
+        logoScene->frameCount = 0;
+        logoScene->alpha++;
     }
 
-    if (logoWork->alpha >= 16) {
+    if (logoScene->alpha >= 16) {
         SysTask_Done(task);
-        logoWork->task = NULL;
-        logoWork->fadeEnd = 1;
+        logoScene->task = NULL;
+        logoScene->fadeEnd = 1;
     }
 
-    G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, logoWork->alpha, 16);
+    G2_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, logoScene->alpha, 16);
 }
 
 // This appears to be a duplicate of SysTask_GameFreakLogoFadeIn
 static void SysTask_GameFreakLogoFadeIn2(SysTask *task, void *taskParam)
 {
-    OpeningCutscene_GameFreakLogoWork *logoWork = taskParam;
+    OpeningCutsceneGameFreakLogoScene *logoScene = taskParam;
 
-    logoWork->frameCount++;
+    logoScene->frameCount++;
 
-    if (logoWork->frameCount >= 4) {
-        logoWork->frameCount = 0;
-        logoWork->alpha++;
+    if (logoScene->frameCount >= 4) {
+        logoScene->frameCount = 0;
+        logoScene->alpha++;
     }
 
-    if (logoWork->alpha >= 16) {
+    if (logoScene->alpha >= 16) {
         SysTask_Done(task);
-        logoWork->task = NULL;
-        logoWork->fadeEnd = 1;
+        logoScene->task = NULL;
+        logoScene->fadeEnd = 1;
     }
 
-    G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, logoWork->alpha, 16);
+    G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG2, GX_BLEND_PLANEMASK_BG3, logoScene->alpha, 16);
 }
 
-static BOOL OpeningCutscene_Battle(OpeningCutsceneWork *cutsceneWork)
+static BOOL OpeningCutscene_Battle(OpeningCutscene *cutscene)
 {
-    u8 *state = &(cutsceneWork->battleWork.state);
+    u8 *state = &(cutscene->battleScene.state);
 
-    if (cutsceneWork->skip) {
+    if (cutscene->skip) {
         (*state) = 4;
     }
 
     switch (*state) {
     case OPENING_CUTSCENE_BATTLE_STATE_INITIALIZATION:
-        OpeningCutscene_Battle_Init(cutsceneWork);
+        OpeningCutscene_Battle_Init(cutscene);
         (*state)++;
         break;
     case OPENING_CUTSCENE_BATTLE_STATE_LOAD_2D:
-        OpeningCutscene_Battle_Load2D(&cutsceneWork->battleWork);
+        OpeningCutscene_Battle_Load2D(&cutscene->battleScene);
         (*state)++;
         break;
     case OPENING_CUTSCENE_BATTLE_STATE_LOAD_3D:
-        if (OpeningCutscene_Battle_Load3DMap(&cutsceneWork->battleWork, 0) == 1) {
-            cutsceneWork->battleWork.unk_06 = 1;
+        if (OpeningCutscene_Battle_Load3DMap(&cutscene->battleScene, 0) == 1) {
+            cutscene->battleScene.unk_06 = 1;
             (*state)++;
         }
         break;
     case OPENING_CUTSCENE_BATTLE_STATE_MAIN:
-        if (OpeningCutscene_Battle_Main(cutsceneWork, &cutsceneWork->battleWork, cutsceneWork->frameNum)) {
+        if (OpeningCutscene_Battle_Main(cutscene, &cutscene->battleScene, cutscene->frameNum)) {
             (*state)++;
         }
 
-        ov77_021D6020(cutsceneWork->battleWork.spriteWork);
+        ov77_021D6020(cutscene->battleScene.spriteManager);
 
-        if (cutsceneWork->battleWork.unk_06) {
-            if (cutsceneWork->battleWork.unk_05 == 0) {
-                OpeningCutscene_Battle_Draw3D(&cutsceneWork->battleWork);
+        if (cutscene->battleScene.unk_06) {
+            if (cutscene->battleScene.unk_05 == 0) {
+                OpeningCutscene_Battle_Draw3D(&cutscene->battleScene);
             }
         } else {
-            ov77_021D6E50(cutsceneWork->battleWork.unk_1C);
+            ov77_021D6E50(cutscene->battleScene.unk_1C);
         }
         break;
     case OPENING_CUTSCENE_BATTLE_STATE_END:
-        OpeningCutscene_Battle_End(cutsceneWork);
+        OpeningCutscene_Battle_End(cutscene);
         return 1;
     }
 
     return 0;
 }
 
-static void OpeningCutscene_Battle_Init(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_Battle_Init(OpeningCutscene *cutscene)
 {
     u8 v0;
-    int spriteWorkSize;
+    int spriteManagerSize;
     int spriteParticleManagerSize;
 
     OpeningCutscene_Battle_SetVramBanks();
-    OpeningCutscene_Battle_SetupBg(cutsceneWork);
-    OpeningCutscene_Battle_Setup3D(cutsceneWork);
+    OpeningCutscene_Battle_SetupBg(cutscene);
+    OpeningCutscene_Battle_Setup3D(cutscene);
 
-    spriteWorkSize = OpeningCutscene_GetSpriteManagerSize();
+    spriteManagerSize = OpeningCutscene_GetSpriteManagerSize();
     spriteParticleManagerSize = OpeningCutscene_GetSpriteParticleManagerSize();
 
-    cutsceneWork->battleWork.spriteWork = Heap_Alloc(HEAP_ID_OPENING, spriteWorkSize);
-    cutsceneWork->battleWork.unk_18 = ov77_021D6734(16);
-    cutsceneWork->battleWork.unk_1C = Heap_Alloc(HEAP_ID_OPENING, spriteParticleManagerSize);
+    cutscene->battleScene.spriteManager = Heap_Alloc(HEAP_ID_OPENING, spriteManagerSize);
+    cutscene->battleScene.unk_18 = ov77_021D6734(16);
+    cutscene->battleScene.unk_1C = Heap_Alloc(HEAP_ID_OPENING, spriteParticleManagerSize);
 
-    memset(cutsceneWork->battleWork.spriteWork, 0, spriteWorkSize);
-    memset(cutsceneWork->battleWork.unk_1C, 0, spriteParticleManagerSize);
+    memset(cutscene->battleScene.spriteManager, 0, spriteManagerSize);
+    memset(cutscene->battleScene.unk_1C, 0, spriteParticleManagerSize);
 
-    cutsceneWork->battleWork.unk_08 = 4;
-    ov77_021D6CFC(cutsceneWork->battleWork.unk_1C);
-    cutsceneWork->battleWork.bgConfig = cutsceneWork->bgConfig;
+    cutscene->battleScene.unk_08 = 4;
+    ov77_021D6CFC(cutscene->battleScene.unk_1C);
+    cutscene->battleScene.bgConfig = cutscene->bgConfig;
 
     gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
     GXLayers_SwapDisplay();
 
     for (v0 = 0; v0 < 4; v0++) {
-        NNS_G3dGlbLightVector(v0, Unk_ov77_021D776C[v0].x, Unk_ov77_021D776C[v0].y, Unk_ov77_021D776C[v0].z);
-        NNS_G3dGlbLightColor(v0, Unk_ov77_021D7444[v0]);
+        NNS_G3dGlbLightVector(v0, gOpeningCutsceneLightVector[v0].x, gOpeningCutsceneLightVector[v0].y, gOpeningCutsceneLightVector[v0].z);
+        NNS_G3dGlbLightColor(v0, gOpeningCutsceneLightColor[v0]);
     }
 
     NNS_G3dGlbMaterialColorDiffAmb(GX_RGB(16, 16, 16), GX_RGB(10, 12, 12), 0);
     NNS_G3dGlbMaterialColorSpecEmi(GX_RGB(18, 18, 18), GX_RGB(14, 14, 14), 0);
     NNS_G3dGlbPolygonAttr(13, GX_POLYGONMODE_MODULATE, GX_CULL_BACK, 0, 31, GX_POLYGON_ATTR_MISC_FOG);
 
-    SetVBlankCallback(OpeningCutscene_BattleVBlankCallback, (void *)cutsceneWork);
+    SetVBlankCallback(OpeningCutscene_BattleVBlankCallback, (void *)cutscene);
     BrightnessController_SetScreenBrightness(-16, GX_BLEND_PLANEMASK_BG3, BRIGHTNESS_MAIN_SCREEN);
 
-    cutsceneWork->battleWork.initDone = TRUE;
+    cutscene->battleScene.initDone = TRUE;
 }
 
-static void OpeningCutscene_DeleteCamera(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_DeleteCamera(OpeningCutscene *cutscene)
 {
     int v0;
 
-    if (cutsceneWork->battleWork.load3DDone || cutsceneWork->battleWork.unk_05) {
+    if (cutscene->battleScene.load3DDone || cutscene->battleScene.unk_05) {
         Camera_ClearActive();
-        Camera_Delete(cutsceneWork->battleWork.g3dData.camera);
+        Camera_Delete(cutscene->battleScene.g3dData.camera);
 
-        for (v0 = 0; v0 < cutsceneWork->battleWork.g3dData.unk_21C; v0++) {
-            Heap_Free(cutsceneWork->battleWork.g3dData.unk_0C[v0].unk_54);
+        for (v0 = 0; v0 < cutscene->battleScene.g3dData.unk_21C; v0++) {
+            Heap_Free(cutscene->battleScene.g3dData.unk_0C[v0].unk_54);
         }
 
-        cutsceneWork->battleWork.g3dData.unk_21C = 0;
+        cutscene->battleScene.g3dData.unk_21C = 0;
 
-        Heap_Free(cutsceneWork->battleWork.g3dData.unk_00);
+        Heap_Free(cutscene->battleScene.g3dData.unk_00);
 
-        cutsceneWork->battleWork.load3DDone = 0;
-        cutsceneWork->battleWork.unk_05 = 0;
+        cutscene->battleScene.load3DDone = 0;
+        cutscene->battleScene.unk_05 = 0;
     }
 }
 
-static void OpeningCutscene_Battle_SetEndBg(OpeningCutsceneWork *cutsceneWork, BOOL param1)
+static void OpeningCutscene_Battle_SetEndBg(OpeningCutscene *cutscene, BOOL freeBg)
 {
-    if (cutsceneWork->battleWork.initDone && (cutsceneWork->bgConfig != NULL)) {
-        if (cutsceneWork->battleWork.unk_25A == 0) {
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_3);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_1);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_2);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_0);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_1);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_2);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_3);
-        } else if (cutsceneWork->battleWork.unk_25A == 1) {
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_3);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_1);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_2);
+    if (cutscene->battleScene.initDone && (cutscene->bgConfig != NULL)) {
+        if (cutscene->battleScene.unk_25A == 0) {
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_3);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_1);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_2);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_0);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_1);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_2);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_3);
+        } else if (cutscene->battleScene.unk_25A == 1) {
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_3);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_1);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_2);
 
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_1);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_2);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_3);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_1);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_2);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_3);
         } else {
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_0);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_3);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_1);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_2);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_0);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_1);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_2);
-            Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_SUB_3);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_0);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_3);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_1);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_2);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_0);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_1);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_2);
+            Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_SUB_3);
         }
 
-        if (param1 == 1) {
-            Heap_Free(cutsceneWork->bgConfig);
-            cutsceneWork->bgConfig = NULL;
+        if (freeBg == 1) {
+            Heap_Free(cutscene->bgConfig);
+            cutscene->bgConfig = NULL;
         }
     }
 }
 
-static void OpeningCutscene_Battle_End(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_Battle_End(OpeningCutscene *cutscene)
 {
     u8 v0;
 
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    OpeningCutscene_DeleteCamera(cutsceneWork);
+    OpeningCutscene_DeleteCamera(cutscene);
 
-    if (cutsceneWork->battleWork.loadDone) {
-        ov77_021D5BAC(cutsceneWork->battleWork.spriteWork);
-        cutsceneWork->battleWork.loadDone = FALSE;
+    if (cutscene->battleScene.loadDone) {
+        ov77_021D5BAC(cutscene->battleScene.spriteManager);
+        cutscene->battleScene.loadDone = FALSE;
     }
 
-    if (cutsceneWork->battleWork.initDone) {
-        if (cutsceneWork->battleWork.unk_18 != NULL) {
-            ov77_021D6760(cutsceneWork->battleWork.unk_18);
-            cutsceneWork->battleWork.unk_18 = NULL;
+    if (cutscene->battleScene.initDone) {
+        if (cutscene->battleScene.unk_18 != NULL) {
+            ov77_021D6760(cutscene->battleScene.unk_18);
+            cutscene->battleScene.unk_18 = NULL;
         }
 
-        if (cutsceneWork->battleWork.spriteWork != NULL) {
-            Heap_Free(cutsceneWork->battleWork.spriteWork);
-            cutsceneWork->battleWork.spriteWork = NULL;
+        if (cutscene->battleScene.spriteManager != NULL) {
+            Heap_Free(cutscene->battleScene.spriteManager);
+            cutscene->battleScene.spriteManager = NULL;
         }
 
-        if (cutsceneWork->battleWork.unk_1C != NULL) {
-            ov77_021D6E28(cutsceneWork->battleWork.unk_1C);
-            Heap_Free(cutsceneWork->battleWork.unk_1C);
-            cutsceneWork->battleWork.unk_1C = NULL;
+        if (cutscene->battleScene.unk_1C != NULL) {
+            ov77_021D6E28(cutscene->battleScene.unk_1C);
+            Heap_Free(cutscene->battleScene.unk_1C);
+            cutscene->battleScene.unk_1C = NULL;
         }
 
-        OpeningCutscene_Battle_SetEndBg(cutsceneWork, 1);
+        OpeningCutscene_Battle_SetEndBg(cutscene, 1);
 
-        if (cutsceneWork->battleWork.unk_240 != NULL) {
-            Heap_Free(cutsceneWork->battleWork.unk_240);
-            cutsceneWork->battleWork.unk_240 = NULL;
+        if (cutscene->battleScene.unk_240 != NULL) {
+            Heap_Free(cutscene->battleScene.unk_240);
+            cutscene->battleScene.unk_240 = NULL;
         }
 
-        G3DPipelineBuffers_Free(cutsceneWork->pipelineBuffers);
-        cutsceneWork->battleWork.initDone = FALSE;
+        G3DPipelineBuffers_Free(cutscene->pipelineBuffers);
+        cutscene->battleScene.initDone = FALSE;
     }
 
     NNS_G3dGeFlushBuffer();
@@ -1503,28 +1467,28 @@ static void OpeningCutscene_Battle_End(OpeningCutsceneWork *cutsceneWork)
     SetVBlankCallback(NULL, NULL);
 }
 
-static void OpeningCutscene_Battle_Load2D(OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_Load2D(OpeningCutsceneBattleScene *battleScene)
 {
     u8 v0;
     NARC *v1 = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
 
     {
         Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 96, 0, 0x20 * 0xc, 0x20 * 0xc, 0x20 * 2, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 95, battleWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 95, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
 
         Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 13, 0, 0x20 * 0xe, 0x20 * 0xe, 0x20 * 2, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
 
         {
             NARC *v2;
 
             v2 = NARC_ctor(NARC_INDEX_DATA__WEATHER_SYS, HEAP_ID_OPENING);
 
-            Graphics_LoadTilesToBgLayerFromOpenNARC(v2, 56, battleWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-            Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-            Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleWork->bgConfig, 1, 32 * 32, 0, 0, HEAP_ID_OPENING);
+            Graphics_LoadTilesToBgLayerFromOpenNARC(v2, 56, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+            Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+            Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 32 * 32, 0, 0, HEAP_ID_OPENING);
             Graphics_LoadPaletteFromOpenNARC(v2, 55, 0, 0x20 * 0, 0x20, HEAP_ID_OPENING);
             NARC_dtor(v2);
         }
@@ -1532,23 +1496,23 @@ static void OpeningCutscene_Battle_Load2D(OpeningCutscene_BattleWork *battleWork
 
     {
         Graphics_LoadPaletteFromOpenNARC(v1, 61, 4, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 59, battleWork->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 63, battleWork->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 58, battleWork->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 62, battleWork->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 60, battleWork->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 64, battleWork->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 59, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 63, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 58, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 62, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 60, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 64, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
     }
 
     {
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleWork->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleWork->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
+        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
         Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 13, 4, 0x20 * 0xe, 0x20 * 0xe, 0x20 * 2, HEAP_ID_OPENING);
     }
 
-    ov77_021D5564(battleWork->spriteWork);
-    ov77_021D5C3C(battleWork->spriteWork);
-    ov77_021D5FB4(battleWork->spriteWork, battleWork->unk_18);
+    ov77_021D5564(battleScene->spriteManager);
+    ov77_021D5C3C(battleScene->spriteManager);
+    ov77_021D5FB4(battleScene->spriteManager, battleScene->unk_18);
 
     MI_CpuClear16((void *)HW_BG_PLTT, 2);
     MI_CpuClear16((void *)HW_DB_BG_PLTT, 2);
@@ -1560,16 +1524,16 @@ static void OpeningCutscene_Battle_Load2D(OpeningCutscene_BattleWork *battleWork
     ResetScreenMasterBrightness(DS_SCREEN_SUB);
     NARC_dtor(v1);
 
-    battleWork->loadDone = TRUE;
+    battleScene->loadDone = TRUE;
 }
 
-static void OpeningCutscene_Battle_LoadTrainerBG(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_LoadTrainerBG(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene)
 {
     u8 v0;
     NARC *v1;
 
-    Bg_SetControlParam(battleWork->bgConfig, 2, 0, GX_BG_COLORMODE_16);
-    Bg_SetControlParam(battleWork->bgConfig, 3, 0, GX_BG_COLORMODE_16);
+    Bg_SetControlParam(battleScene->bgConfig, 2, 0, GX_BG_COLORMODE_16);
+    Bg_SetControlParam(battleScene->bgConfig, 3, 0, GX_BG_COLORMODE_16);
 
     G2_SetBG0Priority(0);
     Bg_SetPriority(BG_LAYER_MAIN_1, 3);
@@ -1578,97 +1542,97 @@ static void OpeningCutscene_Battle_LoadTrainerBG(OpeningCutsceneWork *cutsceneWo
 
     Graphics_LoadPaletteFromOpenNARC(v1, 68, 0, 0, 0, HEAP_ID_OPENING);
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 66, battleWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 70, battleWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 65, battleWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 69, battleWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 67, battleWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 71, battleWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 66, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 70, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 65, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 69, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 67, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 71, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
 
     MI_CpuClear16((void *)HW_BG_PLTT, 2);
     MI_CpuClear16((void *)HW_DB_BG_PLTT, 2);
 
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 0, 0);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 0, 0);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_3, 0, 0);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 0, 0);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 0, 0);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_3, 0, 0);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 0, 0);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 0, 0);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_3, 0, 0);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 0, 0);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 0, 0);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_3, 0, 0);
 
     NARC_dtor(v1);
 }
 
-static void OpeningCutscene_Battle_LoadStarterBg(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_LoadStarterBg(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene)
 {
     u8 v0;
     NARC *v1;
 
-    OpeningCutscene_Battle_SetStarterBg(cutsceneWork);
+    OpeningCutscene_Battle_SetStarterBg(cutscene);
 
     v1 = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
 
     Graphics_LoadPaletteFromOpenNARC(v1, 72, 0, 0, 0, HEAP_ID_OPENING);
     Graphics_LoadPaletteFromOpenNARC(v1, 72, 4, 0, 0, HEAP_ID_OPENING);
 
-    battleWork->unk_240 = Heap_Alloc(HEAP_ID_OPENING, 0x200);
+    battleScene->unk_240 = Heap_Alloc(HEAP_ID_OPENING, 0x200);
 
-    MI_CpuCopy16((void *)HW_BG_PLTT, battleWork->unk_240, 0x200);
-    MI_CpuClear16(battleWork->unk_240, 2);
+    MI_CpuCopy16((void *)HW_BG_PLTT, battleScene->unk_240, 0x200);
+    MI_CpuClear16(battleScene->unk_240, 2);
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 73, battleWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 76, battleWork->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 73, battleWork->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 76, battleWork->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 73, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 76, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 73, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 76, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 74, battleWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 77, battleWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 74, battleWork->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 77, battleWork->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 74, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 77, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 74, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 77, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 75, battleWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 78, battleWork->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 75, battleWork->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 78, battleWork->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 75, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 78, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 75, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 78, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
 
     MI_CpuClear16((void *)HW_BG_PLTT, 2);
     MI_CpuClear16((void *)HW_DB_BG_PLTT, 2);
 
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 0, -128);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 0, -200);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_3, 0, -152);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 0, 128);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 0, 0x18 * 8);
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_3, 0, 0x16 * 8);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 0, -128);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 0, -200);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_3, 0, -152);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 0, 128);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 0, 0x18 * 8);
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_3, 0, 0x16 * 8);
 
     NARC_dtor(v1);
 }
 
-static void OpeningCutscene_Battle_LoadLightningBg(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_LoadLightningBg(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene)
 {
     u8 v0;
     NARC *v1;
 
-    OpeningCutscene_Battle_SetLightningBg(cutsceneWork);
+    OpeningCutscene_Battle_SetLightningBg(cutscene);
 
     v1 = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 79, battleWork->bgConfig, 0, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 80, battleWork->bgConfig, 0, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 81, battleWork->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 82, battleWork->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 79, battleScene->bgConfig, 0, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 80, battleScene->bgConfig, 0, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 81, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 82, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
 
     NARC_dtor(v1);
 }
 
-static void OpeningCutscene_Battle_SetBg(OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_SetBg(OpeningCutsceneBattleScene *battleScene)
 {
     if (gSystem.whichScreenIs3D == DS_SCREEN_MAIN) {
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 3, 0);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 3, 0);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_3, 3, 0);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 3, 256);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 3, 256);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_3, 3, 256);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 3, 0);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 3, 0);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_3, 3, 0);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 3, 256);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 3, 256);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_3, 3, 256);
 
         Bg_SetPriority(BG_LAYER_MAIN_1, 1);
         Bg_SetPriority(BG_LAYER_MAIN_2, 2);
@@ -1677,12 +1641,12 @@ static void OpeningCutscene_Battle_SetBg(OpeningCutscene_BattleWork *battleWork)
         Bg_SetPriority(BG_LAYER_SUB_2, 2);
         Bg_SetPriority(BG_LAYER_SUB_3, 0);
     } else {
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 3, 256);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 3, 256);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_3, 3, 256);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 3, 0);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 3, 0);
-        Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_3, 3, 0);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 3, 256);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 3, 256);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_3, 3, 256);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 3, 0);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 3, 0);
+        Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_3, 3, 0);
 
         Bg_SetPriority(BG_LAYER_MAIN_1, 1);
         Bg_SetPriority(BG_LAYER_MAIN_2, 2);
@@ -1692,153 +1656,149 @@ static void OpeningCutscene_Battle_SetBg(OpeningCutscene_BattleWork *battleWork)
         Bg_SetPriority(BG_LAYER_SUB_3, 0);
     }
 
-    ov77_021D636C(battleWork->spriteWork, 0);
+    ov77_021D636C(battleScene->spriteManager, 0);
 }
 
-static void OpeningCutscene_Battle_Load3DTextures(OpeningCutscene_BattleWork *battleWork, int param1)
+static void OpeningCutscene_Battle_Load3DTextures(OpeningCutsceneBattleScene *battleScene, int narcTableIdx)
 {
-    battleWork->g3dData.unk_00 = NARC_AllocAndReadWholeMemberByIndexPair(NARC_INDEX_DEMO__TITLE__OP_DEMO, Unk_ov77_021D7458[param1], 76);
-    battleWork->g3dData.unk_04 = NNS_G3dGetTex((NNSG3dResFileHeader *)battleWork->g3dData.unk_00);
+    battleScene->g3dData.unk_00 = NARC_AllocAndReadWholeMemberByIndexPair(NARC_INDEX_DEMO__TITLE__OP_DEMO, sOpeningCutsceneNarcTextureTable[narcTableIdx], 76);
+    battleScene->g3dData.unk_04 = NNS_G3dGetTex((NNSG3dResFileHeader *)battleScene->g3dData.unk_00);
 
-    {
-        BOOL v0;
+    BOOL v0;
 
-        v0 = Easy3D_UploadTextureToVRAM(battleWork->g3dData.unk_04);
-        GF_ASSERT(v0);
-    }
+    v0 = Easy3D_UploadTextureToVRAM(battleScene->g3dData.unk_04);
+    GF_ASSERT(v0);
 
-    {
-        u8 *v1;
-        u32 v2;
+    u8 *v1;
+    u32 v2;
 
-        GF_ASSERT(battleWork->g3dData.unk_04->texInfo.ofsTex != 0);
+    GF_ASSERT(battleScene->g3dData.unk_04->texInfo.ofsTex != 0);
 
-        v1 = (u8 *)battleWork->g3dData.unk_04 + battleWork->g3dData.unk_04->texInfo.ofsTex;
-        v2 = (u32)(v1 - (u8 *)battleWork->g3dData.unk_00);
+    v1 = (u8 *)battleScene->g3dData.unk_04 + battleScene->g3dData.unk_04->texInfo.ofsTex;
+    v2 = (u32)(v1 - (u8 *)battleScene->g3dData.unk_00);
 
-        Heap_Realloc(battleWork->g3dData.unk_00, v2);
-    }
+    Heap_Realloc(battleScene->g3dData.unk_00, v2);
 }
 
-static void OpeningCutscene_Battle_Load3DModel(OpeningCutscene_BattleWork *battleWork, int param1, int param2, int param3)
+static void OpeningCutscene_Battle_Load3DModel(OpeningCutsceneBattleScene *battleScene, int tableIdx, int begin, int end)
 {
-    u8 v0;
-    NARC *v1;
-    BOOL v2;
-    NNSG3dResMdlSet *v3;
-    NNSG3dResMdl *v4;
+    u8 i;
+    NARC *narc;
+    BOOL textureBindSuccess;
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
 
-    if (param3 > 6) {
-        param3 = 6;
+    if (end > 6) {
+        end = 6;
     }
 
-    v1 = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
+    narc = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
 
-    for (v0 = param2; v0 < param3; v0++) {
-        if (Unk_ov77_021D779C[param1][v0] == 0) {
+    for (i = begin; i < end; i++) {
+        if (gOpeningCutsceneNarcModelTable[tableIdx][i] == 0) {
             break;
         }
 
-        battleWork->g3dData.unk_0C[v0].unk_54 = NARC_AllocAndReadWholeMember(v1, Unk_ov77_021D779C[param1][v0], 76);
+        battleScene->g3dData.unk_0C[i].unk_54 = NARC_AllocAndReadWholeMember(narc, gOpeningCutsceneNarcModelTable[tableIdx][i], 76);
 
-        v2 = Easy3D_BindTextureToResource(battleWork->g3dData.unk_0C[v0].unk_54, battleWork->g3dData.unk_04);
-        GF_ASSERT(v2);
+        textureBindSuccess = Easy3D_BindTextureToResource(battleScene->g3dData.unk_0C[i].unk_54, battleScene->g3dData.unk_04);
+        GF_ASSERT(textureBindSuccess);
 
-        v3 = NNS_G3dGetMdlSet(battleWork->g3dData.unk_0C[v0].unk_54);
-        GF_ASSERT(v3->dict.numEntry == 1);
+        modelSet = NNS_G3dGetMdlSet(battleScene->g3dData.unk_0C[i].unk_54);
+        GF_ASSERT(modelSet->dict.numEntry == 1);
 
-        v4 = NNS_G3dGetMdlByIdx(NNS_G3dGetMdlSet(battleWork->g3dData.unk_0C[v0].unk_54), 0);
-        GF_ASSERT(v4);
+        model = NNS_G3dGetMdlByIdx(NNS_G3dGetMdlSet(battleScene->g3dData.unk_0C[i].unk_54), 0);
+        GF_ASSERT(model);
 
-        NNS_G3dRenderObjInit(&battleWork->g3dData.unk_0C[v0].unk_00, v4);
-        NNS_G3dMdlUseGlbDiff(v4);
-        NNS_G3dMdlUseGlbAmb(v4);
-        NNS_G3dMdlUseGlbSpec(v4);
-        NNS_G3dMdlUseGlbEmi(v4);
-        NNS_G3dMdlUseGlbLightEnableFlag(v4);
+        NNS_G3dRenderObjInit(&battleScene->g3dData.unk_0C[i].unk_00, model);
+        NNS_G3dMdlUseGlbDiff(model);
+        NNS_G3dMdlUseGlbAmb(model);
+        NNS_G3dMdlUseGlbSpec(model);
+        NNS_G3dMdlUseGlbEmi(model);
+        NNS_G3dMdlUseGlbLightEnableFlag(model);
 
-        battleWork->g3dData.unk_21C++;
+        battleScene->g3dData.unk_21C++;
     }
 
-    NARC_dtor(v1);
+    NARC_dtor(narc);
 }
 
-static void OpeningCutscene_Battle_Load3DCamera(OpeningCutscene_BattleWork *battleWork, int param1)
+static void OpeningCutscene_Battle_Load3DCamera(OpeningCutsceneBattleScene *battleScene, int unused)
 {
-    battleWork->g3dData.camera = Camera_Alloc(HEAP_ID_OPENING);
+    battleScene->g3dData.camera = Camera_Alloc(HEAP_ID_OPENING);
 
     {
         VecFx32 v0 = { 0, 0, FX32_ONE * 16 * 6 };
 
-        Camera_InitWithTarget(&v0, Unk_ov77_021D74FC.distance, &Unk_ov77_021D74FC.cameraAngle, Unk_ov77_021D74FC.fovY, Unk_ov77_021D74FC.projectionMtx, 0, battleWork->g3dData.camera);
-        Camera_SetFOV(0x981, battleWork->g3dData.camera);
+        Camera_InitWithTarget(&v0, sOpeningCutsceneCameraConfig.distance, &sOpeningCutsceneCameraConfig.cameraAngle, sOpeningCutsceneCameraConfig.fovY, sOpeningCutsceneCameraConfig.projectionMtx, 0, battleScene->g3dData.camera);
+        Camera_SetFOV(0x981, battleScene->g3dData.camera);
 
         {
             VecFx32 v1 = { 0, FX32_ONE * 16 * 5, 0 };
-            Camera_Move(&v1, battleWork->g3dData.camera);
+            Camera_Move(&v1, battleScene->g3dData.camera);
         }
 
-        Camera_SetAsActive(battleWork->g3dData.camera);
+        Camera_SetAsActive(battleScene->g3dData.camera);
     }
 }
 
-static void OpeningCutscene_Battle_Load3D(OpeningCutscene_BattleWork *battleWork, int param1)
+static void OpeningCutscene_Battle_Load3D(OpeningCutsceneBattleScene *battleScene, int tableIdx)
 {
-    OpeningCutscene_Battle_Load3DTextures(battleWork, param1);
-    OpeningCutscene_Battle_Load3DModel(battleWork, param1, 0, 6);
-    OpeningCutscene_Battle_Load3DCamera(battleWork, param1);
+    OpeningCutscene_Battle_Load3DTextures(battleScene, tableIdx);
+    OpeningCutscene_Battle_Load3DModel(battleScene, tableIdx, 0, 6);
+    OpeningCutscene_Battle_Load3DCamera(battleScene, tableIdx);
 
-    battleWork->load3DDone = TRUE;
+    battleScene->load3DDone = TRUE;
 }
 
-static BOOL OpeningCutscene_Battle_Load3DMap(OpeningCutscene_BattleWork *battleWork, int param1)
+static BOOL OpeningCutscene_Battle_Load3DMap(OpeningCutsceneBattleScene *battleScene, int tableIdx)
 {
-    if (param1 == 0) {
-        switch (battleWork->unk_09) {
+    if (tableIdx == 0) {
+        switch (battleScene->unk_09) {
         case 0:
-            battleWork->unk_05 = 1;
-            OpeningCutscene_Battle_Load3DTextures(battleWork, param1);
-            OpeningCutscene_Battle_Load3DCamera(battleWork, param1);
+            battleScene->unk_05 = 1;
+            OpeningCutscene_Battle_Load3DTextures(battleScene, tableIdx);
+            OpeningCutscene_Battle_Load3DCamera(battleScene, tableIdx);
             break;
         case 1:
-            OpeningCutscene_Battle_Load3DModel(battleWork, param1, 0, 1);
+            OpeningCutscene_Battle_Load3DModel(battleScene, tableIdx, 0, 1);
             break;
         case 2:
         default:
-            OpeningCutscene_Battle_Load3DModel(battleWork, param1, 1, 6);
-            battleWork->unk_09 = 0;
-            battleWork->unk_05 = 0;
-            battleWork->load3DDone = TRUE;
+            OpeningCutscene_Battle_Load3DModel(battleScene, tableIdx, 1, 6);
+            battleScene->unk_09 = 0;
+            battleScene->unk_05 = 0;
+            battleScene->load3DDone = TRUE;
             return 1;
         }
     } else {
-        switch (battleWork->unk_09) {
+        switch (battleScene->unk_09) {
         case 0:
-            battleWork->unk_05 = 1;
-            OpeningCutscene_Battle_Load3DTextures(battleWork, param1);
-            OpeningCutscene_Battle_Load3DCamera(battleWork, param1);
+            battleScene->unk_05 = 1;
+            OpeningCutscene_Battle_Load3DTextures(battleScene, tableIdx);
+            OpeningCutscene_Battle_Load3DCamera(battleScene, tableIdx);
             break;
         case 1:
-            OpeningCutscene_Battle_Load3DModel(battleWork, param1, 0, 2);
+            OpeningCutscene_Battle_Load3DModel(battleScene, tableIdx, 0, 2);
             break;
         case 2:
-            OpeningCutscene_Battle_Load3DModel(battleWork, param1, 2, 4);
+            OpeningCutscene_Battle_Load3DModel(battleScene, tableIdx, 2, 4);
             break;
         case 3:
         default:
-            OpeningCutscene_Battle_Load3DModel(battleWork, param1, 4, 6);
-            battleWork->unk_09 = 0;
-            battleWork->unk_05 = 0;
-            battleWork->load3DDone = 1;
+            OpeningCutscene_Battle_Load3DModel(battleScene, tableIdx, 4, 6);
+            battleScene->unk_09 = 0;
+            battleScene->unk_05 = 0;
+            battleScene->load3DDone = TRUE;
             return 1;
         }
     }
 
-    battleWork->unk_09++;
+    battleScene->unk_09++;
     return 0;
 }
 
-static void OpeningCutscene_Battle_Draw3D(OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_Draw3D(OpeningCutsceneBattleScene *battleScene)
 {
     u8 v0;
     MtxFx33 v1 = { FX32_ONE, 0, 0, 0, FX32_ONE, 0, 0, 0, FX32_ONE };
@@ -1850,14 +1810,14 @@ static void OpeningCutscene_Battle_Draw3D(OpeningCutscene_BattleWork *battleWork
     G3_ResetG3X();
     Camera_ComputeViewMatrix();
 
-    if (battleWork->unk_25C == 1) {
-        for (v0 = 0; v0 < battleWork->g3dData.unk_21C; v0++) {
+    if (battleScene->unk_25C == 1) {
+        for (v0 = 0; v0 < battleScene->g3dData.unk_21C; v0++) {
             DC_FlushAll();
-            Easy3D_DrawRenderObj(&battleWork->g3dData.unk_0C[v0].unk_00, &v3, &v1, &v2);
+            Easy3D_DrawRenderObj(&battleScene->g3dData.unk_0C[v0].unk_00, &v3, &v1, &v2);
         }
     }
 
-    if (battleWork->unk_25D == 1) {
+    if (battleScene->unk_25D == 1) {
         NNS_G3dGeFlushBuffer();
         G3_ResetG3X();
         ParticleSystem_DrawAll();
@@ -1867,15 +1827,15 @@ static void OpeningCutscene_Battle_Draw3D(OpeningCutscene_BattleWork *battleWork
     G3_RequestSwapBuffers(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
 }
 
-static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork, const int frameNum)
+static BOOL OpeningCutscene_Battle_Main(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene, const int frameNum)
 {
-    u8 *sceneState = &(battleWork->sceneState);
+    u8 *sceneState = &(battleScene->sceneState);
 
-    if (!battleWork->unk_07) {
-        ov77_021D6BA0(battleWork->unk_18, battleWork->unk_244);
+    if (!battleScene->unk_07) {
+        ov77_021D6BA0(battleScene->unk_18, battleScene->unk_244);
     }
 
-    battleWork->unk_07 = (battleWork->unk_07 + 1) % battleWork->unk_08;
+    battleScene->unk_07 = (battleScene->unk_07 + 1) % battleScene->unk_08;
 
     switch (*sceneState) {
     case BATTLE_SCENE_STATE_POKEMON_LOGO_APPEAR:
@@ -1892,12 +1852,12 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
     case BATTLE_SCENE_STATE_POKEMON_LOGO_WAIT_FADE_IN:
         if ((BrightnessController_IsTransitionComplete(BRIGHTNESS_MAIN_SCREEN) == TRUE) && (frameNum == 700)) {
             Bg_ToggleLayer(BG_LAYER_MAIN_0, 1);
-            ov77_021D6CD0(battleWork->unk_1C, 9);
-            ov77_021D6CD0(battleWork->unk_1C, 10);
-            ov77_021D6CD0(battleWork->unk_1C, 11);
+            ov77_021D6CD0(battleScene->unk_1C, 9);
+            ov77_021D6CD0(battleScene->unk_1C, 10);
+            ov77_021D6CD0(battleScene->unk_1C, 11);
             G2_SetBlendAlpha(0, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3, 0, 0);
-            battleWork->unk_25D = 1;
-            ov77_021D6050(battleWork->spriteWork, TRUE);
+            battleScene->unk_25D = 1;
+            ov77_021D6050(battleScene->spriteManager, TRUE);
             (*sceneState)++;
         }
         break;
@@ -1908,17 +1868,17 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
 
         if (frameNum == (785 + 5)) {
             GF_ASSERT(IsScreenFadeDone() == TRUE);
-            battleWork->unk_247 = (1 << 2);
-            battleWork->unk_248 = (1 << 3);
+            battleScene->unk_247 = (1 << 2);
+            battleScene->unk_248 = (1 << 3);
             StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_WHITE, 4, 1, HEAP_ID_OPENING);
         }
 
         if (frameNum == 945 - 1) {
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, 0);
-            battleWork->unk_25B = 1;
-            battleWork->unk_25D = 0;
-            battleWork->unk_25C = 1;
-            GF_ASSERT(ParticleSystem_GetActiveEmitterCount(ov77_021D6CBC(battleWork->unk_1C)) == 0);
+            battleScene->unk_25B = 1;
+            battleScene->unk_25D = 0;
+            battleScene->unk_25C = 1;
+            GF_ASSERT(ParticleSystem_GetActiveEmitterCount(ov77_021D6CBC(battleScene->unk_1C)) == 0);
         }
 
         if (frameNum == 945) {
@@ -1928,15 +1888,15 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         if (frameNum >= 975) {
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, 1);
             StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_WHITE, 18, 1, HEAP_ID_OPENING);
-            battleWork->unk_08 = 16;
+            battleScene->unk_08 = 16;
             (*sceneState)++;
         }
         break;
     case BATTLE_SCENE_STATE_POKEMON_LOGO_SPARKLES:
         if (1) {
-            OpeningCutscene_Battle_Update3DMap(cutsceneWork, battleWork, frameNum);
-            OpeningCutscene_Battle_UpdateCamera(battleWork, frameNum);
-            ov77_021D6530(battleWork->spriteWork, frameNum);
+            OpeningCutscene_Battle_Update3DMap(cutscene, battleScene, frameNum);
+            OpeningCutscene_Battle_UpdateCamera(battleScene, frameNum);
+            ov77_021D6530(battleScene->spriteManager, frameNum);
 
             if (frameNum == ((40 * 30 - 15) + 6)) {
                 (void)0;
@@ -1946,8 +1906,8 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
                 (void)0;
             }
 
-            ov77_021D60E0(battleWork->spriteWork, frameNum);
-            ov77_021D61B8(battleWork->spriteWork, frameNum);
+            ov77_021D60E0(battleScene->spriteManager, frameNum);
+            ov77_021D61B8(battleScene->spriteManager, frameNum);
 
             if (frameNum >= 1576) {
                 StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE, 18, 1, HEAP_ID_OPENING);
@@ -1957,18 +1917,18 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
 
         break;
     case BATTLE_SCENE_STATE_FADE_TO_TRAINERS:
-        OpeningCutscene_Battle_UpdateCamera(battleWork, frameNum);
-        ov77_021D6530(battleWork->spriteWork, frameNum);
-        ov77_021D60E0(battleWork->spriteWork, frameNum);
-        ov77_021D61B8(battleWork->spriteWork, frameNum);
+        OpeningCutscene_Battle_UpdateCamera(battleScene, frameNum);
+        ov77_021D6530(battleScene->spriteManager, frameNum);
+        ov77_021D60E0(battleScene->spriteManager, frameNum);
+        ov77_021D61B8(battleScene->spriteManager, frameNum);
 
         if (IsScreenFadeDone() && (frameNum >= 1600)) {
             Bg_ToggleLayer(BG_LAYER_SUB_0, 0);
-            ov77_021D6000(battleWork->spriteWork, battleWork->unk_18);
-            battleWork->unk_244 = 1;
-            OpeningCutscene_Battle_LoadTrainerBG(cutsceneWork, battleWork);
-            ov77_021D603C(battleWork->spriteWork, 1, 1);
-            ov77_021D603C(battleWork->spriteWork, 2, 1);
+            ov77_021D6000(battleScene->spriteManager, battleScene->unk_18);
+            battleScene->unk_244 = 1;
+            OpeningCutscene_Battle_LoadTrainerBG(cutscene, battleScene);
+            ov77_021D603C(battleScene->spriteManager, 1, 1);
+            ov77_021D603C(battleScene->spriteManager, 2, 1);
 
             Bg_ToggleLayer(BG_LAYER_MAIN_1, 1);
             Bg_ToggleLayer(BG_LAYER_MAIN_2, 1);
@@ -1976,31 +1936,31 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
             Bg_ToggleLayer(BG_LAYER_SUB_1, 1);
             Bg_ToggleLayer(BG_LAYER_SUB_2, 1);
             Bg_ToggleLayer(BG_LAYER_SUB_3, 1);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 0, 256);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 3, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 0, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 3, 256);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_3, 0, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_3, 3, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 0, 256);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 3, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 0, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 3, 256);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_3, 0, 0);
-            Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_3, 3, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 0, 256);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 3, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 0, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 3, 256);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_3, 0, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_3, 3, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 0, 256);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 3, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 0, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 3, 256);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_3, 0, 0);
+            Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_3, 3, 0);
 
-            battleWork->unk_264 += 0;
-            battleWork->unk_260 = 256 << FX32_SHIFT;
-            battleWork->unk_24A = 0;
-            battleWork->unk_24C = 255;
-            battleWork->unk_24E = 32;
-            battleWork->unk_250 = 159;
-            battleWork->unk_252 = 0;
-            battleWork->unk_254 = 255;
-            battleWork->unk_256 = 32;
-            battleWork->unk_258 = 159;
-            battleWork->unk_245 = 1;
-            battleWork->unk_06 = 0;
+            battleScene->unk_264 += 0;
+            battleScene->unk_260 = 256 << FX32_SHIFT;
+            battleScene->unk_24A = 0;
+            battleScene->unk_24C = 255;
+            battleScene->unk_24E = 32;
+            battleScene->unk_250 = 159;
+            battleScene->unk_252 = 0;
+            battleScene->unk_254 = 255;
+            battleScene->unk_256 = 32;
+            battleScene->unk_258 = 159;
+            battleScene->unk_245 = 1;
+            battleScene->unk_06 = 0;
 
             G2_BlendNone();
             G2S_BlendNone();
@@ -2009,32 +1969,32 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_TRAINERS:
-        OpeningCutscene_Battle_ScrollCity(battleWork);
-        ov77_021D607C(battleWork->spriteWork);
+        OpeningCutscene_Battle_ScrollCity(battleScene);
+        ov77_021D607C(battleScene->spriteManager);
 
         if (IsScreenFadeDone()) {
             if (frameNum >= (62 * 30 - 15 - 15)) {
-                Bg_ScheduleScroll(battleWork->bgConfig, 3, 0, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 3, 3, 256);
-                Bg_ScheduleScroll(battleWork->bgConfig, 7, 0, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 7, 3, 256);
-                Bg_ScheduleScroll(battleWork->bgConfig, 2, 0, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 2, 3, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 6, 0, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 6, 3, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 3, 0, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 3, 3, 256);
+                Bg_ScheduleScroll(battleScene->bgConfig, 7, 0, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 7, 3, 256);
+                Bg_ScheduleScroll(battleScene->bgConfig, 2, 0, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 2, 3, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 6, 0, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 6, 3, 0);
 
-                battleWork->unk_248 = (1 << 1) | (1 << 5);
-                battleWork->unk_246 = 1;
+                battleScene->unk_248 = (1 << 1) | (1 << 5);
+                battleScene->unk_246 = 1;
 
-                ov77_021D603C(battleWork->spriteWork, 1, 0);
-                ov77_021D603C(battleWork->spriteWork, 2, 0);
+                ov77_021D603C(battleScene->spriteManager, 1, 0);
+                ov77_021D603C(battleScene->spriteManager, 2, 0);
                 (*sceneState)++;
             }
         }
         break;
     case BATTLE_SCENE_STATE_PREPARE_THROW_POKE_BALL:
-        OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleWork);
-        OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleWork, frameNum);
+        OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleScene);
+        OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleScene, frameNum);
 
         if (frameNum == (64 * 30 - 15 - 15 - 45)) {
             StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
@@ -2042,33 +2002,33 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_FADE_TO_THROW_POKE_BALL:
-        OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleWork);
-        OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleWork, frameNum);
+        OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleScene);
+        OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleScene, frameNum);
 
         if (IsScreenFadeDone()) {
-            battleWork->unk_247 = (1 << 1) | (1 << 5);
-            battleWork->unk_248 = (1 << 2) | (1 << 6);
-            Bg_ScheduleScroll(battleWork->bgConfig, 1, 0, 0);
-            Bg_ScheduleScroll(battleWork->bgConfig, 1, 3, 0);
-            Bg_ScheduleScroll(battleWork->bgConfig, 5, 0, 0);
-            Bg_ScheduleScroll(battleWork->bgConfig, 5, 3, 0);
+            battleScene->unk_247 = (1 << 1) | (1 << 5);
+            battleScene->unk_248 = (1 << 2) | (1 << 6);
+            Bg_ScheduleScroll(battleScene->bgConfig, 1, 0, 0);
+            Bg_ScheduleScroll(battleScene->bgConfig, 1, 3, 0);
+            Bg_ScheduleScroll(battleScene->bgConfig, 5, 0, 0);
+            Bg_ScheduleScroll(battleScene->bgConfig, 5, 3, 0);
             StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
             (*sceneState)++;
         }
         break;
     case BATTLE_SCENE_STATE_THROW_POKE_BALL:
-        OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleWork);
-        OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleWork, frameNum);
-        ov77_021D6470(battleWork->spriteWork, frameNum);
+        OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleScene);
+        OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleScene, frameNum);
+        ov77_021D6470(battleScene->spriteManager, frameNum);
 
         if (IsScreenFadeDone()) {
             if (frameNum == (65 * 30 - 15 - 15 - 45 - 15)) {
-                Bg_ScheduleScroll(battleWork->bgConfig, 1, 0, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 1, 3, 256);
-                Bg_ScheduleScroll(battleWork->bgConfig, 5, 0, 0);
-                Bg_ScheduleScroll(battleWork->bgConfig, 5, 3, 256);
-                ov77_021D603C(battleWork->spriteWork, 11, 1);
-                ov77_021D603C(battleWork->spriteWork, 12, 1);
+                Bg_ScheduleScroll(battleScene->bgConfig, 1, 0, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 1, 3, 256);
+                Bg_ScheduleScroll(battleScene->bgConfig, 5, 0, 0);
+                Bg_ScheduleScroll(battleScene->bgConfig, 5, 3, 256);
+                ov77_021D603C(battleScene->spriteManager, 11, 1);
+                ov77_021D603C(battleScene->spriteManager, 12, 1);
             } else if (frameNum >= (1935 - 15)) {
                 StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE, 4, 1, HEAP_ID_OPENING);
                 (*sceneState)++;
@@ -2076,31 +2036,31 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_THROW_POKEBALL_FADE_OUT:
-        ov77_021D6470(battleWork->spriteWork, frameNum);
+        ov77_021D6470(battleScene->spriteManager, frameNum);
 
         if (IsScreenFadeDone()) {
             StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_WHITE, 64, 1, HEAP_ID_OPENING);
-            ov77_021D603C(battleWork->spriteWork, 11, 0);
-            ov77_021D603C(battleWork->spriteWork, 12, 0);
-            ov77_021D603C(battleWork->spriteWork, 13, 1);
-            ov77_021D603C(battleWork->spriteWork, 14, 1);
-            ov77_021D603C(battleWork->spriteWork, 15, 1);
-            ov77_021D603C(battleWork->spriteWork, 16, 1);
-            ov77_021D636C(battleWork->spriteWork, 0);
-            OpeningCutscene_Battle_LoadStarterBg(cutsceneWork, battleWork);
+            ov77_021D603C(battleScene->spriteManager, 11, 0);
+            ov77_021D603C(battleScene->spriteManager, 12, 0);
+            ov77_021D603C(battleScene->spriteManager, 13, 1);
+            ov77_021D603C(battleScene->spriteManager, 14, 1);
+            ov77_021D603C(battleScene->spriteManager, 15, 1);
+            ov77_021D603C(battleScene->spriteManager, 16, 1);
+            ov77_021D636C(battleScene->spriteManager, 0);
+            OpeningCutscene_Battle_LoadStarterBg(cutscene, battleScene);
             gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
             GXLayers_SwapDisplay();
-            OpeningCutscene_Battle_SetBg(battleWork);
-            battleWork->unk_246 = 1;
+            OpeningCutscene_Battle_SetBg(battleScene);
+            battleScene->unk_246 = 1;
             (*sceneState)++;
         } else {
-            OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleWork);
-            OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleWork, frameNum);
+            OpeningCutscene_Battle_ScrollPokeBallThrowBackground(battleScene);
+            OpeningCutscene_Battle_ScrollPokeBallThrowHand(battleScene, frameNum);
         }
         break;
     case BATTLE_SCENE_STATE_FADE_IN_TO_STARTERS:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
-        OpeningCutscene_Battle_SlideInPokemon(battleWork, frameNum);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
+        OpeningCutscene_Battle_SlideInPokemon(battleScene, frameNum);
 
         if (IsScreenFadeDone()) {
             if (frameNum >= (1995 + 15)) {
@@ -2110,7 +2070,7 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_FADE_TO_SHOW_STARTER:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
             G2_SetBlendAlpha(GX_BLEND_PLANEMASK_NONE, GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, 0, 0);
@@ -2120,23 +2080,23 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_SHOW_TOP_SCREEN_STARTER:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
-            if (ov77_021D6E78(battleWork->unk_1C, 0, frameNum)) {
+            if (ov77_021D6E78(battleScene->unk_1C, 0, frameNum)) {
                 StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
                 (*sceneState)++;
             }
         }
         break;
     case BATTLE_SCENE_STATE_FADE_OUT_TOP_SCREEN_STARTER:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
             if (1) {
                 gSystem.whichScreenIs3D = DS_SCREEN_SUB;
                 GXLayers_SwapDisplay();
-                OpeningCutscene_Battle_SetBg(battleWork);
+                OpeningCutscene_Battle_SetBg(battleScene);
 
                 StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
                 (*sceneState)++;
@@ -2144,43 +2104,43 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_SHOW_BOTTOM_SCREEN_STARTER:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
             if (frameNum >= (2085 + 15 + 30)) {
-                if (ov77_021D6E78(battleWork->unk_1C, 1, frameNum)) {
+                if (ov77_021D6E78(battleScene->unk_1C, 1, frameNum)) {
                     StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
-                    battleWork->unk_0C = 0;
+                    battleScene->unk_0C = 0;
                     (*sceneState)++;
                 }
             }
         }
         break;
     case BATTLE_SCENE_STATE_FADE_OUT_STARTERS:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
-            MI_CpuCopy16(battleWork->unk_240, (void *)HW_BG_PLTT, 0x200);
+            MI_CpuCopy16(battleScene->unk_240, (void *)HW_BG_PLTT, 0x200);
 
             gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
             GXLayers_SwapDisplay();
 
-            OpeningCutscene_Battle_LoadLightningBg(cutsceneWork, battleWork);
-            OpeningCutscene_Battle_SetBg(battleWork);
-            ov77_021D636C(battleWork->spriteWork, 1);
+            OpeningCutscene_Battle_LoadLightningBg(cutscene, battleScene);
+            OpeningCutscene_Battle_SetBg(battleScene);
+            ov77_021D636C(battleScene->spriteManager, 1);
 
-            Bg_ScheduleScroll(battleWork->bgConfig, 1, 0, -60);
-            Bg_ScheduleScroll(battleWork->bgConfig, 2, 0, -60);
-            Bg_ScheduleScroll(battleWork->bgConfig, 3, 0, -60);
-            Bg_ScheduleScroll(battleWork->bgConfig, 5, 0, 60);
-            Bg_ScheduleScroll(battleWork->bgConfig, 6, 0, 60);
-            Bg_ScheduleScroll(battleWork->bgConfig, 7, 0, 60);
+            Bg_ScheduleScroll(battleScene->bgConfig, 1, 0, -60);
+            Bg_ScheduleScroll(battleScene->bgConfig, 2, 0, -60);
+            Bg_ScheduleScroll(battleScene->bgConfig, 3, 0, -60);
+            Bg_ScheduleScroll(battleScene->bgConfig, 5, 0, 60);
+            Bg_ScheduleScroll(battleScene->bgConfig, 6, 0, 60);
+            Bg_ScheduleScroll(battleScene->bgConfig, 7, 0, 60);
             StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 16, 1, HEAP_ID_OPENING);
             (*sceneState)++;
         }
         break;
     case BATTLE_SCENE_STATE_FADE_IN_STARTERS2_TOP_SCREEN:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
             StartScreenFade(FADE_SUB_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 16, 1, HEAP_ID_OPENING);
@@ -2188,15 +2148,15 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_FADE_IN_STARTERS2_BOTTOM_SCREEN:
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
             if (frameNum >= (2200 + 15)) {
-                OpeningCutscene_Battle_ScrollStarterAttack(battleWork);
+                OpeningCutscene_Battle_ScrollStarterAttack(battleScene);
             }
 
             if (frameNum >= ((2200 + 15) + 1)) {
-                battleWork->unk_247 |= (1 << 0) | (1 << 4);
+                battleScene->unk_247 |= (1 << 0) | (1 << 4);
 
                 StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE, 6, 1, HEAP_ID_OPENING);
                 (*sceneState)++;
@@ -2204,8 +2164,8 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
         }
         break;
     case BATTLE_SCENE_STATE_STARTERS2_FLASH:
-        OpeningCutscene_Battle_ScrollStarterAttack(battleWork);
-        ov77_021D6290(battleWork->spriteWork, 16 << FX32_SHIFT);
+        OpeningCutscene_Battle_ScrollStarterAttack(battleScene);
+        ov77_021D6290(battleScene->spriteManager, 16 << FX32_SHIFT);
 
         if (IsScreenFadeDone()) {
             gSystem.whichScreenIs3D = DS_SCREEN_SUB;
@@ -2221,196 +2181,196 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, Openi
     return 0;
 }
 
-static void OpeningCutscene_Battle_ScrollCity(OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_ScrollCity(OpeningCutsceneBattleScene *battleScene)
 {
-    battleWork->unk_260 += 0x280;
-    battleWork->unk_264 += 0x110;
+    battleScene->unk_260 += 0x280;
+    battleScene->unk_264 += 0x110;
 
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_1, 3, -(battleWork->unk_264 >> FX32_SHIFT));
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_MAIN_2, 3, -(battleWork->unk_260 >> FX32_SHIFT));
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_1, 3, -(battleScene->unk_264 >> FX32_SHIFT));
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_MAIN_2, 3, -(battleScene->unk_260 >> FX32_SHIFT));
 
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_1, 3, -(battleWork->unk_264 >> FX32_SHIFT));
-    Bg_SetOffset(battleWork->bgConfig, BG_LAYER_SUB_2, 3, -(battleWork->unk_260 >> FX32_SHIFT));
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_1, 3, -(battleScene->unk_264 >> FX32_SHIFT));
+    Bg_SetOffset(battleScene->bgConfig, BG_LAYER_SUB_2, 3, -(battleScene->unk_260 >> FX32_SHIFT));
 
-    battleWork->unk_0C = 0;
+    battleScene->unk_0C = 0;
 }
 
-static void OpeningCutscene_Battle_ScrollPokeBallThrowBackground(OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_ScrollPokeBallThrowBackground(OpeningCutsceneBattleScene *battleScene)
 {
-    Bg_ScheduleScroll(battleWork->bgConfig, 3, 1, 16);
-    Bg_ScheduleScroll(battleWork->bgConfig, 7, 1, -16);
+    Bg_ScheduleScroll(battleScene->bgConfig, 3, 1, 16);
+    Bg_ScheduleScroll(battleScene->bgConfig, 7, 1, -16);
 }
 
-static void OpeningCutscene_Battle_ScrollPokeBallThrowHand(OpeningCutscene_BattleWork *battleWork, int frameNum)
+static void OpeningCutscene_Battle_ScrollPokeBallThrowHand(OpeningCutsceneBattleScene *battleScene, int frameNum)
 {
     if (frameNum == (65 * 30 - 15 - 15 - 45 - 15)) {
         G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
         G2_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
 
-        battleWork->unk_24A = 0;
-        battleWork->unk_24C = 255;
-        battleWork->unk_24E = 0;
-        battleWork->unk_250 = 8 * 0x11;
+        battleScene->unk_24A = 0;
+        battleScene->unk_24C = 255;
+        battleScene->unk_24E = 0;
+        battleScene->unk_250 = 8 * 0x11;
 
-        G2_SetWnd0Position(battleWork->unk_24A, battleWork->unk_24E, battleWork->unk_24C, battleWork->unk_250);
+        G2_SetWnd0Position(battleScene->unk_24A, battleScene->unk_24E, battleScene->unk_24C, battleScene->unk_250);
         GX_SetVisibleWnd(GX_WNDMASK_W0);
         G2S_SetWnd0InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
         G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_ALL ^ GX_WND_PLANEMASK_BG1, TRUE);
         G2S_SetWnd1InsidePlane(GX_WND_PLANEMASK_ALL, TRUE);
 
-        battleWork->unk_252 = 0;
-        battleWork->unk_254 = 255;
-        battleWork->unk_256 = 0;
-        battleWork->unk_258 = 8 * 0x11;
+        battleScene->unk_252 = 0;
+        battleScene->unk_254 = 255;
+        battleScene->unk_256 = 0;
+        battleScene->unk_258 = 8 * 0x11;
 
-        G2S_SetWnd0Position(battleWork->unk_252, battleWork->unk_256, battleWork->unk_254, battleWork->unk_258);
-        G2S_SetWnd1Position(1, battleWork->unk_256, 0, battleWork->unk_258);
+        G2S_SetWnd0Position(battleScene->unk_252, battleScene->unk_256, battleScene->unk_254, battleScene->unk_258);
+        G2S_SetWnd1Position(1, battleScene->unk_256, 0, battleScene->unk_258);
         GXS_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     } else if (frameNum > (65 * 30 - 15 - 15 - 45 - 15)) {
-        if (Bg_GetXOffset2(battleWork->bgConfig, 1) >= 256) {
-            battleWork->unk_248 |= (1 << 1);
+        if (Bg_GetXOffset2(battleScene->bgConfig, 1) >= 256) {
+            battleScene->unk_248 |= (1 << 1);
         }
 
-        if (Bg_GetXOffset2(battleWork->bgConfig, 5) <= -256) {
-            battleWork->unk_248 |= (1 << 5);
+        if (Bg_GetXOffset2(battleScene->bgConfig, 5) <= -256) {
+            battleScene->unk_248 |= (1 << 5);
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 1, 1, 12);
-        Bg_ScheduleScroll(battleWork->bgConfig, 1, 4, -1);
-        Bg_ScheduleScroll(battleWork->bgConfig, 5, 1, -12);
-        Bg_ScheduleScroll(battleWork->bgConfig, 5, 4, -1);
+        Bg_ScheduleScroll(battleScene->bgConfig, 1, 1, 12);
+        Bg_ScheduleScroll(battleScene->bgConfig, 1, 4, -1);
+        Bg_ScheduleScroll(battleScene->bgConfig, 5, 1, -12);
+        Bg_ScheduleScroll(battleScene->bgConfig, 5, 4, -1);
     }
 }
 
-static void OpeningCutscene_Battle_SlideInPokemon(OpeningCutscene_BattleWork *battleWork, int frameNum)
+static void OpeningCutscene_Battle_SlideInPokemon(OpeningCutsceneBattleScene *battleScene, int frameNum)
 {
     int v0, v1;
 
     if (frameNum > ((1935 - 15) + 8)) {
-        v0 = Bg_GetXOffset(battleWork->bgConfig, 1) + 20;
+        v0 = Bg_GetXOffset(battleScene->bgConfig, 1) + 20;
 
         if (v0 > 0) {
             v0 = 0;
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 1, 0, v0);
-        v0 = Bg_GetXOffset(battleWork->bgConfig, 5) - 20;
+        Bg_ScheduleScroll(battleScene->bgConfig, 1, 0, v0);
+        v0 = Bg_GetXOffset(battleScene->bgConfig, 5) - 20;
 
         if (v0 < 0) {
             v0 = 0;
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 5, 0, v0);
+        Bg_ScheduleScroll(battleScene->bgConfig, 5, 0, v0);
     }
 
     if (frameNum >= ((1935 - 15) + 14)) {
-        v0 = Bg_GetXOffset(battleWork->bgConfig, 2) + 20;
+        v0 = Bg_GetXOffset(battleScene->bgConfig, 2) + 20;
 
         if (v0 > 0) {
             v0 = 0;
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 2, 0, v0);
-        v0 = Bg_GetXOffset(battleWork->bgConfig, 6) - 20;
+        Bg_ScheduleScroll(battleScene->bgConfig, 2, 0, v0);
+        v0 = Bg_GetXOffset(battleScene->bgConfig, 6) - 20;
 
         if (v0 < 0) {
             v0 = 0;
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 6, 0, v0);
+        Bg_ScheduleScroll(battleScene->bgConfig, 6, 0, v0);
     }
 
     if (frameNum >= ((1935 - 15) + 20)) {
-        v0 = Bg_GetXOffset(battleWork->bgConfig, 3) + 20;
+        v0 = Bg_GetXOffset(battleScene->bgConfig, 3) + 20;
 
         if (v0 > 0) {
             v0 = 0;
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 3, 0, v0);
-        v0 = Bg_GetXOffset(battleWork->bgConfig, 7) - 20;
+        Bg_ScheduleScroll(battleScene->bgConfig, 3, 0, v0);
+        v0 = Bg_GetXOffset(battleScene->bgConfig, 7) - 20;
 
         if (v0 < 0) {
             v0 = 0;
         }
 
-        Bg_ScheduleScroll(battleWork->bgConfig, 7, 0, v0);
+        Bg_ScheduleScroll(battleScene->bgConfig, 7, 0, v0);
     }
 }
 
-static void OpeningCutscene_Battle_ScrollStarterAttack(OpeningCutscene_BattleWork *battleWork)
+static void OpeningCutscene_Battle_ScrollStarterAttack(OpeningCutsceneBattleScene *battleScene)
 {
     int v0, v1;
 
-    v0 = Bg_GetXOffset(battleWork->bgConfig, 1) + 12;
+    v0 = Bg_GetXOffset(battleScene->bgConfig, 1) + 12;
 
     if (v0 > 0) {
         v0 = 0;
     }
 
-    Bg_ScheduleScroll(battleWork->bgConfig, 1, 0, v0);
-    v0 = Bg_GetXOffset(battleWork->bgConfig, 5) - 12;
+    Bg_ScheduleScroll(battleScene->bgConfig, 1, 0, v0);
+    v0 = Bg_GetXOffset(battleScene->bgConfig, 5) - 12;
 
     if (v0 < 0) {
         v0 = 0;
     }
 
-    Bg_ScheduleScroll(battleWork->bgConfig, 5, 0, v0);
-    v0 = Bg_GetXOffset(battleWork->bgConfig, 2) + 12;
+    Bg_ScheduleScroll(battleScene->bgConfig, 5, 0, v0);
+    v0 = Bg_GetXOffset(battleScene->bgConfig, 2) + 12;
 
     if (v0 > 0) {
         v0 = 0;
     }
 
-    Bg_ScheduleScroll(battleWork->bgConfig, 2, 0, v0);
-    v0 = Bg_GetXOffset(battleWork->bgConfig, 6) - 12;
+    Bg_ScheduleScroll(battleScene->bgConfig, 2, 0, v0);
+    v0 = Bg_GetXOffset(battleScene->bgConfig, 6) - 12;
 
     if (v0 < 0) {
         v0 = 0;
     }
 
-    Bg_ScheduleScroll(battleWork->bgConfig, 6, 0, v0);
-    v0 = Bg_GetXOffset(battleWork->bgConfig, 3) + 12;
+    Bg_ScheduleScroll(battleScene->bgConfig, 6, 0, v0);
+    v0 = Bg_GetXOffset(battleScene->bgConfig, 3) + 12;
 
     if (v0 > 0) {
         v0 = 0;
     }
 
-    Bg_ScheduleScroll(battleWork->bgConfig, 3, 0, v0);
-    v0 = Bg_GetXOffset(battleWork->bgConfig, 7) - 12;
+    Bg_ScheduleScroll(battleScene->bgConfig, 3, 0, v0);
+    v0 = Bg_GetXOffset(battleScene->bgConfig, 7) - 12;
 
     if (v0 < 0) {
         v0 = 0;
     }
 
-    Bg_ScheduleScroll(battleWork->bgConfig, 7, 0, v0);
+    Bg_ScheduleScroll(battleScene->bgConfig, 7, 0, v0);
 }
 
-static void OpeningCutscene_Battle_UpdateCamera(OpeningCutscene_BattleWork *battleWork, const int frameNum)
+static void OpeningCutscene_Battle_UpdateCamera(OpeningCutsceneBattleScene *battleScene, const int frameNum)
 {
     VecFx32 v0 = { 0, 0, 0 };
 
     if (frameNum < ((40 * 30 - 15) + 6)) {
         {
             u16 v1;
-            v1 = Camera_GetFOV(battleWork->g3dData.camera);
+            v1 = Camera_GetFOV(battleScene->g3dData.camera);
 
             if (v1 - 32 > 0x5c1) {
-                Camera_AdjustFOV(-32, battleWork->g3dData.camera);
+                Camera_AdjustFOV(-32, battleScene->g3dData.camera);
             } else {
-                Camera_SetFOV(0x5c1, battleWork->g3dData.camera);
+                Camera_SetFOV(0x5c1, battleScene->g3dData.camera);
             }
         }
 
         v0.z -= FX32_ONE * 2;
-        Camera_Move(&v0, battleWork->g3dData.camera);
+        Camera_Move(&v0, battleScene->g3dData.camera);
     } else if (frameNum == ((40 * 30 - 15) + 6)) {
         VecFx32 v2 = { -(FX32_ONE * 16 * 4), 0, -FX32_ONE * 16 * 3 };
-        Camera_InitWithTarget(&v2, Unk_ov77_021D74FC.distance, &Unk_ov77_021D74FC.cameraAngle, Unk_ov77_021D74FC.fovY, Unk_ov77_021D74FC.projectionMtx, 0, battleWork->g3dData.camera);
+        Camera_InitWithTarget(&v2, sOpeningCutsceneCameraConfig.distance, &sOpeningCutsceneCameraConfig.cameraAngle, sOpeningCutsceneCameraConfig.fovY, sOpeningCutsceneCameraConfig.projectionMtx, 0, battleScene->g3dData.camera);
 
         {
             VecFx32 v3 = { 0, FX32_ONE * 16 * 5, 0 };
-            Camera_Move(&v3, battleWork->g3dData.camera);
+            Camera_Move(&v3, battleScene->g3dData.camera);
         }
 
         {
@@ -2438,19 +2398,19 @@ static void OpeningCutscene_Battle_UpdateCamera(OpeningCutscene_BattleWork *batt
         }
     } else if (frameNum < ((47 * 30 - 15) + 6)) {
         v0.x += FX32_ONE * 4;
-        Camera_Move(&v0, battleWork->g3dData.camera);
-        Bg_ScheduleScroll(battleWork->bgConfig, 1, 1, 4);
+        Camera_Move(&v0, battleScene->g3dData.camera);
+        Bg_ScheduleScroll(battleScene->bgConfig, 1, 1, 4);
     } else if (frameNum == ((47 * 30 - 15) + 6)) {
         VecFx32 v6 = { FX32_ONE * 16 * 30, 0, FX32_ONE * 0 - 0x70000 };
-        Camera_InitWithTarget(&v6, Unk_ov77_021D74FC.distance, &Unk_ov77_021D74FC.cameraAngle, Unk_ov77_021D74FC.fovY, Unk_ov77_021D74FC.projectionMtx, 0, battleWork->g3dData.camera);
+        Camera_InitWithTarget(&v6, sOpeningCutsceneCameraConfig.distance, &sOpeningCutsceneCameraConfig.cameraAngle, sOpeningCutsceneCameraConfig.fovY, sOpeningCutsceneCameraConfig.projectionMtx, 0, battleScene->g3dData.camera);
         {
             VecFx32 v7 = { 0, FX32_ONE * 16 * 5, 0 };
-            Camera_Move(&v7, battleWork->g3dData.camera);
+            Camera_Move(&v7, battleScene->g3dData.camera);
         }
 
         {
             CameraAngle v8 = { 0, 0x680, 0, 0 };
-            Camera_AdjustAngleAroundSelf(&v8, battleWork->g3dData.camera);
+            Camera_AdjustAngleAroundSelf(&v8, battleScene->g3dData.camera);
         }
 
         {
@@ -2466,19 +2426,19 @@ static void OpeningCutscene_Battle_UpdateCamera(OpeningCutscene_BattleWork *batt
         if (frameNum >= 1560) {
             u16 v9;
 
-            v9 = Camera_GetFOV(battleWork->g3dData.camera);
+            v9 = Camera_GetFOV(battleScene->g3dData.camera);
 
             if (v9 + 24 < 0x4000) {
-                Camera_AdjustFOV(24, battleWork->g3dData.camera);
+                Camera_AdjustFOV(24, battleScene->g3dData.camera);
             }
         }
 
         v0.x += -0x2000;
-        Camera_Move(&v0, battleWork->g3dData.camera);
+        Camera_Move(&v0, battleScene->g3dData.camera);
     }
 }
 
-static void OpeningCutscene_Battle_Update3DMap(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *battleWork, int frameNum)
+static void OpeningCutscene_Battle_Update3DMap(OpeningCutscene *cutscene, OpeningCutsceneBattleScene *battleScene, int frameNum)
 {
     BOOL v0;
 
@@ -2488,17 +2448,17 @@ static void OpeningCutscene_Battle_Update3DMap(OpeningCutsceneWork *cutsceneWork
         break;
     case ((40 * 30 - 15) + 6):
         GF_ASSERT(IsScreenFadeDone() == TRUE);
-        OpeningCutscene_DeleteCamera(cutsceneWork);
-        OpeningCutscene_Battle_Load3DMap(battleWork, 1);
+        OpeningCutscene_DeleteCamera(cutscene);
+        OpeningCutscene_Battle_Load3DMap(battleScene, 1);
         break;
     case (((40 * 30 - 15) + 6) + 1):
-        OpeningCutscene_Battle_Load3DMap(battleWork, 1);
+        OpeningCutscene_Battle_Load3DMap(battleScene, 1);
         break;
     case (((40 * 30 - 15) + 6) + 2):
-        OpeningCutscene_Battle_Load3DMap(battleWork, 1);
+        OpeningCutscene_Battle_Load3DMap(battleScene, 1);
         break;
     case (((40 * 30 - 15) + 6) + 3):
-        v0 = OpeningCutscene_Battle_Load3DMap(battleWork, 1);
+        v0 = OpeningCutscene_Battle_Load3DMap(battleScene, 1);
         GF_ASSERT(v0 == 1);
         StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
         break;
@@ -2507,82 +2467,82 @@ static void OpeningCutscene_Battle_Update3DMap(OpeningCutsceneWork *cutsceneWork
         break;
     case ((47 * 30 - 15) + 6):
         GF_ASSERT(IsScreenFadeDone() == TRUE);
-        OpeningCutscene_DeleteCamera(cutsceneWork);
-        OpeningCutscene_Battle_Load3D(battleWork, 2);
+        OpeningCutscene_DeleteCamera(cutscene);
+        OpeningCutscene_Battle_Load3D(battleScene, 2);
         StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
         break;
     }
 }
 
-static BOOL OpeningCutscene_Cyrus(OpeningCutsceneWork *cutsceneWork)
+static BOOL OpeningCutscene_Cyrus(OpeningCutscene *cutscene)
 {
-    u8 *state = &(cutsceneWork->cyrusWork.state);
+    u8 *state = &(cutscene->cyrusScene.state);
 
-    if (cutsceneWork->skip) {
+    if (cutscene->skip) {
         (*state) = 3;
     }
 
     switch (*state) {
     case OPENING_CUTSCENE_CYRUS_STATE_INITIALIZATION:
-        OpeningCutscene_Cyrus_Init(cutsceneWork);
+        OpeningCutscene_Cyrus_Init(cutscene);
         (*state)++;
         break;
     case OPENING_CUTSCENE_CYRUS_STATE_LOAD:
-        OpeningCutscene_Cyrus_Load(&cutsceneWork->cyrusWork);
+        OpeningCutscene_Cyrus_Load(&cutscene->cyrusScene);
         (*state)++;
         break;
     case OPENING_CUTSCENE_CYRUS_STATE_MAIN:
-        if (OpeningCutscene_Cyrus_Main(&cutsceneWork->cyrusWork, cutsceneWork->frameNum)) {
+        if (OpeningCutscene_Cyrus_Main(&cutscene->cyrusScene, cutscene->frameNum)) {
             (*state)++;
         }
         break;
     case OPENING_CUTSCENE_CYRUS_STATE_END:
-        OpeningCutscene_Cyrus_End(cutsceneWork);
+        OpeningCutscene_Cyrus_End(cutscene);
         return 1;
     }
 
     return 0;
 }
 
-static void OpeningCutscene_Cyrus_Init(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_Cyrus_Init(OpeningCutscene *cutscene)
 {
     int unused0;
     int unused1;
 
     OpeningCutscene_Cyrus_SetVramBanks();
-    OpeningCutscene_Cyrus_SetBg(cutsceneWork);
+    OpeningCutscene_Cyrus_SetBg(cutscene);
 
-    cutsceneWork->cyrusWork.bgConfig = cutsceneWork->bgConfig;
+    cutscene->cyrusScene.bgConfig = cutscene->bgConfig;
 
     SetScreenColorBrightness(DS_SCREEN_MAIN, COLOR_WHITE);
     SetScreenColorBrightness(DS_SCREEN_SUB, COLOR_WHITE);
 
     G2_BlendNone();
 
-    cutsceneWork->cyrusWork.initDone = TRUE;
+    cutscene->cyrusScene.initDone = TRUE;
 }
 
-static void OpeningCutscene_Cyrus_Load(OpeningCutscene_CyrusWork *cyrusWork)
+static void OpeningCutscene_Cyrus_Load(OpeningCutsceneCyrusScene *cyrusScene)
 {
     Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__OP_DEMO, 99, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 98, cyrusWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 97, cyrusWork->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 98, cyrusScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 97, cyrusScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
 
     GXLayers_DisableEngineALayers();
     GXLayers_EngineASetLayers(0);
     GXLayers_EngineBSetLayers(0);
 
-    cyrusWork->bgOffset = -24 * FX32_ONE;
+    cyrusScene->bgOffset = -24 * FX32_ONE;
 
-    Bg_SetOffset(cyrusWork->bgConfig, BG_LAYER_MAIN_2, 0, 0);
-    Bg_SetOffset(cyrusWork->bgConfig, BG_LAYER_MAIN_2, 3, cyrusWork->bgOffset / FX32_ONE);
+    Bg_SetOffset(cyrusScene->bgConfig, BG_LAYER_MAIN_2, 0, 0);
+    Bg_SetOffset(cyrusScene->bgConfig, BG_LAYER_MAIN_2, 3, cyrusScene->bgOffset / FX32_ONE);
 
-    cyrusWork->loadDone = TRUE;
+    cyrusScene->loadDone = TRUE;
 }
 
-static BOOL OpeningCutscene_Cyrus_Main(OpeningCutscene_CyrusWork *cyrusWork, const int frameNum)
+static BOOL OpeningCutscene_Cyrus_Main(OpeningCutsceneCyrusScene *cyrusScene, const int frameNum)
 {
-    u8 *sceneState = &(cyrusWork->sceneState);
+    u8 *sceneState = &(cyrusScene->sceneState);
 
     switch (*sceneState) {
     case CYRUS_SCENE_STATE_START_FADE_TO_BLACK:
@@ -2616,21 +2576,21 @@ static BOOL OpeningCutscene_Cyrus_Main(OpeningCutscene_CyrusWork *cyrusWork, con
         }
     }
 
-    cyrusWork->bgOffset += 0x400;
-    Bg_SetOffset(cyrusWork->bgConfig, BG_LAYER_MAIN_2, 3, cyrusWork->bgOffset / FX32_ONE);
+    cyrusScene->bgOffset += 0x400;
+    Bg_SetOffset(cyrusScene->bgConfig, BG_LAYER_MAIN_2, 3, cyrusScene->bgOffset / FX32_ONE);
 
     return 0;
 }
 
-static void OpeningCutscene_Cyrus_End(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_Cyrus_End(OpeningCutscene *cutscene)
 {
-    if (cutsceneWork->cyrusWork.initDone) {
-        Bg_FreeTilemapBuffer(cutsceneWork->bgConfig, BG_LAYER_MAIN_2);
-        Heap_Free(cutsceneWork->bgConfig);
-        cutsceneWork->cyrusWork.initDone = FALSE;
+    if (cutscene->cyrusScene.initDone) {
+        Bg_FreeTilemapBuffer(cutscene->bgConfig, BG_LAYER_MAIN_2);
+        Heap_Free(cutscene->bgConfig);
+        cutscene->cyrusScene.initDone = FALSE;
     }
 
-    if (cutsceneWork->cyrusWork.loadDone) {
-        cutsceneWork->cyrusWork.loadDone = FALSE;
+    if (cutscene->cyrusScene.loadDone) {
+        cutscene->cyrusScene.loadDone = FALSE;
     }
 }
