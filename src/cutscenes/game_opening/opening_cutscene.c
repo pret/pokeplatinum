@@ -994,7 +994,7 @@ static int OpeningCutscene_Main(ApplicationManager *appMan, int *state)
 {
     OpeningCutsceneWork *cutsceneWork = ApplicationManager_Data(appMan);
 
-    if ((cutsceneWork->isSkippable) && ((gSystem.pressedKeys & PAD_BUTTON_A) || (gSystem.pressedKeys & PAD_BUTTON_START))) {
+    if (cutsceneWork->isSkippable && (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_START))) {
         cutsceneWork->skip = TRUE;
         gSystem.showTitleScreenIntro = FALSE;
         SetScreenColorBrightness(DS_SCREEN_MAIN, COLOR_BLACK);
