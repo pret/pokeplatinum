@@ -16,6 +16,7 @@
 #include "camera.h"
 #include "easy3d.h"
 #include "enums.h"
+#include "fx_util.h"
 #include "g3d_pipeline.h"
 #include "graphics.h"
 #include "gx_layers.h"
@@ -285,10 +286,10 @@ static const GXRgb sOpeningCutsceneEdgeColorTable[8] = {
 };
 
 const VecFx32 gOpeningCutsceneLightVector[4] = {
-    { -2043, -3548, 0x6E },
-    { 0x0, 0x0, 0x0 },
-    { 0x0, 0x0, 0x1000 },
-    { 0x0, 0x0, 0x1000 }
+    VEC_FX32(-0.4988, -0.8662, 0.0269),
+    VEC_FX32(0, 0, 0),
+    VEC_FX32(0, 0, 1),
+    VEC_FX32(0, 0, 1),
 };
 
 const GXRgb gOpeningCutsceneLightColor[4] = {
@@ -1113,7 +1114,7 @@ static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutsceneGameFreakLogoScene
         (*logoState)++;
         break;
     case GAMEFREAKLOGO_SCENE_STATE_COPYRIGHT_FADE_OUT:
-        if ((logoScene->fadeEnd) && (frameNum >= 115)) {
+        if (logoScene->fadeEnd && frameNum >= 115) {
             logoScene->frameCount = 0;
             logoScene->alpha = 16;
             logoScene->fadeEnd = 0;
@@ -1122,7 +1123,7 @@ static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutsceneGameFreakLogoScene
         }
         break;
     case GAMEFREAKLOGO_SCENE_STATE_LOGO_FADE_IN_TOP_SCREEN:
-        if ((logoScene->fadeEnd) && (frameNum >= 265)) {
+        if (logoScene->fadeEnd && frameNum >= 265) {
             GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, 0);
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, 0);
 
@@ -1489,7 +1490,6 @@ static void OpeningCutscene_Battle_Load2D(OpeningCutsceneBattleScene *battleScen
     Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 32 * 32, 0, 0, HEAP_ID_OPENING);
     Graphics_LoadPaletteFromOpenNARC(v2, 55, 0, 0x20 * 0, 0x20, HEAP_ID_OPENING);
     NARC_dtor(v2);
-
 
     Graphics_LoadPaletteFromOpenNARC(v1, 61, 4, 0, 0, HEAP_ID_OPENING);
     Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 59, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
