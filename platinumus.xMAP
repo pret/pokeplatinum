@@ -17624,10 +17624,10 @@
                                                                   65](SystemVars_ResetVsSeeker,func) found in global src_system_vars.c.o
                                                                    66](SystemFlag_ClearVsSeekerUsed,func) found in global src_system_flags.c.o
                                                                    66](SystemVars_SetVsSeekerStepCount,func) found in global src_system_vars.c.o
-                                                                  65](sub_020559DC,func) found in global src_unk_020559DC.c.o
+                                                                  65](FieldSystem_UpdateDateTime,func) found in global src_field_rtc.c.o
                                                                    66](SaveData_GetGameTime,func) found in global src_system_data.c.o
-                                                                   66](sub_02055A14,func) found in local src_unk_020559DC.c.o
-                                                                    67](FieldSystem_HandleDailyEvents,func) found in local src_unk_020559DC.c.o
+                                                                   66](FieldSystem_UpdateDay,func) found in local src_field_rtc.c.o
+                                                                    67](FieldSystem_HandleDailyEvents,func) found in local src_field_rtc.c.o
                                                                      68](Underground_HandleDailyEvents,func) found in global src_underground.c.o
                                                                       69](.rodata,section) found in local src_underground.c.o
                                                                      68](FieldSystem_ClearDailyFlags,func) found in global src_script_manager.c.o
@@ -17669,9 +17669,9 @@
                                                                       69](TVSegment_Save_GTSMaster,func) found in global src_tv_segment.c.o
                                                                       69](TVBroadcast_ResetBattlePointData,func) found in global src_tv_segment.c.o
                                                                       69](TVBroadcast_ResetGTSData,func) found in global src_tv_segment.c.o
-                                                                   66](inline_020559DC,func) found in local src_unk_020559DC.c.o
+                                                                   66](FieldSystem_UpdateTime,func) found in local src_field_rtc.c.o
                                                                     67](GameTime_DecrementPenalty,func) found in global src_system_data.c.o
-                                                                    67](sub_02055B64,func) found in local src_unk_020559DC.c.o
+                                                                    67](FieldSystem_ElapseTime,func) found in local src_field_rtc.c.o
                                                                      68](BerryPatches_ElapseTime,func) found in global src_berry_patch_manager.c.o
                                                                       69](BerryGrowthData_Init,func) found in global src_berry_patches.c.o
                                                                        70](BerryData_NARC_ctor,func) found in global src_berry_data.c.o
@@ -17690,7 +17690,7 @@
                                                                         71](CalcBerryYield,func) found in local src_berry_patches.c.o
                                                                      68](SpecialEncounter_DecrementHoneyTreeTimers,func) found in global src_special_encounter.c.o
                                                                       69](SpecialEncounter_GetHoneyTree,func) found in global src_special_encounter.c.o
-                                                                     68](FieldSystem_HasPenalty,func) found in global src_unk_020559DC.c.o
+                                                                     68](FieldSystem_HasPenalty,func) found in global src_field_rtc.c.o
                                                                       69](GameTime_HasPenalty,func) found in global src_system_data.c.o
                                                                      68](Underground_ProgressGiftPenalty,func) found in global src_underground.c.o
                                                                      68](TVBroadcast_UpdateProgramTimeSlot,func) found in global src_unk_0202E2CC.c.o
@@ -18771,7 +18771,7 @@
                                                                                      84](CalcTerrain,func) found in local src_field_battle_data_transfer.c.o
                                                                                       85](TileBehavior_IsCaveFloor,func) found in global src_map_tile_behavior.c.o
                                                                                       85](sTerrainForBackground,object) found in local src_field_battle_data_transfer.c.o
-                                                                                    83](FieldSystem_GetTimeOfDay,func) found in global src_unk_020559DC.c.o
+                                                                                    83](FieldSystem_GetTimeOfDay,func) found in global src_field_rtc.c.o
                                                                                     83](FieldBattleDTO_CopyTrainerInfoToBattler,func) found in global src_field_battle_data_transfer.c.o
                                                                                     83](FieldBattleDTO_CopyPartyToBattler,func) found in global src_field_battle_data_transfer.c.o
                                                                                      84](Party_Copy,func) found in global src_party.c.o
@@ -31161,9 +31161,9 @@
                                         39](Sound_SetInitialVolumeForSequence,func) found in global src_sound.c.o
                                        38](ScrCmd_CheckIsTodayPlayerBirthday,func) found in local src_scrcmd.c.o
                                         39](SystemData_GetOwnerBirthMonth,func) found in global src_system_data.c.o
-                                        39](FieldSystem_GetMonth,func) found in global src_unk_020559DC.c.o
+                                        39](FieldSystem_GetMonth,func) found in global src_field_rtc.c.o
                                         39](SystemData_GetOwnerBirthDayOfMonth,func) found in global src_system_data.c.o
-                                        39](FieldSystem_GetDayOfMonth,func) found in global src_unk_020559DC.c.o
+                                        39](FieldSystem_GetDayOfMonth,func) found in global src_field_rtc.c.o
                                        38](ScrCmd_GetPartyMonContestStat,func) found in global src_scrcmd_party.c.o
                                        38](ScrCmd_BufferVarPaddingDigits,func) found in global src_scrcmd_strings.c.o
                                        38](ScrCmd_CheckAllToughWordsUnlocked,func) found in local src_scrcmd.c.o
@@ -31230,7 +31230,7 @@
                                         39](MapObject_Shake,func) found in global src_unk_0205DFC4.c.o
                                          40](Task_ShakeMapObject,func) found in local src_unk_0205DFC4.c.o
                                        38](ScrCmd_GetHour,func) found in local src_scrcmd.c.o
-                                        39](FieldSystem_GetHour,func) found in global src_unk_020559DC.c.o
+                                        39](FieldSystem_GetHour,func) found in global src_field_rtc.c.o
                                        38](ScrCmd_267,func) found in local src_scrcmd.c.o
                                         39](sub_0203E414,func) found in global src_unk_0203D1B8.c.o
                                          40](sub_0203E484,func) found in local src_unk_0203D1B8.c.o
@@ -31590,8 +31590,8 @@
                                         39](TVBroadcast_GetProgramFramingMessage,func) found in global src_overlay006_ov6_022465FC.c.o
                                          40](TVBroadcast_GetScheduledProgramMessages,func) found in local src_overlay006_ov6_022465FC.c.o
                                           41](TVBroadcast_GetScheduledProgramID,func) found in local src_overlay006_ov6_022465FC.c.o
-                                           42](FieldSystem_GetWeek,func) found in global src_unk_020559DC.c.o
-                                           42](FieldSystem_GetMinute,func) found in global src_unk_020559DC.c.o
+                                           42](FieldSystem_GetWeek,func) found in global src_field_rtc.c.o
+                                           42](FieldSystem_GetMinute,func) found in global src_field_rtc.c.o
                                           41](sProgramFramingMessages,object) found in local src_overlay006_ov6_022465FC.c.o
                                         39](TVBroadcast_LoadSegmentMessage,func) found in global src_overlay006_ov6_022465FC.c.o
                                          40](TVBroadcast_GetProgramType,func) found in local src_overlay006_ov6_022465FC.c.o
@@ -32956,8 +32956,8 @@
                                          40](TrainerCase_Init,func) found in global src_trainer_case.c.o
                                           41](TrainerCase_SetFields,func) found in local src_trainer_case.c.o
                                           41](TrainerCase_SetTrainerInfo,func) found in local src_trainer_case.c.o
-                                          41](FieldSystem_GetStartTimestamp,func) found in global src_unk_020559DC.c.o
-                                          41](FieldSystem_GetFirstCompletionTimestamp,func) found in global src_unk_020559DC.c.o
+                                          41](FieldSystem_GetStartTimestamp,func) found in global src_field_rtc.c.o
+                                          41](FieldSystem_GetFirstCompletionTimestamp,func) found in global src_field_rtc.c.o
                                           41](TrainerCase_SetDates,func) found in local src_trainer_case.c.o
                                           41](TrainerCase_SetLinkDataAndSignature,func) found in local src_trainer_case.c.o
                                           41](TrainerCase_SetBadgeData,func) found in local src_trainer_case.c.o
@@ -36705,7 +36705,7 @@
                                         39](FieldTask_OpenPCHallOfFameScreen,func) found in global src_unk_0203D1B8.c.o
                                        38](ScrCmd_ClearGame,func) found in local src_scrcmd.c.o
                                         39](ClearGame,func) found in global src_clear_game.c.o
-                                         40](FieldSystem_RecordFirstCompletion,func) found in global src_unk_020559DC.c.o
+                                         40](FieldSystem_RecordFirstCompletion,func) found in global src_field_rtc.c.o
                                          40](Party_GiveChampionRibbons,func) found in global src_unk_02054884.c.o
                                          40](SetPlayerStartLocation,func) found in global src_location.c.o
                                           41](sPlayerStartLocation,object) found in local src_location.c.o
@@ -52215,36 +52215,36 @@
   020559CC 00000000 .text   $t	(src_field_transition.c.o)
   020559CC 00000010 .text   FieldTransition_StartMapAndFadeIn	(src_field_transition.c.o)
   020559D4 00000000 .text   $d	(src_field_transition.c.o)
-  020559DC 00000036 .text   sub_020559DC	(src_unk_020559DC.c.o)
-  020559DC 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055A14 00000028 .text   sub_02055A14	(src_unk_020559DC.c.o)
-  02055A14 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055A3C 00000084 .text   inline_020559DC	(src_unk_020559DC.c.o)
-  02055A3C 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055AC0 000000A4 .text   FieldSystem_HandleDailyEvents	(src_unk_020559DC.c.o)
-  02055AC0 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055B64 00000042 .text   sub_02055B64	(src_unk_020559DC.c.o)
-  02055B64 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BA8 00000010 .text   FieldSystem_GetTimeOfDay	(src_unk_020559DC.c.o)
-  02055BA8 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BB8 0000000C .text   FieldSystem_GetMonth	(src_unk_020559DC.c.o)
-  02055BB8 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BC4 0000000C .text   FieldSystem_GetDayOfMonth	(src_unk_020559DC.c.o)
-  02055BC4 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BD0 0000000C .text   FieldSystem_GetWeek	(src_unk_020559DC.c.o)
-  02055BD0 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BDC 0000000C .text   FieldSystem_GetHour	(src_unk_020559DC.c.o)
-  02055BDC 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BE8 0000000C .text   FieldSystem_GetMinute	(src_unk_020559DC.c.o)
-  02055BE8 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055BF4 0000001C .text   FieldSystem_GetStartTimestamp	(src_unk_020559DC.c.o)
-  02055BF4 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055C10 0000001C .text   FieldSystem_GetFirstCompletionTimestamp	(src_unk_020559DC.c.o)
-  02055C10 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055C2C 00000014 .text   FieldSystem_RecordFirstCompletion	(src_unk_020559DC.c.o)
-  02055C2C 00000000 .text   $t	(src_unk_020559DC.c.o)
-  02055C40 0000000E .text   FieldSystem_HasPenalty	(src_unk_020559DC.c.o)
-  02055C40 00000000 .text   $t	(src_unk_020559DC.c.o)
+  020559DC 00000036 .text   FieldSystem_UpdateDateTime	(src_field_rtc.c.o)
+  020559DC 00000000 .text   $t	(src_field_rtc.c.o)
+  02055A14 00000028 .text   FieldSystem_UpdateDay	(src_field_rtc.c.o)
+  02055A14 00000000 .text   $t	(src_field_rtc.c.o)
+  02055A3C 00000084 .text   FieldSystem_UpdateTime	(src_field_rtc.c.o)
+  02055A3C 00000000 .text   $t	(src_field_rtc.c.o)
+  02055AC0 000000A4 .text   FieldSystem_HandleDailyEvents	(src_field_rtc.c.o)
+  02055AC0 00000000 .text   $t	(src_field_rtc.c.o)
+  02055B64 00000042 .text   FieldSystem_ElapseTime	(src_field_rtc.c.o)
+  02055B64 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BA8 00000010 .text   FieldSystem_GetTimeOfDay	(src_field_rtc.c.o)
+  02055BA8 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BB8 0000000C .text   FieldSystem_GetMonth	(src_field_rtc.c.o)
+  02055BB8 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BC4 0000000C .text   FieldSystem_GetDayOfMonth	(src_field_rtc.c.o)
+  02055BC4 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BD0 0000000C .text   FieldSystem_GetWeek	(src_field_rtc.c.o)
+  02055BD0 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BDC 0000000C .text   FieldSystem_GetHour	(src_field_rtc.c.o)
+  02055BDC 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BE8 0000000C .text   FieldSystem_GetMinute	(src_field_rtc.c.o)
+  02055BE8 00000000 .text   $t	(src_field_rtc.c.o)
+  02055BF4 0000001C .text   FieldSystem_GetStartTimestamp	(src_field_rtc.c.o)
+  02055BF4 00000000 .text   $t	(src_field_rtc.c.o)
+  02055C10 0000001C .text   FieldSystem_GetFirstCompletionTimestamp	(src_field_rtc.c.o)
+  02055C10 00000000 .text   $t	(src_field_rtc.c.o)
+  02055C2C 00000014 .text   FieldSystem_RecordFirstCompletion	(src_field_rtc.c.o)
+  02055C2C 00000000 .text   $t	(src_field_rtc.c.o)
+  02055C40 0000000E .text   FieldSystem_HasPenalty	(src_field_rtc.c.o)
+  02055C40 00000000 .text   $t	(src_field_rtc.c.o)
   02055C50 00000010 .text   BerryPatches_ConvertTagNumberToItemID	(src_berry_patch_manager.c.o)
   02055C50 00000000 .text   $t	(src_berry_patch_manager.c.o)
   02055C60 00000010 .text   BerryPatches_ConvertItemIDToTagNumber	(src_berry_patch_manager.c.o)
