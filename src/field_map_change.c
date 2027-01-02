@@ -33,6 +33,7 @@
 #include "field_message.h"
 #include "field_overworld_state.h"
 #include "field_overworld_weather.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "field_transition.h"
@@ -71,7 +72,6 @@
 #include "underground_map_transition.h"
 #include "union_room.h"
 #include "unk_0203D1B8.h"
-#include "unk_020559DC.h"
 #include "unk_0205C22C.h"
 #include "vars_flags.h"
 
@@ -265,7 +265,7 @@ void FieldMapChange_UpdateGameData(FieldSystem *fieldSystem, BOOL noWarp)
     SystemVars_ResetVsSeeker(SaveData_GetVarsFlags(fieldSystem->saveData));
 
     if (!noWarp) {
-        sub_020559DC(fieldSystem);
+        FieldSystem_UpdateDateTime(fieldSystem);
     }
 
     if (!noWarp) {
@@ -322,7 +322,7 @@ void FieldMapChange_UpdateGameDataDistortionWorld(FieldSystem *fieldSystem, BOOL
     SystemVars_ResetVsSeeker(SaveData_GetVarsFlags(fieldSystem->saveData));
 
     if (!param1) {
-        sub_020559DC(fieldSystem);
+        FieldSystem_UpdateDateTime(fieldSystem);
     }
 
     if (!param1) {
@@ -524,7 +524,7 @@ static BOOL FieldTask_LoadSavedGameMap(FieldTask *task)
         } else {
             FieldMapChange_SetNewLocation(fieldSystem, NULL);
             FieldMapChange_InitTerrainCollisionManager(fieldSystem);
-            sub_020559DC(fieldSystem);
+            FieldSystem_UpdateDateTime(fieldSystem);
             FieldMapChange_LoadObjects(fieldSystem);
         }
 

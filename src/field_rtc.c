@@ -1,4 +1,4 @@
-#include "unk_020559DC.h"
+#include "field_rtc.h"
 
 #include <nitro.h>
 #include <string.h>
@@ -27,28 +27,27 @@
 #include "vars_flags.h"
 #include "wifi_history_save_data.h"
 
-static void FieldSystem_HandleDailyEvents(FieldSystem *fieldSystem, s32 param1);
-static void sub_02055B64(FieldSystem *fieldSystem, s32 param1, const RTCTime *param2);
-static void sub_02055A14(FieldSystem *fieldSystem, GameTime *param1, const RTCDate *param2);
-static void inline_020559DC(FieldSystem *fieldSystem, GameTime *param1, const RTCDate *param2, const RTCTime *param3);
+static void FieldSystem_HandleDailyEvents(FieldSystem *fieldSystem, s32 daysPassed);
+static void FieldSystem_ElapseTime(FieldSystem *fieldSystem, s32 deltaMinutes, const RTCTime *rtcTime);
+static void FieldSystem_UpdateDay(FieldSystem *fieldSystem, GameTime *gameTime, const RTCDate *currentDate);
+static void FieldSystem_UpdateTime(FieldSystem *fieldSystem, GameTime *gameTime, const RTCDate *date, const RTCTime *time);
 
-void sub_020559DC(FieldSystem *fieldSystem)
+void FieldSystem_UpdateDateTime(FieldSystem *fieldSystem)
 {
-    RTCDate v0;
-    RTCTime v1;
-    GameTime *v2 = SaveData_GetGameTime(fieldSystem->saveData);
+    RTCDate date;
+    RTCTime time;
+    GameTime *gameTime = SaveData_GetGameTime(fieldSystem->saveData);
 
-    if (v2->canary == FALSE) {
+    if (gameTime->canary == FALSE) {
         return;
     }
 
-    GetCurrentDateTime(&v0, &v1);
-    sub_02055A14(fieldSystem, v2, &v0);
-
-    inline_020559DC(fieldSystem, v2, &v0, &v1);
+    GetCurrentDateTime(&date, &time);
+    FieldSystem_UpdateDay(fieldSystem, gameTime, &date);
+    FieldSystem_UpdateTime(fieldSystem, gameTime, &date, &time);
 }
 
-static void sub_02055A14(FieldSystem *fieldSystem, GameTime *gameTime, const RTCDate *currentDate)
+static void FieldSystem_UpdateDay(FieldSystem *fieldSystem, GameTime *gameTime, const RTCDate *currentDate)
 {
     s32 currentDay = RTC_ConvertDateToDay(currentDate);
 
@@ -60,26 +59,23 @@ static void sub_02055A14(FieldSystem *fieldSystem, GameTime *gameTime, const RTC
     }
 }
 
-static void inline_020559DC(FieldSystem *fieldSystem, GameTime *param1, const RTCDate *param2, const RTCTime *param3)
+static void FieldSystem_UpdateTime(FieldSystem *fieldSystem, GameTime *gameTime, const RTCDate *date, const RTCTime *time)
 {
-    s64 v0, v1;
-    s32 v2;
+    s64 realSeconds = RTC_ConvertDateTimeToSecond(date, time);
+    s64 gameSeconds = RTC_ConvertDateTimeToSecond(&gameTime->date, &gameTime->time);
 
-    v0 = RTC_ConvertDateTimeToSecond(param2, param3);
-    v1 = RTC_ConvertDateTimeToSecond(&param1->date, &param1->time);
-
-    if (v0 < v1) {
-        param1->date = *param2;
-        param1->time = *param3;
+    if (realSeconds < gameSeconds) {
+        gameTime->date = *date;
+        gameTime->time = *time;
     } else {
-        v2 = (v0 - v1) / 60;
+        s32 diffMinutes = (realSeconds - gameSeconds) / 60;
 
-        if (v2 > 0) {
-            GameTime_DecrementPenalty(param1, v2);
-            sub_02055B64(fieldSystem, v2, param3);
+        if (diffMinutes > 0) {
+            GameTime_DecrementPenalty(gameTime, diffMinutes);
+            FieldSystem_ElapseTime(fieldSystem, diffMinutes, time);
 
-            param1->date = *param2;
-            param1->time = *param3;
+            gameTime->date = *date;
+            gameTime->time = *time;
         }
     }
 }
@@ -114,17 +110,17 @@ static void FieldSystem_HandleDailyEvents(FieldSystem *fieldSystem, s32 daysPass
     sub_0206F2F0(fieldSystem->saveData);
 }
 
-static void sub_02055B64(FieldSystem *fieldSystem, s32 param1, const RTCTime *rtcTime)
+static void FieldSystem_ElapseTime(FieldSystem *fieldSystem, s32 deltaMinutes, const RTCTime *rtcTime)
 {
-    BerryPatches_ElapseTime(fieldSystem, param1);
-    SpecialEncounter_DecrementHoneyTreeTimers(fieldSystem->saveData, param1);
-    Underground_ProgressGiftPenalty(fieldSystem->saveData, param1, FieldSystem_HasPenalty(fieldSystem));
+    BerryPatches_ElapseTime(fieldSystem, deltaMinutes);
+    SpecialEncounter_DecrementHoneyTreeTimers(fieldSystem->saveData, deltaMinutes);
+    Underground_ProgressGiftPenalty(fieldSystem->saveData, deltaMinutes, FieldSystem_HasPenalty(fieldSystem));
 
     TVBroadcast *broadcast = SaveData_GetTVBroadcast(fieldSystem->saveData);
-    TVBroadcast_UpdateProgramTimeSlot(broadcast, param1, rtcTime->minute);
+    TVBroadcast_UpdateProgramTimeSlot(broadcast, deltaMinutes, rtcTime->minute);
 
     Party *party = SaveData_GetParty(fieldSystem->saveData);
-    Party_SetShayminForm(party, param1, rtcTime);
+    Party_SetShayminForm(party, deltaMinutes, rtcTime);
 }
 
 enum TimeOfDay FieldSystem_GetTimeOfDay(const FieldSystem *fieldSystem)

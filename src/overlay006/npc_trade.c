@@ -8,6 +8,7 @@
 #include "field/field_system.h"
 #include "overlay006/struct_npc_trade_animation_template.h"
 
+#include "field_rtc.h"
 #include "graphics.h"
 #include "heap.h"
 #include "map_header.h"
@@ -18,7 +19,6 @@
 #include "save_player.h"
 #include "string_gf.h"
 #include "trainer_info.h"
-#include "unk_020559DC.h"
 #include "unk_02092494.h"
 
 static inline String *NPCTrade_GetOTName(enum HeapID heapID, u32 npcTradeID);

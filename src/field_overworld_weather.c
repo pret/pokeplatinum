@@ -7,11 +7,11 @@
 
 #include "field/field_system.h"
 
+#include "field_rtc.h"
 #include "inlines.h"
 #include "map_header.h"
 #include "rtc.h"
 #include "system_data.h"
-#include "unk_020559DC.h"
 
 // clang-format off
 static const u8 sYearlyWeather[DAY_OF_YEAR_COUNT][OVERWORLD_WEATHER_YEARLY_COUNT] = {
