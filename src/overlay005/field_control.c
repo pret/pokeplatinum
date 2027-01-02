@@ -48,6 +48,7 @@
 #include "map_header_data.h"
 #include "map_object.h"
 #include "map_tile_behavior.h"
+#include "map_transition.h"
 #include "party.h"
 #include "persisted_map_features_init.h"
 #include "player_avatar.h"
@@ -67,7 +68,6 @@
 #include "union_room.h"
 #include "unk_0203C954.h"
 #include "unk_02054884.h"
-#include "unk_02056B30.h"
 #include "unk_0205A0D8.h"
 #include "vars_flags.h"
 #include "wireless_manager.h"
@@ -92,8 +92,8 @@ static void Field_Step(const FieldSystem *fieldSystem, int *playerX, int *player
 static void Field_StepInDirection(const FieldSystem *fieldSystem, int playerDir, int *playerX, int *playerZ);
 static u8 Field_CurrentTileBehavior(const FieldSystem *fieldSystem);
 static u8 Field_NextTileBehavior(const FieldSystem *fieldSystem);
-static BOOL Field_MapConnection(const FieldSystem *fieldSystem, int playerX, int playerZ, Location *nextMap);
-static void Field_TrySetMapConnection(FieldSystem *fieldSystem);
+static BOOL Field_ResolveWarpDestination(const FieldSystem *fieldSystem, int playerX, int playerZ, Location *nextMap);
+static void Field_TrySetExitLocation(FieldSystem *fieldSystem);
 static BOOL Field_DistortionInteract(FieldSystem *fieldSystem, MapObject **object);
 static int Field_CheckTrainerInfo(void);
 
@@ -321,7 +321,7 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
         if (PersistedMapFeatures_IsCurrentDynamicMap(fieldSystem, DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) == TRUE) {
             DistWorld_CheckMapTransition(fieldSystem, input->transitionDir);
         } else if (Field_CheckMapTransition(fieldSystem, input) == TRUE) {
-            Field_TrySetMapConnection(fieldSystem);
+            Field_TrySetExitLocation(fieldSystem);
             return TRUE;
         }
     }
@@ -472,7 +472,7 @@ BOOL FieldInput_Process_UnionRoom(const FieldInput *input, FieldSystem *fieldSys
     }
 
     if (input->movement && TileBehavior_IsWarpPanel(Field_CurrentTileBehavior(fieldSystem))) {
-        sub_020545EC(fieldSystem);
+        FieldSystem_LeaveUnionRoom(fieldSystem);
         return TRUE;
     }
 
@@ -580,7 +580,7 @@ static BOOL Field_CheckMapTransition(FieldSystem *fieldSystem, const FieldInput 
     u8 tileBehavior;
     Location nextMap;
 
-    if (Field_MapConnection(fieldSystem, playerX, playerZ, &nextMap) && input->transitionDir != DIR_NONE) {
+    if (Field_ResolveWarpDestination(fieldSystem, playerX, playerZ, &nextMap) && input->transitionDir != DIR_NONE) {
         tileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, playerX, playerZ);
 
         if (TileBehavior_IsDoor(tileBehavior)) {
@@ -590,7 +590,7 @@ static BOOL Field_CheckMapTransition(FieldSystem *fieldSystem, const FieldInput 
                 HearthomeGym_CheckIfEnteredIncorrectDoor(fieldSystem, playerX, playerZ, &transitionDir);
             }
 
-            sub_02056BDC(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, transitionDir, 1);
+            MapTransition_StartWithType(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, transitionDir, MAP_TRANSITION_ENTER_DOOR);
 
             return TRUE;
         }
@@ -622,29 +622,29 @@ static BOOL Field_CheckMapTransition(FieldSystem *fieldSystem, const FieldInput 
         }
     }
 
-    if (Field_MapConnection(fieldSystem, playerX, playerZ, &nextMap) == FALSE) {
+    if (Field_ResolveWarpDestination(fieldSystem, playerX, playerZ, &nextMap) == FALSE) {
         return FALSE;
     }
 
-    int transitionType;
+    enum MapTransitionType transitionType;
 
     if (TileBehavior_IsDoor(tileBehavior)) {
-        transitionType = 1;
+        transitionType = MAP_TRANSITION_ENTER_DOOR;
     } else if (TileBehavior_IsWarpStairsEast(tileBehavior)) {
-        transitionType = 3;
+        transitionType = MAP_TRANSITION_STAIRS;
     } else if (TileBehavior_IsWarpStairsWest(tileBehavior)) {
-        transitionType = 3;
+        transitionType = MAP_TRANSITION_STAIRS;
     } else if (TileBehavior_IsWarpEntranceEast(tileBehavior) || TileBehavior_IsWarpEast(tileBehavior)
         || TileBehavior_IsWarpEntranceWest(tileBehavior) || TileBehavior_IsWarpWest(tileBehavior)
         || TileBehavior_IsWarpEntranceSouth(tileBehavior) || TileBehavior_IsWarpSouth(tileBehavior)) {
-        sub_02056C18(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, input->transitionDir);
+        MapTransition_Start(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, input->transitionDir);
         return TRUE;
     } else {
         return FALSE;
     }
 
     // these statements are unreachable, but required for matching
-    sub_02056BDC(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, input->transitionDir, transitionType);
+    MapTransition_StartWithType(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, input->transitionDir, transitionType);
 
     return TRUE;
 }
@@ -724,7 +724,7 @@ static BOOL Field_ProcessStep(FieldSystem *fieldSystem)
     }
 
     if (Field_CheckTransition(fieldSystem, playerX, playerZ, tileBehavior) == TRUE) {
-        Field_TrySetMapConnection(fieldSystem);
+        Field_TrySetExitLocation(fieldSystem);
         return TRUE;
     }
 
@@ -782,7 +782,7 @@ static BOOL Field_CheckTransition(FieldSystem *fieldSystem, const int playerX, c
 {
     Location nextMap;
 
-    if (Field_MapConnection(fieldSystem, playerX, playerZ, &nextMap) == FALSE) {
+    if (Field_ResolveWarpDestination(fieldSystem, playerX, playerZ, &nextMap) == FALSE) {
         return FALSE;
     }
 
@@ -798,7 +798,7 @@ static BOOL Field_CheckTransition(FieldSystem *fieldSystem, const int playerX, c
             return FALSE;
         }
 
-        sub_02056BDC(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, playerDir, 2);
+        MapTransition_StartWithType(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, playerDir, MAP_TRANSITION_ESCALATOR);
         return TRUE;
     } else if (TileBehavior_IsEscalator(curTileBehavior) == TRUE) {
         int playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
@@ -808,12 +808,12 @@ static BOOL Field_CheckTransition(FieldSystem *fieldSystem, const int playerX, c
             return FALSE;
         }
 
-        sub_02056BDC(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, playerDir, 2);
+        MapTransition_StartWithType(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, playerDir, MAP_TRANSITION_ESCALATOR);
         return TRUE;
     }
 
     if (TileBehavior_IsWarpEntranceNorth(curTileBehavior) || TileBehavior_IsWarpNorth(curTileBehavior)) {
-        sub_02056C18(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, 0);
+        MapTransition_Start(fieldSystem, nextMap.mapHeaderID, nextMap.warpId, 0, 0, 0);
         return TRUE;
     }
 
@@ -994,7 +994,7 @@ static u8 Field_NextTileBehavior(const FieldSystem *fieldSystem)
     return TerrainCollisionManager_GetTileBehavior(fieldSystem, playerX, playerZ);
 }
 
-static BOOL Field_MapConnection(const FieldSystem *fieldSystem, int playerX, int playerZ, Location *nextMap)
+static BOOL Field_ResolveWarpDestination(const FieldSystem *fieldSystem, int playerX, int playerZ, Location *nextMap)
 {
     int eventIndex = MapHeaderData_GetIndexOfWarpEventAtPos(fieldSystem, playerX, playerZ);
 
@@ -1021,7 +1021,7 @@ static BOOL Field_MapConnection(const FieldSystem *fieldSystem, int playerX, int
     return TRUE;
 }
 
-static void Field_SetMapConnection(FieldSystem *fieldSystem, const int playerX, const int playerZ, const int playerDir)
+static void Field_SetExitLocation(FieldSystem *fieldSystem, const int playerX, const int playerZ, const int playerDir)
 {
     FieldOverworldState *fieldState = SaveData_GetFieldOverworldState(fieldSystem->saveData);
     Location *nextMap = FieldOverworldState_GetExitLocation(fieldState);
@@ -1039,25 +1039,25 @@ static void Field_SetMapConnection(FieldSystem *fieldSystem, const int playerX, 
     nextMap->warpId = WARP_ID_NONE;
 }
 
-static void Field_TrySetMapConnection(FieldSystem *fieldSystem)
+static void Field_TrySetExitLocation(FieldSystem *fieldSystem)
 {
     int playerX, playerZ;
     Field_GetPlayerPos(fieldSystem, &playerX, &playerZ);
 
     Location nextMap;
 
-    if (Field_MapConnection(fieldSystem, playerX, playerZ, &nextMap)) {
+    if (Field_ResolveWarpDestination(fieldSystem, playerX, playerZ, &nextMap)) {
         if (MapHeader_IsOnMainMatrix(fieldSystem->location->mapHeaderID) == TRUE && MapHeader_IsOnMainMatrix(nextMap.mapHeaderID) == FALSE) {
-            Field_SetMapConnection(fieldSystem, playerX, playerZ, PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
+            Field_SetExitLocation(fieldSystem, playerX, playerZ, PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
         }
     } else {
         Field_Step(fieldSystem, &playerX, &playerZ);
 
-        if (Field_MapConnection(fieldSystem, playerX, playerZ, &nextMap)
+        if (Field_ResolveWarpDestination(fieldSystem, playerX, playerZ, &nextMap)
             && MapHeader_IsOnMainMatrix(fieldSystem->location->mapHeaderID) == TRUE
             && MapHeader_IsOnMainMatrix(nextMap.mapHeaderID) == FALSE) {
 
-            Field_SetMapConnection(fieldSystem, playerX, playerZ, PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
+            Field_SetExitLocation(fieldSystem, playerX, playerZ, PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
         }
     }
 }

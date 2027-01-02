@@ -6461,7 +6461,7 @@ static int EventCmdSetMapObjectAnimation_Finish(DistWorldSystem *system, FieldTa
     MapObject *mapObj = MapObjMan_LocalMapObjByIndex(system->fieldSystem->mapObjMan, cmdParams->mapObjLocalID);
     GF_ASSERT(mapObj != NULL);
 
-    if (sub_020656AC(mapObj) == TRUE) {
+    if (LocalMapObj_ClearAnimationIfFinished(mapObj) == TRUE) {
         return EVENT_CMD_HANDLER_RES_FINISH;
     }
 

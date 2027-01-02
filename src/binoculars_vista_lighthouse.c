@@ -17,11 +17,11 @@
 #include "inlines.h"
 #include "location.h"
 #include "map_object.h"
+#include "map_transition.h"
 #include "player_avatar.h"
 #include "sound_playback.h"
 #include "system.h"
 #include "system_flags.h"
-#include "unk_02056B30.h"
 #include "vars_flags.h"
 
 typedef struct VistaLighthouseBinoculars {
@@ -78,7 +78,7 @@ static BOOL Task_UseVistaLighthouseBinoculars(FieldTask *taskMan)
     case 4:
         VistaLighthouseBinoculars_SetPlayerHidden(fieldSystem->playerAvatar, TRUE);
         VistaLighthouseBinoculars_SetCamera(fieldSystem);
-        sub_02056B30(taskMan, 3, 17, 0xffff, 0x0, 6, 1, HEAP_ID_FIELD2);
+        FieldTask_StartScreenFade(taskMan, 3, 17, 0xffff, 0x0, 6, 1, HEAP_ID_FIELD2);
         Sound_PlayEffect(SEQ_SE_DP_KASYA);
         binoculars->state++;
         break;
@@ -88,7 +88,7 @@ static BOOL Task_UseVistaLighthouseBinoculars(FieldTask *taskMan)
         }
         break;
     case 6:
-        sub_02056B30(taskMan, 3, 16, 0xffff, 0x0, 6, 1, HEAP_ID_FIELD2);
+        FieldTask_StartScreenFade(taskMan, 3, 16, 0xffff, 0x0, 6, 1, HEAP_ID_FIELD2);
         Sound_PlayEffect(SEQ_SE_DP_KASYA);
         binoculars->state++;
         break;

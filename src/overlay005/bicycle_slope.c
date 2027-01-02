@@ -5,8 +5,8 @@
 
 #include "field/field_system.h"
 #include "field/field_system_sub2_t.h"
+#include "overlay005/map_transition_animation.h"
 #include "overlay005/ov5_021D1A94.h"
-#include "overlay005/ov5_021D431C.h"
 #include "overlay005/struct_ov5_021D1BEC_decl.h"
 #include "overlay006/struct_ov6_0223E6EC.h"
 

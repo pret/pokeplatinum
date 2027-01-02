@@ -161,7 +161,7 @@ BOOL LocalMapObj_CheckAnimationFinished(const MapObject *mapObj)
     return TRUE;
 }
 
-BOOL sub_020656AC(MapObject *mapObj)
+BOOL LocalMapObj_ClearAnimationIfFinished(MapObject *mapObj)
 {
     if (!MapObject_CheckStatusFlag(mapObj, MAP_OBJ_STATUS_4)) {
         return TRUE;
@@ -212,7 +212,7 @@ void MapObject_FinishAnimation(SysTask *task)
 
     GF_ASSERT(LocalMapObj_CheckAnimationFinished(data->mapObj) == TRUE);
 
-    sub_020656AC(data->mapObj);
+    LocalMapObj_ClearAnimationIfFinished(data->mapObj);
     Heap_FreeExplicit(HEAP_ID_FIELD1, data);
     SysTask_Done(task);
 }

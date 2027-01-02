@@ -15,6 +15,21 @@
 #include "screen_fade.h"
 #include "sound.h"
 
+#define FIELD_FADE_STEPS           6
+#define FIELD_FADE_FRAMES_PER_STEP 1
+
+enum FadeOutAndFinishMapState {
+    FINISH_MAP_FADE_OUT,
+    FINISH_MAP_STOP_MAP,
+    FINISH_MAP_END,
+};
+
+enum StartMapAndFadeInState {
+    START_MAP_LOAD_MAP,
+    START_MAP_FADE_IN,
+    START_MAP_END,
+};
+
 typedef struct EncounterEffectTaskData {
     int taskState;
     BOOL done;
@@ -118,7 +133,7 @@ void FieldTransition_FadeOut(FieldTask *task)
         return;
     }
 
-    StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, HEAP_ID_FIELD1);
+    StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, FIELD_FADE_STEPS, FIELD_FADE_FRAMES_PER_STEP, HEAP_ID_FIELD1);
     FieldTask_InitCall(task, FieldTask_WaitUntilScreenTransitionDone, NULL);
 }
 
@@ -130,7 +145,7 @@ void FieldTransition_FadeIn(FieldTask *task)
         return;
     }
 
-    StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 6, 1, HEAP_ID_FIELD1);
+    StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, FIELD_FADE_STEPS, FIELD_FADE_FRAMES_PER_STEP, HEAP_ID_FIELD1);
     FieldTask_InitCall(task, FieldTask_WaitUntilScreenTransitionDone, NULL);
 }
 
@@ -139,17 +154,17 @@ static BOOL FieldTask_FadeOutAndFinishMap(FieldTask *task)
     int *state = FieldTask_GetState(task);
 
     switch (*state) {
-    case 0:
+    case FINISH_MAP_FADE_OUT:
         FieldTransition_FadeOut(task);
         (*state)++;
         break;
 
-    case 1:
+    case FINISH_MAP_STOP_MAP:
         FieldTransition_FinishMap(task);
         (*state)++;
         break;
 
-    case 2:
+    case FINISH_MAP_END:
         return TRUE;
     }
 
@@ -167,18 +182,18 @@ static BOOL FieldTask_StartMapAndFadeIn(FieldTask *task)
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
 
     switch (*state) {
-    case 0:
+    case START_MAP_LOAD_MAP:
         FieldTransition_StartMap(task);
         (*state)++;
         break;
 
-    case 1:
+    case START_MAP_FADE_IN:
         FieldSystem_RequestLocationName(fieldSystem);
         FieldTransition_FadeIn(task);
         (*state)++;
         break;
 
-    case 2:
+    case START_MAP_END:
         return TRUE;
     }
 

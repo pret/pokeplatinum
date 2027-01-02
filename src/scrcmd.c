@@ -56,7 +56,7 @@
 #include "overlay005/honey_tree.h"
 #include "overlay005/land_data.h"
 #include "overlay005/map_object_anim_cmd.h"
-#include "overlay005/ov5_021D431C.h"
+#include "overlay005/map_transition_animation.h"
 #include "overlay005/ov5_021D5EB8.h"
 #include "overlay005/ov5_021DFB54.h"
 #include "overlay005/ov5_021EA874.h"
@@ -3593,7 +3593,7 @@ static BOOL ScrCmd_WarpToColosseum(ScriptContext *ctx)
 
 static BOOL ScrCmd_204(ScriptContext *ctx)
 {
-    sub_02054864(ctx->fieldSystem->task);
+    FieldTask_ReturnToSpecialLocation(ctx->fieldSystem->task);
     return TRUE;
 }
 
@@ -4435,7 +4435,7 @@ static BOOL sub_02043A4C(ScriptContext *ctx)
 
 static BOOL ScrCmd_153(ScriptContext *ctx)
 {
-    sub_02054708(ctx->fieldSystem->task);
+    FieldTask_StartEnterUnionRoom(ctx->fieldSystem->task);
     return TRUE;
 }
 
@@ -5015,7 +5015,7 @@ static BOOL ScrCmd_GiveJournal(ScriptContext *ctx)
 
     SystemFlag_HandleJournalAcquired(SaveData_GetVarsFlags(fieldSystem->saveData), HANDLE_FLAG_SET);
     fieldSystem->journalEntry = Journal_GetSavedPage(SaveData_GetJournal(fieldSystem->saveData), 1);
-    sub_02053494(fieldSystem);
+    FieldMapChange_SaveJournalTitle(fieldSystem);
 
     return FALSE;
 }

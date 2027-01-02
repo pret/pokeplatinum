@@ -13,7 +13,7 @@ BOOL LocalMapObj_IsAnimationSet(const MapObject *mapObj);
 void LocalMapObj_SetAnimationCode(MapObject *mapObj, enum MovementAction movementAction);
 void sub_02065668(MapObject *mapObj, enum MovementAction movementAction);
 BOOL LocalMapObj_CheckAnimationFinished(const MapObject *mapObj);
-BOOL sub_020656AC(MapObject *mapObj);
+BOOL LocalMapObj_ClearAnimationIfFinished(MapObject *mapObj);
 void sub_020656DC(MapObject *mapObj);
 SysTask *MapObject_StartAnimation(MapObject *mapObj, const MapObjectAnimCmd *animCmd);
 BOOL MapObject_HasAnimationEnded(SysTask *task);
