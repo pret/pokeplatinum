@@ -3,11 +3,11 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/game_records.h"
 #include "constants/heap.h"
-#include "generated/game_records.h"
+#include "constants/trainer_score_events.h"
 #include "generated/pokemon_contest_ranks.h"
 #include "generated/pokemon_contest_types.h"
-#include "generated/trainer_score_events.h"
 
 #include "struct_defs/choose_starter_data.h"
 #include "struct_defs/clear_game_player_info.h"
@@ -84,6 +84,7 @@
 #include "field_bgm.h"
 #include "field_move_tasks.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "field_transition.h"
@@ -122,7 +123,6 @@
 #include "union_room.h"
 #include "unk_02017498.h"
 #include "unk_02038FFC.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 #include "wifi_history_save_data.h"
 

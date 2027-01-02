@@ -62,7 +62,7 @@ static void ov5_021E11B0(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, i
     v0->playerAvatar = playerAvatar;
     v0->unk_00 = param2;
 
-    Sound_PlayEffect(SEQ_SE_DP_F209_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_F209);
     FieldSystem_CreateTask(fieldSystem, ov5_021E120C, v0);
 }
 
@@ -141,7 +141,7 @@ static BOOL ov5_021E120C(FieldTask *param0)
                     MapObject_SetStatusFlagOff(v1, MAP_OBJ_STATUS_PAUSE_ANIMATION);
                     PlayerAvatar_TryFace(v0->playerAvatar, v0->unk_00);
                     ov5_021E1350(v0);
-                    Sound_StopEffect(SEQ_SE_DP_F209_sseq, 0);
+                    Sound_StopEffect(SEQ_SE_DP_F209, 0);
                     return 1;
                 }
             }

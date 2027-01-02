@@ -245,14 +245,14 @@ static void sub_02072390(SysTask *param0, void *param1)
         ScrollPrompts_UpdateAnim(v0->unk_1A4);
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         sub_02072EA4(v0, sub_02072518, sub_02072364);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    if (JOY_NEW(PAD_BUTTON_A)) {
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (v1) {
         case MENU_NOTHING_CHOSEN:
@@ -299,14 +299,14 @@ static void sub_02072470(SysTask *param0, void *param1)
     UnkStruct_02072334 *v0 = (UnkStruct_02072334 *)param1;
     s32 v1 = ListMenu_ProcessInput(v0->unk_160);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         sub_02072EA4(v0, sub_02072534, sub_02072370);
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    if (JOY_NEW(PAD_BUTTON_A)) {
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (v1) {
         case MENU_NOTHING_CHOSEN:
@@ -477,7 +477,7 @@ static void sub_020726B4(SysTask *param0, void *param1)
         }
         break;
     case 2:
-        if (!(gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (!JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             return;
         }
 
@@ -557,7 +557,7 @@ static void sub_020727F8(SysTask *param0, void *param1)
         }
         break;
     case 2:
-        if (!(gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (!(JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B))) {
             return;
         }
 
@@ -746,7 +746,7 @@ static void sub_02072C0C(ListMenu *param0, MenuSelection param1, u8 param2)
     v2 = ListMenu_GetAttribute(param0, 2);
 
     if (!param2) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     if (v0 == 0) {
@@ -805,7 +805,7 @@ static void sub_02072C98(UnkStruct_02072334 *param0, u8 param1, u8 param2)
 static void sub_02072DA4(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (!param2) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }
 

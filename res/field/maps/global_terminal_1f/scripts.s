@@ -89,7 +89,7 @@ GlobalTerminal1F_Dummy2:
     End
 
 GlobalTerminal1F_ReceptionistGTS:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CheckPartyHasBadEgg VAR_RESULT
@@ -297,7 +297,7 @@ GlobalTerminal1F_Youngster:
     End
 
 GlobalTerminal1F_BattleVideoRankingsMachine:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     SetVar VAR_0x8005, 3
     GoTo GlobalTerminal1F_BattleVideoRankingsMenu
@@ -337,7 +337,7 @@ GlobalTerminal1F_ExplainBattleVideoRankings:
     End
 
 GlobalTerminal1F_TrainerRankingsMachine:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     SetVar VAR_0x8005, 4
     GoTo GlobalTerminal1F_TrainerRankingsMenu
@@ -385,7 +385,7 @@ GlobalTerminal1F_RepectionistEntrySouth:
     End
 
 GlobalTerminal1F_PokemonBreederF:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CheckPartyHasBadEgg VAR_RESULT
@@ -438,7 +438,7 @@ GlobalTerminal1F_PokemonBreederFEnd:
     End
 
 GlobalTerminal1F_PokemonBreederM:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     Message GlobalTerminal1F_Text_TellMeYo
@@ -463,7 +463,7 @@ GlobalTerminal1F_NothingToSay:
     End
 
 GlobalTerminal1F_Beauty2:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CheckItem ITEM_FASHION_CASE, 1, VAR_RESULT

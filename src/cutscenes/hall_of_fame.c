@@ -344,7 +344,7 @@ BOOL HallOfFameManager_Init(ApplicationManager *appMan, int *state)
     hallOfFameMan->state = 0;
     hallOfFameMan->task_1C28 = HallOfFame_ExecuteSysTaskOnVBlank(ov86_0223B6CC, hallOfFameMan, 6);
 
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_8, SEQ_BLD_EV_DENDO2_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_8, SEQ_BLD_EV_DENDO2, 1);
 
     return TRUE;
 }
@@ -547,7 +547,7 @@ static BOOL HallOfFame_State_ShowPartyAndPlayer(HallOfFameMan *hallOfFameMan)
         hallOfFameMan->state++;
         break;
     case 8:
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             return TRUE;
         }
         break;

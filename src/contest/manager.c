@@ -5,12 +5,12 @@
 
 #include "constants/accessories.h"
 #include "constants/contests.h"
+#include "constants/game_records.h"
 #include "constants/heap.h"
 #include "constants/string.h"
-#include "generated/game_records.h"
+#include "constants/trainer_score_events.h"
 #include "generated/object_events_gfx.h"
 #include "generated/pokemon_contest_ranks.h"
-#include "generated/trainer_score_events.h"
 
 #include "struct_decls/tv_broadcast.h"
 #include "struct_defs/contest_camera_flash_task.h"
@@ -1445,7 +1445,7 @@ static void SysTask_DoContestCameraFlash(SysTask *sysTask, void *param)
 
         if (cameraFlashTask->frameCounter > cameraFlashTask->cameraFlashFrameDelays[cameraFlashTask->flashCounter]) {
             BrightnessController_StartTransition(6, 0, 4, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_MAIN_SCREEN);
-            Sound_PlayEffect(SEQ_SE_DP_KATI_sseq_1); // camera shutter sound
+            Sound_PlayEffect(SEQ_SE_DP_CON_014); // camera shutter sound
             cameraFlashTask->flashCounter++;
             cameraFlashTask->frameCounter = 0;
 

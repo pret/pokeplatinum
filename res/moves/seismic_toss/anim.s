@@ -5,7 +5,7 @@ L_0:
     SetVar BATTLE_ANIM_VAR_BG_MOVE_STEP_Y, 26
     SwitchBg MOVE_BG_SEISMIC_TOSS, BATTLE_BG_SWITCH_MODE_FADE | BATTLE_BG_SWITCH_FLAG_MOVE
     WaitForBgSwitch
-    PlaySoundEffectC SEQ_SE_DP_W327_sseq
+    PlaySoundEffectC SEQ_SE_DP_W327
     Delay 5
     SetBgSwitchVar BATTLE_ANIM_VAR_BG_MOVE_STEP_Y, 22
     Delay 5
@@ -24,7 +24,7 @@ L_0:
     SetBgSwitchVar BATTLE_ANIM_VAR_BG_MOVE_STEP_Y, -21
     Delay 5
     SetBgSwitchVar BATTLE_ANIM_VAR_BG_MOVE_STEP_Y, -34
-    PlaySoundEffectR SEQ_SE_DP_W070_sseq
+    PlaySoundEffectR SEQ_SE_DP_W070
     CreateEmitter 0, 0, EMITTER_CB_SET_POS_TO_DEFENDER
     CreateEmitter 0, 2, EMITTER_CB_SET_POS_TO_DEFENDER
     CreateEmitter 0, 1, EMITTER_CB_SET_POS_TO_DEFENDER
@@ -33,7 +33,7 @@ L_0:
     Delay 10
     SetVar BATTLE_ANIM_VAR_BG_MOVE_STEP_Y, -34
     RestoreBg MOVE_BG_SEISMIC_TOSS, BATTLE_BG_SWITCH_MODE_FADE | BATTLE_BG_SWITCH_FLAG_STOP
-    PlaySoundEffectR SEQ_SE_DP_W088_sseq
+    PlaySoundEffectR SEQ_SE_DP_W088
     WaitForBgSwitch
     WaitForAllEmitters
     UnloadParticleSystem 0

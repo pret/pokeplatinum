@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "generated/trainer_score_events.h"
+#include "constants/trainer_score_events.h"
 
 #include "overlay061/struct_ov61_0222C3B0.h"
 #include "overlay065/struct_ov65_0222F6EC.h"
@@ -169,7 +169,7 @@ int ov67_0225C700(ApplicationManager *appMan, int *param1)
     v1 = ApplicationManager_Args(appMan);
 
     v0->saveData = v1->saveData;
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_11, SEQ_WIFILOBBY_sseq, 0);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_11, SEQ_WIFILOBBY, 0);
     v1->unk_10 = 0;
 
     ov67_0225CE30(v0, HEAP_ID_112);
@@ -291,7 +291,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         (*param1)++;
     } break;
     case 10:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             int v8;
             int v9;
 

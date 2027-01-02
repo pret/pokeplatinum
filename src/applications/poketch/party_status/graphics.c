@@ -438,6 +438,6 @@ static void Task_RedrawAppScreen(SysTask *task, void *taskMan)
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010);
     EndTask(taskMan);
 }

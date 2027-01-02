@@ -4,10 +4,10 @@
 #include <string.h>
 
 #include "constants/daycare.h"
+#include "constants/game_records.h"
 #include "constants/items.h"
 #include "constants/species.h"
 #include "generated/egg_groups.h"
-#include "generated/game_records.h"
 
 #include "struct_defs/chatot_cry.h"
 #include "struct_defs/daycare.h"
@@ -16,6 +16,7 @@
 
 #include "chatot_cry.h"
 #include "daycare_save.h"
+#include "field_rtc.h"
 #include "game_records.h"
 #include "heap.h"
 #include "item.h"
@@ -30,7 +31,6 @@
 #include "string_template.h"
 #include "trainer_info.h"
 #include "unk_02017038.h"
-#include "unk_020559DC.h"
 #include "unk_02092494.h"
 
 #include "res/pokemon/species_egg_moves.h"

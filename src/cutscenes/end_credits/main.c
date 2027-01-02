@@ -171,7 +171,7 @@ BOOL EndCreditsApp_Init(ApplicationManager *appMan, int *state)
     endCreditsApp->sysTask = SysTask_Start(EndCredits_DrawSprites, endCreditsApp, 60000);
 
     SetVBlankCallback(EndCredits_VBlankCallback, endCreditsApp);
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_14, SEQ_BLD_ENDING_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_14, SEQ_BLD_ENDING, 1);
 
     BrightnessController_SetScreenBrightness(BRIGHTNESS_BLACK, GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD, BRIGHTNESS_BOTH_SCREENS);
     SetScreenMasterBrightness(DS_SCREEN_MAIN, BRIGHTNESS_NORMAL);
@@ -192,7 +192,7 @@ BOOL EndCreditsApp_Main(ApplicationManager *appMan, int *state)
         endCreditsApp->creditsScrollDone = EndCreditsStrings_ScrollCredits(endCreditsApp->mainScreenStringsManager, 1);
     }
 
-    if (endCreditsApp->clearGamePlayerInfo->gameCompleted && (gSystem.pressedKeys & PAD_BUTTON_START)) {
+    if (endCreditsApp->clearGamePlayerInfo->gameCompleted && JOY_NEW(PAD_BUTTON_START)) {
         if ((endCreditsApp->creditsSkipState == END_CREDITS_SKIP_STATE_NOT_SKIPPED) && (endCreditsApp->currentScene < END_CREDITS_SCENE_FIN)) {
             StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 6, 1, HEAP_ID_END_CREDITS);
             endCreditsApp->creditsSkipState = END_CREDITS_SKIP_STATE_SKIPPING;

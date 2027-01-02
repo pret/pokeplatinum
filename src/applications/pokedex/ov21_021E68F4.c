@@ -464,14 +464,14 @@ static void ov21_021E6E04(u32 param0, enum TouchScreenButtonState param1, void *
         switch (param0) {
         case 0:
             if (v1->unk_04 != 0) {
-                Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_DECIDE);
                 v1->unk_04 = 0;
                 *v1->unk_00 |= (1 << 0);
             }
             break;
         case 1:
             if (v1->unk_04 != 1) {
-                Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_DECIDE);
                 v1->unk_04 = 1;
                 *v1->unk_00 |= (1 << 1);
             }
@@ -718,7 +718,7 @@ static void ov21_021E728C(UnkStruct_ov21_021E6C60 *param0, PokedexGraphicData **
 
 static void ov21_021E72E8(UnkStruct_ov21_021E6DAC *param0, UnkStruct_ov21_021E6A20 *param1)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         if (param1->unk_04 == 1) {
             param1->unk_04 = 0;
             *param1->unk_00 |= (1 << 0);
@@ -729,7 +729,7 @@ static void ov21_021E72E8(UnkStruct_ov21_021E6DAC *param0, UnkStruct_ov21_021E6A
             param0->unk_10[1] = 2;
         }
 
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
     }
 }
 

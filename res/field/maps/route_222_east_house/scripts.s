@@ -1,6 +1,6 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/route_222_east_house.h"
-#include "generated/size_contest_results.h"
+#include "constants/size_contest_results.h"
 
 
     ScriptEntry Route222EastHouse_OnTransition
@@ -12,7 +12,7 @@ Route222EastHouse_OnTransition:
     End
 
 Route222EastHouse_Fisherman:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CheckPartyHasSpecies VAR_RESULT, SPECIES_REMORAID

@@ -8,11 +8,11 @@
 #include "constants/heap.h"
 #include "constants/overworld_weather.h"
 #include "constants/species.h"
+#include "constants/species_data_params.h"
 #include "generated/abilities.h"
 #include "generated/gender_ratios.h"
 #include "generated/genders.h"
 #include "generated/items.h"
-#include "generated/species_data_params.h"
 
 #include "struct_defs/special_encounter.h"
 
@@ -29,6 +29,7 @@
 #include "encounter.h"
 #include "field_battle_data_transfer.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "heap.h"
@@ -53,7 +54,6 @@
 #include "trainer_data.h"
 #include "trainer_info.h"
 #include "unk_02054884.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 
 #include "res/field/maps/encounter_rates.h"

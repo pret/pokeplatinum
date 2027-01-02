@@ -236,7 +236,7 @@ int ov97_02238EAC(ApplicationManager *appMan, int *param1)
             }
         }
 
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             v2->wifiExitRequested = 1;
         }
         break;
@@ -261,7 +261,7 @@ int ov97_02238EAC(ApplicationManager *appMan, int *param1)
             *param1 = 4109;
         }
 
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             DWC_NASLoginAbort();
         }
         break;
@@ -317,7 +317,7 @@ int ov97_02238EAC(ApplicationManager *appMan, int *param1)
         break;
     case 4107:
         if (Unk_ov97_02240400 == 0) {
-            if (gSystem.pressedKeys & PAD_BUTTON_B) {
+            if (JOY_NEW(PAD_BUTTON_B)) {
                 ov97_02238E44(v2, 3, param1, 4108, 4108);
             } else {
                 if (DWC_NdGetProgress(&v2->unk_26BC, &v2->unk_26C0) == 1) {
@@ -368,7 +368,7 @@ int ov97_02238EAC(ApplicationManager *appMan, int *param1)
         *param1 = 4112;
         break;
     case 4112:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             v2->dwcCallback = NULL;
             DWC_ClearError();
             ov97_02238E94();
@@ -385,7 +385,7 @@ int ov97_02238EAC(ApplicationManager *appMan, int *param1)
             } else {
                 *param1 = v2->unk_16B0;
             }
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             v2->wifiExitRequested = 1;
         }
         break;
@@ -393,7 +393,7 @@ int ov97_02238EAC(ApplicationManager *appMan, int *param1)
         if (Unk_ov97_02240404 == 1) {
             Unk_ov97_02240404 = 0;
             *param1 = v2->unk_16B0;
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             v2->wifiExitRequested = 1;
         }
 

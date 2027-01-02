@@ -1373,7 +1373,7 @@ static void ov21_021DA534(PokedexCursorData *param0, int param1)
 
 static void ov21_021DA5A8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 1:
@@ -1411,7 +1411,7 @@ static void ov21_021DA5A8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
         param0->unk_8C = 0;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         param0->unk_80 = 0;
         param0->unk_2C[param0->unk_80] = 2;
     }
@@ -1492,7 +1492,7 @@ static void ov21_021DA6B0(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DA7B0(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 8:
@@ -1603,7 +1603,7 @@ static void ov21_021DA888(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DA988(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -1750,7 +1750,7 @@ static void ov21_021DAAD4(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DAC08(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -1916,7 +1916,7 @@ static void ov21_021DAD74(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DAED8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -2044,7 +2044,7 @@ static void ov21_021DB02C(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DB12C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -2118,22 +2118,22 @@ static void ov21_021DB12C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
 
 static void ov21_021DB2FC(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         PokedexPanel_Move(param0->unk_18, 0, 1);
         param0->unk_8C = 1;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         PokedexPanel_Move(param0->unk_18, 0, -1);
         param0->unk_8C = 1;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         PokedexPanel_Move(param0->unk_18, 1, -1);
         param0->unk_8C = 1;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    if (JOY_NEW(PAD_KEY_DOWN)) {
         PokedexPanel_Move(param0->unk_18, 1, 1);
         param0->unk_8C = 1;
     }
@@ -3086,37 +3086,37 @@ static void ov21_021DC3BC(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
     switch (param0->unk_80) {
     case 0:
         PokedexSearch_SetFilteredState(param1->unk_08, FALSE);
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         break;
     case 1:
         if (PokedexSearch_GetFilterMethod(param1->unk_08) != FM_ORDER) {
             PokedexSearch_SetFilterMethod(param1->unk_08, FM_ORDER);
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         }
         break;
     case 2:
         if (PokedexSearch_GetFilterMethod(param1->unk_08) != FM_NAME) {
             PokedexSearch_SetFilterMethod(param1->unk_08, FM_NAME);
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         }
         break;
     case 3:
         if (PokedexSearch_GetFilterMethod(param1->unk_08) != FM_TYPE) {
             PokedexSearch_SetFilterMethod(param1->unk_08, FM_TYPE);
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             param0->unk_88 = 0;
         }
         break;
     case 4:
         if (PokedexSearch_GetFilterMethod(param1->unk_08) != FM_FORM) {
             PokedexSearch_SetFilterMethod(param1->unk_08, FM_FORM);
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         }
         break;
     case 5:
         if (param0->unk_94 <= 1) {
             PokedexSearch_SetFilteredState(param1->unk_08, TRUE);
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         }
         break;
     default:
@@ -3155,7 +3155,7 @@ static void ov21_021DC48C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
 
     if (sortOrder != 100) {
         if (PokedexSearch_GetSortOrder(param1->unk_08) != sortOrder) {
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             PokedexSearch_SetSortOrder(param1->unk_08, sortOrder);
         }
     }
@@ -3204,7 +3204,7 @@ static void ov21_021DC4F8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
 
     if (v0 != 100) {
         if (PokedexSearch_GetFilterName(param1->unk_08) != v0) {
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
 
             PokedexSearch_SetFilterName(param1->unk_08, v0);
         }
@@ -3250,7 +3250,7 @@ static void ov21_021DC57C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
         break;
     case 10:
         param0->unk_20 = 1;
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         break;
     default:
         break;
@@ -3297,7 +3297,7 @@ static void ov21_021DC600(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
         break;
     case 9:
         param0->unk_20 = 0;
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         break;
     default:
         break;
@@ -3317,18 +3317,18 @@ static void ov21_021DC67C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
             if (PokedexSearch_GetFilterType(param1->unk_08, param0->unk_88) != param2) {
                 PokedexSearch_SetFilterType(param1->unk_08, param2, param0->unk_88);
                 param0->unk_88 = (param0->unk_88 + 1) % 2;
-                Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             }
         }
     } else {
         if (PokedexSearch_GetFilterType(param1->unk_08, 0) != 0) {
             PokedexSearch_SetFilterType(param1->unk_08, param2, 0);
 
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         } else {
             if (PokedexSearch_GetFilterType(param1->unk_08, 1) != 0) {
                 PokedexSearch_SetFilterType(param1->unk_08, param2, 1);
-                Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             }
         }
 
@@ -3392,7 +3392,7 @@ static void ov21_021DC720(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
 
     if (v0 != 100) {
         if (PokedexSearch_GetFilterForm(param1->unk_08) != v0) {
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             PokedexSearch_SetFilterForm(param1->unk_08, v0);
         }
     }

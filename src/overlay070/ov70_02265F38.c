@@ -185,7 +185,7 @@ BOOL ov70_02265F38(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
             break;
         }
 
-        Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         ov70_02262E8C(param0);
         break;
     case 2:
@@ -340,8 +340,8 @@ BOOL ov70_02265F38(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         }
 
         if (v0->unk_14 == 0) {
-            if (gSystem.pressedKeys & PAD_BUTTON_B) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            if (JOY_NEW(PAD_BUTTON_B)) {
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
 
                 if (ov66_02233374() == 0) {
                     v1->unk_00 = 6;
@@ -803,7 +803,7 @@ BOOL ov70_022669FC(UnkStruct_ov70_02263344 *param0, UnkStruct_ov70_0225DEE8 *par
         ov70_02262E8C(param0);
     } break;
     case 1:
-        if ((gSystem.pressedKeys & PAD_BUTTON_A) || (gSystem.pressedKeys & PAD_KEY_RIGHT) || (gSystem.pressedKeys & PAD_KEY_LEFT) || (gSystem.pressedKeys & PAD_KEY_DOWN)) {
+        if (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_KEY_RIGHT) || JOY_NEW(PAD_KEY_LEFT) || JOY_NEW(PAD_KEY_DOWN)) {
             ov70_02266CB0(&v0->unk_00, param1);
             ov70_0225DFEC(param1);
 

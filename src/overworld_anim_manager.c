@@ -343,14 +343,14 @@ const void *OverworldAnimManager_GetUserData(const OverworldAnimManager *manager
     return manager->userData;
 }
 
-void OverworldAnimManager_SetDistWorldGhostPropKind(OverworldAnimManager *manager, int kind)
+void OverworldAnimManager_SetDistWorldGhostPropType(OverworldAnimManager *manager, int type)
 {
-    manager->distWorldGhostPropKind = kind;
+    manager->distWorldGhostPropType = type;
 }
 
-int OverworldAnimManager_GetDistWorldGhostPropKind(const OverworldAnimManager *manager)
+int OverworldAnimManager_GetDistWorldGhostPropType(const OverworldAnimManager *manager)
 {
-    return manager->distWorldGhostPropKind;
+    return manager->distWorldGhostPropType;
 }
 
 static void OverworldAnimManager_SetTickSysTask(OverworldAnimManager *manager, SysTask *sysTask)

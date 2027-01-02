@@ -740,20 +740,20 @@ static BOOL ov68_0225CE48(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB
         param0->unk_28 = 5;
         break;
     case 5:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        if (JOY_NEW(PAD_BUTTON_A)) {
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             param0->unk_28++;
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_KEY_UP) {
+        if (JOY_NEW(PAD_KEY_UP)) {
             if ((param0->unk_10 - 1) >= 0) {
-                Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_SELECT78);
                 param0->unk_10--;
             }
-        } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+        } else if (JOY_NEW(PAD_KEY_DOWN)) {
             if ((param0->unk_10 + 1) < 3) {
-                Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_SELECT78);
                 param0->unk_10++;
             }
         }
@@ -769,7 +769,7 @@ static BOOL ov68_0225CE48(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB
 
         ov68_0225D218(param3, v1);
         ov68_0225D284(param3);
-        Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC80);
         param0->unk_28 = 7;
         break;
     case 7: {
@@ -777,7 +777,7 @@ static BOOL ov68_0225CE48(UnkStruct_ov68_0225D0F8 *param0, UnkStruct_ov68_0225CB
         v3 = ov66_02233434();
 
         if (v3 != UnkEnum_ov66_02233434_01) {
-            Sound_PlayEffect(SEQ_SE_DP_BUTTON9_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_BUTTON9);
             ov68_0225D2A0(param3);
 
             v1 = ov68_0225CBEC(param1, 0, 97);
@@ -1054,7 +1054,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         param0->unk_60 = 22;
         break;
     case 2:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             v0 = ov68_0225CBEC(param1, 0, 104);
             ov68_0225D1B4(param3, v0);
             param0->unk_62 = 3;
@@ -1085,7 +1085,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         ov68_0225D8F0(param0, &param0->unk_88, param1, param2, &v2, heapID, TEXT_COLOR(9, 10, 0), TEXT_COLOR(13, 14, 0), v4);
         ov68_0225DA30(param0, &param0->unk_C8, param2, 1);
 
-        Sound_PlayEffect(SEQ_SE_PL_PINPON2_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_PINPON2);
     }
 
         param0->unk_60 = 5;
@@ -1100,7 +1100,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         }
     } break;
     case 6:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             if (param0->unk_A8.unk_00 != (PPW_LOBBY_INVALID_QUESTION_NO)) {
                 param0->unk_60 = 7;
             } else {
@@ -1169,7 +1169,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         param0->unk_60 = 22;
         break;
     case 15:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             v0 = ov68_0225CBEC(param1, 0, 114);
             ov68_0225D1B4(param3, v0);
             param0->unk_62 = 16;
@@ -1200,7 +1200,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
 
         ov68_0225D8F0(param0, &param0->unk_A8, param1, param2, &v7, heapID, TEXT_COLOR(11, 12, 0), TEXT_COLOR(15, 14, 0), v9);
         ov68_0225DA30(param0, &param0->unk_DC, param2, 2);
-        Sound_PlayEffect(SEQ_SE_PL_PINPON2_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_PINPON2);
     }
         param0->unk_60 = 18;
         break;
@@ -1214,7 +1214,7 @@ static BOOL ov68_0225D478(UnkStruct_ov68_0225D388 *param0, UnkStruct_ov68_0225CB
         }
     } break;
     case 19:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             param0->unk_60 = 20;
         }
         break;

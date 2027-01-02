@@ -1611,7 +1611,7 @@ static void BattleSubscreen_SlideInPanel(BattleSubscreen *btlSubscreen, int dire
     slideInPanelState->bgXOffset = (255 * 100 - slideInPanelState->xShift) / 100;
     slideInPanelState->bgYOffset = (40 * 100 - slideInPanelState->yShift) / 100;
 
-    Sound_PlayEffect(SEQ_SE_DP_SLIDEIN_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_SLIDEIN);
     SysTask_Start(SysTask_SlideInPanel, slideInPanelState, 1210);
 
     BOOL success = SetHBlankCallback(HBlankCallback_SlideInPanel, slideInPanelState);
@@ -3340,9 +3340,9 @@ static int BattleSystem_MenuKeys(BattleSubscreen *btlSubscreen)
     }
 
     if (!cursor->isActive) { // Check if the cursor is inactive
-        if (btlSubscreen->suppressActivationSfx == TRUE || gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y | PAD_KEY_RIGHT | PAD_KEY_LEFT | PAD_KEY_UP | PAD_KEY_DOWN)) {
+        if (btlSubscreen->suppressActivationSfx == TRUE || JOY_NEW(PAD_BUTTON_FACE | PAD_KEY)) {
             if (btlSubscreen->suppressActivationSfx == 0) { // If a key was pressed, play sfx
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
 
             cursor->isActive = TRUE; // Activate the cursor
@@ -3384,19 +3384,19 @@ static int BattleSystem_Cursor_Menu(BattleSubscreen *btlSubscreen, BOOL cursorHi
     default: // normal fight menu, with bag, run and pokemon
         buttonId = sBattleMenuButtonLayout[cursor->y][cursor->x];
 
-        if (!(buttonId == 3 && gSystem.pressedKeys & PAD_KEY_UP)) {
+        if (!(buttonId == 3 && JOY_NEW(PAD_KEY_UP))) {
             button = BattleSystem_MoveCursor(cursor, 3, 2, sBattleMenuButtonLayout[0]); // temporarily set button to the id of the new button
 
             if (!button && !buttonId) { // if fight is selected, and is still selected
-                if (gSystem.pressedKeys & PAD_KEY_LEFT) { // Move to bag on the bottom row
+                if (JOY_NEW(PAD_KEY_LEFT)) { // Move to bag on the bottom row
                     cursor->x = 0;
                     cursor->y = 1;
-                    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                    Sound_PlayEffect(SEQ_SE_CONFIRM);
                     button = PAD_KEY_LEFT;
-                } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) { // Move to pokemon on the bottom row
+                } else if (JOY_NEW(PAD_KEY_RIGHT)) { // Move to pokemon on the bottom row
                     cursor->x = 2;
                     cursor->y = 1;
-                    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                    Sound_PlayEffect(SEQ_SE_CONFIRM);
                     button = PAD_KEY_RIGHT;
                 }
             }
@@ -3883,7 +3883,7 @@ static u32 BattleSystem_MoveCursor(BattleMenuCursor *cursor, int width, int heig
     x = cursor->x;
     y = cursor->y;
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         cursor->y--;
 
         if (cursor->y < 0) {
@@ -3902,7 +3902,7 @@ static u32 BattleSystem_MoveCursor(BattleMenuCursor *cursor, int width, int heig
         }
 
         key = PAD_KEY_UP;
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         cursor->y++;
 
         if (cursor->y >= height) {
@@ -3921,7 +3921,7 @@ static u32 BattleSystem_MoveCursor(BattleMenuCursor *cursor, int width, int heig
         }
 
         key = PAD_KEY_DOWN;
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         cursor->x--;
 
         if (cursor->x < 0) {
@@ -3940,7 +3940,7 @@ static u32 BattleSystem_MoveCursor(BattleMenuCursor *cursor, int width, int heig
         }
 
         key = PAD_KEY_LEFT;
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         cursor->x++;
 
         if (cursor->x >= width) {
@@ -3959,9 +3959,9 @@ static u32 BattleSystem_MoveCursor(BattleMenuCursor *cursor, int width, int heig
         }
 
         key = PAD_KEY_RIGHT;
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         key = PAD_BUTTON_A;
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         key = PAD_BUTTON_B;
     } else {
         return 0;
@@ -3978,7 +3978,7 @@ static u32 BattleSystem_MoveCursor(BattleMenuCursor *cursor, int width, int heig
     }
 
     if (cursor->x != x || cursor->y != y) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     } else {
         if (key & PAD_KEY) {
             return 0;

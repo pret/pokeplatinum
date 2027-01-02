@@ -201,16 +201,16 @@ static BOOL State_UpdateApp(PoketchRoulette *appData)
                 appData->rouletteData.clearButtonPressed = TRUE;
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_RUN_SPINNER);
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
                 appData->subState = 1;
                 break;
             case ROULETTE_BUTTON_STOP:
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
                 break;
             case ROULETTE_BUTTON_CLEAR:
                 appData->rouletteData.clearButtonPressed = TRUE;
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
                 appData->subState = 3;
                 break;
             }
@@ -238,7 +238,7 @@ static BOOL State_UpdateApp(PoketchRoulette *appData)
             switch (appData->button) {
             case ROULETTE_BUTTON_CLEAR:
             case ROULETTE_BUTTON_START:
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
                 break;
             case ROULETTE_BUTTON_STOP:
                 appData->rouletteData.playButtonPressed = TRUE;
@@ -246,7 +246,7 @@ static BOOL State_UpdateApp(PoketchRoulette *appData)
                 appData->rouletteData.clearButtonPressed = TRUE;
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_STOP_SPINNER);
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
                 appData->subState = 2;
                 break;
             }

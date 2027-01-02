@@ -8,8 +8,8 @@
 #include "constants/battle.h"
 #include "constants/battle/battle_controller.h"
 #include "constants/communication/comm_error.h"
+#include "constants/game_records.h"
 #include "constants/heap.h"
-#include "generated/game_records.h"
 #include "generated/trainer_classes.h"
 
 #include "struct_decls/battle_system.h"
@@ -775,7 +775,7 @@ static void BattleMain_CopyBattleSysToDTOAndFree(ApplicationManager *appMan)
     LCRNG_SetSeed(battleSys->seedLCRNG);
 
     if (BattleSystem_GetRedHPSoundFlag(battleSys)) {
-        Sound_StopEffect(SEQ_SE_DP_HINSI_sseq, 0);
+        Sound_StopEffect(SEQ_SE_DP_HINSI, 0);
     }
 
     CellTransfer_Free(battleSys->cellTransferState);
@@ -1539,7 +1539,7 @@ static void SysTask_UpdateRedHPSound(SysTask *task, void *inBattleSys)
 
     if (redHPSoundFlag & 2) {
         if (redHPSoundFlag & 1) {
-            Sound_StopEffect(SEQ_SE_DP_HINSI_sseq, 0);
+            Sound_StopEffect(SEQ_SE_DP_HINSI, 0);
             BattleSystem_SetRedHPSoundFlag(battleSys, 2);
         }
 
@@ -1562,20 +1562,20 @@ static void SysTask_UpdateRedHPSound(SysTask *task, void *inBattleSys)
     }
 
     if (flags && BattleSystem_GetRedHPSoundFlag(battleSys) == FALSE) {
-        Sound_PlayEffect(SEQ_SE_DP_HINSI_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_HINSI);
         BattleSystem_SetRedHPSoundFlag(battleSys, 1);
         BattleSystem_SetRedHPSoundEffectDelay(battleSys, 4);
     } else if (flags == 0 && BattleSystem_GetRedHPSoundFlag(battleSys)) {
-        Sound_StopEffect(SEQ_SE_DP_HINSI_sseq, 0);
+        Sound_StopEffect(SEQ_SE_DP_HINSI, 0);
         BattleSystem_SetRedHPSoundFlag(battleSys, 0);
     }
 
     if (BattleSystem_GetRedHPSoundFlag(battleSys)) {
         int delay = BattleSystem_GetRedHPSoundEffectDelay(battleSys);
 
-        if (!Sound_IsEffectPlaying(SEQ_SE_DP_HINSI_sseq)) {
+        if (!Sound_IsEffectPlaying(SEQ_SE_DP_HINSI)) {
             if (--delay == 0) {
-                Sound_PlayEffect(SEQ_SE_DP_HINSI_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_HINSI);
                 BattleSystem_SetRedHPSoundEffectDelay(battleSys, 4);
             } else {
                 BattleSystem_SetRedHPSoundEffectDelay(battleSys, delay);

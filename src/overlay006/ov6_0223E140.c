@@ -566,7 +566,7 @@ static BOOL ov6_0223E408(FieldTask *param0)
 
         if (v1->unk_04 <= 0) {
             v1->unk_0C++;
-            Sound_PlayEffect(SEQ_SE_DP_FW089_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_FW089);
         }
         break;
     case 3:
@@ -574,7 +574,7 @@ static BOOL ov6_0223E408(FieldTask *param0)
         ov6_0223E3D8(v1);
 
         if (ov6_0223FF6C(v1->unk_00) == 1) {
-            Sound_StopEffect(SEQ_SE_DP_FW089_sseq, 0);
+            Sound_StopEffect(SEQ_SE_DP_FW089, 0);
             v1->unk_0C++;
             v1->unk_04 = 16;
         }
@@ -1608,7 +1608,7 @@ static void ov6_0223FAF8(UnkStruct_ov5_021D1BEC *param0, FieldSystem *fieldSyste
         break;
     case 1:
         if (ov6_0223F9F4(v0)) {
-            Sound_PlayEffect(SEQ_SE_DP_CLIMAX10_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_CLIMAX10);
             v0->unk_20 = 0;
             v0->unk_00++;
         } else {
@@ -1850,7 +1850,7 @@ void ov6_0223FE1C(UnkStruct_ov6_0223FDE4 *param0, fx32 param1, fx32 param2, u32 
 
     param0->unk_48 = param4;
 
-    Sound_PlayEffect(SEQ_SE_DP_CLIMAX09_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_CLIMAX09);
 }
 
 void ov6_0223FE9C(UnkStruct_ov6_0223FDE4 *param0)
@@ -1980,7 +1980,7 @@ void ov6_02240000(UnkStruct_ov6_02240000 *param0, u32 param1, u32 param2, u32 pa
     GX_SetMasterBrightness(param0->unk_00.unk_00);
 
     param0->unk_20 = SysTask_ExecuteAfterVBlank(ov6_02240064, param0, 1024);
-    Sound_PlayEffect(SEQ_SE_DP_CLIMAX06_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_CLIMAX06);
 }
 
 int ov6_02240060(const UnkStruct_ov6_02240000 *param0)
@@ -2158,12 +2158,12 @@ static BOOL ov6_02240364(UnkStruct_ov6_022401B8 *param0, int param1, int param2)
     BOOL v1[2] = { 0, 0 };
     UnkStruct_ov6_02240260 *v2 = &param0->unk_34;
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         v2->unk_00++;
         v2->unk_00 %= 32;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    if (JOY_NEW(PAD_KEY_DOWN)) {
         if (v2->unk_00) {
             v2->unk_00--;
         } else {
@@ -2171,12 +2171,12 @@ static BOOL ov6_02240364(UnkStruct_ov6_022401B8 *param0, int param1, int param2)
         }
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         v2->unk_04++;
         v2->unk_04 %= 32;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         if (v2->unk_04) {
             v2->unk_04--;
         } else {
@@ -2792,7 +2792,7 @@ void ov6_02240C44(UnkStruct_ov6_02240C44 *param0, u32 param1)
     ov6_0223FDCC(&param0->unk_00, v0.x, v0.y, v0.z);
     ov6_0223FDC4(&param0->unk_00, 1);
 
-    Sound_PlayEffect(SEQ_SE_DP_CLIMAX15_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_CLIMAX15);
 }
 
 BOOL ov6_02240C7C(UnkStruct_ov6_02240C44 *param0)

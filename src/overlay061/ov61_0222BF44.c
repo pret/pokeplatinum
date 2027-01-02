@@ -815,7 +815,7 @@ static int ov61_0222CC40(UnkStruct_ov61_0222C664 *param0)
 
 static int ov61_0222CC64(UnkStruct_ov61_0222C664 *param0)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_A || gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_B)) {
         Window_EraseStandardFrame(&param0->unk_64, 0);
         param0->unk_90 = 0;
 

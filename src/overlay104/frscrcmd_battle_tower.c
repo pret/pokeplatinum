@@ -5,8 +5,7 @@
 
 #include "constants/battle_tower.h"
 #include "constants/battle_tower_functions.h"
-#include "generated/battle_tower_modes.h"
-#include "generated/game_records.h"
+#include "constants/game_records.h"
 #include "generated/object_events_gfx.h"
 
 #include "struct_decls/tv_broadcast.h"
@@ -179,7 +178,7 @@ BOOL FrontierScrCmd_BattleTower_StartBattle(FrontierScriptContext *ctx)
     FieldBattleDTO *dto = BattleTower_SetupBattle(battleTower, fieldData);
     battleTower->dto = dto;
 
-    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, BATTLE_TRAINER_sseq, 1);
+    Sound_SetSceneAndPlayBGM(SOUND_SCENE_BATTLE, SEQ_BATTLE_TRAINER, 1);
     BattleFrontier_RunSubApp(ctx->scriptMan->frontier, &gBattleApplicationTemplate, dto, 0, NULL);
 
     return TRUE;

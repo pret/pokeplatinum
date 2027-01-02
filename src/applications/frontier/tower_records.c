@@ -9,7 +9,6 @@
 #include "struct_defs/battle_frontier.h"
 
 #include "battle_frontier_save.h"
-#include "battle_tower_modes.h"
 #include "battle_tower_save.h"
 #include "bg_window.h"
 #include "easy_chat_sentence.h"
@@ -322,7 +321,7 @@ static void VBlankCallback(void *data)
 static BOOL CheckIfAOrBPressed(BattleTowerRecordsApp *app)
 {
     if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return TRUE;
     }
 
@@ -368,12 +367,12 @@ static BOOL ProcessRankScreenInput(BattleTowerRecordsApp *app)
     BOOL updateScreen = FALSE;
 
     if (JOY_NEW(PAD_BUTTON_B)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         return TRUE;
     }
 
     if (JOY_NEW(PAD_BUTTON_A)) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         if (app->selectedRow >= RANKING_SCREEN_ROWS) {
             return TRUE;
@@ -386,27 +385,27 @@ static BOOL ProcessRankScreenInput(BattleTowerRecordsApp *app)
             updateScreen = ProcessUpButton(app);
 
             if (updateScreen) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
         } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
             updateScreen = ProcessDownButton(app);
 
             if (updateScreen) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
         } else if (JOY_REPEAT(PAD_KEY_LEFT)) {
             app->selectedCol = (app->selectedCol + TRAINERS_PER_ROW - 1) % TRAINERS_PER_ROW;
             updateScreen = TRUE;
 
             if (app->selectedRow != RANKING_SCREEN_ROWS) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
         } else if (JOY_REPEAT(PAD_KEY_RIGHT)) {
             app->selectedCol = (app->selectedCol + 1) % TRAINERS_PER_ROW;
             updateScreen = TRUE;
 
             if (app->selectedRow != RANKING_SCREEN_ROWS) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
         }
 

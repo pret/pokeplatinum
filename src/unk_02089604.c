@@ -308,7 +308,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
     }
 
     if (param0->unk_2EC.unk_88 == TRUE) {
-        if (gSystem.pressedKeys && !TouchScreen_Touched()) {
+        if (gSystem.pressedKeys != 0 && !TouchScreen_Touched()) {
             param0->unk_2EC.unk_88 = FALSE;
             sub_0208AB2C(param0, v2);
             if (v2 == 10 || v2 == 11) {
@@ -324,18 +324,18 @@ void sub_02089C20(UnkStruct_02089688 *param0)
         return;
     }
 
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    if (JOY_REPEAT(PAD_KEY_UP)) {
         if (param0->unk_214[1].unk_14.unk_02 > 0) {
             param0->unk_214[1].unk_14.unk_02--;
         } else {
             param0->unk_214[1].unk_14.unk_02 = 2;
         }
         v1 = TRUE;
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         param0->unk_214[1].unk_14.unk_02++;
         param0->unk_214[1].unk_14.unk_02 %= 3;
         v1 = TRUE;
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_RIGHT) {
+    } else if (JOY_REPEAT(PAD_KEY_RIGHT)) {
 
         if (v2 == 10) {
             param0->unk_214[1].unk_14.unk_00 = 3;
@@ -346,7 +346,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             param0->unk_214[1].unk_14.unk_00 %= 5;
         }
         v1 = TRUE;
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_LEFT) {
+    } else if (JOY_REPEAT(PAD_KEY_LEFT)) {
 
         if (v2 == 10) {
             param0->unk_214[1].unk_14.unk_00 = 3;
@@ -360,7 +360,7 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             }
         }
         v1 = TRUE;
-    } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    } else if (JOY_NEW(PAD_BUTTON_A)) {
         int v3;
         int v4;
         int v5;
@@ -368,11 +368,11 @@ void sub_02089C20(UnkStruct_02089688 *param0)
         if (v2 == 10) {
             sub_02089FFC(param0);
 
-            Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
         } else if (v2 == 11) {
             sub_02089F80(param0);
 
-            Sound_PlayEffect(SEQ_SE_DP_PIRORIRO_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_PIRORIRO);
         } else {
             if (param0->unk_2D4 == 0) {
                 return;
@@ -406,13 +406,13 @@ void sub_02089C20(UnkStruct_02089688 *param0)
                     param0->unk_3AC.unk_00 = 2;
                     param0->unk_3AC.unk_04 = v3;
                 }
-                Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
             }
         }
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         sub_02089FFC(param0);
-        Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
-    } else if (gSystem.pressedKeysRepeatable & PAD_BUTTON_L) {
+        Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
+    } else if (JOY_REPEAT(PAD_BUTTON_L)) {
         int v6 = param0->unk_214[0].unk_00;
 
         if (v6 == param0->unk_3F0) {
@@ -430,8 +430,8 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             param0->unk_3AC.unk_04 = param0->unk_00[v6].unk_04;
             param0->unk_3AC.unk_08 = 1;
         }
-        Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
-    } else if (gSystem.pressedKeysRepeatable & PAD_BUTTON_R) {
+        Sound_PlayEffect(SEQ_SE_DP_SELECT78);
+    } else if (JOY_REPEAT(PAD_BUTTON_R)) {
         int v7 = param0->unk_214[0].unk_00;
 
         if (v7 == param0->unk_2D0 - 1) {
@@ -448,11 +448,11 @@ void sub_02089C20(UnkStruct_02089688 *param0)
             param0->unk_3AC.unk_00 = 1;
             param0->unk_3AC.unk_04 = param0->unk_00[v7].unk_04;
         }
-        Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_SELECT78);
     }
 
     if (v1 == TRUE) {
-        Sound_PlayEffect(SEQ_SE_DP_SELECT78_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_SELECT78);
 
         v2 = Unk_020F2EC8[param0->unk_214[1].unk_14.unk_02][param0->unk_214[1].unk_14.unk_00];
         sub_0208AB2C(param0, v2);
@@ -597,20 +597,20 @@ void sub_0208A180(u32 param0, enum TouchScreenButtonState param1, void *param2)
                 v0->unk_3AC.unk_04 = v0->unk_00[param0].unk_04;
             }
 
-            Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
         } else {
             if (param0 == 26) {
                 v0->unk_214[1].unk_14.unk_00 = 0;
                 v0->unk_214[1].unk_14.unk_02 = 2;
-                Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
             } else if (param0 == 27) {
                 v0->unk_214[1].unk_14.unk_00 = 3;
                 v0->unk_214[1].unk_14.unk_02 = 2;
-                Sound_PlayEffect(SEQ_SE_DP_PIRORIRO_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_PIRORIRO);
             } else {
                 v0->unk_214[1].unk_14.unk_00 = (param0 - 16) % 5;
                 v0->unk_214[1].unk_14.unk_02 = (param0 - 16) / 5;
-                Sound_PlayEffect(SEQ_SE_DP_BUTTON3_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BUTTON3);
             }
 
             if ((param0 >= 16) && (param0 <= 25)) {

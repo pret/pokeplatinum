@@ -154,7 +154,7 @@ static void ov22_02258A48(UnkStruct_ov22_02258A48 *param0)
     }
 
     if (v0->unk_10) {
-        int v7 = SEQ_SE_DP_BOX02_sseq;
+        int v7 = SEQ_SE_DP_BOX02;
 
         switch (v0->unk_10->unk_04) {
         case 0:
@@ -165,7 +165,7 @@ static void ov22_02258A48(UnkStruct_ov22_02258A48 *param0)
             param0->unk_08 = ov22_02258B78;
             param0->unk_0C = ov22_02258B74;
             ov22_02258E5C(param0);
-            v7 = SEQ_SE_DP_SYARAAN_sseq;
+            v7 = SEQ_SE_DP_SYARAAN;
             break;
         case 3:
             param0->unk_08 = ov22_02258D7C;
@@ -222,14 +222,14 @@ static void ov22_02258BB8(UnkStruct_ov22_02258A48 *param0)
                 v9 = v0->unk_1C;
                 v10 = v0->unk_1E;
 
-                Sound_PlayEffect(SEQ_SE_DP_HYUN2_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_HYUN2);
                 ov22_0225A628(v0->unk_0C, 26, 385, 3);
                 ov22_02258F4C(v0, 4, v9, v10, v0->unk_10->unk_04, v0->unk_21);
             } else {
                 ov22_02257B10(v0->unk_04);
                 ov22_02255360();
                 v0->unk_30 = 0;
-                Sound_PlayEffect(SEQ_SE_DP_BOX01_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BOX01);
             }
         } else {
             DressUpAccessorySprite *v12 = v0->unk_10->unk_00;
@@ -250,10 +250,10 @@ static void ov22_02258BB8(UnkStruct_ov22_02258A48 *param0)
                     v10 = v0->unk_1E;
                 }
 
-                Sound_PlayEffect(SEQ_SE_DP_HYUN2_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_HYUN2);
             } else {
                 ov22_02259648(v0->unk_10, &v9, &v10);
-                Sound_PlayEffect(SEQ_SE_DP_BOX02_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_BOX02);
             }
 
             if (v0->unk_20 == 1) {
@@ -295,7 +295,7 @@ static void ov22_02258D7C(UnkStruct_ov22_02258A48 *param0)
 
         v0->unk_30 = 0;
 
-        Sound_PlayEffect(SEQ_SE_DP_BOX02_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_BOX02);
         ov22_02258EE4(v0);
     }
 }

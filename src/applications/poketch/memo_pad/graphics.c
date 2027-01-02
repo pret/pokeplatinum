@@ -211,7 +211,7 @@ static void Task_ChangeActiveDrawingTool(SysTask *task, void *taskMan)
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[1], PENCIL_UNPRESSED);
     }
 
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
     EndTask(taskMan);
 }
 

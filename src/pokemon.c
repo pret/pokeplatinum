@@ -12,13 +12,13 @@
 #include "constants/narc.h"
 #include "constants/pokemon.h"
 #include "constants/sound.h"
+#include "constants/species_data_params.h"
 #include "generated/abilities.h"
 #include "generated/evolution_methods.h"
 #include "generated/exp_rates.h"
 #include "generated/gender_ratios.h"
 #include "generated/genders.h"
 #include "generated/natures.h"
-#include "generated/species_data_params.h"
 
 #include "struct_defs/chatot_cry.h"
 #include "struct_defs/recorded_pokemon.h"
@@ -4485,7 +4485,7 @@ void Party_SetShayminLandForm(Party *party)
     }
 }
 
-BOOL Party_SetShayminForm(Party *party, int param1, const RTCTime *rtcTime)
+BOOL Party_SetShayminForm(Party *party, int deltaMinutes, const RTCTime *rtcTime)
 {
     if (rtcTime->hour >= 20 || rtcTime->hour < 4) {
         s32 hours = rtcTime->hour;
@@ -4497,9 +4497,9 @@ BOOL Party_SetShayminForm(Party *party, int param1, const RTCTime *rtcTime)
         hours -= 20;
         s32 minutes = rtcTime->minute + hours * 60;
 
-        param1++;
+        deltaMinutes++;
 
-        if (minutes < param1) {
+        if (minutes < deltaMinutes) {
             Party_SetShayminLandForm(party);
             return TRUE;
         }
@@ -4508,7 +4508,7 @@ BOOL Party_SetShayminForm(Party *party, int param1, const RTCTime *rtcTime)
     } else {
         s32 minutes = rtcTime->minute + (rtcTime->hour - 4) * 60;
 
-        if (minutes < param1) {
+        if (minutes < deltaMinutes) {
             Party_SetShayminLandForm(party);
             return TRUE;
         }

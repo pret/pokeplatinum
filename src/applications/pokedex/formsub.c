@@ -636,7 +636,7 @@ static void UpdateButtonDisplay(PokedexGraphicData **graphicData, FormSubGraphic
 
 static void CheckButtonKeyHeld(FormSubPageData *formSubPageData, FormSubData *formSubData)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         formSubPageData->buttonPressed = TRUE;
     }
 }

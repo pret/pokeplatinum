@@ -3,11 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "generated/badges.h"
-#include "generated/mart_decor_id.h"
-#include "generated/mart_frontier_id.h"
-#include "generated/mart_seal_id.h"
-#include "generated/mart_specialties_id.h"
+#include "constants/badges.h"
+#include "constants/mart.h"
 
 #include "data/mart_items.h"
 #include "overlay007/shop_menu.h"

@@ -1660,7 +1660,7 @@ static BOOL ov62_02242BB8(UnkStruct_0208C06C *param0)
     switch (param0->unk_08) {
     case 0:
         ov62_02231B3C(param0, VsRecorder_Text_SearchingBattleVideos);
-        Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC80);
         param0->unk_08++;
         break;
     case 1: {
@@ -1680,12 +1680,12 @@ static BOOL ov62_02242BB8(UnkStruct_0208C06C *param0)
     } break;
     case 2:
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             ov62_022345B8(param0, 7, v1->unk_0C, v1->unk_04);
             param0->unk_8B4.unk_3900 = 0;
             param0->unk_08++;
         } else {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             param0->unk_14.unk_4F0.unk_0C = VsRecorder_Text_ThereIsNoMatchingBattleVideo;
             param0->unk_08++;
         }
@@ -1693,9 +1693,9 @@ static BOOL ov62_02242BB8(UnkStruct_0208C06C *param0)
     case 3:
         if (param0->unk_8B4.unk_3900 == 0) {
             ov62_02231B3C(param0, param0->unk_14.unk_4F0.unk_0C);
-            Sound_PlayEffect(SEQ_SE_PL_BREC58_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC58);
         } else {
-            Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC12);
         }
 
         param0->unk_08++;
@@ -2302,7 +2302,7 @@ static BOOL ov62_0224391C(UnkStruct_0208C06C *param0)
         sub_0208BA08(param0->unk_6F0, 24, 24);
 
         v0->unk_4B8 = 0;
-        Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC80);
         param0->unk_08++;
         break;
     case 3:
@@ -2312,13 +2312,13 @@ static BOOL ov62_0224391C(UnkStruct_0208C06C *param0)
         break;
     case 4:
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             ov62_02231B8C(param0);
             ov62_022348B8(param0, 8, v1->unk_0C, v1->unk_04);
             param0->unk_08++;
             v0->unk_4B8 = 0;
         } else {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             param0->unk_08 = 0xFF;
             v0->unk_4B8 = 1;
             param0->unk_878 = &param0->unk_8B4.unk_3904[param0->unk_14.unk_48C.unk_38.unk_00];
@@ -2331,7 +2331,7 @@ static BOOL ov62_0224391C(UnkStruct_0208C06C *param0)
         break;
     default:
         if (v0->unk_4B8) {
-            Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC12);
             ov62_02231B8C(param0);
             ov62_0222FB60(param0, v0->unk_0C);
             ov62_0223381C(param0, 1);
@@ -2746,7 +2746,7 @@ static BOOL ov62_02244258(UnkStruct_0208C06C *param0)
         sub_0208BA08(param0->unk_6F4, 24, 24);
 
         v0->unk_4B8 = 0;
-        Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC80);
         param0->unk_08++;
         break;
     case 1:
@@ -2766,17 +2766,17 @@ static BOOL ov62_02244258(UnkStruct_0208C06C *param0)
         ov62_02231A1C(param0);
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v2) == 1) {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             G2_BlendNone();
             ov62_022348B8(param0, 8, v2->unk_0C, v2->unk_04);
             ov62_0223376C(param0, DS_SCREEN_MAIN);
             param0->unk_08++;
             v0->unk_4B8 = 0;
         } else {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             param0->unk_08 = 0xFF;
             v0->unk_4B8 = 1;
-            Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC12);
             param0->unk_878 = &param0->unk_8B4.unk_1D54;
             v0->unk_4BC = param0->unk_8B4.unk_00;
             MI_CpuCopy8(v0->unk_4BC, &param0->unk_8B4.unk_04, sizeof(UnkStruct_ov61_0222BED8));
@@ -3489,7 +3489,7 @@ static BOOL ov62_0224536C(UnkStruct_0208C06C *param0)
     switch (param0->unk_08) {
     case 0:
         ov62_02231AAC(param0, VsRecorder_Text_SendingTheBattleVideo);
-        Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC80);
         param0->unk_08++;
         break;
     case 1:
@@ -3520,7 +3520,7 @@ static BOOL ov62_0224536C(UnkStruct_0208C06C *param0)
         ov62_02231B8C(param0);
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             ov62_022348B8(param0, 6, v1->unk_0C, v1->unk_04);
             sub_0208B9E0(param0->unk_6F0, 0);
             sub_0208BA08(param0->unk_6F0, 0, 0);
@@ -3529,8 +3529,8 @@ static BOOL ov62_0224536C(UnkStruct_0208C06C *param0)
         } else {
             ov62_02231AAC(param0, VsRecorder_Text_SendingTheBattleVideo);
             ov62_022469A0(v0, param0);
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
-            Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
+            Sound_PlayEffect(SEQ_SE_PL_BREC12);
             param0->unk_08++;
         }
         break;
@@ -3790,7 +3790,7 @@ static void ov62_022458A0(u32 param0, enum TouchScreenButtonState param1, void *
         ov62_02234520(v0);
 
         if (country == COUNTRY_NONE) {
-            Sound_PlayEffect(SEQ_SE_PL_BREC58_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC58);
             ov62_02231B3C(v0, VsRecorder_Text_YouHaveNotRegisteredYourLocation);
         } else {
             v1->unk_4C5 = param0;
@@ -3805,7 +3805,7 @@ static void ov62_022458A0(u32 param0, enum TouchScreenButtonState param1, void *
         ov62_02234520(v0);
 
         if (ov62_02241780(v0) == 0) {
-            Sound_PlayEffect(SEQ_SE_PL_BREC58_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_BREC58);
             ov62_02231B3C(v0, VsRecorder_Text_YouHaventSetAnySearchSearchCriteria);
         } else {
             ov62_0222FB60(v0, 12);
@@ -3825,7 +3825,7 @@ static void ov62_02245968(u32 param0, enum TouchScreenButtonState param1, void *
     }
 
     if (ov62_02242748(v0, param0) == 0) {
-        Sound_PlayEffect(SEQ_SE_PL_BREC58_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC58);
         return;
     }
 
@@ -4257,7 +4257,7 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
         ov62_02234358(param0, param0->unk_6F0, 128, 96);
         sub_0208B9E0(param0->unk_6F0, 1);
         sub_0208BA08(param0->unk_6F0, 24, 24);
-        Sound_PlayEffect(SEQ_SE_PL_BREC80_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_BREC80);
         param0->unk_08++;
         break;
     case 4:
@@ -4281,11 +4281,11 @@ static BOOL ov62_0224613C(UnkStruct_0208C06C *param0)
         }
 
         if (ov61_0222BB48(ov62_0224112C(param0), &v1) == 1) {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
             param0->unk_08++;
         } else {
-            Sound_StopEffect(SEQ_SE_PL_BREC80_sseq, 0);
-            Sound_PlayEffect(SEQ_SE_PL_BREC12_sseq);
+            Sound_StopEffect(SEQ_SE_PL_BREC80, 0);
+            Sound_PlayEffect(SEQ_SE_PL_BREC12);
             param0->unk_08++;
         }
 

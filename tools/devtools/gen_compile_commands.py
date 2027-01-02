@@ -8,7 +8,7 @@ builddir = homedir / "build"
 generateddir = builddir / "generated"
 meson_options_file = builddir / "meson-info" / "intro-buildoptions.json"
 
-cwsdkdir = homedir / "subprojects" / "metroskrew" / "lib" / "metroskrew" / "sdk" / "ds" / "2.0" / "sp2"
+cwsdkdir = homedir / "tools" / "metroskrew" / "lib" / "metroskrew" / "sdk" / "ds" / "2.0" / "sp2"
 cwlibcdir = cwsdkdir / "msl" / "MSL_C" / "MSL_Common" / "Include"
 cwlibcarmdir = cwsdkdir / "msl" / "MSL_C" / "MSL_ARM" / "Include"
 cwextrasdir = cwsdkdir / "msl" / "MSL_Extras" / "MSL_Common" / "Include"

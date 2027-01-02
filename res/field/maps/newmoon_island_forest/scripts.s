@@ -1,5 +1,5 @@
 #include "macros/scrcmd.inc"
-#include "generated/distribution_events.h"
+#include "constants/distribution_events.h"
 #include "res/text/bank/newmoon_island_forest.h"
 #include "res/field/maps/locals/newmoon_island_forest.h"
 
@@ -36,8 +36,8 @@ NewmoonIslandForest_RemoveDarkrai:
 
 NewmoonIslandForest_Darkrai:
     LockAll
-    PlaySE SE_CONFIRM_sseq_3
-    WaitSE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
+    WaitSE SEQ_SE_CONFIRM
     Message NewmoonIslandForest_Text_Ellipses
     CloseMessage
     SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT

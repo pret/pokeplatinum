@@ -65,33 +65,33 @@ BOOL PCHallOfFameManager_Main(ApplicationManager *appMan, int *state)
 
     switch (*state) {
     case 0:
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             PCHallOfFame_HandleTransition(pcHallOfFameMan, PC_HALL_OF_FAME_TRANSITION_CLOSE);
             (*state)++;
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             pcHallOfFameMan->pcHallOfFameScreen.textState ^= 1;
             PCHallOfFame_HandleTransition(pcHallOfFameMan, PC_HALL_OF_FAME_TRANSITION_CHANGE_TEXT);
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+        if (JOY_NEW(PAD_KEY_LEFT)) {
             if (PCHallOfFame_LoadLeftEntry(pcHallOfFameMan)) {
                 PCHallOfFame_HandleTransition(pcHallOfFameMan, PC_HALL_OF_FAME_TRANSITION_CHANGE_ENTRY);
             }
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+        if (JOY_NEW(PAD_KEY_RIGHT)) {
             if (PCHallOfFame_LoadRightEntry(pcHallOfFameMan)) {
                 PCHallOfFame_HandleTransition(pcHallOfFameMan, PC_HALL_OF_FAME_TRANSITION_CHANGE_ENTRY);
             }
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_KEY_UP) {
+        if (JOY_NEW(PAD_KEY_UP)) {
             if (--(pcHallOfFameMan->pcHallOfFameScreen.pokemonIndex) < 0) {
                 if (PCHallOfFame_LoadLeftEntry(pcHallOfFameMan)) {
                     pcHallOfFameMan->pcHallOfFameScreen.pokemonIndex = pcHallOfFameMan->pcHallOfFameScreen.pokemonCount - 1;
@@ -103,7 +103,7 @@ BOOL PCHallOfFameManager_Main(ApplicationManager *appMan, int *state)
             break;
         }
 
-        if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+        if (JOY_NEW(PAD_KEY_DOWN)) {
             if (++(pcHallOfFameMan->pcHallOfFameScreen.pokemonIndex) >= pcHallOfFameMan->pcHallOfFameScreen.pokemonCount) {
                 if (PCHallOfFame_LoadRightEntry(pcHallOfFameMan)) {
                     PCHallOfFame_HandleTransition(pcHallOfFameMan, PC_HALL_OF_FAME_TRANSITION_CHANGE_ENTRY);

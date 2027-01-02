@@ -5,15 +5,14 @@
 
 #include "constants/battle.h"
 #include "constants/battle/backgrounds.h"
-#include "constants/battle/battle_script.h"
 #include "constants/game_options.h"
 #include "constants/heap.h"
 #include "constants/items.h"
 #include "constants/rtc.h"
+#include "constants/trainer_score_events.h"
 #include "generated/abilities.h"
 #include "generated/species.h"
 #include "generated/trainer_message_types.h"
-#include "generated/trainer_score_events.h"
 
 #include "struct_decls/battle_system.h"
 #include "struct_defs/battle_system.h"
@@ -2299,13 +2298,13 @@ static BOOL BattleMessage_Callback(TextPrinterTemplate *unused, u16 soundCommand
         result = Sound_IsBGMPausedByFanfare();
         break;
     case 3:
-        Sound_PlayFanfare(SEQ_FANFA5_sseq);
+        Sound_PlayFanfare(SEQ_FANFA5);
         break;
     case 4:
-        Sound_PlayEffect(SEQ_SE_DP_KON_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_KON);
         break;
     case 5:
-        Sound_PlayFanfare(SEQ_FANFA1_sseq);
+        Sound_PlayFanfare(SEQ_FANFA1);
         break;
     default:
         break;

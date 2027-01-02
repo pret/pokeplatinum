@@ -948,10 +948,10 @@ static BOOL IsSelectionMade(ChooseStarterApp *app, enum HeapID heapID)
     case CHOICE_STEP_CHOOSE_POKEBALL:
         ChangePokeballChoice(app);
 
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             AdvanceChoiceStep(app, 1);
 
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
         break;
     case CHOICE_STEP_CONFIRM_POKEBALL:
@@ -980,7 +980,7 @@ static void UpdateGraphics(ChooseStarterApp *app, enum HeapID heapID)
 
         if (app->delayFrameCount < 0) {
             AdvanceChoiceStep(app, 1);
-            Sound_PlayEffect(SEQ_SE_DP_BAG_030_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_BAG_030);
         }
         break;
     case CHOICE_STEP_SHOW_3D_GRAPHICS:
@@ -1118,17 +1118,17 @@ static void SetSelectionMatrixObjects(ChooseStarterApp *app)
 
 static void ChangePokeballChoice(ChooseStarterApp *app)
 {
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         if (app->cursorPosition - 1 >= 0) {
             app->cursorPosition -= 1;
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         if (app->cursorPosition + 1 < 3) {
             app->cursorPosition += 1;
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
     }
 }

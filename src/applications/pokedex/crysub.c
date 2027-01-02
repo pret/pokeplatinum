@@ -664,7 +664,7 @@ static void ButtonTouchActions(u32 button, enum TouchScreenButtonState touchScre
             case CRYSUB_LOOP:
                 pokedexCrySubPageData->playButtonState = PLAY_HOLD;
                 SetLoop(pokedexCrySubPageData, pokedexCrySubPageData->loop ^ TRUE);
-                Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_DECIDE);
                 break;
             default:
                 break;
@@ -724,13 +724,13 @@ static void AdjustorHeld(enum CrySubAdjustors adjustor, PokedexCrySubData *poked
                 if (SWITCH_THRESHOLD <= deltaX) {
                     pokedexCrySubPageData->switchMode = SWITCH_PAN;
                     pokedexCrySubPageData->switchX = gSystem.touchX;
-                    Sound_PlayEffect(SEQ_SE_DP_KATI_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_KATI);
                 }
             } else {
                 if (-SWITCH_THRESHOLD >= deltaX) {
                     pokedexCrySubPageData->switchMode = SWITCH_CHORUS;
                     pokedexCrySubPageData->switchX = gSystem.touchX;
-                    Sound_PlayEffect(SEQ_SE_DP_KATI_sseq);
+                    Sound_PlayEffect(SEQ_SE_DP_KATI);
                 }
             }
         }
@@ -1086,7 +1086,7 @@ static void UpdateDialPosition(PokedexCrySubPageData *pokedexCrySubPageData)
 static void UpdateDialMagnitude(PokedexCrySubPageData *pokedexCrySubPageData)
 {
     if ((pokedexCrySubPageData->dialPosition / DIAL_INCREMENT) != pokedexCrySubPageData->dialMagnitude) {
-        Sound_PlayEffect(SEQ_SE_DP_KATI_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_KATI);
         pokedexCrySubPageData->dialMagnitude = pokedexCrySubPageData->dialPosition / DIAL_INCREMENT;
     }
 }
@@ -1405,7 +1405,7 @@ static void AdvancePlayButton(PokedexCrySubPageData *pokedexCrySubPageData, Poke
 {
     enum Species species = PokedexSort_CurrentSpecies(pokedexCrySubData->sortData);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         pokedexCrySubPageData->playButtonState = PLAY_APRESS;
 
         pokedexCrySubPageData->buttonState[CRYSUB_PLAY] = TOUCH_BUTTON_PRESSED;

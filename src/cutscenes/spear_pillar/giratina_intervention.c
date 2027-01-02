@@ -458,7 +458,7 @@ BOOL GiratinaIntervention_Update(void *param)
     case GIRATINA_INTERVENTION_STEP_PLAY_GIRATINA_BGM:
         context->models.dialgaBallOrShadowPool.playing = 1;
         Easy3DObject_SetVisible(&context->models.dialgaBallOrShadowPool.object, 1);
-        Sound_PlayBGM(SEQ_PL_EV_GIRA_sseq);
+        Sound_PlayBGM(SEQ_PL_EV_GIRA);
         Sound_SetSceneAndPlayBGM(SOUND_SCENE_SUB_63, SEQ_NONE, 0);
         context->step++;
         break;
@@ -468,7 +468,7 @@ BOOL GiratinaIntervention_Update(void *param)
         }
 
         if ((context->timer == 15) || (context->timer == 45) || (context->timer == 75) || (context->timer == 95) || (context->timer == 115) || (context->timer == 130) || (context->timer == 145)) {
-            Sound_PlayEffect(SEQ_SE_PL_W060_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_W060);
             Sound_SetPitchForSequence(1477, 0xffff, (context->timer / 30 * 32) + (context->timer % 32 * 10));
         }
 
@@ -510,7 +510,7 @@ BOOL GiratinaIntervention_Update(void *param)
         context->timer++;
 
         if (context->timer == 1) {
-            Sound_PlayEffect(SEQ_SE_PL_W082C_sseq);
+            Sound_PlayEffect(SEQ_SE_PL_W082C);
         }
 
         if (context->timer == 20) {
@@ -589,7 +589,7 @@ BOOL GiratinaIntervention_Update(void *param)
             SpearPillarCutscene_ClearMessage(context->graphics);
         }
 
-        Sound_PlayBGM(SEQ_PL_EV_GIRA2_sseq);
+        Sound_PlayBGM(SEQ_PL_EV_GIRA2);
 
         context->models.giratinaStage5.playing = 1;
 

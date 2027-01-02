@@ -797,31 +797,31 @@ static void ov70_0225D310(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA
         return;
     }
 
-    if (gSystem.heldKeys & PAD_BUTTON_B) {
+    if (JOY_HELD(PAD_BUTTON_B)) {
         v3 = 3;
     } else {
         v3 = 2;
     }
 
-    if (gSystem.heldKeys & PAD_KEY_UP) {
+    if (JOY_HELD(PAD_KEY_UP)) {
         if (v0 == 0) {
             ov70_0225D17C(param1, v3, v0, v1);
         } else {
             ov70_0225D17C(param1, 1, 0, v1);
         }
-    } else if (gSystem.heldKeys & PAD_KEY_DOWN) {
+    } else if (JOY_HELD(PAD_KEY_DOWN)) {
         if (v0 == 1) {
             ov70_0225D17C(param1, v3, v0, v1);
         } else {
             ov70_0225D17C(param1, 1, 1, v1);
         }
-    } else if (gSystem.heldKeys & PAD_KEY_LEFT) {
+    } else if (JOY_HELD(PAD_KEY_LEFT)) {
         if (v0 == 2) {
             ov70_0225D17C(param1, v3, v0, v1);
         } else {
             ov70_0225D17C(param1, 1, 2, v1);
         }
-    } else if (gSystem.heldKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_HELD(PAD_KEY_RIGHT)) {
         if (v0 == 3) {
             ov70_0225D17C(param1, v3, v0, v1);
         } else {
@@ -904,7 +904,7 @@ static void ov70_0225D4CC(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA
         if (param0->unk_0C.val2.unk_10 == 0) {
             param0->unk_08++;
             param0->unk_0C.val2.unk_10 = 0;
-            Sound_PlayEffect(SEQ_SE_DP_TELE2_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_TELE2);
         }
         break;
     case 2: {
@@ -941,7 +941,7 @@ static void ov70_0225D57C(UnkStruct_ov70_0225CC54 *param0, UnkStruct_ov70_0225CA
         param0->unk_0C.val2.unk_10 = 0;
         param0->unk_08++;
 
-        Sound_PlayEffect(SEQ_SE_DP_TELE2_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_TELE2);
     case 1: {
         BOOL v0;
         VecFx32 v1;

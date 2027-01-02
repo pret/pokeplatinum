@@ -3,14 +3,12 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/battle.h"
 #include "constants/battle/battle_anim.h"
 #include "constants/battle/battle_controller.h"
-#include "constants/battle/battle_script.h"
 #include "constants/heap.h"
 #include "constants/sound.h"
 #include "constants/species.h"
-#include "generated/battle_boot_states.h"
-#include "generated/battle_message_tags.h"
 #include "generated/items.h"
 #include "generated/trainer_classes.h"
 
@@ -1703,13 +1701,13 @@ void BattleDisplay_FlyMoveHitSoundEffect(BattleSystem *battleSys, BattlerData *b
 
     switch (message->effectiveness) {
     case 0:
-        Sound_PlayPannedEffect(SEQ_SE_DP_KOUKA_M_sseq, pan);
+        Sound_PlayPannedEffect(SEQ_SE_DP_KOUKA_M, pan);
         break;
     case 2:
-        Sound_PlayPannedEffect(SEQ_SE_DP_KOUKA_H_sseq, pan);
+        Sound_PlayPannedEffect(SEQ_SE_DP_KOUKA_H, pan);
         break;
     case 1:
-        Sound_PlayPannedEffect(SEQ_SE_DP_KOUKA_L_sseq, pan);
+        Sound_PlayPannedEffect(SEQ_SE_DP_KOUKA_L, pan);
         break;
     }
 
@@ -2055,9 +2053,9 @@ static void Task_ShowEncounter(SysTask *task, void *data)
             ov12_022363B4(monShowData->ballCapsuleSealEffect);
 
             if (monShowData->face == FACE_FRONT) {
-                Sound_PlayPannedEffect(SEQ_SE_DP_SLOT01_sseq_1, BATTLE_SOUND_PAN_RIGHT);
+                Sound_PlayPannedEffect(SEQ_SE_DP_BOWA2, BATTLE_SOUND_PAN_RIGHT);
             } else {
-                Sound_PlayPannedEffect(SEQ_SE_DP_SLOT01_sseq_1, BATTLE_SOUND_PAN_LEFT);
+                Sound_PlayPannedEffect(SEQ_SE_DP_BOWA2, BATTLE_SOUND_PAN_LEFT);
             }
 
             if (monShowData->btlMonObjData) {
@@ -2303,9 +2301,9 @@ static void Task_ShowPokemon(SysTask *task, void *data)
             ov12_022363B4(monShowData->ballCapsuleSealEffect);
 
             if (monShowData->face == FACE_FRONT) {
-                Sound_PlayPannedEffect(SEQ_SE_DP_SLOT01_sseq_1, BATTLE_SOUND_PAN_RIGHT);
+                Sound_PlayPannedEffect(SEQ_SE_DP_BOWA2, BATTLE_SOUND_PAN_RIGHT);
             } else {
-                Sound_PlayPannedEffect(SEQ_SE_DP_SLOT01_sseq_1, BATTLE_SOUND_PAN_LEFT);
+                Sound_PlayPannedEffect(SEQ_SE_DP_BOWA2, BATTLE_SOUND_PAN_LEFT);
             }
 
             monShowData->state++;
@@ -2548,12 +2546,12 @@ static void Task_ReturnPokemon(SysTask *task, void *data)
         case 0:
         case 2:
         case 4:
-            Sound_PlayPannedEffect(SEQ_SE_DP_SLOT01_sseq_1, BATTLE_SOUND_PAN_LEFT);
+            Sound_PlayPannedEffect(SEQ_SE_DP_BOWA2, BATTLE_SOUND_PAN_LEFT);
             break;
         case 1:
         case 3:
         case 5:
-            Sound_PlayPannedEffect(SEQ_SE_DP_SLOT01_sseq_1, BATTLE_SOUND_PAN_RIGHT);
+            Sound_PlayPannedEffect(SEQ_SE_DP_BOWA2, BATTLE_SOUND_PAN_RIGHT);
             break;
         }
         break;
@@ -2983,7 +2981,7 @@ static void Task_ThrowTrainerBall(SysTask *task, void *data)
                     ov12_02237E30(trainerThrowBallData->battlerData->ballRotation, 1);
 
                     if (trainerThrowBallData->ballTargetState != 3) {
-                        Sound_PlayEffect(SEQ_SE_DP_NAGERU_sseq);
+                        Sound_PlayEffect(SEQ_SE_DP_NAGERU);
                     }
                 }
             }
@@ -3305,7 +3303,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
         commandSetData->state = 5;
         break;
     case 5:
-        if (gSystem.pressedKeys & PAD_BUTTON_START) {
+        if (JOY_NEW(PAD_BUTTON_START)) {
             BattlerData *battlerData;
 
             for (int i = 0; i < BattleSystem_GetMaxBattlers(commandSetData->battleSys); i++) {
@@ -3318,7 +3316,7 @@ static void Task_PlayerSetCommandSelection(SysTask *task, void *data)
 
         if (commandSetData->input != 0xFFFFFFFF) {
             commandSetData->unused_0B = 10; // set but never used
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             commandSetData->state = 6;
         }
         break;
@@ -3547,7 +3545,7 @@ static void Task_PlayerShowMoveSelectMenu(SysTask *task, void *data)
         moveSelectMenuData->input = BattleSystem_MenuInput(btlSubscreen);
 
         if (moveSelectMenuData->input != 0xFFFFFFFF) {
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             moveSelectMenuData->state++;
         }
         break;
@@ -3697,7 +3695,7 @@ static void Task_PlayerShowTargetSelectMenu(SysTask *task, void *data)
         targetSelectMenuData->input = BattleSystem_MenuInput(btlSubscreen);
 
         if (targetSelectMenuData->input != 0xFFFFFFFF) {
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             targetSelectMenuData->state++;
         }
         break;
@@ -3953,14 +3951,14 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
                             if (BattleSystem_AreAnimationsOn(bagMenuData->battleSys) == TRUE) {
                                 bagMenuData->stateAfterDelay = 17;
                             } else {
-                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU_sseq, BATTLE_SOUND_PAN_LEFT);
+                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU, BATTLE_SOUND_PAN_LEFT);
                                 bagMenuData->stateAfterDelay = 21;
                             }
                         } else {
                             if (BattleSystem_AreAnimationsOn(bagMenuData->battleSys) == TRUE) {
                                 bagMenuData->stateAfterDelay = 25;
                             } else {
-                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU_sseq, BATTLE_SOUND_PAN_LEFT);
+                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU, BATTLE_SOUND_PAN_LEFT);
                                 bagMenuData->stateAfterDelay = 29;
                             }
                         }
@@ -3975,7 +3973,7 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
                         if (BattleSystem_AreAnimationsOn(bagMenuData->battleSys) == TRUE) {
                             bagMenuData->stateAfterDelay = 17;
                         } else {
-                            Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU_sseq, BATTLE_SOUND_PAN_LEFT);
+                            Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU, BATTLE_SOUND_PAN_LEFT);
                             bagMenuData->stateAfterDelay = 21;
                         }
                     } else {
@@ -3990,14 +3988,14 @@ static void Task_PlayerShowBagMenu(SysTask *task, void *data)
                             if (BattleSystem_AreAnimationsOn(bagMenuData->battleSys) == TRUE) {
                                 bagMenuData->stateAfterDelay = 13;
                             } else {
-                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU_sseq, BATTLE_SOUND_PAN_LEFT);
+                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU, BATTLE_SOUND_PAN_LEFT);
                                 bagMenuData->stateAfterDelay = 15;
                             }
                         } else {
                             if (BattleSystem_AreAnimationsOn(bagMenuData->battleSys) == TRUE) {
                                 bagMenuData->stateAfterDelay = 11;
                             } else {
-                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU_sseq, BATTLE_SOUND_PAN_LEFT);
+                                Sound_PlayPannedEffect(SEQ_SE_DP_KAIFUKU, BATTLE_SOUND_PAN_LEFT);
                                 bagMenuData->stateAfterDelay = 15;
                             }
                         }
@@ -4697,7 +4695,7 @@ static void Task_PlayerShowYesNoMenu(SysTask *task, void *data)
         yesNoMenuData->input = BattleSystem_MenuInput(btlSubscreen);
 
         if (yesNoMenuData->input != 0xFFFFFFFF) {
-            Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_DECIDE);
             yesNoMenuData->state = 3;
         }
         break;
@@ -4925,7 +4923,7 @@ static void Task_UpdateExpGauge(SysTask *task, void *data)
     switch (healthbox->state) {
     case 0:
         healthbox->expSoundTimer = 0;
-        Sound_PlayEffect(SEQ_SE_DP_EXP_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_EXP);
         HealthBox_CalcExp(healthbox, healthbox->expReward);
         healthbox->state++;
     case 1:
@@ -4937,7 +4935,7 @@ static void Task_UpdateExpGauge(SysTask *task, void *data)
 
         if (result == -1) {
             if (healthbox->expSoundTimer >= 8) {
-                Sound_StopEffect(SEQ_SE_DP_EXP_sseq, 0);
+                Sound_StopEffect(SEQ_SE_DP_EXP, 0);
                 healthbox->state = 100;
             } else {
                 healthbox->state++;
@@ -4948,7 +4946,7 @@ static void Task_UpdateExpGauge(SysTask *task, void *data)
         healthbox->expSoundTimer++;
 
         if (healthbox->expSoundTimer >= 8) {
-            Sound_StopEffect(SEQ_SE_DP_EXP_sseq, 0);
+            Sound_StopEffect(SEQ_SE_DP_EXP, 0);
             healthbox->state = 100;
         }
         break;
@@ -5027,9 +5025,9 @@ static void Task_PlayFaintingSequence(SysTask *task, void *data)
         break;
     case 6:
         if (faintingSequenceData->face == FACE_FRONT) {
-            Sound_PlayPannedEffect(SEQ_SE_DP_POKE_DEAD3_sseq, BATTLE_SOUND_PAN_RIGHT);
+            Sound_PlayPannedEffect(SEQ_SE_DP_POKE_DEAD3, BATTLE_SOUND_PAN_RIGHT);
         } else {
-            Sound_PlayPannedEffect(SEQ_SE_DP_POKE_DEAD3_sseq, BATTLE_SOUND_PAN_LEFT);
+            Sound_PlayPannedEffect(SEQ_SE_DP_POKE_DEAD3, BATTLE_SOUND_PAN_LEFT);
         }
 
         if (PokemonSprite_GetAttribute(faintingSequenceData->monSprite, MON_SPRITE_SHADOW_HEIGHT) > 0) {
@@ -5177,7 +5175,7 @@ static void Task_PlayLevelUpAnimation(SysTask *task, void *data)
     switch (playLevelUpAnimationData->state) {
     case 0:
         Healthbox_StartLevelUpFlash(playLevelUpAnimationData->healthbox, &playLevelUpAnimationData->flashComplete);
-        Sound_PlayEffect(SEQ_SE_DP_EXPMAX_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_EXPMAX);
         playLevelUpAnimationData->state++;
         break;
     case 1:
@@ -5308,7 +5306,7 @@ static void SysTask_SetupUI(SysTask *task, void *data)
         uiSetupTaskData->animObjects[1] = ov12_02237F38(uiSetupTaskData->animContext, &particleEffectTemplate);
 
         ov12_02238004(uiSetupTaskData->animObjects[0]);
-        Sound_PlayEffect(SEQ_SE_DP_PASA2_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_PASA2);
 
         uiSetupTaskData->step = 1;
     case 1:
@@ -5340,7 +5338,7 @@ static void SysTask_SetupUI(SysTask *task, void *data)
         }
 
         if (uiSetupTaskData->frameCount == 23) {
-            Sound_PlayEffect(SEQ_SE_DP_PASA3_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_PASA3);
         }
 
         if (uiSetupTaskData->frameCount == 28) {

@@ -325,7 +325,7 @@ static void Task_PressButton(SysTask *task, void *taskMan)
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     u32 button = calcState->pressedButton;
 
-    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
+    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003);
 
     Bg_LoadToTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, sPressedButtonTiles[button], sButtonPositions[button].x, sButtonPositions[button].y, sButtonPositions[button].width, sButtonPositions[button].height);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);

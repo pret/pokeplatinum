@@ -519,18 +519,18 @@ static int GTSSelectMon_HandleInput(GTSApplicationState *appState)
     GTSSelectMon_HandleCursorInput(appState);
 
     if (appState->screenArgument == SCREEN_ARGUMENT_CHOOSE_OFFER_MON) {
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_MAIN_MENU, SCREEN_ARGUMENT_NONE);
             appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             if (appState->partySlotIndex == 30) {
                 GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_MAIN_MENU, SCREEN_ARGUMENT_NONE);
                 appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             } else {
                 if (appState->partySlotIndex != 31) {
-                    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                    Sound_PlayEffect(SEQ_SE_CONFIRM);
 
                     switch (GTSSelectMon_GetSlotStatus(appState->playerData->party, appState->playerData->pcBoxes, appState->selectedBoxId, appState->partySlotIndex)) {
                     case GTS_SLOTSTATUS_VALID_MON:
@@ -552,15 +552,15 @@ static int GTSSelectMon_HandleInput(GTSApplicationState *appState)
             }
         }
     } else if (appState->screenArgument == SCREEN_ARGUMENT_CHOOSE_LISTED_MON) {
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_SEARCH_LISTING, SCREEN_ARGUMENT_NONE);
             appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             if (appState->partySlotIndex == 30) {
                 GTSApplication_SetNextScreenWithArgument(appState, GTS_SCREEN_SEARCH_LISTING, SCREEN_ARGUMENT_NONE);
                 appState->currentScreenInstruction = GTS_SELECTMON_FADE_AND_EXIT;
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             } else {
                 if (appState->partySlotIndex != 31) {
                     switch (GTSSelectMon_GetSlotStatus(appState->playerData->party, appState->playerData->pcBoxes, appState->selectedBoxId, appState->partySlotIndex)) {
@@ -572,18 +572,18 @@ static int GTSSelectMon_HandleInput(GTSApplicationState *appState)
                                 StringTemplate_SetNickname(appState->stringTemplate, 0, boxMon);
                                 GTSSelectMon_ShowMessage(appState, pl_msg_00000671_00018, TEXT_SPEED_FAST, 0, 0xf0f, 0);
                                 GTSApplication_SetCurrentAndNextScreenInstruction(appState, GTS_SELECTMON_WAIT_FOR_TEXT, GTS_SELECTMON_CREATE_TRADE_MENU);
-                                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                                Sound_PlayEffect(SEQ_SE_CONFIRM);
                             } else {
                                 GTSSelectMon_ShowMessage(appState, GTS_Text_Error_PokemonCannotBeOffered, TEXT_SPEED_FAST, 0, 0xf0f, 1);
                                 GTSApplication_SetCurrentAndNextScreenInstruction(appState, GTS_SELECTMON_WAIT_FOR_TEXT_AND_ERASE_BOX, GTS_SELECTMON_HANDLE_INPUT);
                             }
                         } else {
-                            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                            Sound_PlayEffect(SEQ_SE_CONFIRM);
                         }
                         break;
                     case GTS_SLOTSTATUS_EGG:
                     case GTS_SLOTSTATUS_NO_SPECIES:
-                        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                        Sound_PlayEffect(SEQ_SE_CONFIRM);
                         break;
                     }
                 }
@@ -598,13 +598,13 @@ static void GTSSelectMon_HandleCursorInput(GTSApplicationState *appState)
 {
     int cursorMoved = 0, direction = 0, nextSlotIndex = 0;
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         direction = 1;
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         direction = 2;
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         direction = 3;
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         direction = 4;
     }
 
@@ -615,7 +615,7 @@ static void GTSSelectMon_HandleCursorInput(GTSApplicationState *appState)
             if ((nextSlotIndex == 99) || (nextSlotIndex == 101)) {
                 appState->selectedBoxId = GTSSelectMon_CycleBoxId(appState->selectedBoxId, MAX_PC_BOXES + 1, nextSlotIndex - 100);
                 GTSSelectMon_LoadBoxDisplay(appState, appState->selectedBoxId);
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
             } else {
                 cursorMoved = 1;
                 appState->partySlotIndex = nextSlotIndex;
@@ -624,7 +624,7 @@ static void GTSSelectMon_HandleCursorInput(GTSApplicationState *appState)
     }
 
     if (cursorMoved) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
         GTSApplication_SetSpritePosition(appState->cursorSprite, sPokemonSlotPositions[appState->partySlotIndex][0], sPokemonSlotPositions[appState->partySlotIndex][1]);
     }
 

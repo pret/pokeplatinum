@@ -40,6 +40,7 @@
 #include "field_bgm.h"
 #include "field_move_tasks.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "font.h"
@@ -82,7 +83,6 @@
 #include "union_room.h"
 #include "unk_02033200.h"
 #include "unk_0203D1B8.h"
-#include "unk_020559DC.h"
 #include "unk_0205C22C.h"
 #include "unk_0206B9D8.h"
 #include "vars_flags.h"
@@ -327,7 +327,7 @@ void StartMenu_OpenColosseum(FieldSystem *fieldSystem)
 
 void StartMenu_OpenFromScript(FieldSystem *fieldSystem)
 {
-    Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_WIN_OPEN);
     StartMenu *menu = StartMenu_New();
 
     menu->inUnionRoom = FALSE;
@@ -688,7 +688,7 @@ static BOOL StartMenu_Select(FieldTask *fieldTask)
     StartMenu *menu = FieldTask_GetEnv(fieldTask);
     u16 prevPos = Menu_GetCursorPos(menu->menu);
 
-    menu->input = Menu_ProcessInputWithSound(menu->menu, SEQ_SE_DP_SELECT78_sseq);
+    menu->input = Menu_ProcessInputWithSound(menu->menu, SEQ_SE_DP_SELECT78);
     menu->cursorPos = Menu_GetCursorPos(menu->menu);
 
     if (prevPos != menu->cursorPos) {
@@ -1762,7 +1762,7 @@ static void StartMenu_Evolve(FieldTask *fieldTask)
     if (Evolution_IsDone(menu->taskData) == TRUE) {
         Evolution_Free(menu->taskData);
         Heap_Destroy(HEAP_ID_EVOLUTION);
-        Sound_StopBGM(SEQ_SHINKA_sseq, 0);
+        Sound_StopBGM(SEQ_SHINKA, 0);
         Sound_SetScene(SOUND_SCENE_NONE);
         FieldBGM_PlayEffectiveForMapHeader(fieldSystem, fieldSystem->location->mapHeaderID);
 

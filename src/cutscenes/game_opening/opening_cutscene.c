@@ -1109,7 +1109,7 @@ static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutsceneGameFreakLogoScene
         logoScene->alpha = 0;
         logoScene->fadeEnd = 0;
         logoScene->task = SysTask_Start(SysTask_CopyrightFadeIn, logoScene, 0);
-        Sound_SetSceneAndPlayBGM(SOUND_SCENE_TITLE_SCREEN, SEQ_TITLE00_sseq, 1);
+        Sound_SetSceneAndPlayBGM(SOUND_SCENE_TITLE_SCREEN, SEQ_TITLE00, 1);
         (*logoState)++;
         break;
     case GAMEFREAKLOGO_SCENE_STATE_COPYRIGHT_FADE_OUT:

@@ -531,7 +531,7 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
         UpdateSelectedMon(app, gSystem.pressedKeys);
 
         if (JOY_NEW(PAD_BUTTON_A)) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
 
             if (app->selectedMonSlot >= app->exitSlot) {
                 return TRUE;
@@ -542,7 +542,7 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
             }
         } else if (JOY_NEW(PAD_BUTTON_B)) {
             if (app->selectedMonSlot != app->exitSlot) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 app->selectedMonSlot = app->exitSlot;
                 UpdateCursorPosition(app);
             }
@@ -550,7 +550,7 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
         break;
     case MAIN_SUBSTATE_MON_OPTIONS_MENU:
         input = ListMenu_ProcessInput(app->listMenu);
-        BattleCastleApp_PlaySound(input, SE_CONFIRM_sseq_3);
+        BattleCastleApp_PlaySound(input, SEQ_SE_CONFIRM);
         ListMenu_CalcTrueCursorPos(app->listMenu, &app->menuPos);
 
         switch (input) {
@@ -732,7 +732,7 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
         break;
     case MAIN_SUBSTATE_SUMMARY_MENU:
         input = ListMenu_ProcessInput(app->listMenu);
-        BattleCastleApp_PlaySound(input, SE_CONFIRM_sseq_3);
+        BattleCastleApp_PlaySound(input, SEQ_SE_CONFIRM);
         ListMenu_CalcTrueCursorPos(app->listMenu, &app->menuPos);
 
         switch (input) {
@@ -786,8 +786,8 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
             rank = BattleCastleApp_GetRank(app->saveData, app->challengeType, BATTLE_CASTLE_RANK_OPPONENT_SUMMARY);
 
             if (rank == 2) {
-                Sound_StopEffect(SE_CONFIRM_sseq_3, 0);
-                Sound_PlayEffect(SEQ_SE_DP_BOX03_sseq);
+                Sound_StopEffect(SEQ_SE_CONFIRM, 0);
+                Sound_PlayEffect(SEQ_SE_DP_BOX03);
             } else {
                 app->selectedMenuEntry = input;
                 FreeListMenu2(app);
@@ -905,14 +905,14 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
         break;
     case MAIN_SUBSTATE_WAIT_RETURN_TO_SUMMARY_MENU:
         if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             OpenSummaryMenu(app);
             app->subState = MAIN_SUBSTATE_SUMMARY_MENU;
         }
         break;
     case MAIN_SUBSTATE_WAIT_RETURN_TO_MON_SELECTION:
         if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             CloseMessageBox(&app->windows[OPPONENT_APP_WINDOW_MSG_BOX]);
             PrintMonSelectionStrings(app);
             app->subState = MAIN_SUBSTATE_INIT;
@@ -924,7 +924,7 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
         } else if (JOY_NEW(PAD_KEY_RIGHT)) {
             ChangeSelectedMonOnSummaryDisplay(app, 1);
         } else if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             CloseSummaryScreen(app);
             OpenMonOptionsMenu(app);
             app->subState = MAIN_SUBSTATE_MON_OPTIONS_MENU;
@@ -936,7 +936,7 @@ static BOOL State_MainAppFlow(BattleCastleOpponentApp *app)
         } else if (JOY_NEW(PAD_KEY_RIGHT)) {
             ChangeSelectedMonOnMoveDisplay(app, 1);
         } else if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             CloseSummaryScreen(app);
             OpenMonOptionsMenu(app);
             app->subState = MAIN_SUBSTATE_MON_OPTIONS_MENU;
@@ -1734,7 +1734,7 @@ static void UpdateMonMenuEntryDescription(ListMenu *menu, MenuSelection item, u8
     BattleCastleOpponentApp *app = (BattleCastleOpponentApp *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
     if (!onInit) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     u16 pos;
@@ -1789,7 +1789,7 @@ static void UpdateSummaryMenuEntryDescription(ListMenu *menu, MenuSelection item
     BattleCastleOpponentApp *app = (BattleCastleOpponentApp *)ListMenu_GetAttribute(menu, 19);
 
     if (!onInit) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 
     u16 pos;
@@ -2009,7 +2009,7 @@ static void UpdateSelectedMon(BattleCastleOpponentApp *app, int unused)
 
 static void UpdateCursorPosition(BattleCastleOpponentApp *app)
 {
-    Sound_PlayEffect(SE_CONFIRM_sseq_3);
+    Sound_PlayEffect(SEQ_SE_CONFIRM);
 
     if (BattleCastle_IsMultiPlayerChallenge(app->challengeType) == TRUE) {
         SendCommMessage(app, COMM_CMD_UPDATE_CURSOR, app->selectedMonSlot);
@@ -2124,7 +2124,7 @@ static BOOL UpdateAfterPurchase(BattleCastleOpponentApp *app, u8 selectedSlot, u
     case MENU_ENTRY_STATS:
         if (!BattleCastle_IsMultiPlayerChallenge(app->challengeType)) {
             if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 ShowMonSummary(app, selectedSlot);
                 app->arrowSpriteVisible = FALSE;
                 return TRUE;
@@ -2137,7 +2137,7 @@ static BOOL UpdateAfterPurchase(BattleCastleOpponentApp *app, u8 selectedSlot, u
     case MENU_ENTRY_MOVES:
         if (!BattleCastle_IsMultiPlayerChallenge(app->challengeType)) {
             if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 ShowMovesList(app, selectedSlot);
                 app->arrowSpriteVisible = FALSE;
                 return TRUE;
@@ -2469,7 +2469,7 @@ static void BuyStatsDisplay(BattleCastleOpponentApp *app, u8 slot)
     UnlockStatsForSlot(app, slot);
     UpdateAllFlagSprites(app);
 
-    Sound_PlayEffect(SEQ_SE_DP_UG_020_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_UG_020);
 }
 
 static void ShowMovesList(BattleCastleOpponentApp *app, u8 slot)
@@ -2501,7 +2501,7 @@ static void BuyMovesListDisplay(BattleCastleOpponentApp *app, u8 slot)
     UnlockMovesForSlot(app, slot);
     UpdateAllFlagSprites(app);
 
-    Sound_PlayEffect(SEQ_SE_DP_UG_020_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_UG_020);
 }
 
 static void FreeSimpleMenu(BattleCastleOpponentApp *app)
@@ -2605,7 +2605,7 @@ static void PrintPlayersAndPartnersNames(BattleCastleOpponentApp *app, Window *w
 
 static void SpendCastlePointsInSync(BattleCastleOpponentApp *app, u8 slotID, u8 menuOption)
 {
-    Sound_PlayEffect(SEQ_SE_DP_PIRORIRO2_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_PIRORIRO2);
 
     u8 slot, exitSlot;
     exitSlot = app->exitSlot;
@@ -2681,7 +2681,7 @@ static void RevealPokemonInSlot(BattleCastleOpponentApp *app, u8 slot)
     PrintAllMonsLevelAndGender(app, &app->windows[OPPONENT_APP_WINDOW_LEVELS]);
     BattleCastleAppSprite_SetDrawFlag(app->barSprites[BattleCastleApp_GetSelectedSlot(app->numSlots, slot)], TRUE);
 
-    Sound_PlayEffect(SEQ_SE_DP_UG_020_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_UG_020);
 }
 
 static void UpdateLevelAdjustment(BattleCastleOpponentApp *app, u8 slot, u8 adjustment)
@@ -2692,10 +2692,10 @@ static void UpdateLevelAdjustment(BattleCastleOpponentApp *app, u8 slot, u8 adju
 
     if (adjustment == LEVEL_ADJUSTMENT_UP_5) {
         app->printerID = PrintMessageAndCopyToVRAM(app, BattleCastleOpponentApp_Text_LevelBoostedBy5, FONT_MESSAGE);
-        Sound_PlayEffect(SEQ_SE_DP_OPEN7_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_OPEN7);
     } else {
         app->printerID = PrintMessageAndCopyToVRAM(app, BattleCastleOpponentApp_Text_LevelLoweredBy5, FONT_MESSAGE);
-        Sound_PlayEffect(SEQ_SE_DP_CLOSE7_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_CLOSE7);
     }
 
     if (app->levelAdjustmentForSlot[BattleCastleApp_GetSelectedSlot(app->numSlots, slot)] == LEVEL_ADJUSTMENT_NONE) {

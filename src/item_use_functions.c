@@ -441,8 +441,8 @@ static BOOL MountOrUnmountBicycle(FieldTask *task)
             FieldBGM_SetOverride(fieldSystem, SEQ_NONE);
             FieldBGM_TryFadeOut(fieldSystem, FieldBGM_GetEffective(fieldSystem, fieldSystem->location->mapHeaderID), 1);
         } else {
-            FieldBGM_SetOverride(fieldSystem, SEQ_BICYCLE_sseq);
-            FieldBGM_TryFadeOut(fieldSystem, SEQ_BICYCLE_sseq, 1);
+            FieldBGM_SetOverride(fieldSystem, SEQ_BICYCLE);
+            FieldBGM_TryFadeOut(fieldSystem, SEQ_BICYCLE, 1);
             MapObject_SetPauseMovementOff(PlayerAvatar_GetMapObject(fieldSystem->playerAvatar));
 
             PlayerAvatar_SetTransitionState(fieldSystem->playerAvatar, PLAYER_TRANSITION_CYCLING);
@@ -883,7 +883,7 @@ static BOOL PrintRegisteredKeyItemUseMessage(FieldTask *task)
         break;
     case 1:
         if (FieldMessage_FinishedPrinting(v1->unk_14) == TRUE) {
-            if (gSystem.pressedKeys & (PAD_KEY | PAD_BUTTON_A | PAD_BUTTON_B)) {
+            if (JOY_NEW(PAD_KEY | PAD_BUTTON_A | PAD_BUTTON_B)) {
                 Window_EraseMessageBox(&v1->unk_00, 0);
                 v1->unk_16++;
             }

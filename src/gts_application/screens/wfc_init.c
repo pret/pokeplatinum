@@ -728,7 +728,7 @@ static int GTSWFCInit_ShowNetworkError(GTSApplicationState *appState)
 
 static int GTSWFCInit_RestartConnection(GTSApplicationState *appState)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_A || gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_B)) {
         Window_EraseStandardFrame(&appState->networkErrWindow, 0);
         appState->currentScreenInstruction = GTSWFCINIT_ASK_TO_SETUP_CONNECTION;
     }

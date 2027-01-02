@@ -1,10 +1,9 @@
-#include "battle/battle_script.h"
-
 #include <nitro.h>
+#include <string.h>
 
 #include "constants/battle.h"
 #include "constants/battle/battle_anim.h"
-#include "constants/battle/battle_script.h"
+#include "constants/game_records.h"
 #include "constants/heap.h"
 #include "constants/items.h"
 #include "constants/narc.h"
@@ -13,7 +12,6 @@
 #include "constants/species.h"
 #include "constants/string.h"
 #include "generated/abilities.h"
-#include "generated/game_records.h"
 #include "generated/genders.h"
 
 #include "struct_decls/battle_system.h"
@@ -1826,7 +1824,7 @@ static BOOL BtlCmd_WaitButtonABTime(BattleSystem *battleSys, BattleContext *batt
     int frames = BattleScript_Read(battleCtx);
 
     if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_LINK) == FALSE) {
-        if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) || TouchScreen_Tapped()) {
+        if (JOY_NEW(PAD_BUTTON_FACE) || TouchScreen_Tapped()) {
             battleCtx->waitCounter = frames;
         }
     }
@@ -9729,7 +9727,7 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
             && data->battleCtx->battleMons[BATTLER_ENEMY_1].curHP + data->battleCtx->battleMons[BATTLER_ENEMY_2].curHP == 0
             && Pokemon_GetValue(mon, MON_DATA_HP, NULL)
             && data->battleCtx->expJinglePlayed == FALSE) {
-            Sound_PlayBGM(VICTORY_WILD_POKEMON_sseq);
+            Sound_PlayBGM(SEQ_VICTORY_WILD_POKEMON);
             data->battleCtx->expJinglePlayed = TRUE;
             BattleSystem_SetRedHPSoundFlag(data->battleSys, 2); // turn off
         }
@@ -9973,8 +9971,8 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
 
     case SEQ_GET_EXP_LEVEL_UP_SUMMARY_PRINT_DIFF_WAIT:
     case SEQ_GET_EXP_LEVEL_UP_SUMMARY_PRINT_TRUE_WAIT:
-        if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) || TouchScreen_Tapped()) {
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        if (JOY_NEW(PAD_BUTTON_FACE) || TouchScreen_Tapped()) {
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             data->seqNum++;
         }
         break;
@@ -10395,7 +10393,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
             data->ballRotation = ov12_02237728(&ballThrow);
             data->seqNum = SEQ_CATCH_MON_CHECK_BATTLE_TYPE;
 
-            Sound_PlayEffect(SEQ_SE_DP_NAGERU_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_NAGERU);
             data->battleSys->ballsThrown++;
             ov12_022368C8(data->ballRotation, 0);
         } else {
@@ -10406,7 +10404,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
                 battlerData->ballRotation = NULL;
                 data->seqNum = SEQ_CATCH_MON_CHECK_BATTLE_TYPE;
 
-                Sound_PlayEffect(SEQ_SE_DP_NAGERU_sseq);
+                Sound_PlayEffect(SEQ_SE_DP_NAGERU);
                 data->battleSys->ballsThrown++;
                 ov12_022368C8(data->ballRotation, 0);
             }
@@ -10417,11 +10415,11 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
             u32 battleType = BattleSystem_GetBattleType(data->battleSys);
 
             if (battleType & BATTLE_TYPE_TRAINER) {
-                Sound_PlayPannedEffect(SEQ_SE_DP_KON_sseq, BATTLE_SOUND_PAN_RIGHT);
+                Sound_PlayPannedEffect(SEQ_SE_DP_KON, BATTLE_SOUND_PAN_RIGHT);
                 ov12_022368C8(data->ballRotation, 2);
                 data->seqNum = SEQ_CATCH_MON_PRINT_TRAINER_BLOCKED_BALL;
             } else {
-                Sound_PlayPannedEffect(SEQ_SE_DP_BOWA4_sseq, BATTLE_SOUND_PAN_RIGHT);
+                Sound_PlayPannedEffect(SEQ_SE_DP_BOWA4, BATTLE_SOUND_PAN_RIGHT);
                 ov12_022368C8(data->ballRotation, 1);
 
                 data->seqNum = SEQ_CATCH_MON_CALC_SHAKES;
@@ -10479,7 +10477,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
     case SEQ_CATCH_MON_WAIT_SHAKES_FINISH:
         if (--data->tmpData[CATCH_MON_DELAY] == 0) {
             ov12_022368C8(data->ballRotation, 6);
-            Sound_PlayPannedEffect(SEQ_SE_DP_GETTING_sseq, BATTLE_SOUND_PAN_RIGHT);
+            Sound_PlayPannedEffect(SEQ_SE_DP_GETTING, BATTLE_SOUND_PAN_RIGHT);
             data->seqNum = SEQ_CATCH_MON_PRINT_POKEMON_WAS_CAUGHT;
         }
         break;
@@ -10494,7 +10492,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
             data->tmpData[CATCH_MON_DELAY] = 30;
             data->seqNum = SEQ_CATCH_MON_WAIT_PRINT_POKEMON_WAS_CAUGHT;
 
-            Sound_PlayBGM(VICTORY_WILD_POKEMON_sseq);
+            Sound_PlayBGM(SEQ_VICTORY_WILD_POKEMON);
             BattleSystem_SetRedHPSoundFlag(data->battleSys, 2);
         }
         break;
@@ -10571,10 +10569,10 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
         break;
     case SEQ_CATCH_MON_START_FADE_TO_BLACK_FOR_ASK_NICKNAME:
         if (ov21_021E8DEC(data->tmpPtr[0])) {
-            if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            if (JOY_NEW(PAD_BUTTON_A)) {
                 data->seqNum = SEQ_CATCH_MON_MOVE_FOR_ASK_NICKNAME;
             } else if (TouchScreen_Tapped()) {
-                Sound_PlayEffect(SE_CONFIRM_sseq_3);
+                Sound_PlayEffect(SEQ_SE_CONFIRM);
                 data->seqNum = SEQ_CATCH_MON_MOVE_FOR_ASK_NICKNAME;
             }
 

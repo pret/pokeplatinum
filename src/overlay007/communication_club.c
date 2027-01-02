@@ -3,8 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/communication.h"
 #include "constants/communication/comm_type.h"
-#include "generated/comm_club_ret_codes.h"
 
 #include "field/field_system.h"
 
@@ -299,7 +299,7 @@ static void ov7_02249C44(ListMenu *param0, MenuSelection param1, u8 param2)
     sCommClubMan->unk_98 = 1;
 
     if (param2 == 0) {
-        Sound_PlayEffect(SE_CONFIRM_sseq_3);
+        Sound_PlayEffect(SEQ_SE_CONFIRM);
     }
 }
 
@@ -461,13 +461,13 @@ static void ov7_02249FFC(SysTask *task, void *param1)
             ov7_0224A0C8(commClubMan);
             break;
         case MENU_CANCEL:
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             sCommClubMan->retCode = COMM_CLUB_RET_CANCEL;
             CommClubMan_Disconnect();
             CommClubMan_DestroyList(task, commClubMan);
             break;
         default:
-            Sound_PlayEffect(SE_CONFIRM_sseq_3);
+            Sound_PlayEffect(SEQ_SE_CONFIRM);
             ListMenu_CalcTrueCursorPos(commClubMan->unk_5C, &commClubMan->connectIndex);
 
             if (sub_02033808() > commClubMan->connectIndex) {
@@ -886,7 +886,7 @@ static void ov7_0224A7D0(SysTask *task, void *param1)
 
     if (CommInfo_NewNetworkId() != 0xff) {
         commClubMan->unk_95 = CommInfo_NewNetworkId();
-        Sound_PlayEffect(SEQ_SE_DP_PC_LOGIN_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_PC_LOGIN);
         CommClubMan_PrintPlayerContactMsg(commClubMan->unk_95, commClubMan);
         CommClubMan_SetTask(ov7_0224AF84);
         return;
@@ -1042,7 +1042,7 @@ static void CommClubTask_DifferentRegulation(SysTask *task, void *param1)
     CommClubManager *commClubMan = (CommClubManager *)param1;
 
     if (FieldMessage_FinishedPrinting(sCommClubMan->printMsgIndex)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             CommClubMan_DestroyList(task, commClubMan);
             CommClubMan_Disconnect();
             sCommClubMan->retCode = COMM_CLUB_RET_4;
@@ -1058,7 +1058,7 @@ static void ov7_0224ABA4(SysTask *task, void *param1)
     ov7_0224A64C(commClubMan);
 
     if (FieldMessage_FinishedPrinting(sCommClubMan->printMsgIndex)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             ov7_0224A5D0();
             CommClubMan_SetTask(ov7_0224ABE0);
         }
@@ -1231,7 +1231,7 @@ static void ov7_0224AD68(SysTask *task, void *param1)
 static void ov7_0224ADD8(SysTask *task, void *param1)
 {
     if (FieldMessage_FinishedPrinting(sCommClubMan->printMsgIndex)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             sCommClubMan->retCode = COMM_CLUB_RET_CANCEL;
             SysTask_Done(task);
         }
@@ -1510,7 +1510,7 @@ static void CommClubTask_ExitGuestRoomEnd(SysTask *task, void *param1)
     CommClubManager *commClubMan = (CommClubManager *)param1;
 
     if (FieldMessage_FinishedPrinting(sCommClubMan->printMsgIndex)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             SysTask_Done(task);
             CommClubMan_Disconnect();
             sCommClubMan->retCode = COMM_CLUB_RET_CANCEL;
@@ -1556,7 +1556,7 @@ static void ov7_0224B370(SysTask *task, void *param1)
     CommClubManager *commClubMan = (CommClubManager *)param1;
 
     if (FieldMessage_FinishedPrinting(sCommClubMan->printMsgIndex)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             CommClubMan_PrintChooseJoinMsg(commClubMan);
             SysTask_Done(task);
         }

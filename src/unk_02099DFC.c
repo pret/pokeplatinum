@@ -98,7 +98,7 @@ int sub_02099E38(ApplicationManager *appMan, int *param1)
 
     switch (*param1) {
     case 0:
-        Sound_StopBGM(SEQ_TITLE01_sseq, 0);
+        Sound_StopBGM(SEQ_TITLE01, 0);
         Sound_ConfigureBGMChannelsAndReverb(SOUND_CHANNEL_CONFIG_DEFAULT);
         Sound_SetScene(SOUND_SCENE_NONE);
         SetScreenColorBrightness(DS_SCREEN_MAIN, COLOR_BLACK);
@@ -334,7 +334,7 @@ static BOOL sub_0209A200(UnkStruct_02099DFC *param0, u32 param1, int param2, int
         }
         break;
     case 2:
-        if ((param2 != 0) || (gSystem.pressedKeys & 1)) {
+        if ((param2 != 0) || JOY_NEW(PAD_BUTTON_A)) {
             param0->unk_08 = 0;
             v0 = 1;
         }

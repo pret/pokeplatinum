@@ -136,7 +136,7 @@ int ov22_0225B738(ApplicationManager *appMan, int *param1)
         }
         break;
     case 3:
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             (*param1)++;
         }
         break;

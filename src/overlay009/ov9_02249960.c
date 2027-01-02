@@ -12,6 +12,7 @@
 #include "constants/graphics.h"
 #include "constants/heap.h"
 #include "constants/map_object.h"
+#include "constants/player_avatar.h"
 #include "constants/quadrant.h"
 #include "constants/scrcmd.h"
 #include "constants/types.h"
@@ -82,13 +83,13 @@
 #define DISTORTION_WORLD_CAMERA_BASE_ANGLE_X            -10750
 #define DISTORTION_WORLD_CAMERA_BASE_ANGLE_Y            0
 #define DISTORTION_WORLD_CAMERA_BASE_ANGLE_Z            0
-#define DISTORTION_WORLD_CAMERA_BASE_DISTANCE           0x29AEC1
+#define DISTORTION_WORLD_CAMERA_BASE_DISTANCE           2731713
 #define DISTORTION_WORLD_CAMERA_BASE_PROJECTION_MTX     0
 #define DISTORTION_WORLD_CAMERA_BASE_FOVY               1473
-#define DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST   (0x681 - 0x5c1)
-#define DISTORTION_WORLD_CAMERA_BASE_NEAR_CLIP          (FX32_ONE * 150)
-#define DISTORTION_WORLD_CAMERA_BASE_FAR_CLIP           (FX32_ONE * 1700)
-#define DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR 0x100
+#define DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST   (1665 - 1473)
+#define DISTORTION_WORLD_CAMERA_BASE_NEAR_CLIP          FX32_CONST(150)
+#define DISTORTION_WORLD_CAMERA_BASE_FAR_CLIP           FX32_CONST(1700)
+#define DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR 256
 #define DISTORTION_WORLD_MIN_Y                          65
 #define DISTORTION_WORLD_MAX_Y                          289
 
@@ -113,7 +114,7 @@
 #define GHOST_PROP_OPACITY_MAX    31
 
 #define PLATFORM_PROP_ANIM_TIMING_COUNT 8
-#define PLATFORM_PROP_ANIM_DELTA        0x800
+#define PLATFORM_PROP_ANIM_DELTA        2048
 
 #define GIRATINA_SHADOW_EXTERNAL_COUNT 1
 
@@ -123,36 +124,36 @@
 
 #define MOVING_PLATFORM_MAP_COUNT              8
 #define MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT 32
-#define MOVING_PLATFORM_VIBRATION_Y_DELTA      (FX32_ONE * 3)
+#define MOVING_PLATFORM_VIBRATION_Y_DELTA      FX32_CONST(3)
 
 #define ELEVATOR_PLATFORM_PATH_COUNT        22
 #define ELEVATOR_PLATFORM_PATH_INVALID      ELEVATOR_PLATFORM_PATH_COUNT
-#define ELEVATOR_PLATFORM_VIBRATION_Y_DELTA (FX32_ONE * 6)
+#define ELEVATOR_PLATFORM_VIBRATION_Y_DELTA FX32_CONST(6)
 
 #define RUNNING_EVENT_DATA_BUFFER_SIZE 160
 
 #define MAP_OBJECT_MANAGER_OBJECT_COUNT 19
 
-#define UXIE_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
+#define UXIE_BOULDER_TUTO_ASCEND_Y_DELTA            FX32_CONST(2)
 #define UXIE_BOULDER_TUTO_ASCEND_Y_TARGET           17
-#define UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_DELTA   (FX32_ONE * 1)
+#define UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_DELTA   FX32_CONST(1)
 #define UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_TARGET  -2
 #define UXIE_BOULDER_TUTO_HOVER_STEP_COUNT          8
 #define UXIE_BOULDER_TUTO_HOVER_REPEAT_COUNT        3
-#define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA         (FX32_ONE * 1)
+#define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA         FX32_CONST(1)
 #define UXIE_BOULDER_TUTO_MOVE_AWAY_Z_TARGET        1
-#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 0x200
-#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
+#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
+#define UXIE_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    FX32_CONST(2)
 
-#define AZELF_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
+#define AZELF_BOULDER_TUTO_ASCEND_Y_DELTA            FX32_CONST(2)
 #define AZELF_BOULDER_TUTO_ASCEND_Y_TARGET           13
-#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 0x200
-#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
+#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
+#define AZELF_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    FX32_CONST(2)
 
-#define MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA            (FX32_ONE * 2)
+#define MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA            FX32_CONST(2)
 #define MESPRIT_BOULDER_TUTO_ASCEND_Y_TARGET           9
-#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 0x200
-#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    (FX32_ONE * 2)
+#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_INCREMENT 512
+#define MESPRIT_BOULDER_TUTO_DESCEND_Y_DELTA_TARGET    FX32_CONST(2)
 
 #define GIRATINA_ROOM_PLATFORMS_FIRST_GHOST_PROP_GROUP 1
 #define GIRATINA_ROOM_PLATFORMS_LAST_GHOST_PROP_GROUP  3
@@ -173,19 +174,19 @@
 #define SKY_CLOUD_PALETTE_COUNT        5
 #define SKY_CLOUD_COUNT                9
 #define SKY_CLOUD_GROUP_COUNT          4
-#define SKY_CLOUD_VIEW_RECT_X          (FX32_ONE * 0)
-#define SKY_CLOUD_VIEW_RECT_Y          (FX32_ONE * -512)
+#define SKY_CLOUD_VIEW_RECT_X          FX32_CONST(0)
+#define SKY_CLOUD_VIEW_RECT_Y          FX32_CONST(-512)
 
 #define SPRITE_PALETTE_MAX_TINT_LEVEL 16
 
-#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_Y_OFFSET          ((10 << 4) * FX32_ONE)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_SPRITE_DARKNESS   (FX32_ONE * SPRITE_PALETTE_MAX_TINT_LEVEL)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA        ((FX32_ONE * 8) / (3 * 30))
-#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_TARGET       (FX32_ONE * SKY_BACKGROUND_MAX_DARKNESS)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_THRESHOLD  ((1 << 4) * FX32_ONE)
-#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_DECREMENT  0x800
-#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_FAST_DECREMENT  0x1000
-#define GIRATINA_ROOM_PLAY_ARRIVAL_SPRITE_DARKNESS_DECREMENT ((FX32_ONE * 16) / (3 * 30))
+#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_Y_OFFSET          MAP_OBJECT_COORD_EDGE_TO_FX32(10)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_INITIAL_SPRITE_DARKNESS   FX32_CONST(SPRITE_PALETTE_MAX_TINT_LEVEL)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA        (FX32_CONST(8) / (3 * 30))
+#define GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_TARGET       FX32_CONST(SKY_BACKGROUND_MAX_DARKNESS)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_THRESHOLD  MAP_OBJECT_COORD_EDGE_TO_FX32(1)
+#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_SLOW_DECREMENT  2048
+#define GIRATINA_ROOM_PLAY_ARRIVAL_DESCEND_Y_FAST_DECREMENT  4096
+#define GIRATINA_ROOM_PLAY_ARRIVAL_SPRITE_DARKNESS_DECREMENT (FX32_CONST(16) / (3 * 30))
 #define GIRATINA_ROOM_PLAY_ARRIVAL_WAIT_DELAY                30
 
 #define WATERFALL_B4F_X       104
@@ -197,7 +198,7 @@
 #define WATERFALL_B5F_START_Z 76
 #define WATERFALL_B5F_END_Z   79
 
-#define CASCADE_FINISHING_THRESHOLD (16 * FX32_ONE)
+#define CASCADE_FINISHING_THRESHOLD FX32_CONST(16)
 
 #define CASCADE_DOWN_FIRST_CAMERA_ANGLE_Y_OFFSET         -20
 #define CASCADE_DOWN_SECOND_CAMERA_ANGLE_Y_OFFSET        -36
@@ -206,73 +207,73 @@
 #define CASCADE_DOWN_FIRST_CAMERA_TRANSITION_STEPS       72
 #define CASCADE_DOWN_SECOND_CAMERA_TRANSITION_STEPS      32
 #define CASCADE_DOWN_FINAL_SPRITE_ROTATION_STEPS         16
-#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_X              (FX32_ONE * -90)
-#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Y              (FX32_ONE * 180)
-#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Z              (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_X        (FX32_ONE * -90)
-#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Y        (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Z        (FX32_ONE * 0)
-#define CASCADE_DOWN_ORBIT_ANGLE_START                   (FX32_ONE * 90)
-#define CASCADE_DOWN_ORBIT_ANGLE                         (FX32_ONE * -70)
-#define CASCADE_DOWN_FINAL_ORBIT_ANGLE                   (FX32_ONE * -110)
+#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_X              FX32_CONST(-90)
+#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Y              FX32_CONST(180)
+#define CASCADE_DOWN_MOUNT_ROTATION_ANGLE_Z              FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_X        FX32_CONST(-90)
+#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Y        FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_ROTATION_ANGLE_Z        FX32_CONST(0)
+#define CASCADE_DOWN_ORBIT_ANGLE_START                   FX32_CONST(90)
+#define CASCADE_DOWN_ORBIT_ANGLE                         FX32_CONST(-70)
+#define CASCADE_DOWN_FINAL_ORBIT_ANGLE                   FX32_CONST(-110)
 #define CASCADE_DOWN_ORBIT_ANGLE_END                     270
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X_START   (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y_START   (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z_START   (FX32_ONE * 6)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X         (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y         (FX32_ONE * 0)
-#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z         (FX32_ONE * 4)
-#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_X_START  (FX32_ONE * 0)
-#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Y_START  (FX32_ONE * 0)
-#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Z_START  (FX32_ONE * 10)
-#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_X  (FX32_ONE * 0)
-#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Y  (FX32_ONE * 0)
-#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Z  (FX32_ONE * -16)
-#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_X (FX32_ONE * 0)
-#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Y (FX32_ONE * 0)
-#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Z (FX32_ONE * 6)
-#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_X          (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Y          (FX32_ONE * 0)
-#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Z          (FX32_ONE * -7)
-#define CASCADE_DOWN_FIRST_CASCADE_BOBBING_FIX           (FX32_ONE * -4)
-#define CASCADE_DOWN_SECOND_CASCADE_BOBBING_FIX          (FX32_ONE * 4)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X_START   FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y_START   FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z_START   FX32_CONST(6)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_X         FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y         FX32_CONST(0)
+#define CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z         FX32_CONST(4)
+#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_X_START  FX32_CONST(0)
+#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Y_START  FX32_CONST(0)
+#define CASCADE_DOWN_CASCADE_MOUNT_POSITION_FIX_Z_START  FX32_CONST(10)
+#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_X  FX32_CONST(0)
+#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Y  FX32_CONST(0)
+#define CASCADE_DOWN_FIRST_CASCADE_MOUNT_POSITION_FIX_Z  FX32_CONST(-16)
+#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_X FX32_CONST(0)
+#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Y FX32_CONST(0)
+#define CASCADE_DOWN_SECOND_CASCADE_MOUNT_POSITION_FIX_Z FX32_CONST(6)
+#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_X          FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Y          FX32_CONST(0)
+#define CASCADE_DOWN_FINAL_MOUNT_POSITION_FIX_Z          FX32_CONST(-7)
+#define CASCADE_DOWN_FIRST_CASCADE_BOBBING_FIX           FX32_CONST(-4)
+#define CASCADE_DOWN_SECOND_CASCADE_BOBBING_FIX          FX32_CONST(4)
 #define CASCADE_DOWN_BOBBING_DELTA                       1024
-#define CASCADE_DOWN_BOBBING_MAX                         (FX32_ONE * 4)
+#define CASCADE_DOWN_BOBBING_MAX                         FX32_CONST(4)
 
 #define CASCADE_UP_CAMERA_ANGLE_Y_OFFSET                  20
 #define CASCADE_UP_INITIAL_SPRITE_ROTATION_STEPS          4
 #define CASCADE_UP_CASCADE_STEPS                          16
 #define CASCADE_UP_FINAL_SPRITE_ROTATION_STEPS            2
-#define CASCADE_UP_MOUNT_ROTATION_ANGLE_X                 (FX32_ONE * -90)
-#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Y                 (FX32_ONE * 180)
-#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Z                 (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_X           (FX32_ONE * 90)
-#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Y           (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Z           (FX32_ONE * 0)
-#define CASCADE_UP_ORBIT_ANGLE_START                      (FX32_ONE * 270)
-#define CASCADE_UP_ORBIT_ANGLE                            (FX32_ONE * 110)
-#define CASCADE_UP_FINAL_ORBIT_ANGLE                      (FX32_ONE * 70)
+#define CASCADE_UP_MOUNT_ROTATION_ANGLE_X                 FX32_CONST(-90)
+#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Y                 FX32_CONST(180)
+#define CASCADE_UP_MOUNT_ROTATION_ANGLE_Z                 FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_X           FX32_CONST(90)
+#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Y           FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_ROTATION_ANGLE_Z           FX32_CONST(0)
+#define CASCADE_UP_ORBIT_ANGLE_START                      FX32_CONST(270)
+#define CASCADE_UP_ORBIT_ANGLE                            FX32_CONST(110)
+#define CASCADE_UP_FINAL_ORBIT_ANGLE                      FX32_CONST(70)
 #define CASCADE_UP_ORBIT_ANGLE_END                        90
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X_START      (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y_START      (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z_START      (FX32_ONE * -7)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X            (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y            (FX32_ONE * 0)
-#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z            (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X_START     (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y_START     (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_START     (FX32_ONE * -7)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X           (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y           (FX32_ONE * 0)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z           (FX32_ONE * 17)
-#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_X             (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Y             (FX32_ONE * 0)
-#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Z             (FX32_ONE * -4)
-#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_THRESHOLD (FX32_ONE * 10)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X_START      FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y_START      FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z_START      FX32_CONST(-7)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_X            FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y            FX32_CONST(0)
+#define CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z            FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X_START     FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y_START     FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_START     FX32_CONST(-7)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_X           FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Y           FX32_CONST(0)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z           FX32_CONST(17)
+#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_X             FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Y             FX32_CONST(0)
+#define CASCADE_UP_FINAL_MOUNT_POSITION_FIX_Z             FX32_CONST(-4)
+#define CASCADE_UP_CASCADE_MOUNT_POSITION_FIX_Z_THRESHOLD FX32_CONST(10)
 #define CASCADE_UP_BOBBING_DELTA                          512
-#define CASCADE_UP_BOBBING_MAX                            (FX32_ONE * 4)
+#define CASCADE_UP_BOBBING_MAX                            FX32_CONST(4)
 
-#define FOG_OFFSET  0x7600
+#define FOG_OFFSET  30208
 #define FOG_COLOR   COLOR_BLACK
 #define FOG_ALPHA   16
 #define FOG_DENSITY 88
@@ -280,12 +281,12 @@
 #define EDGE_COLOR                 COLOR_DARK_GRAY
 #define EDGE_GIRATINA_SHADOW_COLOR GX_RGB(4, 3, 7)
 
-enum FloatingPlatformKind {
-    FLOATING_PLATFORM_KIND_FLOOR = 0,
-    FLOATING_PLATFORM_KIND_WEST_WALL,
-    FLOATING_PLATFORM_KIND_EAST_WALL,
-    FLOATING_PLATFORM_KIND_CEILING,
-    FLOATING_PLATFORM_KIND_INVALID
+enum FloatingPlatformType {
+    FLOATING_PLATFORM_TYPE_FLOOR = 0,
+    FLOATING_PLATFORM_TYPE_WEST_WALL,
+    FLOATING_PLATFORM_TYPE_EAST_WALL,
+    FLOATING_PLATFORM_TYPE_CEILING,
+    FLOATING_PLATFORM_TYPE_INVALID
 };
 
 enum FloatingPlatformJumpTaskState {
@@ -295,44 +296,44 @@ enum FloatingPlatformJumpTaskState {
     FLOATING_PLATFORM_JUMP_TASK_STATE_FINISH
 };
 
-enum PropKind {
-    PROP_KIND_SMALL_PLATFORM = 0,
-    PROP_KIND_FLOATING_BLUE_ROCK,
-    PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1,
-    PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2,
-    PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW,
-    PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
-    PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
-    PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3,
-    PROP_KIND_LARGE_ELEVATOR_PLATFORM_1,
-    PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4,
-    PROP_KIND_HORIZONTAL_PLATFORM_1,
-    PROP_KIND_VERTICAL_PLATFORM_1,
-    PROP_KIND_VERTICAL_PLATFORM_2,
-    PROP_KIND_HORIZONTAL_PLATFORM_2,
-    PROP_KIND_ROTATED_PLATFORM_EAST,
-    PROP_KIND_ROTATED_PLATFORM_WEST,
-    PROP_KIND_LARGE_ELEVATOR_PLATFORM_2,
-    PROP_KIND_LARGE_ELEVATOR_PLATFORM_3,
-    PROP_KIND_LARGE_ELEVATOR_PLATFORM_4,
-    PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5,
-    PROP_KIND_GIRATINA_SHADOW,
-    PROP_KIND_WATERFALL,
-    PROP_KIND_LAND_VINE_FLOWER,
-    PROP_KIND_LAND_ROCK,
-    PROP_KIND_PORTAL,
-    PROP_KIND_COUNT,
-    PROP_KIND_INVALID = PROP_KIND_COUNT,
+enum PropType {
+    PROP_TYPE_SMALL_PLATFORM = 0,
+    PROP_TYPE_FLOATING_BLUE_ROCK,
+    PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
+    PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
+    PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
+    PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
+    PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
+    PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3,
+    PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
+    PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
+    PROP_TYPE_HORIZONTAL_PLATFORM_1,
+    PROP_TYPE_VERTICAL_PLATFORM_1,
+    PROP_TYPE_VERTICAL_PLATFORM_2,
+    PROP_TYPE_HORIZONTAL_PLATFORM_2,
+    PROP_TYPE_ROTATED_PLATFORM_EAST,
+    PROP_TYPE_ROTATED_PLATFORM_WEST,
+    PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
+    PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3,
+    PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
+    PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
+    PROP_TYPE_GIRATINA_SHADOW,
+    PROP_TYPE_WATERFALL,
+    PROP_TYPE_LAND_VINE_FLOWER,
+    PROP_TYPE_LAND_ROCK,
+    PROP_TYPE_PORTAL,
+    PROP_TYPE_COUNT,
+    PROP_TYPE_INVALID = PROP_TYPE_COUNT,
 };
 
-enum PropAnimKind {
-    PROP_ANIM_KIND_GIRATINA_SHADOW = 0,
-    PROP_ANIM_KIND_LAND_VINE_FLOWER,
-    PROP_ANIM_KIND_LAND_ROCK,
-    PROP_ANIM_KIND_WATERFALL,
-    PROP_ANIM_KIND_PORTAL,
-    PROP_ANIM_KIND_COUNT,
-    PROP_ANIM_KIND_INVALID = PROP_ANIM_KIND_COUNT,
+enum PropAnimType {
+    PROP_ANIM_TYPE_GIRATINA_SHADOW = 0,
+    PROP_ANIM_TYPE_LAND_VINE_FLOWER,
+    PROP_ANIM_TYPE_LAND_ROCK,
+    PROP_ANIM_TYPE_WATERFALL,
+    PROP_ANIM_TYPE_PORTAL,
+    PROP_ANIM_TYPE_COUNT,
+    PROP_ANIM_TYPE_INVALID = PROP_ANIM_TYPE_COUNT,
 };
 
 enum PlatformPropSoundEffectState {
@@ -351,10 +352,10 @@ enum GiratinaShadowPropState {
     GIRATINA_SHADOW_PROP_STATE_END,
 };
 
-enum GiratinaShadowPropSoundEffectKind {
-    GIRATINA_SHADOW_PROP_SFX_KIND_NONE = 0,
-    GIRATINA_SHADOW_PROP_SFX_KIND_CRY,
-    GIRATINA_SHADOW_PROP_SFX_KIND_FLEE,
+enum GiratinaShadowPropSoundEffectType {
+    GIRATINA_SHADOW_PROP_SFX_TYPE_NONE = 0,
+    GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
+    GIRATINA_SHADOW_PROP_SFX_TYPE_FLEE,
 };
 
 enum FlagCondition {
@@ -399,7 +400,7 @@ enum ElevatorPlatformHandlerResult {
     ELEVATOR_PLATFORM_HANDLER_RES_FINISH,
 };
 
-enum EventCmdKind {
+enum EventCmdType {
     EVENT_CMD_SET_MAP_OBJECT_ANIMATION = 0,
     EVENT_CMD_MOVE_PLATFORM,
     EVENT_CMD_ADD_MAP_OBJECT_WITH_LOCAL_ID,
@@ -418,8 +419,8 @@ enum EventCmdKind {
     EVENT_CMD_SHOW_GIRATINA_ROOM_PLATFORMS,
     EVENT_CMD_HIDE_GIRATINA_ROOM_PLATFORMS,
     EVENT_CMD_CLEAR_PUZZLE_FLAG,
-    EVENT_CMD_KIND_COUNT,
-    EVENT_CMD_END = EVENT_CMD_KIND_COUNT,
+    EVENT_CMD_TYPE_COUNT,
+    EVENT_CMD_END = EVENT_CMD_TYPE_COUNT,
 };
 
 enum EventCmdHandlerResult {
@@ -522,11 +523,11 @@ enum CascadeUpdateResult {
     CASCADE_UPDATE_RES_FINAL_POS_REACHED,
 };
 
-enum SkyKind {
+enum SkyType {
     SKY_NORMAL = 0,
     SKY_GIRATINA_ROOM,
     SKY_GIRATINA_ROOM_DARK,
-    SKY_KIND_COUNT,
+    SKY_TYPE_COUNT,
 };
 
 enum MapObjectRotatorValidity {
@@ -636,7 +637,7 @@ typedef struct DistWorldSkyCloudAnimator {
 } DistWorldSkyCloudAnimator;
 
 typedef struct DistWorldMapInfo {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     u16 mapFileIndex;
     s16 offsetTileX;
     s16 offsetAltitude;
@@ -650,7 +651,7 @@ typedef struct DistWorldMapInfoFile {
 } DistWorldMapInfoFile;
 
 typedef struct DistWorldFloatingPlatformTemplate {
-    s16 kind;
+    s16 type;
     u16 distortionWorldAttrID;
     DistWorldBounds bounds;
     u16 tileCountVertical;
@@ -670,7 +671,7 @@ typedef struct DistWorldFloatingPlatformJumpPointTemplate {
     u16 jumpAxis;
     u16 invertedJump;
     s16 finalFacingDir;
-    s16 floatingPlatformKind;
+    s16 floatingPlatformType;
     u16 floatingPlatformIndex;
 } DistWorldFloatingPlatformJumpPointTemplate;
 
@@ -691,7 +692,7 @@ typedef struct DistWorldGhostPropHeader {
 
 typedef struct DistWorldGhostPropTemplate {
     u32 groupID;
-    u16 propKind;
+    u16 propType;
     s16 tileX;
     s16 tileY;
     s16 tileZ;
@@ -705,7 +706,7 @@ typedef struct DistWorldGhostPropTrigger {
 } DistWorldGhostPropTrigger;
 
 typedef struct DistWorldFloatingPlatformManager {
-    int currentPlatformIndex;
+    int currPlatformIndex;
     int platformCount;
     DistWorldFloatingPlatformTemplate *templates;
     u32 terrainAttributesSize;
@@ -747,7 +748,7 @@ typedef struct DistWorldMapFileCameraAngleSection {
 } DistWorldMapFileCameraAngleSection;
 
 typedef struct DistWorldMapFile {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     DistWorldMapFileFloatingPlatformSection *floatingPlatformSection;
     DistWorldMapFileFloatingPlatformJumpPointSection *floatingPlatformJumpPointSection;
     DistWorldMapFileCameraAngleSection *cameraAngleSection;
@@ -770,14 +771,14 @@ typedef struct DistWorldMainArchive {
 typedef struct DistWorldCameraTransition {
     BOOL isActive;
     int stepsRemaining;
-    VecFx32 currentAngle;
+    VecFx32 currAngle;
     VecFx32 angleStep;
 } DistWorldCameraTransition;
 
 typedef struct DistWorldCameraManager {
     Camera *camera;
     CameraAngle baseAngle;
-    CameraAngle currentAngle;
+    CameraAngle currAngle;
     CameraAngle targetAngle;
     DistWorldCameraTransition transition;
     SysTask *transitionTask;
@@ -821,31 +822,31 @@ typedef struct DistWorldMapObjectRotatorManager {
 } DistWorldMapObjectRotatorManager;
 
 typedef struct DistWorldPropAnimInfo {
-    u16 propKind;
-    u16 animKind;
+    u16 propType;
+    u16 animType;
     BOOL isStatic;
 } DistWorldPropAnimInfo;
 
 typedef struct DistWorldProp3DModel {
-    u32 propKind;
+    u32 propType;
     Simple3DModel model;
 } DistWorldProp3DModel;
 
 typedef struct DistWorldPropAnimSet {
-    u32 animKind;
+    u32 animType;
     void *animSet;
 } DistWorldPropAnimSet;
 
 typedef struct DistWorldPropRenderer {
     u16 valid;
-    u16 propKind;
+    u16 propType;
     Simple3DRenderObj renderObj;
     Simple3DAnimation animation;
 } DistWorldPropRenderer;
 
 typedef struct DistWorldPropRenderBuffers {
-    DistWorldProp3DModel models[PROP_KIND_COUNT];
-    DistWorldPropAnimSet animSets[PROP_ANIM_KIND_COUNT];
+    DistWorldProp3DModel models[PROP_TYPE_COUNT];
+    DistWorldPropAnimSet animSets[PROP_ANIM_TYPE_COUNT];
     DistWorldPropRenderer renderers[GHOST_PROP_RENDERER_COUNT];
 } DistWorldPropRenderBuffers;
 
@@ -865,7 +866,7 @@ typedef struct DistWorldGhostPropManager {
 } DistWorldGhostPropManager;
 
 typedef struct DistWorldInactiveFloor {
-    int mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     BOOL valid;
     BOOL ready;
     NARC *dummy0C;
@@ -878,7 +879,7 @@ typedef struct DistWorldMovingPlatformPropUserData {
     s16 tileX;
     s16 tileY;
     s16 tileZ;
-    u16 propKind;
+    u16 propType;
     BOOL isGiratinaRoomElevator;
     DistWorldSystem *system;
 } DistWorldMovingPlatformPropUserData;
@@ -915,12 +916,12 @@ typedef struct DistWorldMovingPlatformTemplate {
     u16 elevatorPathIndex;
     u16 elevatorDir;
     u32 destIndex;
-    u32 propKind;
+    u32 propType;
     u32 persistedFlag;
 } DistWorldMovingPlatformTemplate;
 
 typedef struct DistWorldMovingPlatformMapTemplates {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldMovingPlatformTemplate **templates;
 } DistWorldMovingPlatformMapTemplates;
 
@@ -949,7 +950,7 @@ typedef struct DistWorldMapConnections {
 
 typedef struct DistWorldSimplePropTemplate {
     u32 dummy00;
-    u16 propKind;
+    u16 propType;
     s16 tileX;
     s16 tileY;
     s16 tileZ;
@@ -958,7 +959,7 @@ typedef struct DistWorldSimplePropTemplate {
 } DistWorldSimplePropTemplate;
 
 typedef struct DistWorldSimplePropMapTemplates {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldSimplePropTemplate *templates;
 } DistWorldSimplePropMapTemplates;
 
@@ -986,7 +987,7 @@ typedef struct DistWorldObjectEvent {
 } DistWorldObjectEvent;
 
 typedef struct DistWorldMapObjectEvents {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldObjectEvent **objEvents;
 } DistWorldMapObjectEvents;
 
@@ -1010,7 +1011,7 @@ typedef struct CmdParamsSetMapObjectAnimation {
 } CmdParamsSetMapObjectAnimation;
 
 typedef struct DistWorldEventCmd {
-    enum EventCmdKind kind;
+    enum EventCmdType type;
     const void *params;
 } DistWorldEventCmd;
 
@@ -1022,7 +1023,7 @@ typedef struct DistWorldLoadedEvent {
     u8 dataBuf[RUNNING_EVENT_DATA_BUFFER_SIZE];
 } DistWorldLoadedEvent;
 
-typedef int (*DistWorldEventCmdHandler)(DistWorldSystem *, FieldTask *, u16 *, const void *);
+typedef enum EventCmdHandlerResult (*DistWorldEventCmdHandler)(DistWorldSystem *, FieldTask *, u16 *, const void *);
 
 typedef struct DistWorldEvent {
     s16 tileX;
@@ -1034,7 +1035,7 @@ typedef struct DistWorldEvent {
 } DistWorldEvent;
 
 typedef struct DistWorldMapEvents {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     const DistWorldEvent *events;
 } DistWorldMapEvents;
 
@@ -1043,7 +1044,7 @@ typedef struct DistWorldGiratinaShadowTemplate {
     s16 initialTileY;
     s16 initialTileZ;
     s8 rotAnglesIndex;
-    u8 soundKind;
+    u8 soundType;
     VecFx32 scale;
     VecFx32 posDelta;
     int movementAnimSteps;
@@ -1059,7 +1060,6 @@ typedef struct DistWorldInactiveFloorLoader {
     u8 loadDir;
     u8 state;
     u8 loadedMapsCount;
-    u8 dummy03;
     int playerPosX;
     int playerPosZ;
     int mapMatrixIndexes[QUADRANT_COUNT];
@@ -1072,7 +1072,7 @@ typedef struct DistWorldFloorLoader {
     u16 loadedMapsCount;
     s16 playerPosX;
     s16 playerPosZ;
-    int mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     int mapMatrixIndexes[QUADRANT_COUNT];
     BOOL waitingToLoadInactive;
     AreaDataManager *areaDataMan;
@@ -1106,7 +1106,7 @@ struct DistWorldSystem {
     DistWorldGiratinaShadowPropRenderer giratinaShadowPropRenderer;
     GXRgb edgeColorTable[G3X_EDGE_COLOR_TABLE_SIZE];
     u16 playingGiratinaArrival;
-    u16 skyKind;
+    u16 skyType;
     SysTask *skyPalettesTask;
 };
 
@@ -1118,7 +1118,7 @@ typedef struct DistWorldPlatformProp {
     fx32 animDelta;
     fx32 yOffset;
     VecFx32 initialPos;
-    VecFx32 currentPos;
+    VecFx32 currPos;
     DistWorldGhostProp ghostProp;
     DistWorldPropRenderer *renderer;
 } DistWorldPlatformProp;
@@ -1211,7 +1211,7 @@ typedef struct DistWorldSimpleProp {
 } DistWorldSimpleProp;
 
 typedef struct DistWorldBoulderFallLocation {
-    u32 mapHeaderID;
+    enum MapHeaderID mapHeaderID;
     s16 tileX;
     s16 tileZ;
     u32 flagIndex;
@@ -1277,7 +1277,6 @@ typedef struct CmdRunDataCascadeUp {
     s16 spriteRotationAnimStepsLeft;
     u16 moveAwayAnimStep;
     u16 cameraAngleState;
-    s16 dummy06;
     VecFx32 mountRotAngles;
     VecFx32 mountRotAnglesDelta;
     VecFx32 mountPosFixDelta;
@@ -1342,8 +1341,8 @@ typedef struct CmdRunDataGiratinaRoomPlatforms {
 } CmdRunDataGiratinaRoomPlatforms;
 
 typedef void (*FloatingPlatformJumpPointHandler)(DistWorldSystem *, const DistWorldFloatingPlatformJumpPointTemplate *);
-typedef int (*ElevatorPlatformHandler)(DistWorldSystem *, DistWorldElevatorPlatform *);
-typedef int (*FloorLoadHandler)(DistWorldSystem *, DistWorldFloorLoader *);
+typedef enum ElevatorPlatformHandlerResult (*ElevatorPlatformHandler)(DistWorldSystem *, DistWorldElevatorPlatform *);
+typedef enum FloorLoadHandlerResult (*FloorLoadHandler)(DistWorldSystem *, DistWorldFloorLoader *);
 
 static void LoadNextFloorElements(DistWorldSystem *system);
 static void LoadPreviousFloorElements(DistWorldSystem *system);
@@ -1376,7 +1375,7 @@ static void InitMapObjectFlags(DistWorldSystem *system);
 static void Dummy02249F98(DistWorldSystem *system);
 static void CameraInit(DistWorldSystem *system);
 static void CameraFree(DistWorldSystem *system);
-static void CameraTransitionTask(SysTask *sysTask, void *sysTaskParam);
+static void Task_CameraTransition(SysTask *sysTask, void *sysTaskParam);
 static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAngleTemplate *cameraAngleTemplate);
 static void InitMapObjectRotatorManager(DistWorldSystem *system, int rotatorCount);
 static void DistWorldMapObjectRotatorManager_PrepareRotator(DistWorldMapObjectRotatorManager *mapObjRotatorMan, DistWorldMapObjectRotator *mapObjRotator, Billboard *billboard);
@@ -1398,7 +1397,7 @@ static void InitPlayer(DistWorldSystem *system);
 static void ResetPlayer(DistWorldSystem *system);
 static BOOL HandleFloatingPlatformJumpPointAt(DistWorldSystem *system, int playerX, int playerY, int playerZ, enum FaceDirection playerDir);
 static void CreateJumpOnFloatingPlatformTask(DistWorldSystem *system, const DistWorldFloatingPlatformJumpPointTemplate *template);
-static BOOL JumpOnFloatingPlatform(FieldTask *task);
+static BOOL FieldTask_JumpOnFloatingPlatform(FieldTask *task);
 static BOOL TickJumpOnFloatingPlatformMovementAnimation(DistWorldFloatingPlatformJumpTaskContext *ctx, MapObject *playerMapObj);
 static void InitSkyBackground(DistWorldSystem *system);
 static void FinishSkyBackground(DistWorldSystem *system);
@@ -1409,7 +1408,7 @@ static Sprite *CreateSkyCloudSprite(DistWorldSkyClouds *clouds, const VecFx32 *p
 static void InitSkyCloudAnimators(DistWorldSystem *system, FieldEffectManager *fieldEffMan, DistWorldSkyClouds *clouds);
 static void InitFog(DistWorldSystem *system);
 static void Dummy0224B3F4(DistWorldSystem *system);
-static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, int mapHeaderID, u32 hiddenGhostPropGroups);
+static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, enum MapHeaderID mapHeaderID, u32 hiddenGhostPropGroups);
 static void InitActiveGhostPropManager(DistWorldSystem *system, BOOL useDefaultVisibility);
 static void InitInactiveGhostPropManager(DistWorldSystem *system);
 static void InitAllGhostPropManagers(DistWorldSystem *system);
@@ -1420,23 +1419,23 @@ static void ShowGhostPropGroup(DistWorldSystem *system, u32 groupID);
 static BOOL IsActiveGhostPropGroupHidden(DistWorldSystem *system, u32 groupID);
 static BOOL IsInactiveGhostPropGroupHidden(DistWorldSystem *system, u32 groupID);
 static void PersistActiveHiddenGhostPropGroups(DistWorldSystem *system);
-static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, int mapHeaderID);
-static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, int mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate);
+static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, enum MapHeaderID mapHeaderID);
+static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, enum MapHeaderID mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate);
 static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum FaceDirection direction);
-static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propKind);
-static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animKind);
-static BOOL HasActiveGhostProp(DistWorldSystem *system, int propKind);
+static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propType);
+static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animType);
+static BOOL HasActiveGhostProp(DistWorldSystem *system, int propType);
 static void FinishActiveGhostPropManager(DistWorldSystem *system);
 static void FinishInactiveGhostPropManager(DistWorldSystem *system);
 static void ResetActiveGhostPropManager(DistWorldSystem *system);
 static void ResetInactiveGhostPropManager(DistWorldSystem *system);
 static void MoveActiveGhostPropManagerToInactive(DistWorldSystem *system);
 static void MoveInactiveGhostPropManagerToActive(DistWorldSystem *system);
-static u16 GetAnimManagerGhostPropKind(OverworldAnimManager *system);
+static u16 GetAnimManagerGhostPropType(OverworldAnimManager *system);
 static void InitMapElements(DistWorldSystem *system);
 static void FreeMapElements(DistWorldSystem *system);
-static void PrepareLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID);
-static void PrepareLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID);
+static void PrepareLoadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static void PrepareLoadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static void DistWorldMapInfoFile_Load(NARC *mainNARC, DistWorldMapInfoFile *mapInfoFile);
 static void DistWorldMapInfoFile_LoadSafe(DistWorldSystem *system);
 static void DistWorldMapInfoFile_Free(DistWorldMapInfoFile *mapInfoFile);
@@ -1444,8 +1443,8 @@ static void FreeMapInfoFile(DistWorldSystem *system);
 static const DistWorldMapInfo *DistWorldMapInfoFile_FindForMap(const DistWorldMapInfoFile *mapInfoFile, enum MapHeaderID mapHeaderID);
 static const DistWorldMapInfo *FindMapInfo(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static u32 FindMapFileIndex(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
-static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
-static void FindMapOffsets(DistWorldSystem *system, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
+static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
+static void FindMapOffsets(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ);
 static void DistWorldMapFile_Load(DistWorldSystem *system, DistWorldMapFile *file, enum MapHeaderID mapHeaderID);
 static void LoadMapFiles(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int nextMapHeaderID);
 static void LoadActiveMapFile(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
@@ -1472,12 +1471,12 @@ static const DistWorldGhostPropTemplate *DistWorldMapFile_GetGhostPropTemplates(
 static const DistWorldGhostPropTrigger *DistWorldMapFile_GetGhostPropTriggers(DistWorldMapFile *system);
 static void InitFloatingPlatformManager(DistWorldSystem *system);
 static void ResetFloatingPlatformManager(DistWorldSystem *system);
-static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, int tileX, int tileY, int tileZ, s16 floatingPlatformKind);
+static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, int tileX, int tileY, int tileZ, s16 floatingPlatformType);
 static void PrepareNewCurrentFloatingPlatform(DistWorldSystem *system, u32 floatingPlatformIndex);
 static void FreeFloatingPlatformManagerTerrainAttrs(DistWorldSystem *system);
-static u32 GetCurrentFloatingPlatformKind2(DistWorldSystem *system);
-static u32 GetCurrentFloatingPlatformKind(DistWorldSystem *system);
-static u32 GetCurrentFloatingPlatformKindSafely(DistWorldSystem *system, int tileX, int tileY, int tileZ);
+static u32 GetCurrentFloatingPlatformType2(DistWorldSystem *system);
+static u32 GetCurrentFloatingPlatformType(DistWorldSystem *system);
+static u32 GetCurrentFloatingPlatformTypeSafely(DistWorldSystem *system, int tileX, int tileY, int tileZ);
 static void LoadFloatingPlatformTerrainAttributes(DistWorldSystem *system, u32 distortionWorldAttrID);
 static u16 GetCurrentFloatingPlatformTileAttributesRelative(DistWorldSystem *system, int tileRelativeVerticalPos, int tileRelativeHorizontalPos);
 static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int tileX, int tileY, int tileZ);
@@ -1513,52 +1512,52 @@ static void LoadFloor(DistWorldSystem *system, DistWorldMovingPlatformPropAnimat
 static BOOL IsFloorLoaderActive(DistWorldSystem *system);
 static BOOL HandleElevatorPlatformPropAnimatorAt(DistWorldSystem *system, int playerX, int playerY, int playerZ);
 static void CreateElevatorPlatformHandlerTask(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
-static BOOL CallElevatorPlatformHandler(FieldTask *task);
-static const DistWorldMapConnections *GetConnectionsForMap(int mapHeaderID);
+static BOOL FieldTask_CallElevatorPlatformHandler(FieldTask *task);
+static const DistWorldMapConnections *GetConnectionsForMap(enum MapHeaderID mapHeaderID);
 static void InitPropRenderBuffers(DistWorldSystem *system);
-static void LoadProp3DModel(DistWorldSystem *system, u32 propKind);
-static void FreeProp3DModel(DistWorldSystem *system, u32 propKind);
-static Simple3DModel *GetProp3DModel(DistWorldSystem *system, u32 propKind);
-static void LoadPropAnimSet(DistWorldSystem *system, u32 animKind);
-static void FreePropAnimSet(DistWorldSystem *system, u32 animKind);
+static void LoadProp3DModel(DistWorldSystem *system, u32 propType);
+static void FreeProp3DModel(DistWorldSystem *system, u32 propType);
+static Simple3DModel *GetProp3DModel(DistWorldSystem *system, u32 propType);
+static void LoadPropAnimSet(DistWorldSystem *system, u32 animType);
+static void FreePropAnimSet(DistWorldSystem *system, u32 animType);
 static void FreePropRenderBuffers(DistWorldSystem *system);
-static void LoadRenderBuffersForPropEx(DistWorldSystem *system, u32 propKind, u32 animKind, Simple3DRenderObj *renderObj, Simple3DAnimation *animation);
-static void LoadRenderBuffersForProp(DistWorldSystem *system, int propKind, Simple3DRenderObj *renderObj, Simple3DAnimation *animation);
-static void SetPropOpacityAndPolygonID(DistWorldSystem *system, int propKind, int opacity, int polygonID);
-static void SetPropOpacity(DistWorldSystem *system, int propKind, int opacity);
-static void SetPropPolygonID(DistWorldSystem *system, int propKind, int polygonID);
-static BOOL DistWorldPropAnimInfo_IsAnimKindValid(int propKind);
-static BOOL DistWorldPropAnimInfo_IsStatic(int propKind);
+static void LoadRenderBuffersForPropEx(DistWorldSystem *system, u32 propType, u32 animType, Simple3DRenderObj *renderObj, Simple3DAnimation *animation);
+static void LoadRenderBuffersForProp(DistWorldSystem *system, int propType, Simple3DRenderObj *renderObj, Simple3DAnimation *animation);
+static void SetPropOpacityAndPolygonID(DistWorldSystem *system, int propType, int opacity, int polygonID);
+static void SetPropOpacity(DistWorldSystem *system, int propType, int opacity);
+static void SetPropPolygonID(DistWorldSystem *system, int propType, int polygonID);
+static BOOL DistWorldPropAnimInfo_IsAnimTypeValid(int propType);
+static BOOL DistWorldPropAnimInfo_IsStatic(int propType);
 static void FreeUnusedPropRenderers(DistWorldSystem *system);
-static DistWorldPropRenderer *DistWorldPropRenderer_Init(DistWorldSystem *system, u32 propKind, BOOL *alreadyInit);
+static DistWorldPropRenderer *DistWorldPropRenderer_Init(DistWorldSystem *system, u32 propType, BOOL *alreadyInit);
 static void DistWorldPropRenderer_Invalidate(DistWorldSystem *system, DistWorldPropRenderer *propRenderer);
 static void DistWorldPropRenderer_InvalidateAnimated(DistWorldSystem *system, DistWorldPropRenderer *propRenderer);
-static void InvalidateAllPropRenderersOfKind(DistWorldSystem *system, int propKind);
-static BOOL IsPropInView(DistWorldSystem *system, int propKind, VecFx32 *pos);
+static void InvalidateAllPropRenderersOfType(DistWorldSystem *system, int propType);
+static BOOL IsPropInView(DistWorldSystem *system, int propType, VecFx32 *pos);
 static void ResetMovingPlatformManager(DistWorldSystem *system);
 static void FinishAllMovingPlatformPropAnimators(DistWorldSystem *system);
-static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID);
+static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system);
-static void InitMovingPlatformPropsForMap(DistWorldSystem *system, u32 mapHeaderID);
-static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, u32 mapHeaderID);
-static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, u32 mapHeaderID, int index);
+static void InitMovingPlatformPropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, enum MapHeaderID mapHeaderID);
+static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int index);
 static DistWorldMovingPlatformPropAnimator *FindUnusedMovingPlatformPropAnimator(DistWorldSystem *system);
-static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, u32 mapHeaderID);
-static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(u32 mapHeaderID);
-static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(u32 mapHeaderID, u32 index);
+static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, enum MapHeaderID mapHeaderID);
+static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(enum MapHeaderID mapHeaderID);
+static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(enum MapHeaderID mapHeaderID, u32 index);
 static const DistWorldElevatorPlatformPath *GetMovingPlatformElevatorPath(u32 index);
-static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, u32 mapHeaderID);
+static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, enum MapHeaderID mapHeaderID);
 static void DistWorldMovingPlatformPropAnimator_InitFromMapObject(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, MapObject *mapObj);
 static OverworldAnimManager *InitAnimManagerForMovingPlatform(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
-static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, u32 mapHeaderID);
+static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, enum MapHeaderID mapHeaderID);
 static void DistWorldMovingPlatformPropAnimator_Finish(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
 static void DistWorldMovingPlatformPropAnimator_FinishAndDeleteMapObject(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator);
-static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, u32 mapHeaderID);
+static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, enum MapHeaderID mapHeaderID);
 static void DistWorldMovingPlatformPropAnimator_SetPreventDeletion(DistWorldMovingPlatformPropAnimator *animator, BOOL preventDeletion);
-static BOOL HasActiveMovingPlatformProp2(DistWorldSystem *system, u32 propKind);
-static BOOL HasActiveMovingPlatformPropAnim(DistWorldSystem *system, u32 animKind);
-static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propKind);
-static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, u32 mapHeaderID);
+static BOOL HasActiveMovingPlatformProp2(DistWorldSystem *system, u32 propType);
+static BOOL HasActiveMovingPlatformPropAnim(DistWorldSystem *system, u32 animType);
+static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propType);
+static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum MapHeaderID mapHeaderID);
 static VecFx32 *GetMovingPlatformPropPos(OverworldAnimManager *animMan);
 static void UnloadEvent(DistWorldSystem *system);
 static void Dummy0224E34C(DistWorldSystem *system);
@@ -1576,29 +1575,29 @@ static void LoadGiratinaShadowPropAnimation(DistWorldSystem *system, const DistW
 static BOOL IsGiratinaShadowAnimationFinished(DistWorldSystem *system);
 static void Dummy0224E984(DistWorldSystem *system);
 static void FinishGiratinaShadowPropRenderer(DistWorldSystem *system);
-static BOOL IsGiratinaShadowPropRendererValid2(DistWorldSystem *system, u32 propKind);
-static BOOL IsGiratinaShadowPropRendererAnimValid(DistWorldSystem *system, u32 animKind);
-static BOOL IsGiratinaShadowPropRendererValid(DistWorldSystem *system, int propKind);
+static BOOL IsGiratinaShadowPropRendererValid2(DistWorldSystem *system, u32 propType);
+static BOOL IsGiratinaShadowPropRendererAnimValid(DistWorldSystem *system, u32 animType);
+static BOOL IsGiratinaShadowPropRendererValid(DistWorldSystem *system, int propType);
 static void InitSimplePropsForCurrentAndNextMaps(DistWorldSystem *system);
 static void FinishAllSimplePropAnimators(DistWorldSystem *system);
 static void DistWorldMapSimplePropAnimator_Finish(DistWorldSimplePropAnimator *animator);
 static void InitSimplePropsFromTemplates(DistWorldSystem *system, const DistWorldSimplePropMapTemplates *mapTemplates);
-static void InitSimplePropsForMap(DistWorldSystem *system, u32 mapHeaderID);
+static void InitSimplePropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
 static DistWorldSimplePropAnimator *FindUnusedSimplePropAnimator(DistWorldSystem *system);
-static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID);
-static BOOL HasActiveSimpleProp(DistWorldSystem *system, int propKind);
-static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propKind);
-static BOOL HasActiveSimplePropAnim(DistWorldSystem *system, u32 animKind);
+static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static BOOL HasActiveSimpleProp(DistWorldSystem *system, int propType);
+static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propType);
+static BOOL HasActiveSimplePropAnim(DistWorldSystem *system, u32 animType);
 static void AddMapObjectsForCurrentAndNextMap(DistWorldSystem *system);
 static void Dummy0224EE6C(DistWorldSystem *system);
 static void DeleteMapObject(DistWorldSystem *system, MapObject *mapObj);
 static MapObject **FindFreeMapObjectSlot(DistWorldSystem *system);
 static BOOL CheckFlagConditionForObjectEvent(DistWorldSystem *system, const DistWorldObjectEvent *objEvent, BOOL isManual);
-static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, u32 mapHeaderID, u16 isManual);
-static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, u32 mapHeaderID);
-static void AddMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID);
-static void DeleteMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID);
-static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeaderID, u16 mapObjLocalID);
+static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, enum MapHeaderID mapHeaderID, u16 isManual);
+static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, enum MapHeaderID mapHeaderID);
+static void AddMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static void DeleteMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID);
+static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, enum MapHeaderID mapHeaderID, u16 mapObjLocalID);
 static BOOL IsMapObjectManaged(DistWorldSystem *system, MapObject *mapObj);
 static void InitSkyBackgroundDarkness(DistWorldSystem *system);
 static void Dummy0224F760(DistWorldSystem *system);
@@ -1608,12 +1607,12 @@ static void SetSkyBackgroundDarknessCalculationDisabled(DistWorldSystem *system,
 static void SetSkyBackgroundDarknessLevel(DistWorldSystem *system, s16 level);
 static void CalculateTintedColor(GXRgb baseRawColor, GXRgb tintRawColor, u16 tintLevel, GXRgb *outColor);
 static BOOL DistWorldBounds_AreCoordinatesInBounds(int tileX, int tileY, int tileZ, const DistWorldBounds *bounds);
-static int CalculateCameraAngleDelta(u16 currentAngleComponent, u16 targetAngleComponent);
+static int CalculateCameraAngleDelta(u16 currAngleComponent, u16 targetAngleComponent);
 static void ApplyRotationToTarget(s16 *target, s16 angle);
 static void ApplyRotationToTargetFx32(fx32 *target, fx32 angle);
 static void GetPlayerPos(DistWorldSystem *system, int *playerX, int *playerY, int *playerZ);
 static u32 DistWorldSystem_GetMapHeaderID(DistWorldSystem *system);
-static enum AvatarDistortionState GetAvatarDistortionStateForFloatingPlatformKind(u32 platformKind);
+static enum AvatarDistortionState GetAvatarDistortionStateForFloatingPlatformType(u32 platformType);
 static BOOL CheckFlagCondition(DistWorldSystem *system, enum FlagCondition flagCond, u32 val);
 static void PlaySoundIfNotActive(u16 seqID);
 static void SetMapObjectPos(MapObject *mapObj, const VecFx32 *pos);
@@ -1630,17 +1629,17 @@ static const int sSkyCloudsAnimNARCIndexes[SKY_CLOUD_RESOURCE_COUNT];
 static const int sSkyCloudsPlttNARCIndexes[1];
 static const DistWorldSkyCloudResourceIDs sSkyCloudsResIDs[SKY_CLOUD_RESOURCE_COUNT];
 static const DistWorldSkyCloudTemplate sSkyCloudsTemplates[SKY_CLOUD_COUNT];
-static const fx32 sSkyCloudsRotAngleDeltas[SKY_KIND_COUNT][SKY_CLOUD_GROUP_COUNT];
-static const u32 sProp3DModelNARCIndexByKind[PROP_KIND_COUNT];
-static const u32 sPropAnimSetNARCIndexByKind[PROP_ANIM_KIND_COUNT];
-static const DistWorldPropAnimInfo sPropAnimInfoByKind[PROP_KIND_COUNT];
-static const VecFx32 sPropInitialPosOffsetByKind[PROP_KIND_COUNT];
-static const VecFx32 sPropScaleByKind[PROP_KIND_COUNT];
-static const OverworldAnimManagerFuncs *const sPropAnimFuncsByKind[PROP_KIND_COUNT];
+static const fx32 sSkyCloudsRotAngleDeltas[SKY_TYPE_COUNT][SKY_CLOUD_GROUP_COUNT];
+static const u32 sProp3DModelNARCIndexByType[PROP_TYPE_COUNT];
+static const u32 sPropAnimSetNARCIndexByType[PROP_ANIM_TYPE_COUNT];
+static const DistWorldPropAnimInfo sPropAnimInfoByType[PROP_TYPE_COUNT];
+static const VecFx32 sPropInitialPosOffsetByType[PROP_TYPE_COUNT];
+static const VecFx32 sPropScaleByType[PROP_TYPE_COUNT];
+static const OverworldAnimManagerFuncs *const sPropAnimFuncsByType[PROP_TYPE_COUNT];
 static const DistWorldMapConnections sDistWorldMapConnectionList[DISTORTION_WORLD_MAP_COUNT];
 static const DistWorldMovingPlatformMapTemplates sMovingPlatformsMapTemplates[MOVING_PLATFORM_MAP_COUNT];
 static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATFORM_PATH_COUNT];
-static const DistWorldEventCmdHandler *sEventCmdHandlers[EVENT_CMD_KIND_COUNT];
+static const DistWorldEventCmdHandler *sEventCmdHandlers[EVENT_CMD_TYPE_COUNT];
 static const DistWorldMapEvents sMapEvents[];
 static const DistWorldEventCmd sMapEventB4F_Waterfall[];
 static const DistWorldEventCmd sMapEventB5F_Waterfall[];
@@ -1651,85 +1650,85 @@ void DistWorld_DynamicMapFeaturesInit(FieldSystem *fieldSystem)
 {
     PersistedMapFeatures *persistedMapFeatures = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
     DistWorldPersistedData *data = PersistedMapFeatures_GetBuffer(persistedMapFeatures, DYNAMIC_MAP_FEATURES_DISTORTION_WORLD);
-    DistWorldSystem *dwSystem = Heap_Alloc(HEAP_ID_FIELD1, sizeof(DistWorldSystem));
+    DistWorldSystem *system = Heap_Alloc(HEAP_ID_FIELD1, sizeof(DistWorldSystem));
 
-    memset(dwSystem, 0, sizeof(DistWorldSystem));
+    memset(system, 0, sizeof(DistWorldSystem));
 
-    dwSystem->fieldSystem = fieldSystem;
-    dwSystem->persistedData = data;
+    system->fieldSystem = fieldSystem;
+    system->persistedData = data;
 
-    fieldSystem->unk_04->dynamicMapFeaturesData = dwSystem;
+    fieldSystem->unk_04->dynamicMapFeaturesData = system;
 
-    OpenArchives(dwSystem);
+    OpenArchives(system);
 
     if (!data->valid) {
-        InitPersistedData(dwSystem);
+        InitPersistedData(system);
     }
 
-    InitMapElements(dwSystem);
-    InitEdgeColors(dwSystem);
-    InitMapObjectFlags(dwSystem);
-    InitMapObjectRotatorManager(dwSystem, 6);
-    InitPropRenderBuffers(dwSystem);
-    InitSkyBackground(dwSystem);
-    InitFog(dwSystem);
-    InitSkyClouds(dwSystem, &dwSystem->skyClouds, dwSystem->etcNARC);
-    InitSkyBackgroundDarkness(dwSystem);
-    CameraInit(dwSystem);
-    FieldTaskContextNoOp1(dwSystem);
-    InitPlayer(dwSystem);
-    AddMapObjectsForCurrentAndNextMap(dwSystem);
-    InitSimplePropsForCurrentAndNextMaps(dwSystem);
-    InitAllGhostPropManagers(dwSystem);
-    ResetMovingPlatformManager(dwSystem);
-    UnloadEvent(dwSystem);
-    StartCalculateTask(dwSystem);
-    InitialLoadInactiveFloor(dwSystem);
-    StartLoadFloorTask(dwSystem);
-    InitMovingPlatformPropsForCurrentAndNextMaps(dwSystem);
-    InitSkyCloudAnimators(dwSystem, dwSystem->fieldSystem->fieldEffMan, &dwSystem->skyClouds);
-    Dummy0224E984(dwSystem);
-    ov5_021F34B8(dwSystem->fieldSystem->fieldEffMan);
-    StartSkyPalettesUpdateTask(dwSystem);
+    InitMapElements(system);
+    InitEdgeColors(system);
+    InitMapObjectFlags(system);
+    InitMapObjectRotatorManager(system, 6);
+    InitPropRenderBuffers(system);
+    InitSkyBackground(system);
+    InitFog(system);
+    InitSkyClouds(system, &system->skyClouds, system->etcNARC);
+    InitSkyBackgroundDarkness(system);
+    CameraInit(system);
+    FieldTaskContextNoOp1(system);
+    InitPlayer(system);
+    AddMapObjectsForCurrentAndNextMap(system);
+    InitSimplePropsForCurrentAndNextMaps(system);
+    InitAllGhostPropManagers(system);
+    ResetMovingPlatformManager(system);
+    UnloadEvent(system);
+    StartCalculateTask(system);
+    InitialLoadInactiveFloor(system);
+    StartLoadFloorTask(system);
+    InitMovingPlatformPropsForCurrentAndNextMaps(system);
+    InitSkyCloudAnimators(system, system->fieldSystem->fieldEffMan, &system->skyClouds);
+    Dummy0224E984(system);
+    ov5_021F34B8(system->fieldSystem->fieldEffMan);
+    StartSkyPalettesUpdateTask(system);
 
     data->valid = TRUE;
 }
 
 void DistWorld_DynamicMapFeaturesFree(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
-    FinishSkyPalettesUpdateTask(dwSystem);
-    FinishGiratinaShadowPropRenderer(dwSystem);
-    FinishLoadFloorTask(dwSystem);
-    FreeInactiveFloor(dwSystem);
-    FinishCalculateTask(dwSystem);
-    Dummy0224E34C(dwSystem);
-    FinishAllMovingPlatformPropAnimators(dwSystem);
-    FinishAllGhostPropManagers(dwSystem);
-    FinishAllSimplePropAnimators(dwSystem);
-    Dummy0224EE6C(dwSystem);
-    ResetPlayer(dwSystem);
-    FieldTaskContextNoOp2(dwSystem);
-    CameraFree(dwSystem);
-    Dummy0224F760(dwSystem);
-    FreeSkyClouds(&dwSystem->skyClouds);
-    Dummy0224B3F4(dwSystem);
-    FinishSkyBackground(dwSystem);
-    FreePropRenderBuffers(dwSystem);
-    FreeMapObjectRotatorManager(dwSystem);
-    Dummy02249F98(dwSystem);
-    Dummy02249F84(dwSystem);
-    FreeMapElements(dwSystem);
-    CloseArchives(dwSystem);
+    FinishSkyPalettesUpdateTask(system);
+    FinishGiratinaShadowPropRenderer(system);
+    FinishLoadFloorTask(system);
+    FreeInactiveFloor(system);
+    FinishCalculateTask(system);
+    Dummy0224E34C(system);
+    FinishAllMovingPlatformPropAnimators(system);
+    FinishAllGhostPropManagers(system);
+    FinishAllSimplePropAnimators(system);
+    Dummy0224EE6C(system);
+    ResetPlayer(system);
+    FieldTaskContextNoOp2(system);
+    CameraFree(system);
+    Dummy0224F760(system);
+    FreeSkyClouds(&system->skyClouds);
+    Dummy0224B3F4(system);
+    FinishSkyBackground(system);
+    FreePropRenderBuffers(system);
+    FreeMapObjectRotatorManager(system);
+    Dummy02249F98(system);
+    Dummy02249F84(system);
+    FreeMapElements(system);
+    CloseArchives(system);
 
-    Heap_Free(dwSystem);
+    Heap_Free(system);
     fieldSystem->unk_04->dynamicMapFeaturesData = NULL;
 }
 
 static void LoadNextFloorElements(DistWorldSystem *system)
 {
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     FinishActiveGhostPropManager(system);
@@ -1747,7 +1746,7 @@ static void LoadNextFloorElements(DistWorldSystem *system)
 
 static void LoadPreviousFloorElements(DistWorldSystem *system)
 {
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
     mapConnections = GetConnectionsForMap(mapConnections->nextID);
 
@@ -1764,7 +1763,7 @@ static void LoadPreviousFloorElements(DistWorldSystem *system)
     AddMapObjectsForMap(system, mapHeaderID);
 }
 
-static void PrepareUnloadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareUnloadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     FinishActiveGhostPropManager(system);
     SetPersistedHiddenGhostPropGroups(system, 0);
@@ -1774,7 +1773,7 @@ static void PrepareUnloadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID
     FreeUnusedPropRenderers(system);
 }
 
-static void FinishLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishLoadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     InitInactiveGhostPropManager(system);
     InitSimplePropsForMap(system, mapHeaderID);
@@ -1782,7 +1781,7 @@ static void FinishLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
     AddMapObjectsForMap(system, mapHeaderID);
 }
 
-static void PrepareUnloadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareUnloadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     FinishInactiveGhostPropManager(system);
     SetPersistedHiddenGhostPropGroups(system, 0);
@@ -1792,7 +1791,7 @@ static void PrepareUnloadingInactiveFloor(DistWorldSystem *system, u32 mapHeader
     FreeUnusedPropRenderers(system);
 }
 
-static void FinishLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishLoadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     InitActiveGhostPropManager(system, TRUE);
     InitSimplePropsForMap(system, mapHeaderID);
@@ -1943,18 +1942,18 @@ static void SetPersistedCurrentFloatingPlatformIndex(DistWorldSystem *system, u3
     DistWorldPersistedData *persistedData = system->persistedData;
 
     GF_ASSERT(floatingPlatformIndex < DIST_WORLD_PERSISTED_DATA_CURRENT_FLOATING_PLATFORM_MAX);
-    persistedData->currentFloatingPlatformIndex = floatingPlatformIndex;
+    persistedData->currFloatingPlatformIndex = floatingPlatformIndex;
 }
 
 static u32 GetPersistedCurrentFloatingPlatformIndex(DistWorldSystem *system)
 {
-    return system->persistedData->currentFloatingPlatformIndex;
+    return system->persistedData->currFloatingPlatformIndex;
 }
 
 BOOL DistWorld_DynamicMapFeaturesCheckCollision(FieldSystem *fieldSystem, const int tileX, const int tileZ, const fx32 height, BOOL *isColliding)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(dwSystem);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
         if (tileX == GIRATINA_ROOM_TELEPORT_TILE_X && tileZ == GIRATINA_ROOM_TELEPORT_TILE_Z + 1) {
@@ -2045,12 +2044,12 @@ static void Dummy02249F98(DistWorldSystem *system)
 void DistWorld_UpdateCameraAngle(FieldSystem *fieldSystem)
 {
     CameraAngle cameraAngle;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    DistWorldCameraManager *cameraMan = &dwSystem->cameraMan;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldCameraManager *cameraMan = &system->cameraMan;
 
-    cameraAngle.x = cameraMan->baseAngle.x + cameraMan->currentAngle.x;
-    cameraAngle.y = cameraMan->baseAngle.y + cameraMan->currentAngle.y;
-    cameraAngle.z = cameraMan->baseAngle.z + cameraMan->currentAngle.z;
+    cameraAngle.x = cameraMan->baseAngle.x + cameraMan->currAngle.x;
+    cameraAngle.y = cameraMan->baseAngle.y + cameraMan->currAngle.y;
+    cameraAngle.z = cameraMan->baseAngle.z + cameraMan->currAngle.z;
 
     Camera_SetAngleAroundTarget(&cameraAngle, cameraMan->camera);
 }
@@ -2102,14 +2101,14 @@ static void CameraInit(DistWorldSystem *system)
         cameraMan->targetAngle.y = angleY * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
         cameraMan->targetAngle.z = angleZ * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
 
-        cameraMan->currentAngle = cameraMan->targetAngle;
+        cameraMan->currAngle = cameraMan->targetAngle;
     }
 
     if (DistWorldSystem_GetMapHeaderID(system) != MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
         Camera_AdjustFOV(DISTORTION_WORLD_NON_GIRATINA_ROOM_FOV_ADJUST, cameraMan->camera);
     }
 
-    cameraMan->transitionTask = SysTask_Start(CameraTransitionTask, system, 0);
+    cameraMan->transitionTask = SysTask_Start(Task_CameraTransition, system, 0);
 }
 
 static void CameraFree(DistWorldSystem *system)
@@ -2123,7 +2122,7 @@ static void CameraFree(DistWorldSystem *system)
     }
 }
 
-static void CameraTransitionTask(SysTask *sysTask, void *sysTaskParam)
+static void Task_CameraTransition(SysTask *sysTask, void *sysTaskParam)
 {
     DistWorldSystem *system = sysTaskParam;
     DistWorldCameraManager *cameraMan = &system->cameraMan;
@@ -2137,17 +2136,17 @@ static void CameraTransitionTask(SysTask *sysTask, void *sysTaskParam)
 
     if (transition->stepsRemaining <= 0) {
         transition->isActive = FALSE;
-        cameraMan->currentAngle = cameraMan->targetAngle;
+        cameraMan->currAngle = cameraMan->targetAngle;
         return;
     }
 
-    transition->currentAngle.x += transition->angleStep.x;
-    transition->currentAngle.y += transition->angleStep.y;
-    transition->currentAngle.z += transition->angleStep.z;
+    transition->currAngle.x += transition->angleStep.x;
+    transition->currAngle.y += transition->angleStep.y;
+    transition->currAngle.z += transition->angleStep.z;
 
-    cameraMan->currentAngle.x = transition->currentAngle.x / FX32_ONE;
-    cameraMan->currentAngle.y = transition->currentAngle.y / FX32_ONE;
-    cameraMan->currentAngle.z = transition->currentAngle.z / FX32_ONE;
+    cameraMan->currAngle.x = transition->currAngle.x / FX32_ONE;
+    cameraMan->currAngle.y = transition->currAngle.y / FX32_ONE;
+    cameraMan->currAngle.z = transition->currAngle.z / FX32_ONE;
 }
 
 static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAngleTemplate *cameraAngleTemplate)
@@ -2161,7 +2160,7 @@ static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAng
     cameraMan->targetAngle.y = cameraAngleTemplate->angleY * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
     cameraMan->targetAngle.z = cameraAngleTemplate->angleZ * DISTORTION_WORLD_CAMERA_PERSISTED_ANGLES_FACTOR;
 
-    if (cameraMan->currentAngle.x == cameraMan->targetAngle.x && cameraMan->currentAngle.y == cameraMan->targetAngle.y && cameraMan->currentAngle.z == cameraMan->targetAngle.z) {
+    if (cameraMan->currAngle.x == cameraMan->targetAngle.x && cameraMan->currAngle.y == cameraMan->targetAngle.y && cameraMan->currAngle.z == cameraMan->targetAngle.z) {
         transition->isActive = FALSE;
         return FALSE;
     }
@@ -2169,17 +2168,17 @@ static BOOL DoCameraTransition(DistWorldSystem *system, const DistWorldCameraAng
     transition->isActive = TRUE;
     transition->stepsRemaining = cameraAngleTemplate->transitionSteps;
 
-    transition->currentAngle.x = FX32_ONE * cameraMan->currentAngle.x;
-    transition->currentAngle.y = FX32_ONE * cameraMan->currentAngle.y;
-    transition->currentAngle.z = FX32_ONE * cameraMan->currentAngle.z;
+    transition->currAngle.x = FX32_ONE * cameraMan->currAngle.x;
+    transition->currAngle.y = FX32_ONE * cameraMan->currAngle.y;
+    transition->currAngle.z = FX32_ONE * cameraMan->currAngle.z;
 
-    int angleDelta = CalculateCameraAngleDelta(cameraMan->currentAngle.x, cameraMan->targetAngle.x);
+    int angleDelta = CalculateCameraAngleDelta(cameraMan->currAngle.x, cameraMan->targetAngle.x);
     transition->angleStep.x = (FX32_ONE * angleDelta) / cameraAngleTemplate->transitionSteps;
 
-    angleDelta = CalculateCameraAngleDelta(cameraMan->currentAngle.y, cameraMan->targetAngle.y);
+    angleDelta = CalculateCameraAngleDelta(cameraMan->currAngle.y, cameraMan->targetAngle.y);
     transition->angleStep.y = (FX32_ONE * angleDelta) / cameraAngleTemplate->transitionSteps;
 
-    angleDelta = CalculateCameraAngleDelta(cameraMan->currentAngle.z, cameraMan->targetAngle.z);
+    angleDelta = CalculateCameraAngleDelta(cameraMan->currAngle.z, cameraMan->targetAngle.z);
     transition->angleStep.z = (FX32_ONE * angleDelta) / cameraAngleTemplate->transitionSteps;
 
     return TRUE;
@@ -2425,8 +2424,8 @@ static void RotateMapObject(DistWorldSystem *system, MapObject *mapObj, int angl
 int DistWorld_GetMapObjectRotatorAnimFrame(FieldSystem *fieldSystem, MapObject *mapObj)
 {
     int i = 0;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    DistWorldMapObjectRotatorManager *mapObjRotatorMan = &dwSystem->mapObjRotatorMan;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldMapObjectRotatorManager *mapObjRotatorMan = &system->mapObjRotatorMan;
     DistWorldMapObjectRotator *iter = mapObjRotatorMan->rotators;
 
     while (i < mapObjRotatorMan->count) {
@@ -2443,14 +2442,14 @@ int DistWorld_GetMapObjectRotatorAnimFrame(FieldSystem *fieldSystem, MapObject *
 
 void DistWorld_BindMapObjectRotator(FieldSystem *fieldSystem, Billboard *billboard, int initialAngle)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    BindMapObjectRotatorWithBillboard(dwSystem, billboard, initialAngle);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    BindMapObjectRotatorWithBillboard(system, billboard, initialAngle);
 }
 
 void DistWorld_UnbindMapObjectRotator(FieldSystem *fieldSystem, const Billboard *billboard)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    UnbindMapObjectRotatorWithBillboard(dwSystem, billboard);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    UnbindMapObjectRotatorWithBillboard(system, billboard);
 }
 
 static void FieldTaskContextNoOp1(DistWorldSystem *system)
@@ -2483,32 +2482,32 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
     PersistedMapFeatures *persistedMapFeatures = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
 
     if (PersistedMapFeatures_GetID(persistedMapFeatures) == DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) {
-        DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-        int v4 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(fieldSystem->playerAvatar, playerDir);
+        DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+        enum AvatarMoveState moveState = PlayerAvatar_GetMoveStateFromPlayerAvatarState(fieldSystem->playerAvatar, playerDir);
 
         int playerX, playerY, playerZ;
-        GetPlayerPos(dwSystem, &playerX, &playerY, &playerZ);
+        GetPlayerPos(system, &playerX, &playerY, &playerZ);
 
-        if (v4 == 1) {
-            HandleGhostPropTriggerAt(dwSystem, playerX, playerY, playerZ, playerDir);
+        if (moveState == AVATAR_MOVE_STATE_MOVING) {
+            HandleGhostPropTriggerAt(system, playerX, playerY, playerZ, playerDir);
         }
 
-        ApplyCameraAngleForPlayerPosition(dwSystem, playerX, playerY, playerZ, playerDir);
+        ApplyCameraAngleForPlayerPosition(system, playerX, playerY, playerZ, playerDir);
 
-        if (HandleFloatingPlatformJumpPointAt(dwSystem, playerX, playerY, playerZ, playerDir) == TRUE) {
+        if (HandleFloatingPlatformJumpPointAt(system, playerX, playerY, playerZ, playerDir) == TRUE) {
             return TRUE;
         }
 
-        u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(dwSystem);
+        enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
         if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B4F) {
             if (playerDir == FACE_RIGHT && playerX == WATERFALL_B4F_X && playerY == WATERFALL_B4F_Y && playerZ >= WATERFALL_B4F_START_Z && playerZ <= WATERFALL_B4F_END_Z) {
-                RunEventCommands(dwSystem, sMapEventB4F_Waterfall);
+                RunEventCommands(system, sMapEventB4F_Waterfall);
                 return TRUE;
             }
         } else if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B5F) {
             if (playerDir == FACE_RIGHT && playerX == WATERFALL_B5F_X && playerY == WATERFALL_B5F_Y && playerZ >= WATERFALL_B5F_START_Z && playerZ <= WATERFALL_B5F_END_Z) {
-                RunEventCommands(dwSystem, sMapEventB5F_Waterfall);
+                RunEventCommands(system, sMapEventB5F_Waterfall);
                 return TRUE;
             }
         }
@@ -2520,7 +2519,7 @@ BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection pl
 BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum FaceDirection playerDir)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     switch (mapHeaderID) {
     case MAP_HEADER_DISTORTION_WORLD_B7F:
@@ -2585,7 +2584,7 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
         return TRUE;
     }
 
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
 
     if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_B7F && playerDir == FACE_UP) {
@@ -2608,7 +2607,7 @@ BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem)
 BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection transitionDir)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     switch (mapHeaderID) {
     case MAP_HEADER_DISTORTION_WORLD_B7F:
@@ -2666,23 +2665,23 @@ static void InitPlayer(DistWorldSystem *system)
     int playerX;
     int playerY;
     int playerZ;
-    int playerState;
+    enum PlayerAvatarState playerState;
     int rotAngles[6] = { 0, 0, 0, 90, 270, 180 };
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
     GetPlayerPos(system, &playerX, &playerY, &playerZ);
 
-    u32 floatingPlatformKind = GetCurrentFloatingPlatformKind(system);
-    floatingPlatformKind = GetAvatarDistortionStateForFloatingPlatformKind(floatingPlatformKind);
+    u32 floatingPlatformType = GetCurrentFloatingPlatformType(system);
+    floatingPlatformType = GetAvatarDistortionStateForFloatingPlatformType(floatingPlatformType);
 
-    if (floatingPlatformKind == FLOATING_PLATFORM_KIND_WEST_WALL) {
+    if (floatingPlatformType == FLOATING_PLATFORM_TYPE_WEST_WALL) {
         MapObject_SetHeightCalculationDisabled(playerMapObj, FALSE);
     } else {
         MapObject_SetHeightCalculationDisabled(playerMapObj, TRUE);
     }
 
-    PlayerAvatar_SetDistortionState(playerAvatar, floatingPlatformKind);
+    PlayerAvatar_SetDistortionState(playerAvatar, floatingPlatformType);
 
     playerState = PLAYER_AVATAR_WALKING;
     u32 playerGraphicsID = MapObject_GetGraphicsID(playerMapObj);
@@ -2717,7 +2716,7 @@ static void InitPlayer(DistWorldSystem *system)
     PlayerAvatar_SetPlayerState(playerAvatar, playerState);
     sub_02061AD4(playerMapObj, playerGraphicsID);
 
-    if (floatingPlatformKind != FLOATING_PLATFORM_KIND_WEST_WALL) {
+    if (floatingPlatformType != FLOATING_PLATFORM_TYPE_WEST_WALL) {
         GF_ASSERT(MapObject_IsHeightCalculationDisabled(playerMapObj) == TRUE);
     }
 
@@ -2725,11 +2724,11 @@ static void InitPlayer(DistWorldSystem *system)
         OverworldAnimManager *animMan;
         enum FaceDirection playerDir = PlayerAvatar_GetFacingDir(playerAvatar);
 
-        animMan = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, playerX, playerY, playerZ, playerDir, TRUE, floatingPlatformKind);
+        animMan = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, playerX, playerY, playerZ, playerDir, TRUE, floatingPlatformType);
         PlayerAvatar_SetSurfMountAnimManager(playerAvatar, animMan);
     }
 
-    BindMapObjectRotator(system, playerMapObj, rotAngles[floatingPlatformKind]);
+    BindMapObjectRotator(system, playerMapObj, rotAngles[floatingPlatformType]);
 }
 
 static void ResetPlayer(DistWorldSystem *system)
@@ -2778,10 +2777,10 @@ static void CreateJumpOnFloatingPlatformTask(DistWorldSystem *system, const Dist
         ctx->positionIncrementVecAbs.z = -ctx->positionIncrementVecAbs.z;
     }
 
-    FieldSystem_CreateTask(system->fieldSystem, JumpOnFloatingPlatform, system);
+    FieldSystem_CreateTask(system->fieldSystem, FieldTask_JumpOnFloatingPlatform, system);
 }
 
-static BOOL JumpOnFloatingPlatform(FieldTask *task)
+static BOOL FieldTask_JumpOnFloatingPlatform(FieldTask *task)
 {
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     DistWorldSystem *system = FieldTask_GetEnv(task);
@@ -2801,14 +2800,14 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
         }
 
         enum FaceDirection playerDir = ctx->template.playerDir;
-        int platformKind = GetCurrentFloatingPlatformKind2(system);
+        int platformType = GetCurrentFloatingPlatformType2(system);
 
-        switch (platformKind) {
-        case FLOATING_PLATFORM_KIND_INVALID:
-        case FLOATING_PLATFORM_KIND_FLOOR:
+        switch (platformType) {
+        case FLOATING_PLATFORM_TYPE_INVALID:
+        case FLOATING_PLATFORM_TYPE_FLOOR:
             break;
 
-        case FLOATING_PLATFORM_KIND_WEST_WALL: {
+        case FLOATING_PLATFORM_TYPE_WEST_WALL: {
             int newPlayerDirs[] = {
                 [FACE_UP] = FACE_LEFT,
                 [FACE_DOWN] = FACE_RIGHT,
@@ -2820,7 +2819,7 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
             break;
         }
 
-        case FLOATING_PLATFORM_KIND_EAST_WALL: {
+        case FLOATING_PLATFORM_TYPE_EAST_WALL: {
             int newPlayerDirs[] = {
                 [FACE_UP] = FACE_RIGHT,
                 [FACE_DOWN] = FACE_LEFT,
@@ -2832,7 +2831,7 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
             break;
         }
 
-        case FLOATING_PLATFORM_KIND_CEILING: {
+        case FLOATING_PLATFORM_TYPE_CEILING: {
             int newPlayerDirs[] = {
                 [FACE_UP] = FACE_DOWN,
                 [FACE_DOWN] = FACE_UP,
@@ -2864,7 +2863,7 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
         MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
         PrepareNewCurrentFloatingPlatform(system, ctx->template.floatingPlatformIndex);
-        playerAvatarDistortionState = GetAvatarDistortionStateForFloatingPlatformKind(ctx->template.floatingPlatformKind);
+        playerAvatarDistortionState = GetAvatarDistortionStateForFloatingPlatformType(ctx->template.floatingPlatformType);
 
         PlayerAvatar_SetDistortionState(playerAvatar, playerAvatarDistortionState);
         PlayerAvatar_ClearSpeed(playerAvatar);
@@ -2875,16 +2874,16 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
             MapObject_SetHeightCalculationDisabled(playerMapObj, TRUE);
         }
 
-        switch (ctx->template.floatingPlatformKind) {
-        case FLOATING_PLATFORM_KIND_WEST_WALL:
+        switch (ctx->template.floatingPlatformType) {
+        case FLOATING_PLATFORM_TYPE_WEST_WALL:
             particlesDir = 2;
             break;
 
-        case FLOATING_PLATFORM_KIND_EAST_WALL:
+        case FLOATING_PLATFORM_TYPE_EAST_WALL:
             particlesDir = 1;
             break;
 
-        case FLOATING_PLATFORM_KIND_CEILING:
+        case FLOATING_PLATFORM_TYPE_CEILING:
             particlesDir = 3;
             break;
         }
@@ -2892,7 +2891,7 @@ static BOOL JumpOnFloatingPlatform(FieldTask *task)
         // TODO: The following function plays the dust particle effects when
         // the player lands on the ground.
         ov5_021F3678(playerMapObj, particlesDir);
-        Sound_PlayEffect(SEQ_SE_PL_SUTYA2_sseq_3);
+        Sound_PlayEffect(SEQ_SE_DP_SUTYA2);
 
         ctx->state++;
         break;
@@ -3192,7 +3191,7 @@ static Sprite *CreateSkyCloudSprite(DistWorldSkyClouds *clouds, const VecFx32 *p
 
 static void InitSkyCloudAnimators(DistWorldSystem *system, FieldEffectManager *fieldEffMan, DistWorldSkyClouds *clouds)
 {
-    system->skyKind = SKY_NORMAL;
+    system->skyType = SKY_NORMAL;
 
     if (DistWorldSystem_GetMapHeaderID(system) == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
         VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -3200,9 +3199,9 @@ static void InitSkyCloudAnimators(DistWorldSystem *system, FieldEffectManager *f
 
         if (distWorldProgress >= DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE) {
             if (distWorldProgress <= DIST_WORLD_PROGRESS_GIRATINA_ROOM_SECOND_SHADOW) {
-                system->skyKind = SKY_GIRATINA_ROOM;
+                system->skyType = SKY_GIRATINA_ROOM;
             } else if (distWorldProgress <= DIST_WORLD_PROGRESS_GIRATINA_ARRIVED) {
-                system->skyKind = SKY_GIRATINA_ROOM_DARK;
+                system->skyType = SKY_GIRATINA_ROOM_DARK;
             }
         }
     }
@@ -3225,7 +3224,7 @@ static BOOL DistWorldSkyCloudAnimator_AnimInit(OverworldAnimManager *animMan, vo
 
     animator->userData = *userData;
     animator->rotAngle = animator->userData.template.initialRotAngle;
-    animator->rotAngleDelta = sSkyCloudsRotAngleDeltas[userData->system->skyKind][userData->template.group];
+    animator->rotAngleDelta = sSkyCloudsRotAngleDeltas[userData->system->skyType][userData->template.group];
 
     const DistWorldSkyCloudResourceIDs *resIDs = &sSkyCloudsResIDs[animator->userData.template.resIDsIndex];
     animator->sprite = CreateSkyCloudSprite(animator->userData.clouds, &pos, resIDs->charResID, resIDs->plttResID, resIDs->cellResID, resIDs->animResID, 3, 0xFFFF);
@@ -3243,16 +3242,16 @@ static void DistWorldSkyCloudAnimator_AnimExit(OverworldAnimManager *animMan, vo
 static void DistWorldSkyCloudAnimator_AnimTick(OverworldAnimManager *animMan, void *context)
 {
     DistWorldSkyCloudAnimator *animator = context;
-    fx32 expectedRotAngleDelta = sSkyCloudsRotAngleDeltas[animator->userData.system->skyKind][animator->userData.template.group];
+    fx32 expectedRotAngleDelta = sSkyCloudsRotAngleDeltas[animator->userData.system->skyType][animator->userData.template.group];
 
     if (expectedRotAngleDelta < animator->rotAngleDelta) {
-        animator->rotAngleDelta -= 0x200;
+        animator->rotAngleDelta -= 512;
 
         if (expectedRotAngleDelta > animator->rotAngleDelta) {
             animator->rotAngleDelta = expectedRotAngleDelta;
         }
     } else if (expectedRotAngleDelta > animator->rotAngleDelta) {
-        animator->rotAngleDelta += 0x200;
+        animator->rotAngleDelta += 512;
 
         if (expectedRotAngleDelta < animator->rotAngleDelta) {
             animator->rotAngleDelta = expectedRotAngleDelta;
@@ -3293,13 +3292,11 @@ static void InitFog(DistWorldSystem *system)
     FogManager_ApplyParameters(fogMan, FOG_PARAMETER_ALL, TRUE, GX_FOGBLEND_COLOR_ALPHA, GX_FOGSLOPE_0x0200, FOG_OFFSET);
     FogManager_ApplyColor(fogMan, FOG_PARAMETER_ALL, FOG_COLOR, FOG_ALPHA);
 
-    int i = 0;
     char densityTable[G3X_FOG_DENSITY_TABLE_SIZE];
 
-    do {
+    for (int i = 0; i < G3X_FOG_DENSITY_TABLE_SIZE; i++) {
         densityTable[i] = (FOG_DENSITY / G3X_FOG_DENSITY_TABLE_SIZE) * i;
-        i++;
-    } while (i < G3X_FOG_DENSITY_TABLE_SIZE);
+    }
 
     FogManager_ApplyDensityTable(fogMan, densityTable);
 }
@@ -3308,7 +3305,7 @@ static void Dummy0224B3F4(DistWorldSystem *system)
 {
 }
 
-static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, int mapHeaderID, u32 hiddenGhostPropGroups)
+static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropHeader *header, const DistWorldGhostPropTemplate *ghostPropTemplateList, enum MapHeaderID mapHeaderID, u32 hiddenGhostPropGroups)
 {
     GF_ASSERT(ghostPropMan->animMans == NULL);
 
@@ -3328,7 +3325,7 @@ static void InitGhostPropManager(DistWorldSystem *system, DistWorldGhostPropMana
 
 static void InitActiveGhostPropManager(DistWorldSystem *system, BOOL useDefaultVisibility)
 {
-    int mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     if (GetActiveGhostPropFileSectionSize(system)) {
@@ -3472,7 +3469,7 @@ static void PersistActiveHiddenGhostPropGroups(DistWorldSystem *system)
     SetPersistedHiddenGhostPropGroups(system, system->ghostPropMan.hiddenGhostPropGroups);
 }
 
-static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, int mapHeaderID)
+static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhostPropManager *ghostPropMan, const DistWorldGhostPropTemplate *iter, enum MapHeaderID mapHeaderID)
 {
     if (ghostPropMan->templateCount) {
         for (int i = 0; i < ghostPropMan->templateCount; i++, iter++) {
@@ -3481,10 +3478,10 @@ static void InitAllGhostPropAnimManagers(DistWorldSystem *system, DistWorldGhost
     }
 }
 
-static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, int mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate)
+static OverworldAnimManager *InitGhostPropAnimManager(DistWorldSystem *system, int animManIndex, enum MapHeaderID mapHeaderID, const DistWorldGhostPropTemplate *ghostPropTemplate)
 {
     DistWorldGhostProp ghostProp;
-    const OverworldAnimManagerFuncs *animFuncs = sPropAnimFuncsByKind[ghostPropTemplate->propKind];
+    const OverworldAnimManagerFuncs *animFuncs = sPropAnimFuncsByType[ghostPropTemplate->propType];
 
     ghostProp.animManIndex = animManIndex;
     ghostProp.mapHeaderID = mapHeaderID;
@@ -3518,17 +3515,17 @@ static void HandleGhostPropTriggerAt(DistWorldSystem *system, int tileX, int til
     }
 }
 
-static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propKind)
+static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propType)
 {
     DistWorldGhostPropManager *ghostPropMan = &system->ghostPropMan;
-    GF_ASSERT(propKind != PROP_KIND_COUNT);
+    GF_ASSERT(propType != PROP_TYPE_COUNT);
 
     for (int i = 0; i < ghostPropMan->templateCount; i++) {
         if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
-            u16 currPropKind = GetAnimManagerGhostPropKind(ghostPropMan->animMans[i]);
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[currPropKind];
+            u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
-            if (propKind == animInfo->propKind) {
+            if (propType == animInfo->propType) {
                 return TRUE;
             }
         }
@@ -3538,10 +3535,10 @@ static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propKind)
 
     for (int i = 0; i < ghostPropMan->templateCount; i++) {
         if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
-            u16 currPropKind = GetAnimManagerGhostPropKind(ghostPropMan->animMans[i]);
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[currPropKind];
+            u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
-            if (propKind == animInfo->propKind) {
+            if (propType == animInfo->propType) {
                 return TRUE;
             }
         }
@@ -3550,47 +3547,17 @@ static BOOL HasActiveGhostProp2(DistWorldSystem *system, u32 propKind)
     return FALSE;
 }
 
-static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animKind)
+static BOOL HasActiveGhostPropAnim(DistWorldSystem *system, u32 animType)
 {
     DistWorldGhostPropManager *ghostPropMan = &system->ghostPropMan;
-    GF_ASSERT(animKind != PROP_ANIM_KIND_COUNT);
-
-    for (int i = 0; i < ghostPropMan->templateCount; i++) {
-        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == 1) {
-            u16 currPropKind = GetAnimManagerGhostPropKind(ghostPropMan->animMans[i]);
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[currPropKind];
-
-            if (animKind == animInfo->animKind) {
-                return TRUE;
-            }
-        }
-    }
-
-    ghostPropMan = &system->inactiveGhostPropMan;
-
-    for (int i = 0; i < ghostPropMan->templateCount; i++) {
-        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == 1) {
-            u16 currPropKind = GetAnimManagerGhostPropKind(ghostPropMan->animMans[i]);
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[currPropKind];
-
-            if (animKind == animInfo->animKind) {
-                return TRUE;
-            }
-        }
-    }
-
-    return FALSE;
-}
-
-static BOOL HasActiveGhostProp(DistWorldSystem *system, int propKind)
-{
-    DistWorldGhostPropManager *ghostPropMan = &system->ghostPropMan;
+    GF_ASSERT(animType != PROP_ANIM_TYPE_COUNT);
 
     for (int i = 0; i < ghostPropMan->templateCount; i++) {
         if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
-            u16 currPropKind = GetAnimManagerGhostPropKind(ghostPropMan->animMans[i]);
+            u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
-            if (currPropKind == propKind) {
+            if (animType == animInfo->animType) {
                 return TRUE;
             }
         }
@@ -3600,9 +3567,10 @@ static BOOL HasActiveGhostProp(DistWorldSystem *system, int propKind)
 
     for (int i = 0; i < ghostPropMan->templateCount; i++) {
         if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
-            u16 currPropKind = GetAnimManagerGhostPropKind(ghostPropMan->animMans[i]);
+            u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
-            if (currPropKind == propKind) {
+            if (animType == animInfo->animType) {
                 return TRUE;
             }
         }
@@ -3611,9 +3579,38 @@ static BOOL HasActiveGhostProp(DistWorldSystem *system, int propKind)
     return FALSE;
 }
 
-static u16 GetAnimManagerGhostPropKind(OverworldAnimManager *animMan)
+static BOOL HasActiveGhostProp(DistWorldSystem *system, int propType)
 {
-    return (u16)OverworldAnimManager_GetDistWorldGhostPropKind(animMan);
+    DistWorldGhostPropManager *ghostPropMan = &system->ghostPropMan;
+
+    for (int i = 0; i < ghostPropMan->templateCount; i++) {
+        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
+            u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
+
+            if (currPropType == propType) {
+                return TRUE;
+            }
+        }
+    }
+
+    ghostPropMan = &system->inactiveGhostPropMan;
+
+    for (int i = 0; i < ghostPropMan->templateCount; i++) {
+        if (OverworldAnimManager_IsActive(ghostPropMan->animMans[i]) == TRUE) {
+            u16 currPropType = GetAnimManagerGhostPropType(ghostPropMan->animMans[i]);
+
+            if (currPropType == propType) {
+                return TRUE;
+            }
+        }
+    }
+
+    return FALSE;
+}
+
+static u16 GetAnimManagerGhostPropType(OverworldAnimManager *animMan)
+{
+    return (u16)OverworldAnimManager_GetDistWorldGhostPropType(animMan);
 }
 
 static BOOL DistWorldPlatformProp_AnimInit(OverworldAnimManager *animMan, void *context)
@@ -3623,13 +3620,13 @@ static BOOL DistWorldPlatformProp_AnimInit(OverworldAnimManager *animMan, void *
     platformProp->ghostProp = *ghostProp;
 
     DistWorldGhostPropTemplate *ghostPropTemplate = &platformProp->ghostProp.template;
-    OverworldAnimManager_SetDistWorldGhostPropKind(animMan, ghostPropTemplate->propKind);
+    OverworldAnimManager_SetDistWorldGhostPropType(animMan, ghostPropTemplate->propType);
 
     BOOL rendererAlreadyInit;
-    platformProp->renderer = DistWorldPropRenderer_Init(ghostProp->system, ghostPropTemplate->propKind, &rendererAlreadyInit);
+    platformProp->renderer = DistWorldPropRenderer_Init(ghostProp->system, ghostPropTemplate->propType, &rendererAlreadyInit);
 
     if (!rendererAlreadyInit) {
-        LoadRenderBuffersForProp(platformProp->ghostProp.system, ghostPropTemplate->propKind, &platformProp->renderer->renderObj, &platformProp->renderer->animation);
+        LoadRenderBuffersForProp(platformProp->ghostProp.system, ghostPropTemplate->propType, &platformProp->renderer->renderObj, &platformProp->renderer->animation);
     }
 
     BOOL ghostPropGroupHidden;
@@ -3649,12 +3646,12 @@ static BOOL DistWorldPlatformProp_AnimInit(OverworldAnimManager *animMan, void *
     VecFx32_SetPosFromMapCoords(ghostPropTemplate->tileX, ghostPropTemplate->tileZ, &platformProp->initialPos);
     platformProp->initialPos.y = MAP_OBJECT_COORD_CENTER_TO_FX32(ghostPropTemplate->tileY);
 
-    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByKind[ghostPropTemplate->propKind];
+    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByType[ghostPropTemplate->propType];
     platformProp->initialPos.x += initialPosOffset->x;
     platformProp->initialPos.y += initialPosOffset->y;
     platformProp->initialPos.z += initialPosOffset->z;
 
-    platformProp->animProgress = LCRNG_Next() % (FX32_ONE * 8);
+    platformProp->animProgress = LCRNG_Next() % FX32_CONST(8);
     platformProp->animDelta = PLATFORM_PROP_ANIM_DELTA;
 
     if (platformProp->animProgress & 0x1) {
@@ -3669,7 +3666,7 @@ static void DistWorldPlatformProp_AnimExit(OverworldAnimManager *animMan, void *
     DistWorldPlatformProp *platformProp = context;
     DistWorldGhostProp *ghostProp = &platformProp->ghostProp;
 
-    if (DistWorldPropAnimInfo_IsAnimKindValid(ghostProp->template.propKind) == TRUE) {
+    if (DistWorldPropAnimInfo_IsAnimTypeValid(ghostProp->template.propType) == TRUE) {
         Simple3D_FreeAnimation(&platformProp->renderer->animation);
     }
 
@@ -3677,14 +3674,14 @@ static void DistWorldPlatformProp_AnimExit(OverworldAnimManager *animMan, void *
 }
 
 static const fx32 sPlatformPropAnimOffsets[PLATFORM_PROP_ANIM_TIMING_COUNT] = {
-    0x0,
-    -0x1000,
-    -0x2000,
-    -0x4000,
-    -0x5000,
-    -0x5800,
-    -0x5c00,
-    -0x6000
+    0,
+    -4096,
+    -8192,
+    -16384,
+    -20480,
+    -22528,
+    -23552,
+    -24576
 };
 
 static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *context)
@@ -3693,9 +3690,9 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
     DistWorldGhostProp *ghostProp = &platformProp->ghostProp;
     DistWorldGhostPropTemplate *ghostPropTemplate = &ghostProp->template;
     BOOL slowDownAnimation = FALSE;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(ghostProp->system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(ghostProp->system);
 
-    if (ghostProp->template.propKind == PROP_KIND_SMALL_PLATFORM && mapHeaderID == ghostProp->mapHeaderID) {
+    if (ghostProp->template.propType == PROP_TYPE_SMALL_PLATFORM && mapHeaderID == ghostProp->mapHeaderID) {
         int startIdx = 0;
         int ghostPropTileY = ghostProp->template.tileY * 2;
         const MapObjectManager *mapObjMan = ghostProp->system->fieldSystem->mapObjMan;
@@ -3720,8 +3717,8 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
     if (platformProp->animProgress < 0) {
         platformProp->animProgress = 0;
         platformProp->animDelta = PLATFORM_PROP_ANIM_DELTA;
-    } else if (platformProp->animProgress >= FX32_ONE * 8) {
-        platformProp->animProgress = FX32_ONE * 8 - PLATFORM_PROP_ANIM_DELTA;
+    } else if (platformProp->animProgress >= FX32_CONST(8)) {
+        platformProp->animProgress = FX32_CONST(8) - PLATFORM_PROP_ANIM_DELTA;
         platformProp->animDelta = -PLATFORM_PROP_ANIM_DELTA;
     }
 
@@ -3739,7 +3736,7 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
 
             if (platformProp->soundEffectState != PLATFORM_PROP_SFX_STATE_DISAPPEAR) {
                 platformProp->soundEffectState = PLATFORM_PROP_SFX_STATE_DISAPPEAR;
-                PlaySoundIfNotActive(SEQ_SE_PL_SYUWA3_sseq);
+                PlaySoundIfNotActive(SEQ_SE_PL_SYUWA3);
             }
         }
     } else if (platformProp->opacity < GHOST_PROP_OPACITY_MAX) {
@@ -3747,13 +3744,13 @@ static void DistWorldPlatformProp_AnimTick(OverworldAnimManager *animMan, void *
 
         if (platformProp->soundEffectState != PLATFORM_PROP_SFX_STATE_APPEAR) {
             platformProp->soundEffectState = PLATFORM_PROP_SFX_STATE_APPEAR;
-            PlaySoundIfNotActive(SEQ_SE_PL_SYUWA3_sseq);
+            PlaySoundIfNotActive(SEQ_SE_PL_SYUWA3);
         }
     }
 
-    platformProp->currentPos = platformProp->initialPos;
-    platformProp->currentPos.y += platformProp->yOffset;
-    platformProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propKind, &platformProp->currentPos);
+    platformProp->currPos = platformProp->initialPos;
+    platformProp->currPos.y += platformProp->yOffset;
+    platformProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propType, &platformProp->currPos);
 }
 
 static void DistWorldPlatformProp_AnimRender(OverworldAnimManager *animMan, void *context)
@@ -3767,8 +3764,8 @@ static void DistWorldPlatformProp_AnimRender(OverworldAnimManager *animMan, void
     if (platformProp->opacity > GHOST_PROP_OPACITY_MIN) {
         DistWorldGhostProp *ghostProp = &platformProp->ghostProp;
 
-        SetPropOpacity(ghostProp->system, ghostProp->template.propKind, platformProp->opacity);
-        Simple3D_DrawRenderObjWithPos(&platformProp->renderer->renderObj, &platformProp->currentPos);
+        SetPropOpacity(ghostProp->system, ghostProp->template.propType, platformProp->opacity);
+        Simple3D_DrawRenderObjWithPos(&platformProp->renderer->renderObj, &platformProp->currPos);
     }
 }
 
@@ -3781,21 +3778,21 @@ static BOOL DistWorldObstacleProp_AnimInit(OverworldAnimManager *animMan, void *
     obstacleProp->ghostProp = *ghostProp;
     ghostPropTemplate = &obstacleProp->ghostProp.template;
 
-    OverworldAnimManager_SetDistWorldGhostPropKind(animMan, ghostPropTemplate->propKind);
+    OverworldAnimManager_SetDistWorldGhostPropType(animMan, ghostPropTemplate->propType);
 
     BOOL rendererAlreadyInit;
-    obstacleProp->renderer = DistWorldPropRenderer_Init(ghostProp->system, ghostPropTemplate->propKind, &rendererAlreadyInit);
+    obstacleProp->renderer = DistWorldPropRenderer_Init(ghostProp->system, ghostPropTemplate->propType, &rendererAlreadyInit);
 
     if (!rendererAlreadyInit) {
-        LoadRenderBuffersForProp(obstacleProp->ghostProp.system, ghostPropTemplate->propKind, &obstacleProp->renderer->renderObj, &obstacleProp->renderer->animation);
+        LoadRenderBuffersForProp(obstacleProp->ghostProp.system, ghostPropTemplate->propType, &obstacleProp->renderer->renderObj, &obstacleProp->renderer->animation);
     }
 
-    if (ghostPropTemplate->propKind == PROP_KIND_LAND_ROCK) {
-        obstacleProp->seqIDAppear = SEQ_SE_PL_FW089_2_sseq;
-        obstacleProp->seqIDDisappear = SEQ_SE_PL_FW089_2_sseq;
+    if (ghostPropTemplate->propType == PROP_TYPE_LAND_ROCK) {
+        obstacleProp->seqIDAppear = SEQ_SE_PL_FW089_2;
+        obstacleProp->seqIDDisappear = SEQ_SE_PL_FW089_2;
     } else {
-        obstacleProp->seqIDAppear = SEQ_SE_PL_MEKI_sseq;
-        obstacleProp->seqIDDisappear = SEQ_SE_PL_MEKI2_sseq;
+        obstacleProp->seqIDAppear = SEQ_SE_PL_MEKI;
+        obstacleProp->seqIDDisappear = SEQ_SE_PL_MEKI2;
     }
 
     BOOL ghostPropGroupHidden;
@@ -3816,7 +3813,7 @@ static BOOL DistWorldObstacleProp_AnimInit(OverworldAnimManager *animMan, void *
     VecFx32_SetPosFromMapCoords(ghostPropTemplate->tileX, ghostPropTemplate->tileZ, &obstacleProp->pos);
     obstacleProp->pos.y = MAP_OBJECT_COORD_CENTER_TO_FX32(ghostPropTemplate->tileY);
 
-    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByKind[ghostPropTemplate->propKind];
+    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByType[ghostPropTemplate->propType];
     obstacleProp->pos.x += initialPosOffset->x;
     obstacleProp->pos.y += initialPosOffset->y;
     obstacleProp->pos.z += initialPosOffset->z;
@@ -3829,7 +3826,7 @@ static void DistWorldObstacleProp_AnimExit(OverworldAnimManager *animMan, void *
     DistWorldObstacleProp *obstacleProp = context;
     DistWorldGhostProp *ghostProp = &obstacleProp->ghostProp;
 
-    if (DistWorldPropAnimInfo_IsAnimKindValid(ghostProp->template.propKind) == TRUE) {
+    if (DistWorldPropAnimInfo_IsAnimTypeValid(ghostProp->template.propType) == TRUE) {
         Simple3D_FreeAnimation(&obstacleProp->renderer->animation);
     }
 
@@ -3851,7 +3848,7 @@ static void DistWorldObstacleProp_AnimTick(OverworldAnimManager *animMan, void *
     }
 
     if (ghostPropGroupHidden == TRUE) {
-        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, -FX32_ONE * 2, FALSE);
+        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, FX32_CONST(-2), FALSE);
         fx32 animFrame = Simple3D_GetAnimFrame(&obstacleProp->renderer->animation);
 
         if (obstacleProp->opacity >= animFrame / FX32_ONE) {
@@ -3886,10 +3883,10 @@ static void DistWorldObstacleProp_AnimTick(OverworldAnimManager *animMan, void *
             obstacleProp->opacity = GHOST_PROP_OPACITY_MAX;
         }
 
-        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, FX32_ONE * 2, FALSE);
+        Simple3D_UpdateAnim(&obstacleProp->renderer->animation, FX32_CONST(2), FALSE);
     }
 
-    obstacleProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propKind, &obstacleProp->pos);
+    obstacleProp->inView = IsPropInView(ghostProp->system, ghostProp->template.propType, &obstacleProp->pos);
 }
 
 static void DistWorldObstacleProp_AnimRender(OverworldAnimManager *animMan, void *context)
@@ -3903,7 +3900,7 @@ static void DistWorldObstacleProp_AnimRender(OverworldAnimManager *animMan, void
     if (obstacleProp->opacity > GHOST_PROP_OPACITY_MIN) {
         DistWorldGhostProp *ghostProp = &obstacleProp->ghostProp;
 
-        SetPropOpacity(ghostProp->system, ghostProp->template.propKind, obstacleProp->opacity);
+        SetPropOpacity(ghostProp->system, ghostProp->template.propType, obstacleProp->opacity);
         Simple3D_DrawRenderObjWithPos(&obstacleProp->renderer->renderObj, &obstacleProp->pos);
     }
 }
@@ -3927,7 +3924,7 @@ static void InitMapElements(DistWorldSystem *system)
         int playerZ;
 
         GetPlayerPos(system, &playerX, &playerY, &playerZ);
-        FindAndPrepareNewCurrentFloatingPlatform(system, playerX, playerY, playerZ, FLOATING_PLATFORM_KIND_INVALID);
+        FindAndPrepareNewCurrentFloatingPlatform(system, playerX, playerY, playerZ, FLOATING_PLATFORM_TYPE_INVALID);
     } else {
         u32 floatingPlatformIndex = GetPersistedCurrentFloatingPlatformIndex(system);
         PrepareNewCurrentFloatingPlatform(system, floatingPlatformIndex);
@@ -3944,7 +3941,7 @@ static void FreeMapElements(DistWorldSystem *system)
     FreeMapInfoFile(system);
 }
 
-static void PrepareLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareLoadingActiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     ResetInactiveGhostPropData(system);
     FreeInactiveMapFile(system);
@@ -3963,7 +3960,7 @@ static void PrepareLoadingActiveFloor(DistWorldSystem *system, u32 mapHeaderID)
     InitActiveGhostPropData(system);
 }
 
-static void PrepareLoadingInactiveFloor(DistWorldSystem *system, u32 mapHeaderID)
+static void PrepareLoadingInactiveFloor(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     ResetCameraAngleTemplates(system);
     ResetFloatingPlatformJumpPoint(system);
@@ -4045,7 +4042,7 @@ static u32 FindMapFileIndex(DistWorldSystem *system, enum MapHeaderID mapHeaderI
     return mapInfo->mapFileIndex + 1;
 }
 
-static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
+static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapInfoFile, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
 {
     const DistWorldMapInfo *mapInfo = DistWorldMapInfoFile_FindForMap(mapInfoFile, mapHeaderID);
 
@@ -4054,7 +4051,7 @@ static void DistWorldMapInfoFile_FindMapOffsets(const DistWorldMapInfoFile *mapI
     *offsetTileZ = mapInfo->offsetTileZ;
 }
 
-static void FindMapOffsets(DistWorldSystem *system, int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
+static void FindMapOffsets(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
 {
     DistWorldMapInfoFile_FindMapOffsets(&system->mainArchive.mapInfoFile, mapHeaderID, offsetTileX, offsetAltitude, offsetTileZ);
 }
@@ -4273,7 +4270,7 @@ static void ResetFloatingPlatformManager(DistWorldSystem *system)
     memset(floatingPlatformMan, 0, sizeof(DistWorldFloatingPlatformManager));
 }
 
-static BOOL HasFloatingPlatformAtCoords(DistWorldSystem *system, int tileX, int tileY, int tileZ, s16 floatingPlatformKind)
+static BOOL HasFloatingPlatformAtCoords(DistWorldSystem *system, int tileX, int tileY, int tileZ, s16 floatingPlatformType)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     const DistWorldFloatingPlatformTemplate *floatingPlatformTemplateIter = floatingPlatformMan->templates;
@@ -4286,7 +4283,7 @@ static BOOL HasFloatingPlatformAtCoords(DistWorldSystem *system, int tileX, int 
 
     do {
         if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &floatingPlatformTemplateIter->bounds) == TRUE) {
-            if (floatingPlatformKind != FLOATING_PLATFORM_KIND_INVALID || floatingPlatformKind == floatingPlatformTemplateIter->kind) {
+            if (floatingPlatformType != FLOATING_PLATFORM_TYPE_INVALID || floatingPlatformType == floatingPlatformTemplateIter->type) {
                 return TRUE;
             }
         }
@@ -4298,14 +4295,14 @@ static BOOL HasFloatingPlatformAtCoords(DistWorldSystem *system, int tileX, int 
     return FALSE;
 }
 
-static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, int tileX, int tileY, int tileZ, s16 floatingPlatformKind)
+static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, int tileX, int tileY, int tileZ, s16 floatingPlatformType)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     const DistWorldFloatingPlatformTemplate *floatingPlatformTemplateIter = floatingPlatformMan->templates;
     int i = 0;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformCount;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformCount;
     SetPersistedCurrentFloatingPlatformIndex(system, floatingPlatformCount);
 
     if (floatingPlatformMan->terrainAttributes != NULL) {
@@ -4319,8 +4316,8 @@ static void FindAndPrepareNewCurrentFloatingPlatform(DistWorldSystem *system, in
 
     do {
         if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &floatingPlatformTemplateIter->bounds) == TRUE) {
-            if (floatingPlatformKind == FLOATING_PLATFORM_KIND_INVALID || floatingPlatformKind == floatingPlatformTemplateIter->kind) {
-                floatingPlatformMan->currentPlatformIndex = i;
+            if (floatingPlatformType == FLOATING_PLATFORM_TYPE_INVALID || floatingPlatformType == floatingPlatformTemplateIter->type) {
+                floatingPlatformMan->currPlatformIndex = i;
                 SetPersistedCurrentFloatingPlatformIndex(system, i);
                 LoadFloatingPlatformTerrainAttributes(system, floatingPlatformTemplateIter->distortionWorldAttrID);
 
@@ -4339,7 +4336,7 @@ static void PrepareNewCurrentFloatingPlatform(DistWorldSystem *system, u32 float
     const DistWorldFloatingPlatformTemplate *floatingPlatformTemplates = floatingPlatformMan->templates;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformCount;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformCount;
 
     if (floatingPlatformMan->terrainAttributes != NULL) {
         Heap_Free(floatingPlatformMan->terrainAttributes);
@@ -4351,7 +4348,7 @@ static void PrepareNewCurrentFloatingPlatform(DistWorldSystem *system, u32 float
         return;
     }
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformIndex;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformIndex;
 
     SetPersistedCurrentFloatingPlatformIndex(system, floatingPlatformIndex);
     LoadFloatingPlatformTerrainAttributes(system, floatingPlatformTemplates[floatingPlatformIndex].distortionWorldAttrID);
@@ -4361,7 +4358,7 @@ static void FreeFloatingPlatformManagerTerrainAttrs(DistWorldSystem *system)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
 
-    floatingPlatformMan->currentPlatformIndex = floatingPlatformMan->platformCount;
+    floatingPlatformMan->currPlatformIndex = floatingPlatformMan->platformCount;
     SetPersistedCurrentFloatingPlatformIndex(system, floatingPlatformMan->platformCount);
 
     if (floatingPlatformMan->terrainAttributes != NULL) {
@@ -4370,48 +4367,46 @@ static void FreeFloatingPlatformManagerTerrainAttrs(DistWorldSystem *system)
     }
 }
 
-static u32 GetCurrentFloatingPlatformKind2(DistWorldSystem *system)
+static u32 GetCurrentFloatingPlatformType2(DistWorldSystem *system)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
-        return FLOATING_PLATFORM_KIND_INVALID;
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
+        return FLOATING_PLATFORM_TYPE_INVALID;
     }
 
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
-    return currentFloatingPlatform->kind;
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
+    return currFloatingPlatform->type;
 }
 
-static u32 GetCurrentFloatingPlatformKind(DistWorldSystem *system)
+static u32 GetCurrentFloatingPlatformType(DistWorldSystem *system)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
-        return FLOATING_PLATFORM_KIND_INVALID;
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
+        return FLOATING_PLATFORM_TYPE_INVALID;
     }
 
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
-    return currentFloatingPlatform->kind;
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
+    return currFloatingPlatform->type;
 }
 
-static u32 GetCurrentFloatingPlatformKindSafely(DistWorldSystem *system, int tileX, int tileY, int tileZ)
+static u32 GetCurrentFloatingPlatformTypeSafely(DistWorldSystem *system, int tileX, int tileY, int tileZ)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
     int floatingPlatformCount = floatingPlatformMan->platformCount;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
-        return FLOATING_PLATFORM_KIND_INVALID;
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
+        return FLOATING_PLATFORM_TYPE_INVALID;
     }
 
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
 
-    if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds) == FALSE) {
-        return FLOATING_PLATFORM_KIND_FLOOR;
-    }
-
-    return currentFloatingPlatform->kind;
+    return !DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currFloatingPlatform->bounds)
+        ? FLOATING_PLATFORM_TYPE_FLOOR
+        : currFloatingPlatform->type;
 }
 
 static void LoadFloatingPlatformTerrainAttributes(DistWorldSystem *system, u32 distortionWorldAttrID)
@@ -4431,10 +4426,10 @@ static void LoadFloatingPlatformTerrainAttributes(DistWorldSystem *system, u32 d
 static u16 GetCurrentFloatingPlatformTileAttributesRelative(DistWorldSystem *system, int tileRelativeVerticalPos, int tileRelativeHorizontalPos)
 {
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
-    const DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
+    const DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
 
     GF_ASSERT(floatingPlatformMan->terrainAttributes != NULL);
-    return floatingPlatformMan->terrainAttributes[tileRelativeVerticalPos + (tileRelativeHorizontalPos * currentFloatingPlatform->tileCountVertical)];
+    return floatingPlatformMan->terrainAttributes[tileRelativeVerticalPos + (tileRelativeHorizontalPos * currFloatingPlatform->tileCountVertical)];
 }
 
 static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int tileX, int tileY, int tileZ)
@@ -4443,34 +4438,34 @@ static u16 GetCurrentFloatingPlatformTileAttributes(DistWorldSystem *system, int
     int tileRelativeHorizontalPos = 0;
     DistWorldFloatingPlatformManager *floatingPlatformMan = &system->mainArchive.floatingPlatformMan;
 
-    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currentPlatformIndex >= floatingPlatformMan->platformCount) {
+    if (floatingPlatformMan->platformCount == 0 || floatingPlatformMan->currPlatformIndex >= floatingPlatformMan->platformCount) {
         return INVALID_TERRAIN_ATTRIBUTES;
     }
 
-    DistWorldFloatingPlatformTemplate *currentFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currentPlatformIndex];
+    DistWorldFloatingPlatformTemplate *currFloatingPlatform = &floatingPlatformMan->templates[floatingPlatformMan->currPlatformIndex];
 
-    if (DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currentFloatingPlatform->bounds) == 0) {
+    if (!DistWorldBounds_AreCoordinatesInBounds(tileX, tileY, tileZ, &currFloatingPlatform->bounds)) {
         return OUT_OF_BOUNDS_TERRAIN_ATTRIBUTES;
     }
 
     GF_ASSERT(floatingPlatformMan->terrainAttributes != NULL);
 
-    switch (currentFloatingPlatform->kind) {
-    case FLOATING_PLATFORM_KIND_FLOOR:
-        tileRelativeVerticalPos = tileX - currentFloatingPlatform->bounds.startTileX;
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+    switch (currFloatingPlatform->type) {
+    case FLOATING_PLATFORM_TYPE_FLOOR:
+        tileRelativeVerticalPos = tileX - currFloatingPlatform->bounds.startTileX;
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
-    case FLOATING_PLATFORM_KIND_WEST_WALL:
-        tileRelativeVerticalPos = currentFloatingPlatform->bounds.sizeY - (tileY - currentFloatingPlatform->bounds.startTileY);
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+    case FLOATING_PLATFORM_TYPE_WEST_WALL:
+        tileRelativeVerticalPos = currFloatingPlatform->bounds.sizeY - (tileY - currFloatingPlatform->bounds.startTileY);
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
-    case FLOATING_PLATFORM_KIND_EAST_WALL:
-        tileRelativeVerticalPos = tileY - currentFloatingPlatform->bounds.startTileY;
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+    case FLOATING_PLATFORM_TYPE_EAST_WALL:
+        tileRelativeVerticalPos = tileY - currFloatingPlatform->bounds.startTileY;
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
-    case FLOATING_PLATFORM_KIND_CEILING:
-        tileRelativeVerticalPos = currentFloatingPlatform->bounds.sizeX - (tileX - currentFloatingPlatform->bounds.startTileX);
-        tileRelativeHorizontalPos = tileZ - currentFloatingPlatform->bounds.startTileZ;
+    case FLOATING_PLATFORM_TYPE_CEILING:
+        tileRelativeVerticalPos = currFloatingPlatform->bounds.sizeX - (tileX - currFloatingPlatform->bounds.startTileX);
+        tileRelativeHorizontalPos = tileZ - currFloatingPlatform->bounds.startTileZ;
         break;
     default:
         GF_ASSERT(FALSE);
@@ -4748,20 +4743,20 @@ static void RenderInactiveFloor(DistWorldSystem *system)
 
 void DistWorld_RenderInactiveFloor(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    RenderInactiveFloor(dwSystem);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    RenderInactiveFloor(system);
 }
 
 void DistWorld_TickInactiveFloor(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    DistWorldInactiveFloor *inactiveFloor = &dwSystem->inactiveFloor;
-    DistWorldInactiveFloorLoader *inactiveFloorLoader = &dwSystem->inactiveFloorLoader;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
+    DistWorldInactiveFloorLoader *inactiveFloorLoader = &system->inactiveFloorLoader;
 
     if (inactiveFloorLoader->loadDir == FLOOR_LOAD_PREVIOUS) {
-        LoadInactiveFloorPrevious(dwSystem);
+        LoadInactiveFloorPrevious(system);
     } else if (inactiveFloorLoader->loadDir == FLOOR_LOAD_NEXT) {
-        LoadInactiveFloorNext(dwSystem);
+        LoadInactiveFloorNext(system);
     }
 
     if (inactiveFloor->ready == TRUE) {
@@ -4854,11 +4849,9 @@ static const FloorLoadHandler sLoadPreviousFloorHandlers[FLOOR_LOAD_PREVIOUS_STA
 
 static void SetAllLoadedMapsValid(LandDataManager *landDataMan, BOOL valid)
 {
-    int i = 0;
-
-    do {
-        LandDataManager_SetLoadedMapValid(landDataMan, i++, valid);
-    } while (i < QUADRANT_COUNT);
+    for (int i = 0; i < QUADRANT_COUNT; i++) {
+        LandDataManager_SetLoadedMapValid(landDataMan, i, valid);
+    }
 }
 
 static void StartLoadFloorTask(DistWorldSystem *system)
@@ -4922,7 +4915,7 @@ static BOOL IsFloorLoaderActive(DistWorldSystem *system)
     return system->floorLoader.loadDir != FLOOR_LOAD_NONE;
 }
 
-static int FloorLoadNext_PrepareUnloadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_PrepareUnloadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     SetAllLoadedMapsValid(system->fieldSystem->landDataMan, FALSE);
     PrepareUnloadingActiveFloor(system, DistWorldSystem_GetMapHeaderID(system));
@@ -4931,7 +4924,7 @@ static int FloorLoadNext_PrepareUnloadActive(DistWorldSystem *system, DistWorldF
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_MoveInactiveToActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_MoveInactiveToActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
@@ -4970,7 +4963,7 @@ static int FloorLoadNext_MoveInactiveToActive(DistWorldSystem *system, DistWorld
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_PrepareLoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_PrepareLoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     if (!floorLoader->waitingToLoadInactive) {
         DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
@@ -4995,7 +4988,7 @@ static int FloorLoadNext_PrepareLoadInactive(DistWorldSystem *system, DistWorldF
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_LoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_LoadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
     LandDataManager_DistortionWorldLoadAndInvalidate(inactiveFloor->landDataMan, floorLoader->loadedMapsCount, floorLoader->mapMatrixIndexes[floorLoader->loadedMapsCount]);
@@ -5009,7 +5002,7 @@ static int FloorLoadNext_LoadInactive(DistWorldSystem *system, DistWorldFloorLoa
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadNext_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadNext_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
 
@@ -5037,7 +5030,7 @@ static const FloorLoadHandler sLoadNextFloorHandlers[FLOOR_LOAD_NEXT_STATE_COUNT
     [FLOOR_LOAD_NEXT_STATE_FINISH] = FloorLoadNext_Finish
 };
 
-static int FloorLoadPrevious_PrepareUnloadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_PrepareUnloadInactive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
     inactiveFloor->ready = FALSE;
@@ -5053,7 +5046,7 @@ static int FloorLoadPrevious_PrepareUnloadInactive(DistWorldSystem *system, Dist
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadPrevious_PrepareLoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_PrepareLoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
     DistWorldInactiveFloor *inactiveFloor = &system->inactiveFloor;
@@ -5115,7 +5108,7 @@ static int FloorLoadPrevious_PrepareLoadActive(DistWorldSystem *system, DistWorl
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadPrevious_LoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_LoadActive(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
     LandDataManager_DistortionWorldLoadEntire(fieldSystem->landDataMan, floorLoader->loadedMapsCount, floorLoader->mapMatrixIndexes[floorLoader->loadedMapsCount]);
@@ -5129,7 +5122,7 @@ static int FloorLoadPrevious_LoadActive(DistWorldSystem *system, DistWorldFloorL
     return FLOOR_LOAD_HANDLER_RES_CONTINUE;
 }
 
-static int FloorLoadPrevious_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
+static enum FloorLoadHandlerResult FloorLoadPrevious_Finish(DistWorldSystem *system, DistWorldFloorLoader *floorLoader)
 {
     FieldSystem *fieldSystem = system->fieldSystem;
 
@@ -5174,10 +5167,10 @@ static void CreateElevatorPlatformHandlerTask(DistWorldSystem *system, DistWorld
     DistWorldElevatorPlatform *elevatorPlatform = InitFieldTaskContext(system, sizeof(DistWorldElevatorPlatform));
     elevatorPlatform->animator = animator;
 
-    FieldSystem_CreateTask(system->fieldSystem, CallElevatorPlatformHandler, system);
+    FieldSystem_CreateTask(system->fieldSystem, FieldTask_CallElevatorPlatformHandler, system);
 }
 
-static BOOL CallElevatorPlatformHandler(FieldTask *task)
+static BOOL FieldTask_CallElevatorPlatformHandler(FieldTask *task)
 {
     int handlerRes;
     DistWorldSystem *system = FieldTask_GetEnv(task);
@@ -5190,12 +5183,12 @@ static BOOL CallElevatorPlatformHandler(FieldTask *task)
     return handlerRes == ELEVATOR_PLATFORM_HANDLER_RES_FINISH;
 }
 
-static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     elevatorPlatform->dir = elevatorPlatform->animator->template.elevatorDir;
     elevatorPlatform->pathIndex = elevatorPlatform->animator->template.elevatorPathIndex;
 
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     if (elevatorPlatform->dir == MOVING_PLATFORM_ELEVATOR_DIR_DOWN) {
@@ -5247,12 +5240,12 @@ static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, Dist
     elevatorPlatform->finalPlayerTileY += elevatorPath->finalTileYOffset * 2;
     elevatorPlatform->finalPlayerTileZ = MapObject_GetZ(playerMapObj);
     elevatorPlatform->finalPlayerTileZ += elevatorPath->finalTileZOffset;
-    elevatorPlatform->finalPosOffset.x = (elevatorPath->finalTileXOffset << 4) * FX32_ONE;
-    elevatorPlatform->finalPosOffset.y = (elevatorPath->finalTileYOffset << 4) * FX32_ONE;
-    elevatorPlatform->finalPosOffset.z = (elevatorPath->finalTileZOffset << 4) * FX32_ONE;
-    elevatorPlatform->changeMapsPosOffset.x = (elevatorPath->changeMapsTileXOffset << 4) * FX32_ONE;
-    elevatorPlatform->changeMapsPosOffset.y = (elevatorPath->changeMapsTileYOffset << 4) * FX32_ONE;
-    elevatorPlatform->changeMapsPosOffset.z = (elevatorPath->changeMapsTileZOffset << 4) * FX32_ONE;
+    elevatorPlatform->finalPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->finalTileXOffset);
+    elevatorPlatform->finalPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->finalTileYOffset);
+    elevatorPlatform->finalPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->finalTileZOffset);
+    elevatorPlatform->changeMapsPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->changeMapsTileXOffset);
+    elevatorPlatform->changeMapsPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->changeMapsTileYOffset);
+    elevatorPlatform->changeMapsPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(elevatorPath->changeMapsTileZOffset);
     elevatorPlatform->posDelta = elevatorPath->posDelta;
     elevatorPlatform->nextPathIndex = elevatorPath->nextIndex;
 
@@ -5274,7 +5267,7 @@ static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, Dist
         elevatorPlatform->vibrationAnimDone = TRUE;
         elevatorPlatform->state = ELEVATOR_PLATFORM_STATE_VIBRATE;
 
-        Sound_PlayEffect(SEQ_SE_PL_FW089_sseq);
+        Sound_PlayEffect(SEQ_SE_PL_FW089);
     } else {
         elevatorPlatform->state = ELEVATOR_PLATFORM_STATE_MOVE_FIRST_HALF;
     }
@@ -5285,7 +5278,7 @@ static int DistWorldElevatorPlatform_BeginMovement(DistWorldSystem *system, Dist
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -5315,15 +5308,15 @@ static int DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldE
     elevatorPlatform->vibrationYDelta = -elevatorPlatform->vibrationYDelta;
 
     if (elevatorPlatform->vibrationYDelta >= 0) {
-        if (elevatorPlatform->vibrationYDelta >= FX32_ONE * 4) {
-            elevatorPlatform->vibrationYDelta -= FX32_ONE * 2;
-        } else if (elevatorPlatform->vibrationYDelta > FX32_ONE * 1) {
-            elevatorPlatform->vibrationYDelta -= FX32_ONE * 1;
+        if (elevatorPlatform->vibrationYDelta >= FX32_CONST(4)) {
+            elevatorPlatform->vibrationYDelta -= FX32_CONST(2);
+        } else if (elevatorPlatform->vibrationYDelta > FX32_CONST(1)) {
+            elevatorPlatform->vibrationYDelta -= FX32_CONST(1);
         } else {
             elevatorPlatform->vibrationAnimStep++;
 
             if (elevatorPlatform->vibrationAnimStep >= 8) {
-                elevatorPlatform->vibrationYDelta -= FX32_ONE * 1;
+                elevatorPlatform->vibrationYDelta -= FX32_CONST(1);
             }
         }
 
@@ -5346,7 +5339,7 @@ static int DistWorldElevatorPlatform_Vibrate(DistWorldSystem *system, DistWorldE
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_MoveFirstHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_MoveFirstHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -5388,7 +5381,7 @@ static int DistWorldElevatorPlatform_MoveFirstHalf(DistWorldSystem *system, Dist
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_ChangeMaps(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_ChangeMaps(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     DistWorldMovingPlatformPropAnimator_SetPreventDeletion(elevatorPlatform->animator, TRUE);
 
@@ -5427,7 +5420,7 @@ static int DistWorldElevatorPlatform_ChangeMaps(DistWorldSystem *system, DistWor
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -5463,7 +5456,7 @@ static int DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, Dis
 
     if (elevatorPlatform->currPosOffset.x == elevatorPlatform->finalPosOffset.x && elevatorPlatform->currPosOffset.y == elevatorPlatform->finalPosOffset.y && elevatorPlatform->currPosOffset.z == elevatorPlatform->finalPosOffset.z) {
         if (elevatorPlatform->nextPathIndex == ELEVATOR_PLATFORM_PATH_INVALID) {
-            Sound_StopEffect(SEQ_SE_PL_FW089_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_FW089, 0);
             elevatorPlatform->state = ELEVATOR_PLATFORM_STATE_END;
         } else {
             MapObject *playerMapObj2 = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
@@ -5491,7 +5484,7 @@ static int DistWorldElevatorPlatform_MoveSecondHalf(DistWorldSystem *system, Dis
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_EndMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_EndMovement(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     if (!IsFloorLoaderActive(system)) {
         MapObject *playerMapObj = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
@@ -5554,7 +5547,7 @@ static const MapObjectAnimCmd *const sCyrusB4FAnimCmds[3] = {
     sCyrusB4FRightmostAnimCmds
 };
 
-static int DistWorldElevatorPlatform_CyrusB4FStartAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_CyrusB4FStartAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     int cyrusTileX;
 
@@ -5571,7 +5564,7 @@ static int DistWorldElevatorPlatform_CyrusB4FStartAnimation(DistWorldSystem *sys
     return ELEVATOR_PLATFORM_HANDLER_RES_CONTINUE;
 }
 
-static int DistWorldElevatorPlatform_CyrusB4FEndAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
+static enum ElevatorPlatformHandlerResult DistWorldElevatorPlatform_CyrusB4FEndAnimation(DistWorldSystem *system, DistWorldElevatorPlatform *elevatorPlatform)
 {
     if (MapObject_HasAnimationEnded(elevatorPlatform->passengerAnimTask) == TRUE) {
         MapObject_FinishAnimation(elevatorPlatform->passengerAnimTask);
@@ -5598,7 +5591,7 @@ static const ElevatorPlatformHandler sElevatorPlatformHandlers[ELEVATOR_PLATFORM
     [ELEVATOR_PLATFORM_STATE_CYRUS_B4F_END_ANIMATION] = DistWorldElevatorPlatform_CyrusB4FEndAnimation
 };
 
-static const DistWorldMapConnections *GetConnectionsForMap(int mapHeaderID)
+static const DistWorldMapConnections *GetConnectionsForMap(enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     const DistWorldMapConnections *iter = sDistWorldMapConnectionList;
@@ -5621,81 +5614,81 @@ static void InitPropRenderBuffers(DistWorldSystem *system)
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
     memset((u8 *)renderBuffs, 0, sizeof(DistWorldPropRenderBuffers));
 
-    for (int i = 0; i < PROP_KIND_COUNT; i++) {
-        renderBuffs->models[i].propKind = PROP_KIND_INVALID;
+    for (int i = 0; i < PROP_TYPE_COUNT; i++) {
+        renderBuffs->models[i].propType = PROP_TYPE_INVALID;
     }
 
-    for (int i = 0; i < PROP_ANIM_KIND_COUNT; i++) {
-        renderBuffs->animSets[i].animKind = PROP_ANIM_KIND_INVALID;
-    }
-}
-
-static void LoadProp3DModel(DistWorldSystem *system, u32 propKind)
-{
-    DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
-    GF_ASSERT(propKind < PROP_KIND_COUNT);
-
-    if (renderBuffs->models[propKind].propKind == PROP_KIND_INVALID) {
-        renderBuffs->models[propKind].propKind = propKind;
-        FieldEffectManager_LoadModel(system->fieldSystem->fieldEffMan, &renderBuffs->models[propKind].model, 0, sProp3DModelNARCIndexByKind[propKind], TRUE);
+    for (int i = 0; i < PROP_ANIM_TYPE_COUNT; i++) {
+        renderBuffs->animSets[i].animType = PROP_ANIM_TYPE_INVALID;
     }
 }
 
-static void FreeProp3DModel(DistWorldSystem *system, u32 propKind)
+static void LoadProp3DModel(DistWorldSystem *system, u32 propType)
 {
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
-    GF_ASSERT(propKind < PROP_KIND_COUNT);
+    GF_ASSERT(propType < PROP_TYPE_COUNT);
 
-    if (renderBuffs->models[propKind].propKind != PROP_KIND_INVALID) {
-        renderBuffs->models[propKind].propKind = PROP_KIND_INVALID;
-        Simple3D_FreeModel(&renderBuffs->models[propKind].model);
+    if (renderBuffs->models[propType].propType == PROP_TYPE_INVALID) {
+        renderBuffs->models[propType].propType = propType;
+        FieldEffectManager_LoadModel(system->fieldSystem->fieldEffMan, &renderBuffs->models[propType].model, 0, sProp3DModelNARCIndexByType[propType], TRUE);
     }
 }
 
-static Simple3DModel *GetProp3DModel(DistWorldSystem *system, u32 propKind)
+static void FreeProp3DModel(DistWorldSystem *system, u32 propType)
 {
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
+    GF_ASSERT(propType < PROP_TYPE_COUNT);
 
-    GF_ASSERT(propKind < PROP_KIND_COUNT);
-    GF_ASSERT(renderBuffs->models[propKind].propKind != PROP_KIND_INVALID);
-
-    return &renderBuffs->models[propKind].model;
+    if (renderBuffs->models[propType].propType != PROP_TYPE_INVALID) {
+        renderBuffs->models[propType].propType = PROP_TYPE_INVALID;
+        Simple3D_FreeModel(&renderBuffs->models[propType].model);
+    }
 }
 
-static void LoadPropAnimSet(DistWorldSystem *system, u32 animKind)
+static Simple3DModel *GetProp3DModel(DistWorldSystem *system, u32 propType)
 {
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
-    GF_ASSERT(animKind < PROP_ANIM_KIND_COUNT);
 
-    if (renderBuffs->animSets[animKind].animKind == PROP_ANIM_KIND_INVALID) {
-        u32 narcIndex = sPropAnimSetNARCIndexByKind[animKind];
+    GF_ASSERT(propType < PROP_TYPE_COUNT);
+    GF_ASSERT(renderBuffs->models[propType].propType != PROP_TYPE_INVALID);
+
+    return &renderBuffs->models[propType].model;
+}
+
+static void LoadPropAnimSet(DistWorldSystem *system, u32 animType)
+{
+    DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
+    GF_ASSERT(animType < PROP_ANIM_TYPE_COUNT);
+
+    if (renderBuffs->animSets[animType].animType == PROP_ANIM_TYPE_INVALID) {
+        u32 narcIndex = sPropAnimSetNARCIndexByType[animType];
         u32 animSetSize = FieldEffectManager_GetNARCMemberSize(system->fieldSystem->fieldEffMan, narcIndex);
 
-        renderBuffs->animSets[animKind].animSet = Heap_AllocAtEnd(HEAP_ID_FIELD1, animSetSize);
-        FieldEffectManager_ReadNARCWholeMember(system->fieldSystem->fieldEffMan, narcIndex, renderBuffs->animSets[animKind].animSet);
-        renderBuffs->animSets[animKind].animKind = animKind;
+        renderBuffs->animSets[animType].animSet = Heap_AllocAtEnd(HEAP_ID_FIELD1, animSetSize);
+        FieldEffectManager_ReadNARCWholeMember(system->fieldSystem->fieldEffMan, narcIndex, renderBuffs->animSets[animType].animSet);
+        renderBuffs->animSets[animType].animType = animType;
     }
 }
 
-static void FreePropAnimSet(DistWorldSystem *system, u32 animKind)
+static void FreePropAnimSet(DistWorldSystem *system, u32 animType)
 {
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
-    GF_ASSERT(animKind < PROP_ANIM_KIND_COUNT);
+    GF_ASSERT(animType < PROP_ANIM_TYPE_COUNT);
 
-    if (renderBuffs->animSets[animKind].animKind != PROP_ANIM_KIND_INVALID) {
-        renderBuffs->animSets[animKind].animKind = PROP_ANIM_KIND_INVALID;
-        Heap_Free(renderBuffs->animSets[animKind].animSet);
+    if (renderBuffs->animSets[animType].animType != PROP_ANIM_TYPE_INVALID) {
+        renderBuffs->animSets[animType].animType = PROP_ANIM_TYPE_INVALID;
+        Heap_Free(renderBuffs->animSets[animType].animSet);
     }
 }
 
-static DistWorldPropRenderer *DistWorldPropRenderer_Init(DistWorldSystem *system, u32 propKind, BOOL *alreadyInit)
+static DistWorldPropRenderer *DistWorldPropRenderer_Init(DistWorldSystem *system, u32 propType, BOOL *alreadyInit)
 {
     int i;
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
 
-    if (DistWorldPropAnimInfo_IsStatic(propKind) == TRUE) {
+    if (DistWorldPropAnimInfo_IsStatic(propType) == TRUE) {
         for (i = 0; i < GHOST_PROP_RENDERER_COUNT; i++) {
-            if (renderBuffs->renderers[i].valid == TRUE && renderBuffs->renderers[i].propKind == propKind) {
+            if (renderBuffs->renderers[i].valid == TRUE && renderBuffs->renderers[i].propType == propType) {
                 *alreadyInit = TRUE;
                 return &renderBuffs->renderers[i];
             }
@@ -5706,7 +5699,7 @@ static DistWorldPropRenderer *DistWorldPropRenderer_Init(DistWorldSystem *system
         if (!renderBuffs->renderers[i].valid) {
             *alreadyInit = FALSE;
             renderBuffs->renderers[i].valid = TRUE;
-            renderBuffs->renderers[i].propKind = propKind;
+            renderBuffs->renderers[i].propType = propType;
             return &renderBuffs->renderers[i];
         }
     }
@@ -5723,17 +5716,17 @@ static void DistWorldPropRenderer_Invalidate(DistWorldSystem *system, DistWorldP
 
 static void DistWorldPropRenderer_InvalidateAnimated(DistWorldSystem *system, DistWorldPropRenderer *propRenderer)
 {
-    if (!DistWorldPropAnimInfo_IsStatic(propRenderer->propKind)) {
+    if (!DistWorldPropAnimInfo_IsStatic(propRenderer->propType)) {
         DistWorldPropRenderer_Invalidate(system, propRenderer);
     }
 }
 
-static void InvalidateAllPropRenderersOfKind(DistWorldSystem *system, int propKind)
+static void InvalidateAllPropRenderersOfType(DistWorldSystem *system, int propType)
 {
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
 
     for (int i = 0; i < GHOST_PROP_RENDERER_COUNT; i++) {
-        if (renderBuffs->renderers[i].valid && renderBuffs->renderers[i].propKind == propKind) {
+        if (renderBuffs->renderers[i].valid && renderBuffs->renderers[i].propType == propType) {
             DistWorldPropRenderer_Invalidate(system, &renderBuffs->renderers[i]);
         }
     }
@@ -5741,120 +5734,120 @@ static void InvalidateAllPropRenderersOfKind(DistWorldSystem *system, int propKi
 
 static void FreePropRenderBuffers(DistWorldSystem *system)
 {
-    for (int i = 0; i < PROP_KIND_COUNT; i++) {
+    for (int i = 0; i < PROP_TYPE_COUNT; i++) {
         FreeProp3DModel(system, i);
     }
 
-    for (int i = 0; i < PROP_ANIM_KIND_COUNT; i++) {
+    for (int i = 0; i < PROP_ANIM_TYPE_COUNT; i++) {
         FreePropAnimSet(system, i);
     }
 }
 
-static void LoadRenderBuffersForPropEx(DistWorldSystem *system, u32 propKind, u32 animKind, Simple3DRenderObj *renderObj, Simple3DAnimation *animation)
+static void LoadRenderBuffersForPropEx(DistWorldSystem *system, u32 propType, u32 animType, Simple3DRenderObj *renderObj, Simple3DAnimation *animation)
 {
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
 
-    if (propKind != PROP_KIND_INVALID) {
-        if (renderBuffs->models[propKind].propKind == PROP_KIND_INVALID) {
-            LoadProp3DModel(system, propKind);
+    if (propType != PROP_TYPE_INVALID) {
+        if (renderBuffs->models[propType].propType == PROP_TYPE_INVALID) {
+            LoadProp3DModel(system, propType);
         }
 
-        Simple3D_CreateRenderObject(renderObj, &renderBuffs->models[propKind].model);
+        Simple3D_CreateRenderObject(renderObj, &renderBuffs->models[propType].model);
     }
 
-    if (animKind != PROP_ANIM_KIND_INVALID) {
-        if (renderBuffs->animSets[animKind].animKind == PROP_ANIM_KIND_INVALID) {
-            LoadPropAnimSet(system, animKind);
+    if (animType != PROP_ANIM_TYPE_INVALID) {
+        if (renderBuffs->animSets[animType].animType == PROP_ANIM_TYPE_INVALID) {
+            LoadPropAnimSet(system, animType);
         }
 
-        Simple3D_LoadFromAllocatedSet(animation, renderBuffs->animSets[animKind].animSet, 0);
-        Simple3D_BindModelToAnim(animation, &renderBuffs->models[propKind].model, HEAP_ID_FIELD1);
-        Simple3D_InitG3DAnimObject(animation, &renderBuffs->models[propKind].model);
+        Simple3D_LoadFromAllocatedSet(animation, renderBuffs->animSets[animType].animSet, 0);
+        Simple3D_BindModelToAnim(animation, &renderBuffs->models[propType].model, HEAP_ID_FIELD1);
+        Simple3D_InitG3DAnimObject(animation, &renderBuffs->models[propType].model);
         Simple3D_BindAnimToRenderObj(renderObj, animation);
     }
 }
 
-static void LoadRenderBuffersForProp(DistWorldSystem *system, int propKind, Simple3DRenderObj *renderObj, Simple3DAnimation *animation)
+static void LoadRenderBuffersForProp(DistWorldSystem *system, int propType, Simple3DRenderObj *renderObj, Simple3DAnimation *animation)
 {
-    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[propKind];
-    LoadRenderBuffersForPropEx(system, animInfo->propKind, animInfo->animKind, renderObj, animation);
+    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[propType];
+    LoadRenderBuffersForPropEx(system, animInfo->propType, animInfo->animType, renderObj, animation);
 }
 
-static void SetPropOpacityAndPolygonID(DistWorldSystem *system, int propKind, int opacity, int polygonID)
+static void SetPropOpacityAndPolygonID(DistWorldSystem *system, int propType, int opacity, int polygonID)
 {
-    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[propKind];
-    int propKind2 = animInfo->propKind;
+    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[propType];
+    int propType2 = animInfo->propType;
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
 
-    NNS_G3dMdlUseMdlAlpha(renderBuffs->models[propKind2].model.g3DModel);
-    NNS_G3dMdlSetMdlAlphaAll(renderBuffs->models[propKind2].model.g3DModel, opacity);
+    NNS_G3dMdlUseMdlAlpha(renderBuffs->models[propType2].model.g3DModel);
+    NNS_G3dMdlSetMdlAlphaAll(renderBuffs->models[propType2].model.g3DModel, opacity);
 
     if (polygonID != -1) {
         polygonID &= NNS_G3D_POLYGON_ID_MASK;
-        NNS_G3dMdlSetMdlPolygonIDAll(renderBuffs->models[propKind2].model.g3DModel, polygonID);
+        NNS_G3dMdlSetMdlPolygonIDAll(renderBuffs->models[propType2].model.g3DModel, polygonID);
     }
 }
 
-static void SetPropOpacity(DistWorldSystem *system, int propKind, int opacity)
+static void SetPropOpacity(DistWorldSystem *system, int propType, int opacity)
 {
-    SetPropOpacityAndPolygonID(system, propKind, opacity, -1);
+    SetPropOpacityAndPolygonID(system, propType, opacity, -1);
 }
 
-static void SetPropPolygonID(DistWorldSystem *system, int propKind, int polygonID)
+static void SetPropPolygonID(DistWorldSystem *system, int propType, int polygonID)
 {
-    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[propKind];
-    int propKind2 = animInfo->propKind;
+    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[propType];
+    int propType2 = animInfo->propType;
     DistWorldPropRenderBuffers *renderBuffs = &system->propRenderBuffs;
 
-    GF_ASSERT(renderBuffs->models[propKind2].propKind < PROP_KIND_COUNT);
+    GF_ASSERT(renderBuffs->models[propType2].propType < PROP_TYPE_COUNT);
     polygonID &= NNS_G3D_POLYGON_ID_MASK;
 
-    NNS_G3dMdlSetMdlPolygonIDAll(renderBuffs->models[propKind2].model.g3DModel, polygonID);
+    NNS_G3dMdlSetMdlPolygonIDAll(renderBuffs->models[propType2].model.g3DModel, polygonID);
 }
 
-static BOOL DistWorldPropAnimInfo_IsAnimKindValid(int propKind)
+static BOOL DistWorldPropAnimInfo_IsAnimTypeValid(int propType)
 {
-    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[propKind];
-    return animInfo->animKind != PROP_ANIM_KIND_INVALID;
+    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[propType];
+    return animInfo->animType != PROP_ANIM_TYPE_INVALID;
 }
 
-static BOOL DistWorldPropAnimInfo_IsStatic(int propKind)
+static BOOL DistWorldPropAnimInfo_IsStatic(int propType)
 {
-    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[propKind];
+    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[propType];
     return animInfo->isStatic == TRUE;
 }
 
 static void FreeUnusedPropRenderers(DistWorldSystem *system)
 {
-    for (int i = 0; i < PROP_KIND_COUNT; i++) {
+    for (int i = 0; i < PROP_TYPE_COUNT; i++) {
         if (!HasActiveGhostProp(system, i) && !HasActiveMovingPlatformProp(system, i) && !IsGiratinaShadowPropRendererValid(system, i) && !HasActiveSimpleProp(system, i)) {
-            InvalidateAllPropRenderersOfKind(system, i);
+            InvalidateAllPropRenderersOfType(system, i);
         }
     }
 
-    for (int i = 0; i < PROP_KIND_COUNT; i++) {
+    for (int i = 0; i < PROP_TYPE_COUNT; i++) {
         if (!HasActiveGhostProp2(system, i) && !HasActiveMovingPlatformProp2(system, i) && !IsGiratinaShadowPropRendererValid2(system, i) && !HasActiveSimpleProp2(system, i)) {
             FreeProp3DModel(system, i);
         }
     }
 
-    for (int i = 0; i < PROP_ANIM_KIND_COUNT; i++) {
+    for (int i = 0; i < PROP_ANIM_TYPE_COUNT; i++) {
         if (!HasActiveGhostPropAnim(system, i) && !HasActiveMovingPlatformPropAnim(system, i) && !IsGiratinaShadowPropRendererAnimValid(system, i) && !HasActiveSimplePropAnim(system, i)) {
             FreePropAnimSet(system, i);
         }
     }
 }
 
-static BOOL IsPropInView(DistWorldSystem *system, int propKind, VecFx32 *pos)
+static BOOL IsPropInView(DistWorldSystem *system, int propType, VecFx32 *pos)
 {
-    const VecFx32 *scale = &sPropScaleByKind[propKind];
+    const VecFx32 *scale = &sPropScaleByType[propType];
 
     if (scale->x == 0) {
         return TRUE;
     }
 
-    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[propKind];
-    Simple3DModel *propModel = GetProp3DModel(system, animInfo->propKind);
+    const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[propType];
+    Simple3DModel *propModel = GetProp3DModel(system, animInfo->propType);
 
     MtxFx33 identityMtx;
     MTX_Identity33(&identityMtx);
@@ -5879,7 +5872,7 @@ static void FinishAllMovingPlatformPropAnimators(DistWorldSystem *system)
     }
 }
 
-static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishMovingPlatformPropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
 
@@ -5899,13 +5892,13 @@ static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system
         MapObjectManager *mapObjMan = system->fieldSystem->mapObjMan;
 
         while (MapObjectMan_FindObjectWithStatus(mapObjMan, &mapObj, &startIdx, MAP_OBJ_STATUS_0) == TRUE) {
-            if (MapObject_GetLocalID(mapObj) == 0xFD) {
+            if (MapObject_GetLocalID(mapObj) == DIST_WORLD_MAP_OBJECT_MOVING_PLATFORM) {
                 animator = FindUnusedMovingPlatformPropAnimator(system);
                 DistWorldMovingPlatformPropAnimator_InitFromMapObject(system, animator, mapObj);
             }
         }
     } else {
-        u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+        enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
         const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
         InitMovingPlatformPropsForMap(system, mapHeaderID);
@@ -5913,7 +5906,7 @@ static void InitMovingPlatformPropsForCurrentAndNextMaps(DistWorldSystem *system
     }
 }
 
-static void InitMovingPlatformPropsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void InitMovingPlatformPropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     const DistWorldMovingPlatformMapTemplates *mapTemplates = GetMovingPlatformsTemplatesForMap(mapHeaderID);
 
@@ -5922,7 +5915,7 @@ static void InitMovingPlatformPropsForMap(DistWorldSystem *system, u32 mapHeader
     }
 }
 
-static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, u32 mapHeaderID)
+static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistWorldMovingPlatformMapTemplates *mapTemplates, enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     GF_ASSERT(mapTemplates != NULL);
@@ -5939,7 +5932,7 @@ static void InitMovingPlatformPropsForMapEx(DistWorldSystem *system, const DistW
     }
 }
 
-static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, u32 mapHeaderID, int index)
+static void InitSpecificMovingPlatformPropForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID, int index)
 {
     const DistWorldMovingPlatformMapTemplates *mapTemplates = GetMovingPlatformsTemplatesForMap(mapHeaderID);
 
@@ -5955,7 +5948,7 @@ static DistWorldMovingPlatformPropAnimator *FindUnusedMovingPlatformPropAnimator
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
 
     while (i < MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT) {
-        if (movingPlatformPropMan->animators[i].valid == FALSE) {
+        if (!movingPlatformPropMan->animators[i].valid) {
             return &movingPlatformPropMan->animators[i];
         }
 
@@ -5966,7 +5959,7 @@ static DistWorldMovingPlatformPropAnimator *FindUnusedMovingPlatformPropAnimator
     return NULL;
 }
 
-static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, u32 mapHeaderID)
+static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWorldSystem *system, u32 index, enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
@@ -5982,7 +5975,7 @@ static DistWorldMovingPlatformPropAnimator *GetAnimatorForMovingPlatform(DistWor
     return NULL;
 }
 
-static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(u32 mapHeaderID)
+static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesForMap(enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     const DistWorldMovingPlatformMapTemplates *iter = sMovingPlatformsMapTemplates;
@@ -5999,7 +5992,7 @@ static const DistWorldMovingPlatformMapTemplates *GetMovingPlatformsTemplatesFor
     return NULL;
 }
 
-static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(u32 mapHeaderID, u32 index)
+static const DistWorldMovingPlatformTemplate *GetMovingPlatformTemplateForMap(enum MapHeaderID mapHeaderID, u32 index)
 {
     const DistWorldMovingPlatformMapTemplates *mapTemplates = GetMovingPlatformsTemplatesForMap(mapHeaderID);
     return mapTemplates->templates[index];
@@ -6023,12 +6016,12 @@ static const DistWorldElevatorPlatformPath *GetMovingPlatformElevatorPath(u32 in
     return NULL;
 }
 
-static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, u32 mapHeaderID)
+static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX, int tileY, int tileZ, int index, int elevatorPathIndex, enum MapHeaderID mapHeaderID)
 {
-    MapObject *mapObj = MapObjectMan_AddMapObject(system->fieldSystem->mapObjMan, tileX, tileZ, 0, OBJ_EVENT_GFX_INVISIBLE, 0x0, DistWorldSystem_GetMapHeaderID(system));
+    MapObject *mapObj = MapObjectMan_AddMapObject(system->fieldSystem->mapObjMan, tileX, tileZ, 0, OBJ_EVENT_GFX_INVISIBLE, MOVEMENT_TYPE_NONE, DistWorldSystem_GetMapHeaderID(system));
 
     MapObject_SetY(mapObj, tileY);
-    MapObject_SetLocalID(mapObj, 0xFD);
+    MapObject_SetLocalID(mapObj, DIST_WORLD_MAP_OBJECT_MOVING_PLATFORM);
     MapObject_SetDataAt(mapObj, index, MOVING_PLATFORM_MAP_OBJ_DATA_INDEX);
     MapObject_SetDataAt(mapObj, mapHeaderID, MOVING_PLATFORM_MAP_OBJ_DATA_MAP_HEADER_ID);
     MapObject_SetDataAt(mapObj, elevatorPathIndex, MOVING_PLATFORM_MAP_OBJ_DATA_EVELATOR_PATH_INDEX);
@@ -6043,7 +6036,7 @@ static MapObject *AddMovingPlatformMapObject(DistWorldSystem *system, int tileX,
 static void DistWorldMovingPlatformPropAnimator_InitFromMapObject(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, MapObject *mapObj)
 {
     u32 index = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_INDEX);
-    u32 mapHeaderID = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_MAP_HEADER_ID);
+    enum MapHeaderID mapHeaderID = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_MAP_HEADER_ID);
     u32 elevatorPathIndex = MapObject_GetDataAt(mapObj, MOVING_PLATFORM_MAP_OBJ_DATA_EVELATOR_PATH_INDEX);
     const DistWorldMovingPlatformTemplate *movingPlatformTemplate = GetMovingPlatformTemplateForMap(mapHeaderID, index);
 
@@ -6070,7 +6063,7 @@ static OverworldAnimManager *InitAnimManagerForMovingPlatform(DistWorldSystem *s
     userData.tileX = animator->template.tileX;
     userData.tileY = animator->template.tileY;
     userData.tileZ = animator->template.tileZ;
-    userData.propKind = animator->template.propKind;
+    userData.propType = animator->template.propType;
     userData.system = system;
     userData.isGiratinaRoomElevator = FALSE;
 
@@ -6081,7 +6074,7 @@ static OverworldAnimManager *InitAnimManagerForMovingPlatform(DistWorldSystem *s
     return FieldEffectManager_InitAnimManager(system->fieldSystem->fieldEffMan, &sMovingPlatformPropAnimFuncs, NULL, 0, &userData, 0);
 }
 
-static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, u32 mapHeaderID)
+static void DistWorldMovingPlatformPropAnimator_InitFromTemplate(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, const DistWorldMovingPlatformTemplate *movingPlatformTemplate, enum MapHeaderID mapHeaderID)
 {
     animator->valid = TRUE;
     animator->mapHeaderID = mapHeaderID;
@@ -6108,7 +6101,7 @@ static void DistWorldMovingPlatformPropAnimator_FinishAndDeleteMapObject(DistWor
     DistWorldMovingPlatformPropAnimator_Finish(system, animator);
 }
 
-static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, u32 mapHeaderID)
+static void DistWorldMovingPlatformPropAnimator_ChangeMaps(DistWorldSystem *system, DistWorldMovingPlatformPropAnimator *animator, enum MapHeaderID mapHeaderID)
 {
     animator->mapHeaderID = mapHeaderID;
 
@@ -6129,17 +6122,17 @@ static void DistWorldMovingPlatformPropAnimator_SetPreventDeletion(DistWorldMovi
     animator->preventDeletion = preventDeletion;
 }
 
-static BOOL HasActiveMovingPlatformProp2(DistWorldSystem *system, u32 propKind)
+static BOOL HasActiveMovingPlatformProp2(DistWorldSystem *system, u32 propType)
 {
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
-    GF_ASSERT(propKind != PROP_KIND_INVALID);
+    GF_ASSERT(propType != PROP_TYPE_INVALID);
 
     for (int i = 0; i < MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT; i++) {
         if (movingPlatformPropMan->animators[i].valid) {
-            u16 currPropKind = movingPlatformPropMan->animators[i].template.propKind;
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[currPropKind];
+            u16 currPropType = movingPlatformPropMan->animators[i].template.propType;
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
-            if (propKind == animInfo->propKind) {
+            if (propType == animInfo->propType) {
                 return TRUE;
             }
         }
@@ -6148,17 +6141,17 @@ static BOOL HasActiveMovingPlatformProp2(DistWorldSystem *system, u32 propKind)
     return FALSE;
 }
 
-static BOOL HasActiveMovingPlatformPropAnim(DistWorldSystem *system, u32 animKind)
+static BOOL HasActiveMovingPlatformPropAnim(DistWorldSystem *system, u32 animType)
 {
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
-    GF_ASSERT(animKind != PROP_ANIM_KIND_INVALID);
+    GF_ASSERT(animType != PROP_ANIM_TYPE_INVALID);
 
     for (int i = 0; i < MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT; i++) {
         if (movingPlatformPropMan->animators[i].valid) {
-            u16 currPropKind = movingPlatformPropMan->animators[i].template.propKind;
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[currPropKind];
+            u16 currPropType = movingPlatformPropMan->animators[i].template.propType;
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[currPropType];
 
-            if (animKind == animInfo->animKind) {
+            if (animType == animInfo->animType) {
                 return TRUE;
             }
         }
@@ -6167,12 +6160,12 @@ static BOOL HasActiveMovingPlatformPropAnim(DistWorldSystem *system, u32 animKin
     return FALSE;
 }
 
-static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propKind)
+static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propType)
 {
     DistWorldMovingPlatformPropManager *movingPlatformPropMan = &system->movingPlatformPropMan;
 
     for (int i = 0; i < MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT; i++) {
-        if (movingPlatformPropMan->animators[i].valid && movingPlatformPropMan->animators[i].template.propKind == propKind) {
+        if (movingPlatformPropMan->animators[i].valid && movingPlatformPropMan->animators[i].template.propType == propType) {
             return TRUE;
         }
     }
@@ -6180,7 +6173,7 @@ static BOOL HasActiveMovingPlatformProp(DistWorldSystem *system, int propKind)
     return FALSE;
 }
 
-static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, u32 mapHeaderID)
+static DistWorldMovingPlatformPropAnimator *FindMovingPlatformPropAnimatorAt(DistWorldSystem *system, int tileX, int tileY, int tileZ, enum MapHeaderID mapHeaderID)
 {
     int i = MOVING_PLATFORM_MANAGER_ANIMATOR_COUNT;
     DistWorldMovingPlatformPropAnimator *iter = system->movingPlatformPropMan.animators;
@@ -6208,16 +6201,16 @@ static int DistWorldMovingPlatformProp_AnimInit(OverworldAnimManager *animMan, v
     movingPlatformProp->userData = *userData;
 
     BOOL rendererAlreadyInit;
-    movingPlatformProp->renderer = DistWorldPropRenderer_Init(userData->system, userData->propKind, &rendererAlreadyInit);
+    movingPlatformProp->renderer = DistWorldPropRenderer_Init(userData->system, userData->propType, &rendererAlreadyInit);
 
     if (!rendererAlreadyInit) {
-        LoadRenderBuffersForProp(userData->system, userData->propKind, &movingPlatformProp->renderer->renderObj, &movingPlatformProp->renderer->animation);
+        LoadRenderBuffersForProp(userData->system, userData->propType, &movingPlatformProp->renderer->renderObj, &movingPlatformProp->renderer->animation);
     }
 
     VecFx32_SetPosFromMapCoords(userData->tileX, userData->tileZ, &movingPlatformProp->pos);
     movingPlatformProp->pos.y = MAP_OBJECT_COORD_CENTER_TO_FX32(userData->tileY);
 
-    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByKind[userData->propKind];
+    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByType[userData->propType];
     movingPlatformProp->pos.x += initialPosOffset->x;
     movingPlatformProp->pos.y += initialPosOffset->y;
     movingPlatformProp->pos.z += initialPosOffset->z;
@@ -6228,7 +6221,7 @@ static int DistWorldMovingPlatformProp_AnimInit(OverworldAnimManager *animMan, v
     if (userData->isGiratinaRoomElevator == TRUE) {
         VarsFlags *varsFlags = SaveData_GetVarsFlags(userData->system->fieldSystem->saveData);
 
-        if (SystemFlag_CheckDistortionWorldSteppingStones(varsFlags) == FALSE) {
+        if (!SystemFlag_CheckDistortionWorldSteppingStones(varsFlags)) {
             movingPlatformProp->opacity = GHOST_PROP_OPACITY_MIN;
             movingPlatformProp->animated = TRUE;
             movingPlatformProp->hidden = TRUE;
@@ -6242,7 +6235,7 @@ static void DistWorldMovingPlatformProp_AnimExit(OverworldAnimManager *animMan, 
 {
     DistWorldMovingPlatformProp *movingPlatformProp = context;
 
-    if (DistWorldPropAnimInfo_IsAnimKindValid(movingPlatformProp->userData.propKind) == TRUE) {
+    if (DistWorldPropAnimInfo_IsAnimTypeValid(movingPlatformProp->userData.propType) == TRUE) {
         Simple3D_FreeAnimation(&movingPlatformProp->renderer->animation);
     }
 
@@ -6261,7 +6254,7 @@ static void DistWorldMovingPlatformProp_AnimTick(OverworldAnimManager *animMan, 
 
             if (movingPlatformProp->opacity < GHOST_PROP_OPACITY_MAX) {
                 if (movingPlatformProp->opacity == GHOST_PROP_OPACITY_MIN) {
-                    PlaySoundIfNotActive(SEQ_SE_PL_SYUWA3_sseq);
+                    PlaySoundIfNotActive(SEQ_SE_PL_SYUWA3);
                 }
 
                 movingPlatformProp->animStep++;
@@ -6280,15 +6273,15 @@ static void DistWorldMovingPlatformProp_AnimRender(OverworldAnimManager *animMan
 {
     DistWorldMovingPlatformProp *movingPlatformProp = context;
 
-    if (movingPlatformProp->hidden == FALSE) {
+    if (!movingPlatformProp->hidden) {
         if (movingPlatformProp->animated == TRUE) {
             const DistWorldMovingPlatformPropUserData *userData = &movingPlatformProp->userData;
 
-            SetPropOpacityAndPolygonID(userData->system, userData->propKind, movingPlatformProp->opacity, 1 << 0);
+            SetPropOpacityAndPolygonID(userData->system, userData->propType, movingPlatformProp->opacity, 1 << 0);
             Simple3D_DrawRenderObjWithPos(&movingPlatformProp->renderer->renderObj, &movingPlatformProp->pos);
 
-            SetPropPolygonID(userData->system, userData->propKind, 0);
-            SetPropOpacity(userData->system, userData->propKind, GHOST_PROP_OPACITY_MAX);
+            SetPropPolygonID(userData->system, userData->propType, 0);
+            SetPropOpacity(userData->system, userData->propType, GHOST_PROP_OPACITY_MAX);
         } else {
             Simple3D_DrawRenderObjWithPos(&movingPlatformProp->renderer->renderObj, &movingPlatformProp->pos);
         }
@@ -6317,7 +6310,6 @@ static void UnloadEvent(DistWorldSystem *system)
 
 static void Dummy0224E34C(DistWorldSystem *system)
 {
-    return;
 }
 
 static void LoadEvent(DistWorldSystem *system, const DistWorldEventCmd *cmds)
@@ -6355,10 +6347,10 @@ static BOOL CallLoadedEventHandler(DistWorldSystem *system, FieldTask *task)
 
     GF_ASSERT(cmds != NULL);
 
-    while (cmds[loadedEvent->cmdIndex].kind != EVENT_CMD_END) {
+    while (cmds[loadedEvent->cmdIndex].type != EVENT_CMD_END) {
         int handlerRes;
-        int cmdKind = cmds[loadedEvent->cmdIndex].kind;
-        const DistWorldEventCmdHandler *cmdHandler = sEventCmdHandlers[cmdKind];
+        int cmdType = cmds[loadedEvent->cmdIndex].type;
+        const DistWorldEventCmdHandler *cmdHandler = sEventCmdHandlers[cmdType];
 
         do {
             handlerRes = cmdHandler[loadedEvent->cmdState](system, task, &loadedEvent->cmdState, cmds[loadedEvent->cmdIndex].params);
@@ -6378,7 +6370,7 @@ static BOOL CallLoadedEventHandler(DistWorldSystem *system, FieldTask *task)
     return TRUE;
 }
 
-static const DistWorldEvent *GetEventsForMap(u32 mapHeaderID)
+static const DistWorldEvent *GetEventsForMap(enum MapHeaderID mapHeaderID)
 {
     const DistWorldMapEvents *iter = sMapEvents;
 
@@ -6429,7 +6421,7 @@ static BOOL FieldTask_CallLoadedEventHandler(FieldTask *task)
     return CallLoadedEventHandler(system, task) == TRUE;
 }
 
-static int EventCmdSetMapObjectAnimation_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetMapObjectAnimation_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataSetMapObjectAnimation *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataSetMapObjectAnimation));
 
@@ -6437,7 +6429,7 @@ static int EventCmdSetMapObjectAnimation_Init(DistWorldSystem *system, FieldTask
     return EVENT_CMD_HANDLER_RES_LOOP;
 }
 
-static int EventCmdSetMapObjectAnimation_Start(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetMapObjectAnimation_Start(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetMapObjectAnimation *cmdParams = params;
     CmdRunDataSetMapObjectAnimation *runData = GetLoadedEventDataBuffer(system);
@@ -6453,7 +6445,7 @@ static int EventCmdSetMapObjectAnimation_Start(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdSetMapObjectAnimation_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetMapObjectAnimation_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetMapObjectAnimation *cmdParams = params;
     CmdRunDataSetMapObjectAnimation *runData = GetLoadedEventDataBuffer(system);
@@ -6474,7 +6466,7 @@ static const DistWorldEventCmdHandler sSetMapObjectAnimationHandlers[] = {
     [EVENT_CMD_SET_MAP_OBJECT_ANIMATION_STATE_FINISH] = EventCmdSetMapObjectAnimation_Finish
 };
 
-static int EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsMovePlatform *cmdParams = params;
     CmdRunDataMovePlatform *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataMovePlatform));
@@ -6482,9 +6474,9 @@ static int EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask
     runData->animator = GetAnimatorForMovingPlatform(system, cmdParams->platformIndex, DistWorldSystem_GetMapHeaderID(system));
     GF_ASSERT(runData->animator != NULL);
 
-    runData->finalPosOffset.x = (cmdParams->finalTileXOffset << 4) * FX32_ONE;
-    runData->finalPosOffset.y = (cmdParams->finalTileYOffset << 4) * FX32_ONE;
-    runData->finalPosOffset.z = (cmdParams->finalTileZOffset << 4) * FX32_ONE;
+    runData->finalPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(cmdParams->finalTileXOffset);
+    runData->finalPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(cmdParams->finalTileYOffset);
+    runData->finalPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(cmdParams->finalTileZOffset);
     runData->posDelta = cmdParams->posDelta;
     runData->vibrationYDelta = MOVING_PLATFORM_VIBRATION_Y_DELTA;
 
@@ -6501,13 +6493,13 @@ static int EventCmdMovePlatform_BeginMovement(DistWorldSystem *system, FieldTask
         runData->initialPlayerY = spritePosOffset.y;
     }
 
-    Sound_PlayEffect(SEQ_SE_PL_FW089B_sseq);
+    Sound_PlayEffect(SEQ_SE_PL_FW089B);
 
     *cmdState = EVENT_CMD_MOVE_PLATFORM_STATE_VIBRATE;
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdMovePlatform_Vibrate(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_Vibrate(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     MapObject *playerMapObj = NULL;
     const CmdParamsMovePlatform *cmdParams = params;
@@ -6565,7 +6557,7 @@ static int EventCmdMovePlatform_Vibrate(DistWorldSystem *system, FieldTask *task
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdMovePlatform_Move(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_Move(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     VecFx32 posDelta = { 0, 0, 0 };
     const CmdParamsMovePlatform *cmdParams = params;
@@ -6619,7 +6611,7 @@ static int EventCmdMovePlatform_Move(DistWorldSystem *system, FieldTask *task, u
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdMovePlatform_EndMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdMovePlatform_EndMovement(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsMovePlatform *cmdParams = params;
 
@@ -6637,9 +6629,9 @@ static int EventCmdMovePlatform_EndMovement(DistWorldSystem *system, FieldTask *
         PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
         finalPlayerTileY = finalPlayerTileY / 2;
 
-        FindAndPrepareNewCurrentFloatingPlatform(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ, FLOATING_PLATFORM_KIND_INVALID);
-        u32 currentFloatingPlatformKind = GetCurrentFloatingPlatformKindSafely(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ);
-        enum AvatarDistortionState avatarDistortionState = GetAvatarDistortionStateForFloatingPlatformKind(currentFloatingPlatformKind);
+        FindAndPrepareNewCurrentFloatingPlatform(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ, FLOATING_PLATFORM_TYPE_INVALID);
+        u32 currFloatingPlatformType = GetCurrentFloatingPlatformTypeSafely(system, finalPlayerTileX, finalPlayerTileY, finalPlayerTileZ);
+        enum AvatarDistortionState avatarDistortionState = GetAvatarDistortionStateForFloatingPlatformType(currFloatingPlatformType);
         PlayerAvatar_SetDistortionState(playerAvatar, avatarDistortionState);
 
         if (avatarDistortionState == AVATAR_DISTORTION_STATE_ACTIVE) {
@@ -6649,7 +6641,7 @@ static int EventCmdMovePlatform_EndMovement(DistWorldSystem *system, FieldTask *
         }
     }
 
-    Sound_StopEffect(SEQ_SE_PL_FW089B_sseq, 0);
+    Sound_StopEffect(SEQ_SE_PL_FW089B, 0);
     return EVENT_CMD_HANDLER_RES_FINISH;
 }
 
@@ -6660,7 +6652,7 @@ static const DistWorldEventCmdHandler sMovePlatformHandlers[] = {
     [EVENT_CMD_MOVE_PLATFORM_STATE_END] = EventCmdMovePlatform_EndMovement
 };
 
-static int EventCmdAddMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdAddMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsAddMapObjWithLocalID *cmdParams = params;
     AddMapObjectWithLocalID(system, cmdParams->mapHeaderID, cmdParams->mapObjLocalID);
@@ -6672,7 +6664,7 @@ static const DistWorldEventCmdHandler sAddMapObjWithLocalIDHandlers[] = {
     EventCmdAddMapObjWithLocalID_Handle
 };
 
-static int EventCmdDeleteMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdDeleteMapObjWithLocalID_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsDeleteMapObjWithLocalID *cmdParams = params;
     DistWorld_DeleteMapObjectWithLocalID(system->fieldSystem, cmdParams->mapObjLocalID);
@@ -6690,9 +6682,9 @@ static const DistWorldGiratinaShadowTemplate sGiratinaShadowExternal[GIRATINA_SH
         .initialTileY = 297,
         .initialTileZ = 42,
         .rotAnglesIndex = 3,
-        .soundKind = GIRATINA_SHADOW_PROP_SFX_KIND_CRY,
+        .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
-        .posDelta = { FX32_ONE * 48, 0, 0 },
+        .posDelta = { FX32_CONST(48), 0, 0 },
         .movementAnimSteps = 64,
     },
 };
@@ -6701,14 +6693,14 @@ void DistWorld_StartGiratinaShadowEvent(FieldSystem *fieldSystem, u16 eventIndex
 {
     GF_ASSERT(eventIndex < GIRATINA_SHADOW_EXTERNAL_COUNT);
 
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    LoadGiratinaShadowPropAnimation(dwSystem, &sGiratinaShadowExternal[eventIndex]);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    LoadGiratinaShadowPropAnimation(system, &sGiratinaShadowExternal[eventIndex]);
 }
 
 void DistWorld_FinishGiratinaShadowEvent(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
-    FinishGiratinaShadowPropRenderer(dwSystem);
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
+    FinishGiratinaShadowPropRenderer(system);
 }
 
 static void LoadGiratinaShadowPropRenderer(DistWorldSystem *system)
@@ -6716,11 +6708,11 @@ static void LoadGiratinaShadowPropRenderer(DistWorldSystem *system)
     int rendererAlreadyInit;
     DistWorldGiratinaShadowPropRenderer *giratinaRenderer = &system->giratinaShadowPropRenderer;
 
-    if (giratinaRenderer->valid == FALSE) {
-        giratinaRenderer->renderer = DistWorldPropRenderer_Init(system, PROP_KIND_GIRATINA_SHADOW, &rendererAlreadyInit);
+    if (!giratinaRenderer->valid) {
+        giratinaRenderer->renderer = DistWorldPropRenderer_Init(system, PROP_TYPE_GIRATINA_SHADOW, &rendererAlreadyInit);
 
         if (!rendererAlreadyInit) {
-            LoadRenderBuffersForProp(system, PROP_KIND_GIRATINA_SHADOW, &giratinaRenderer->renderer->renderObj, &giratinaRenderer->renderer->animation);
+            LoadRenderBuffersForProp(system, PROP_TYPE_GIRATINA_SHADOW, &giratinaRenderer->renderer->renderObj, &giratinaRenderer->renderer->animation);
         }
 
         giratinaRenderer->valid = TRUE;
@@ -6733,8 +6725,8 @@ static void FreeGiratinaShadowPropRenderer(DistWorldSystem *system)
 
     if (giratinaRenderer->valid == TRUE) {
         DistWorldPropRenderer_InvalidateAnimated(system, giratinaRenderer->renderer);
-        FreePropAnimSet(system, PROP_ANIM_KIND_GIRATINA_SHADOW);
-        FreeProp3DModel(system, PROP_KIND_GIRATINA_SHADOW);
+        FreePropAnimSet(system, PROP_ANIM_TYPE_GIRATINA_SHADOW);
+        FreeProp3DModel(system, PROP_TYPE_GIRATINA_SHADOW);
         giratinaRenderer->valid = FALSE;
     }
 }
@@ -6778,26 +6770,26 @@ static void FinishGiratinaShadowPropRenderer(DistWorldSystem *system)
     FreeGiratinaShadowPropRenderer(system);
 }
 
-static BOOL IsGiratinaShadowPropRendererValid2(DistWorldSystem *system, u32 propKind)
+static BOOL IsGiratinaShadowPropRendererValid2(DistWorldSystem *system, u32 propType)
 {
     DistWorldGiratinaShadowPropRenderer *giratinaRenderer = &system->giratinaShadowPropRenderer;
-    GF_ASSERT(propKind != PROP_KIND_INVALID);
+    GF_ASSERT(propType != PROP_TYPE_INVALID);
 
-    return giratinaRenderer->valid == TRUE && propKind == PROP_KIND_GIRATINA_SHADOW;
+    return giratinaRenderer->valid == TRUE && propType == PROP_TYPE_GIRATINA_SHADOW;
 }
 
-static BOOL IsGiratinaShadowPropRendererAnimValid(DistWorldSystem *system, u32 animKind)
+static BOOL IsGiratinaShadowPropRendererAnimValid(DistWorldSystem *system, u32 animType)
 {
     DistWorldGiratinaShadowPropRenderer *giratinaRenderer = &system->giratinaShadowPropRenderer;
-    GF_ASSERT(animKind != PROP_ANIM_KIND_INVALID);
+    GF_ASSERT(animType != PROP_ANIM_TYPE_INVALID);
 
-    return giratinaRenderer->valid == TRUE && animKind == PROP_ANIM_KIND_GIRATINA_SHADOW;
+    return giratinaRenderer->valid == TRUE && animType == PROP_ANIM_TYPE_GIRATINA_SHADOW;
 }
 
-static BOOL IsGiratinaShadowPropRendererValid(DistWorldSystem *system, int propKind)
+static BOOL IsGiratinaShadowPropRendererValid(DistWorldSystem *system, int propType)
 {
     DistWorldGiratinaShadowPropRenderer *giratinaRenderer = &system->giratinaShadowPropRenderer;
-    return giratinaRenderer->valid == TRUE && propKind == PROP_KIND_GIRATINA_SHADOW;
+    return giratinaRenderer->valid == TRUE && propType == PROP_TYPE_GIRATINA_SHADOW;
 }
 
 static const Simple3DRotationAngles sGiratinaShadowPropRotAngles[5] = {
@@ -6820,12 +6812,12 @@ static BOOL DistWorldGiratinaShadowProp_AnimInit(OverworldAnimManager *animMan, 
     giratinaProp->rotAngles = sGiratinaShadowPropRotAngles[template->rotAnglesIndex];
 
     VecFx32 pos;
-    pos.x = (template->initialTileX << 4) * FX32_ONE;
-    pos.y = (template->initialTileY << 4) * FX32_ONE;
-    pos.z = (template->initialTileZ << 4) * FX32_ONE;
+    pos.x = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileX);
+    pos.y = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileY);
+    pos.z = MAP_OBJECT_COORD_EDGE_TO_FX32(template->initialTileZ);
 
     if (template->rotAnglesIndex == 4) {
-        pos.x += FX32_ONE * 8;
+        pos.x += FX32_CONST(8);
     }
 
     OverworldAnimManager_SetPosition(animMan, &pos);
@@ -6847,10 +6839,10 @@ static void DistWorldGiratinaShadowProp_AnimTick(OverworldAnimManager *animMan, 
 
     switch (giratinaProp->state) {
     case GIRATINA_SHADOW_PROP_STATE_SFX:
-        if (template->soundKind == GIRATINA_SHADOW_PROP_SFX_KIND_CRY) {
+        if (template->soundType == GIRATINA_SHADOW_PROP_SFX_TYPE_CRY) {
             Sound_PlayPokemonCry(SPECIES_GIRATINA, 0);
-        } else if (template->soundKind == GIRATINA_SHADOW_PROP_SFX_KIND_FLEE) {
-            Sound_PlayEffect(SEQ_SE_DP_FW019_sseq);
+        } else if (template->soundType == GIRATINA_SHADOW_PROP_SFX_TYPE_FLEE) {
+            Sound_PlayEffect(SEQ_SE_DP_FW019);
         }
 
         giratinaProp->state++;
@@ -6897,7 +6889,7 @@ static void DistWorldGiratinaShadowProp_AnimRender(OverworldAnimManager *animMan
 
         const VecFx32 *scale = &giratinaProp->userData.template.scale;
 
-        SetPropPolygonID(giratinaProp->userData.system, PROP_KIND_GIRATINA_SHADOW, 1 << 3);
+        SetPropPolygonID(giratinaProp->userData.system, PROP_TYPE_GIRATINA_SHADOW, 1 << 3);
         Simple3D_DrawRenderObjRotationAngles(&giratinaProp->userData.renderer->renderObj, &pos, scale, &giratinaProp->rotAngles);
     }
 }
@@ -6912,7 +6904,7 @@ static const OverworldAnimManagerFuncs sGiratinaShadowPropAnimFuncs = {
 
 static void InitSimplePropsForCurrentAndNextMaps(DistWorldSystem *system)
 {
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     InitSimplePropsForMap(system, mapHeaderID);
@@ -6947,7 +6939,7 @@ static void DistWorldMapSimplePropAnimator_Finish(DistWorldSimplePropAnimator *a
     animator->animMan = NULL;
 }
 
-static void InitSimplePropAnimation(DistWorldSystem *system, DistWorldSimplePropAnimator *animator, const DistWorldSimplePropTemplate *simplePropTemplate, u32 mapHeaderID)
+static void InitSimplePropAnimation(DistWorldSystem *system, DistWorldSimplePropAnimator *animator, const DistWorldSimplePropTemplate *simplePropTemplate, enum MapHeaderID mapHeaderID)
 {
     animator->mapHeaderID = mapHeaderID;
     animator->template = *simplePropTemplate;
@@ -6956,7 +6948,7 @@ static void InitSimplePropAnimation(DistWorldSystem *system, DistWorldSimpleProp
     userData.system = system;
     userData.animator = animator;
 
-    const OverworldAnimManagerFuncs *animFuncs = sPropAnimFuncsByKind[simplePropTemplate->propKind];
+    const OverworldAnimManagerFuncs *animFuncs = sPropAnimFuncsByType[simplePropTemplate->propType];
     animator->animMan = FieldEffectManager_InitAnimManager(system->fieldSystem->fieldEffMan, animFuncs, NULL, 0, &userData, 2);
 }
 
@@ -6964,7 +6956,7 @@ static void InitSimplePropsFromTemplates(DistWorldSystem *system, const DistWorl
 {
     const DistWorldSimplePropTemplate *iter = mapTemplates->templates;
 
-    while (iter->propKind != PROP_KIND_INVALID) {
+    while (iter->propType != PROP_TYPE_INVALID) {
         if (CheckFlagCondition(system, iter->flagCond, iter->flagCondVal) == TRUE) {
             DistWorldSimplePropAnimator *animator = FindUnusedSimplePropAnimator(system);
             InitSimplePropAnimation(system, animator, iter, mapTemplates->mapHeaderID);
@@ -6974,7 +6966,7 @@ static void InitSimplePropsFromTemplates(DistWorldSystem *system, const DistWorl
     }
 }
 
-static void InitSimplePropsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void InitSimplePropsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     const DistWorldSimplePropMapTemplates *iter = sSimplePropsMapTemplates;
 
@@ -6994,20 +6986,20 @@ static DistWorldSimplePropAnimator *FindUnusedSimplePropAnimator(DistWorldSystem
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
     DistWorldSimplePropAnimator *iter = simplePropMan->animators;
 
-    do {
+    while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT) {
         if (iter->animMan == NULL) {
             return iter;
         }
 
         iter++;
         i++;
-    } while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT);
+    }
 
     GF_ASSERT(FALSE);
     return NULL;
 }
 
-static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     int i = 0;
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
@@ -7023,14 +7015,14 @@ static void FinishSimplePropAnimatorForMap(DistWorldSystem *system, u32 mapHeade
     }
 }
 
-static BOOL HasActiveSimpleProp(DistWorldSystem *system, int propKind)
+static BOOL HasActiveSimpleProp(DistWorldSystem *system, int propType)
 {
     int i = 0;
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
     DistWorldSimplePropAnimator *iter = simplePropMan->animators;
 
     while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT) {
-        if (iter->animMan != NULL && iter->template.propKind == propKind) {
+        if (iter->animMan != NULL && iter->template.propType == propType) {
             return TRUE;
         }
 
@@ -7041,7 +7033,7 @@ static BOOL HasActiveSimpleProp(DistWorldSystem *system, int propKind)
     return FALSE;
 }
 
-static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propKind)
+static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propType)
 {
     int i = 0;
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
@@ -7049,9 +7041,9 @@ static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propKind)
 
     while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT) {
         if (iter->animMan != NULL) {
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[iter->template.propKind];
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[iter->template.propType];
 
-            if (animInfo->propKind == propKind) {
+            if (animInfo->propType == propType) {
                 return TRUE;
             }
         }
@@ -7063,7 +7055,7 @@ static BOOL HasActiveSimpleProp2(DistWorldSystem *system, u32 propKind)
     return FALSE;
 }
 
-static BOOL HasActiveSimplePropAnim(DistWorldSystem *system, u32 animKind)
+static BOOL HasActiveSimplePropAnim(DistWorldSystem *system, u32 animType)
 {
     int i = 0;
     DistWorldSimplePropManager *simplePropMan = &system->simplePropMan;
@@ -7071,9 +7063,9 @@ static BOOL HasActiveSimplePropAnim(DistWorldSystem *system, u32 animKind)
 
     while (i < SIMPLE_PROP_MANAGER_ANIMATOR_COUNT) {
         if (iter->animMan != NULL) {
-            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByKind[iter->template.propKind];
+            const DistWorldPropAnimInfo *animInfo = &sPropAnimInfoByType[iter->template.propType];
 
-            if (animInfo->animKind == animKind) {
+            if (animInfo->animType == animType) {
                 return TRUE;
             }
         }
@@ -7094,16 +7086,16 @@ static BOOL DistWorldSimpleProp_AnimInit(OverworldAnimManager *animMan, void *co
     simpleProp->userData = *userData;
 
     BOOL rendererAlreadyInit;
-    simpleProp->renderer = DistWorldPropRenderer_Init(userData->system, simplePropTemplate->propKind, &rendererAlreadyInit);
+    simpleProp->renderer = DistWorldPropRenderer_Init(userData->system, simplePropTemplate->propType, &rendererAlreadyInit);
 
     if (!rendererAlreadyInit) {
-        LoadRenderBuffersForProp(simpleProp->userData.system, simplePropTemplate->propKind, &simpleProp->renderer->renderObj, &simpleProp->renderer->animation);
+        LoadRenderBuffersForProp(simpleProp->userData.system, simplePropTemplate->propType, &simpleProp->renderer->renderObj, &simpleProp->renderer->animation);
     }
 
     VecFx32_SetPosFromMapCoords(simplePropTemplate->tileX, simplePropTemplate->tileZ, &simpleProp->pos);
     simpleProp->pos.y = MAP_OBJECT_COORD_CENTER_TO_FX32(simplePropTemplate->tileY);
 
-    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByKind[simplePropTemplate->propKind];
+    const VecFx32 *initialPosOffset = &sPropInitialPosOffsetByType[simplePropTemplate->propType];
     simpleProp->pos.x += initialPosOffset->x;
     simpleProp->pos.y += initialPosOffset->y;
     simpleProp->pos.z += initialPosOffset->z;
@@ -7116,7 +7108,7 @@ static void DistWorldSimpleProp_AnimExit(OverworldAnimManager *animMan, void *co
     DistWorldSimpleProp *simpleProp = context;
     const DistWorldSimplePropTemplate *template = &simpleProp->userData.animator->template;
 
-    if (DistWorldPropAnimInfo_IsAnimKindValid(template->propKind) == TRUE) {
+    if (DistWorldPropAnimInfo_IsAnimTypeValid(template->propType) == TRUE) {
         Simple3D_FreeAnimation(&simpleProp->renderer->animation);
     }
 
@@ -7126,13 +7118,13 @@ static void DistWorldSimpleProp_AnimExit(OverworldAnimManager *animMan, void *co
 static void DistWorldSimpleProp_AnimTick(OverworldAnimManager *animMan, void *context)
 {
     DistWorldSimpleProp *simpleProp = context;
-    int propKind = simpleProp->userData.animator->template.propKind;
+    int propType = simpleProp->userData.animator->template.propType;
 
-    if (DistWorldPropAnimInfo_IsAnimKindValid(propKind) == TRUE) {
+    if (DistWorldPropAnimInfo_IsAnimTypeValid(propType) == TRUE) {
         Simple3D_UpdateAnim(&simpleProp->renderer->animation, FX32_ONE, TRUE);
     }
 
-    simpleProp->inView = IsPropInView(simpleProp->userData.system, propKind, &simpleProp->pos);
+    simpleProp->inView = IsPropInView(simpleProp->userData.system, propType, &simpleProp->pos);
 }
 
 static void DistWorldSimpleProp_AnimRender(OverworldAnimManager *animMan, void *context)
@@ -7155,7 +7147,7 @@ static const OverworldAnimManagerFuncs sSimplePropAnimFuncs = {
 static void AddMapObjectsForCurrentAndNextMap(DistWorldSystem *system)
 {
     DistWorldMapObjectManager *dwMapObjMan = &system->mapObjMan;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
     const DistWorldMapConnections *mapConnections = GetConnectionsForMap(mapHeaderID);
 
     AddMapObjectsForMap(system, mapHeaderID);
@@ -7167,7 +7159,6 @@ static void AddMapObjectsForCurrentAndNextMap(DistWorldSystem *system)
 
 static void Dummy0224EE6C(DistWorldSystem *system)
 {
-    return;
 }
 
 static void DeleteMapObject(DistWorldSystem *system, MapObject *mapObj)
@@ -7201,7 +7192,7 @@ static MapObject **FindFreeMapObjectSlot(DistWorldSystem *system)
     return NULL;
 }
 
-static MapObject *FindExistingMapObjectByEvent(DistWorldSystem *system, const ObjectEvent *objEvent, u32 mapHeaderID)
+static MapObject *FindExistingMapObjectByEvent(DistWorldSystem *system, const ObjectEvent *objEvent, enum MapHeaderID mapHeaderID)
 {
     int startIdx = 0;
     MapObject *mapObj;
@@ -7234,7 +7225,7 @@ static BOOL CheckFlagConditionForObjectEvent(DistWorldSystem *system, const Dist
     return TRUE;
 }
 
-static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, u32 mapHeaderID, u16 isManual)
+static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, const DistWorldObjectEvent *objEvent, enum MapHeaderID mapHeaderID, u16 isManual)
 {
     MapObject *existingMapObj = FindExistingMapObjectByEvent(system, &objEvent->objEvent, mapHeaderID);
 
@@ -7277,7 +7268,7 @@ static BOOL AddMapObjectFromEvent(DistWorldSystem *system, MapObject **mapObj, c
     return TRUE;
 }
 
-static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, u32 mapHeaderID)
+static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObjectEvent **objEventsIter, enum MapHeaderID mapHeaderID)
 {
     while (*objEventsIter != NULL) {
         MapObject **mapObj = FindFreeMapObjectSlot(system);
@@ -7288,7 +7279,7 @@ static BOOL AddMapObjectsFromIter(DistWorldSystem *system, const DistWorldObject
     return FALSE;
 }
 
-static void AddMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void AddMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     const DistWorldMapObjectEvents *iter = sMapObjectEvents;
 
@@ -7302,7 +7293,7 @@ static void AddMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
     }
 }
 
-static void DeleteMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
+static void DeleteMapObjectsForMap(DistWorldSystem *system, enum MapHeaderID mapHeaderID)
 {
     int i;
     DistWorldMapObjectManager *dwMapObjMan = &system->mapObjMan;
@@ -7318,7 +7309,7 @@ static void DeleteMapObjectsForMap(DistWorldSystem *system, u32 mapHeaderID)
     }
 }
 
-static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeaderID, u16 mapObjLocalID)
+static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, enum MapHeaderID mapHeaderID, u16 mapObjLocalID)
 {
     MapObject **mapObj = NULL;
     const DistWorldMapObjectEvents *mapObjEventsIter = sMapObjectEvents;
@@ -7354,23 +7345,23 @@ static MapObject *AddMapObjectWithLocalID(DistWorldSystem *system, u32 mapHeader
 
 void DistWorld_AddMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID)
 {
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
-    AddMapObjectWithLocalID(dwSystem, mapHeaderID, mapObjLocalID);
+    AddMapObjectWithLocalID(system, mapHeaderID, mapObjLocalID);
 }
 
 void DistWorld_DeleteMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID)
 {
     int startIdx = 0;
     MapObject *mapObj;
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     while (MapObjectMan_FindObjectWithStatus(mapObjMan, &mapObj, &startIdx, MAP_OBJ_STATUS_0) == TRUE) {
         if (MapObject_GetLocalID(mapObj) == mapObjLocalID && MapObject_GetMapHeaderID(mapObj) == mapHeaderID) {
-            DeleteMapObject(dwSystem, mapObj);
+            DeleteMapObject(system, mapObj);
             return;
         }
     }
@@ -7386,14 +7377,14 @@ static BOOL IsMapObjectManaged(DistWorldSystem *system, MapObject *mapObj)
 
     GF_ASSERT(mapObj != NULL);
 
-    do {
+    while (i < MAP_OBJECT_MANAGER_OBJECT_COUNT) {
         if (*iter == mapObj) {
             return TRUE;
         }
 
         iter++;
         i++;
-    } while (i < MAP_OBJECT_MANAGER_OBJECT_COUNT);
+    }
 
     return FALSE;
 }
@@ -7401,97 +7392,97 @@ static BOOL IsMapObjectManaged(DistWorldSystem *system, MapObject *mapObj)
 static const DistWorldBoulderFallLocation sBoulderFallLocations[] = {
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .tileX = 0x4C,
-        .tileZ = 0x44,
+        .tileX = 76,
+        .tileZ = 68,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_INVALID,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .tileX = 0x61,
-        .tileZ = 0x43,
+        .tileX = 97,
+        .tileZ = 67,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_INVALID,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .tileX = 0x56,
-        .tileZ = 0x39,
+        .tileX = 86,
+        .tileZ = 57,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_INVALID,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x44,
-        .tileZ = 0x43,
+        .tileX = 68,
+        .tileZ = 67,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B6F_PIT,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x4B,
-        .tileZ = 0x43,
+        .tileX = 75,
+        .tileZ = 67,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x4F,
-        .tileZ = 0x43,
+        .tileX = 79,
+        .tileZ = 67,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x60,
-        .tileZ = 0x44,
+        .tileX = 96,
+        .tileZ = 68,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B6F_PIT,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x64,
-        .tileZ = 0x44,
+        .tileX = 100,
+        .tileZ = 68,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x69,
-        .tileZ = 0x44,
+        .tileX = 105,
+        .tileZ = 68,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x3C,
+        .tileX = 85,
+        .tileZ = 60,
         .flagIndex = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B6F_PIT,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x38,
+        .tileX = 85,
+        .tileZ = 56,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x39,
+        .tileX = 85,
+        .tileZ = 57,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x34,
+        .tileX = 85,
+        .tileZ = 52,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .tileX = 0x55,
-        .tileZ = 0x35,
+        .tileX = 85,
+        .tileZ = 53,
         .flagIndex = -1,
     },
     {
         .mapHeaderID = MAP_HEADER_INVALID,
-        .tileX = 0x0,
-        .tileZ = 0x0,
-        .flagIndex = 0x0,
+        .tileX = 0,
+        .tileZ = 0,
+        .flagIndex = 0,
     }
 };
 
-static BOOL FindBoulderFallLocationFlag(u32 mapHeaderID, int boulderTileX, int boulderTileZ, u32 *flagIndex)
+static BOOL FindBoulderFallLocationFlag(enum MapHeaderID mapHeaderID, int boulderTileX, int boulderTileZ, u32 *flagIndex)
 {
     const DistWorldBoulderFallLocation *iter = sBoulderFallLocations;
 
@@ -7510,7 +7501,7 @@ static BOOL FindBoulderFallLocationFlag(u32 mapHeaderID, int boulderTileX, int b
 BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum FaceDirection boulderDir)
 {
     FieldSystem *fieldSystem = MapObject_FieldSystem(boulderMapObj);
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
 
     int boulderTileX = MapObject_GetX(boulderMapObj);
     int boulderTileZ = MapObject_GetZ(boulderMapObj);
@@ -7524,7 +7515,7 @@ BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum 
 static BOOL FindMapObjectBoulderFallLocationFlag(const MapObject *boulderMapObj, u32 *flagIndex)
 {
     FieldSystem *fieldSystem = MapObject_FieldSystem(boulderMapObj);
-    u32 mapHeaderID = fieldSystem->location->mapHeaderID;
+    enum MapHeaderID mapHeaderID = fieldSystem->location->mapHeaderID;
 
     int boulderTileX = MapObject_GetX(boulderMapObj);
     int boulderTileZ = MapObject_GetZ(boulderMapObj);
@@ -7577,14 +7568,14 @@ static BOOL DistWorldFallingBoulder_TickToB6F(DistWorldFallingBoulder *boulder)
 
     VecFx32 boulderPos;
     MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-    boulderPos.y -= FX32_ONE * 8;
+    boulderPos.y -= FX32_CONST(8);
     MapObject_SetPos(boulderMapObj, &boulderPos);
 
     if (boulderPos.y > MAP_OBJECT_COORD_EDGE_TO_FX32(115)) {
         return FALSE;
     }
 
-    Sound_PlayEffect(SEQ_SE_DP_UG_008_sseq);
+    Sound_PlayEffect(SEQ_SE_DP_UG_008);
     boulderPos.y = MAP_OBJECT_COORD_EDGE_TO_FX32(115);
     MapObject_SetPosDirFromVec(boulderMapObj, &boulderPos, MapObject_GetFacingDir(boulderMapObj));
     MapObject_SetMapHeaderID(boulderMapObj, MAP_HEADER_DISTORTION_WORLD_B6F);
@@ -7623,9 +7614,9 @@ static BOOL DistWorldFallingBoulder_TickToCorrectPit(DistWorldFallingBoulder *bo
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 2;
+        boulderPos.y -= FX32_CONST(2);
         MapObject_SetPos(boulderMapObj, &boulderPos);
-        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_ONE * 2);
+        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_CONST(2));
 
         boulder->animStep++;
 
@@ -7644,7 +7635,7 @@ static BOOL DistWorldFallingBoulder_TickToCorrectPit(DistWorldFallingBoulder *bo
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 4;
+        boulderPos.y -= FX32_CONST(4);
         MapObject_SetPos(boulderMapObj, &boulderPos);
 
         boulder->animStep++;
@@ -7704,7 +7695,7 @@ static BOOL DistWorldFallingBoulder_TickToCorrectPit(DistWorldFallingBoulder *bo
         boulder->finalPosY = spritePosOffset.y;
         boulder->vibrationYDelta = FX32_ONE;
 
-        Sound_PlayEffect(SEQ_SE_DP_UG_008_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_UG_008);
         boulder->state++;
 
         break;
@@ -7787,9 +7778,9 @@ static BOOL DistWorldFallingBoulder_TickToWrongPit(DistWorldFallingBoulder *boul
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 2;
+        boulderPos.y -= FX32_CONST(2);
         MapObject_SetPos(boulderMapObj, &boulderPos);
-        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_ONE * 2);
+        MapObject_MovePosInDir(boulderMapObj, MapObject_GetMovingDir(boulderMapObj), FX32_CONST(2));
 
         boulder->animStep++;
 
@@ -7808,7 +7799,7 @@ static BOOL DistWorldFallingBoulder_TickToWrongPit(DistWorldFallingBoulder *boul
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 4;
+        boulderPos.y -= FX32_CONST(4);
         MapObject_SetPos(boulderMapObj, &boulderPos);
 
         boulder->animStep++;
@@ -7828,7 +7819,7 @@ static BOOL DistWorldFallingBoulder_TickToWrongPit(DistWorldFallingBoulder *boul
 
         VecFx32 boulderPos;
         MapObject_GetPosPtr(boulderMapObj, &boulderPos);
-        boulderPos.y -= FX32_ONE * 8;
+        boulderPos.y -= FX32_CONST(8);
         MapObject_SetPos(boulderMapObj, &boulderPos);
 
         boulder->animStep++;
@@ -7900,7 +7891,7 @@ BOOL DistWorldFallingBoulder_Tick(DistWorldFallingBoulder *boulder)
 static void InitSkyBackgroundDarkness(DistWorldSystem *system)
 {
     DistWorldSkyBackground *skyBg = &system->skyBg;
-    u32 mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
+    enum MapHeaderID mapHeaderID = DistWorldSystem_GetMapHeaderID(system);
 
     if (mapHeaderID == MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM) {
         VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -7924,7 +7915,7 @@ static void RecalculateSkyBackgroundDarkness(DistWorldSystem *system)
     PlayerAvatar *playerAvatar = system->fieldSystem->playerAvatar;
     const VecFx32 *playerPos = PlayerAvatar_GetPos(playerAvatar);
 
-    if (skyBg->darknessCalculationDisabled == FALSE) {
+    if (!skyBg->darknessCalculationDisabled) {
         skyBg->darknessLevel = (playerPos->y - MAP_OBJECT_COORD_EDGE_TO_FX32(DISTORTION_WORLD_MIN_Y)) / (MAP_OBJECT_COORD_EDGE_TO_FX32(DISTORTION_WORLD_MAX_Y - DISTORTION_WORLD_MIN_Y) / SKY_BACKGROUND_MAX_DARKNESS);
     }
 
@@ -7935,19 +7926,13 @@ static void RecalculateSkyBackgroundDarkness(DistWorldSystem *system)
     }
 
     if (skyBg->darknessLevel != skyBg->renderedDarknessLevel) {
-        int i = 0;
-
-        do {
+        for (int i = 0; i < PALETTE_SIZE; i++) {
             CalculateTintedColor(skyBg->basePalette[i], GX_RGB(4, 4, 8), skyBg->darknessLevel, &skyBg->currPalette[i]);
-            i++;
-        } while (i < PALETTE_SIZE);
+        }
 
-        i = 0;
-
-        do {
+        for (int i = 0; i < PALETTE_SIZE * SKY_CLOUD_PALETTE_COUNT; i++) {
             CalculateTintedColor(skyBg->baseCloudPalettes[i], GX_RGB(6, 6, 8), skyBg->darknessLevel, &skyBg->currCloudPalettes[i]);
-            i++;
-        } while (i < PALETTE_SIZE * SKY_CLOUD_PALETTE_COUNT);
+        }
 
         skyBg->dirty = TRUE;
         skyBg->renderedDarknessLevel = skyBg->darknessLevel;
@@ -8013,9 +7998,9 @@ static void CmdRunDataCascadeBase_InitFromParams(DistWorldSystem *system, CmdRun
     runData->finalPosOffset.x = FX32_ONE * params->finalPosOffsetTileX;
     runData->finalPosOffset.y = FX32_ONE * params->finalPosOffsetTileY;
     runData->finalPosOffset.z = FX32_ONE * params->finalPosOffsetTileZ;
-    runData->mapLoadPosOffset.x = (params->mapLoadPosOffsetTileX << 4) * FX32_ONE;
-    runData->mapLoadPosOffset.y = (params->mapLoadPosOffsetTileY << 4) * FX32_ONE;
-    runData->mapLoadPosOffset.z = (params->mapLoadPosOffsetTileZ << 4) * FX32_ONE;
+    runData->mapLoadPosOffset.x = MAP_OBJECT_COORD_EDGE_TO_FX32(params->mapLoadPosOffsetTileX);
+    runData->mapLoadPosOffset.y = MAP_OBJECT_COORD_EDGE_TO_FX32(params->mapLoadPosOffsetTileY);
+    runData->mapLoadPosOffset.z = MAP_OBJECT_COORD_EDGE_TO_FX32(params->mapLoadPosOffsetTileZ);
     runData->posDelta = params->posDelta;
     runData->playerPos = *playerPos;
 }
@@ -8171,7 +8156,7 @@ static void UpdateCascadeDownCamera(DistWorldSystem *system, CmdRunDataCascadeDo
     }
 }
 
-static int EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataCascadeDown *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataCascadeDown));
     const CmdParamsCascadeDown *cmdParams = params;
@@ -8223,13 +8208,13 @@ static int EventCmdCascadeDown_Init(DistWorldSystem *system, FieldTask *task, u1
     runData->mountPosFixDelta.y = CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Y / CASCADE_DOWN_INITIAL_SPRITE_ROTATION_STEPS;
     runData->mountPosFixDelta.z = CASCADE_DOWN_ROTATE_MOUNT_POSITION_FIX_Z / CASCADE_DOWN_INITIAL_SPRITE_ROTATION_STEPS;
 
-    Sound_PlayEffect(SEQ_SE_PL_FW463_sseq);
+    Sound_PlayEffect(SEQ_SE_PL_FW463);
 
     *cmdState = EVENT_CMD_CASCADE_DOWN_STATE_ROTATE_PLAYER;
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
     CmdRunDataCascadeDown *runData = GetLoadedEventDataBuffer(system);
@@ -8289,7 +8274,7 @@ static int EventCmdCascadeDown_RotatePlayer(DistWorldSystem *system, FieldTask *
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_CascadeDown(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_CascadeDown(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8359,7 +8344,7 @@ static int EventCmdCascadeDown_CascadeDown(DistWorldSystem *system, FieldTask *t
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8409,7 +8394,7 @@ static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTas
         MapObject_Turn(playerMapObj, FACE_LEFT);
         MapObject_SetSpriteJumpOffset(playerMapObj, &zeroVec);
         MapObject_SetSpritePosOffset(playerMapObj, &zeroVec);
-        FindAndPrepareNewCurrentFloatingPlatform(system, playerTileX, playerTileY / 2, playerTileZ, FLOATING_PLATFORM_KIND_INVALID);
+        FindAndPrepareNewCurrentFloatingPlatform(system, playerTileX, playerTileY / 2, playerTileZ, FLOATING_PLATFORM_TYPE_INVALID);
         PlayerAvatar_SetDistortionState(system->fieldSystem->playerAvatar, AVATAR_DISTORTION_STATE_ACTIVE);
         MapObject_SetHeightCalculationDisabled(playerMapObj, FALSE);
 
@@ -8429,7 +8414,7 @@ static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTas
                 | DIST_WORLD_SURF_MOUNT_RENDERER_FLAG_MASK_USE_EXTERNAL_POS_FIX
                 | DIST_WORLD_SURF_MOUNT_RENDERER_FLAG_MASK_USE_EXTERNAL_SPRITE_POS_OFFSET);
 
-        Sound_StopEffect(SEQ_SE_PL_FW463_sseq, 0);
+        Sound_StopEffect(SEQ_SE_PL_FW463, 0);
         *cmdState = EVENT_CMD_CASCADE_DOWN_STATE_MOVE_AWAY;
 
         SetPersistedMovingPlatformFlag(system, DIST_WORLD_PLATFORM_FLAG_B5F_1);
@@ -8439,7 +8424,7 @@ static int EventCmdCascadeDown_FinishCascading(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeDown_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeDown_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     u32 movements[2] = { MOVEMENT_ACTION_WALK_SLOW_WEST, MOVEMENT_ACTION_WALK_SLOWER_WEST };
     CmdRunDataCascadeDown *runData = GetLoadedEventDataBuffer(system);
@@ -8493,7 +8478,7 @@ static void UpdateCascadeUpCamera(DistWorldSystem *system, CmdRunDataCascadeUp *
     }
 }
 
-static int EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsCascadeUp *cmdParams = params;
     CmdRunDataCascadeUp *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataCascadeUp));
@@ -8545,13 +8530,13 @@ static int EventCmdCascadeUp_Init(DistWorldSystem *system, FieldTask *task, u16 
     runData->mountPosFixDelta.y = CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Y / CASCADE_UP_INITIAL_SPRITE_ROTATION_STEPS;
     runData->mountPosFixDelta.z = CASCADE_UP_ROTATE_MOUNT_POSITION_FIX_Z / CASCADE_UP_INITIAL_SPRITE_ROTATION_STEPS;
 
-    Sound_PlayEffect(SEQ_SE_PL_FW463_sseq);
+    Sound_PlayEffect(SEQ_SE_PL_FW463);
 
     *cmdState = EVENT_CMD_CASCADE_UP_STATE_ROTATE_PLAYER;
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_RotatePlayer(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     MapObject *playerMapObj = PlayerAvatar_GetMapObject(system->fieldSystem->playerAvatar);
     CmdRunDataCascadeUp *runData = GetLoadedEventDataBuffer(system);
@@ -8608,7 +8593,7 @@ static int EventCmdCascadeUp_RotatePlayer(DistWorldSystem *system, FieldTask *ta
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_CascadeUp(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_CascadeUp(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8656,7 +8641,7 @@ static int EventCmdCascadeUp_CascadeUp(DistWorldSystem *system, FieldTask *task,
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     enum CascadeUpdateResult updateRes;
     OverworldAnimManager *mountAnimMan = PlayerAvatar_GetSurfMountAnimManager(system->fieldSystem->playerAvatar);
@@ -8706,7 +8691,7 @@ static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask 
         MapObject_Turn(playerMapObj, FACE_RIGHT);
         MapObject_SetSpriteJumpOffset(playerMapObj, &zeroVec);
         MapObject_SetSpritePosOffset(playerMapObj, &zeroVec);
-        FindAndPrepareNewCurrentFloatingPlatform(system, playerTileX, playerTileY / 2, playerTileZ, FLOATING_PLATFORM_KIND_INVALID);
+        FindAndPrepareNewCurrentFloatingPlatform(system, playerTileX, playerTileY / 2, playerTileZ, FLOATING_PLATFORM_TYPE_INVALID);
         PlayerAvatar_SetDistortionState(system->fieldSystem->playerAvatar, AVATAR_DISTORTION_STATE_CEILING);
         MapObject_SetHeightCalculationDisabled(playerMapObj, TRUE);
 
@@ -8726,14 +8711,14 @@ static int EventCmdCascadeUp_FinishCascading(DistWorldSystem *system, FieldTask 
                 | DIST_WORLD_SURF_MOUNT_RENDERER_FLAG_MASK_USE_EXTERNAL_POS_FIX
                 | DIST_WORLD_SURF_MOUNT_RENDERER_FLAG_MASK_USE_EXTERNAL_SPRITE_POS_OFFSET);
 
-        Sound_StopEffect(SEQ_SE_PL_FW463_sseq, 0);
+        Sound_StopEffect(SEQ_SE_PL_FW463, 0);
         *cmdState = EVENT_CMD_CASCADE_UP_STATE_MOVE_AWAY;
     }
 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdCascadeUp_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdCascadeUp_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     u32 movements[3] = { MOVEMENT_ACTION_151, MOVEMENT_ACTION_147, MOVEMENT_ACTION_115 };
     CmdRunDataCascadeUp *runData = GetLoadedEventDataBuffer(system);
@@ -8760,7 +8745,7 @@ static const DistWorldEventCmdHandler sCascadeUpHandlers[] = {
     [EVENT_CMD_CASCADE_UP_STATE_MOVE_AWAY] = EventCmdCascadeUp_MoveAway
 };
 
-static int EventCmdStartScript_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdStartScript_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsStartScript *cmdParams = params;
     ScriptManager_Start(task, cmdParams->scriptID, NULL, NULL);
@@ -8769,7 +8754,7 @@ static int EventCmdStartScript_Handle(DistWorldSystem *system, FieldTask *task, 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdStartScript_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdStartScript_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     return EVENT_CMD_HANDLER_RES_FINISH;
 }
@@ -8779,7 +8764,7 @@ static const DistWorldEventCmdHandler sStartScriptHandlers[] = {
     EventCmdStartScript_Finish
 };
 
-static int EventCmdSetDistortionWorldProgress_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetDistortionWorldProgress_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetDistortionWorldProgress *cmdParams = params;
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -8792,7 +8777,7 @@ static const DistWorldEventCmdHandler sSetDistortionWorldProgressHandlers[] = {
     EventCmdSetDistortionWorldProgress_Handle
 };
 
-static int EventCmdSetGiratinaAnimationFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetGiratinaAnimationFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsSetGiratinaAnimationFlag *cmdParams = params;
     VarsFlags *varsFlags = SaveData_GetVarsFlags(system->fieldSystem->saveData);
@@ -8805,7 +8790,7 @@ static const DistWorldEventCmdHandler sSetGiratinaAnimationFlagHandlers[] = {
     EventCmdSetGiratinaAnimationFlag_Handle
 };
 
-static int EventCmdSetPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdSetPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsPuzzleFlag *cmdParams = params;
     SetPersistedBoulderPuzzleFlag(system, cmdParams->flagIndex);
@@ -8817,7 +8802,7 @@ static const DistWorldEventCmdHandler sSetPuzzleFlagHandlers[] = {
     EventCmdSetPuzzleFlag_Handle
 };
 
-static int EventCmdClearPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdClearPuzzleFlag_Handle(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const CmdParamsPuzzleFlag *cmdParams = params;
     ClearPersistedBoulderPuzzleFlag(system, cmdParams->flagIndex);
@@ -8829,7 +8814,7 @@ static const DistWorldEventCmdHandler sClearPuzzleFlagHandlers[] = {
     EventCmdClearPuzzleFlag_Handle
 };
 
-static int EventCmdShowGiratinaShadow_Load(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaShadow_Load(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     const DistWorldGiratinaShadowTemplate *giratinaTemplate = params;
     LoadGiratinaShadowPropAnimation(system, giratinaTemplate);
@@ -8838,7 +8823,7 @@ static int EventCmdShowGiratinaShadow_Load(DistWorldSystem *system, FieldTask *t
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowGiratinaShadow_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaShadow_Finish(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     if (IsGiratinaShadowAnimationFinished(system) == TRUE) {
         FinishGiratinaShadowPropRenderer(system);
@@ -8883,13 +8868,13 @@ static void CmdRunDataPlayGiratinaArrival_UpdateSpritePalette(CmdRunDataPlayGira
 
 void DistWorld_ApplyGiratinaSpritePalette(FieldSystem *fieldSystem)
 {
-    DistWorldSystem *dwSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
+    DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
 
-    if (dwSystem->playingGiratinaArrival == TRUE) {
-        CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(dwSystem);
-        UnkStruct_ov5_021ED0A4 *v2 = sub_0206285C(dwSystem->fieldSystem->mapObjMan);
+    if (system->playingGiratinaArrival == TRUE) {
+        CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
+        UnkStruct_ov5_021ED0A4 *v2 = sub_0206285C(system->fieldSystem->mapObjMan);
         TextureResourceManager *texMgr = ov5_021EDCB0(v2);
-        TextureResource *texResource = TextureResourceManager_FindTextureResource(texMgr, 0xe6);
+        TextureResource *texResource = TextureResourceManager_FindTextureResource(texMgr, 0xE6);
         NNSGfdPlttKey paletteKey = TextureResource_GetPaletteKey(texResource);
         u32 paletteKeyAddr = NNS_GfdGetPlttKeyAddr(paletteKey);
 
@@ -8897,7 +8882,7 @@ void DistWorld_ApplyGiratinaSpritePalette(FieldSystem *fieldSystem)
     }
 }
 
-static int EventCmdPlayGiratinaArrival_InitMapObject(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_InitMapObject(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataPlayGiratinaArrival));
     runData->giratinaMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM, DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_GIRATINA);
@@ -8909,7 +8894,7 @@ static int EventCmdPlayGiratinaArrival_InitMapObject(DistWorldSystem *system, Fi
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     Billboard *billboard = ov5_021EB1A0(runData->giratinaMapObj);
@@ -8922,8 +8907,8 @@ static int EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system,
         runData->skyDarkness = SKY_BACKGROUND_MIN_DARKNESS;
         SetSkyBackgroundDarknessCalculationDisabled(system, TRUE);
 
-        system->skyKind = SKY_GIRATINA_ROOM_DARK;
-        Sound_PlayEffect(SEQ_SE_PL_GIRA_sseq);
+        system->skyType = SKY_GIRATINA_ROOM_DARK;
+        Sound_PlayEffect(SEQ_SE_PL_GIRA);
 
         *cmdState = EVENT_CMD_PLAY_GIRATINA_ARRIVAL_STATE_DESCEND;
         return EVENT_CMD_HANDLER_RES_LOOP;
@@ -8932,7 +8917,7 @@ static int EventCmdPlayGiratinaArrival_InitSpriteAndSky(DistWorldSystem *system,
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     runData->skyDarkness += GIRATINA_ROOM_PLAY_ARRIVAL_SKY_DARKNESS_DELTA;
@@ -8958,7 +8943,7 @@ static int EventCmdPlayGiratinaArrival_Descend(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_BrightenSprite(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_BrightenSprite(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     Billboard *billboard = ov5_021EB1A0(runData->giratinaMapObj);
@@ -8975,7 +8960,7 @@ static int EventCmdPlayGiratinaArrival_BrightenSprite(DistWorldSystem *system, F
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdPlayGiratinaArrival_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdPlayGiratinaArrival_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataPlayGiratinaArrival *runData = GetLoadedEventDataBuffer(system);
     runData->delay++;
@@ -8996,7 +8981,7 @@ static const DistWorldEventCmdHandler sPlayGiratinaArrivalHandlers[] = {
     [EVENT_CMD_PLAY_GIRATINA_ARRIVAL_STATE_WAIT] = EventCmdPlayGiratinaArrival_Wait
 };
 
-static int EventCmdShowUxieBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataShowUxieBoulderTuto));
     runData->uxieMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_B5F, DIST_WORLD_MAP_OBJECT_B5F_UXIE);
@@ -9008,7 +8993,7 @@ static int EventCmdShowUxieBoulderTuto_Init(DistWorldSystem *system, FieldTask *
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData;
     fx32 ascendYDelta = UXIE_BOULDER_TUTO_ASCEND_Y_DELTA;
@@ -9029,7 +9014,7 @@ static int EventCmdShowUxieBoulderTuto_Ascend(DistWorldSystem *system, FieldTask
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_MoveToBoulder(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_MoveToBoulder(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = GetLoadedEventDataBuffer(system);
     runData->uxieSpritePosOffset.z -= UXIE_BOULDER_TUTO_MOVE_TO_BOULDER_Z_DELTA;
@@ -9043,7 +9028,7 @@ static int EventCmdShowUxieBoulderTuto_MoveToBoulder(DistWorldSystem *system, Fi
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_Hover(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Hover(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData;
     fx32 yOffsets[UXIE_BOULDER_TUTO_HOVER_STEP_COUNT] = { 0, 2048, 4096, 8192, 16384, 24576, 28672, 32768 };
@@ -9070,7 +9055,7 @@ static int EventCmdShowUxieBoulderTuto_Hover(DistWorldSystem *system, FieldTask 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_MoveAway(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = GetLoadedEventDataBuffer(system);
     runData->uxieSpritePosOffset.z += UXIE_BOULDER_TUTO_MOVE_AWAY_Z_DELTA;
@@ -9084,7 +9069,7 @@ static int EventCmdShowUxieBoulderTuto_MoveAway(DistWorldSystem *system, FieldTa
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowUxieBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowUxieBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowUxieBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9126,7 +9111,7 @@ static const MapObjectAnimCmd sAzelfBoulderTutoAnimation[] = {
     { .movementAction = MOVEMENT_ACTION_END, .count = 0 }
 };
 
-static int EventCmdShowAzelfBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataShowAzelfBoulderTuto));
     runData->azelfMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_B5F, DIST_WORLD_MAP_OBJECT_B5F_AZELF);
@@ -9137,7 +9122,7 @@ static int EventCmdShowAzelfBoulderTuto_Init(DistWorldSystem *system, FieldTask 
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowAzelfBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData;
     fx32 ascendYDelta = AZELF_BOULDER_TUTO_ASCEND_Y_DELTA;
@@ -9159,7 +9144,7 @@ static int EventCmdShowAzelfBoulderTuto_Ascend(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowAzelfBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9173,7 +9158,7 @@ static int EventCmdShowAzelfBoulderTuto_WaitForAnimation(DistWorldSystem *system
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowAzelfBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowAzelfBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowAzelfBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9292,7 +9277,7 @@ static const MapObjectAnimCmd sMespritBoulderTutoAnimationPlayerBottom[] = {
     { .movementAction = MOVEMENT_ACTION_END, .count = 0 }
 };
 
-static int EventCmdShowMespritBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataShowAzelfBoulderTuto));
     runData->mespritMapObj = AddMapObjectWithLocalID(system, MAP_HEADER_DISTORTION_WORLD_B5F, DIST_WORLD_MAP_OBJECT_B5F_MESPRIT);
@@ -9303,7 +9288,7 @@ static int EventCmdShowMespritBoulderTuto_Init(DistWorldSystem *system, FieldTas
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowMespritBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_Ascend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData;
     fx32 ascendYDelta = MESPRIT_BOULDER_TUTO_ASCEND_Y_DELTA;
@@ -9340,7 +9325,7 @@ static int EventCmdShowMespritBoulderTuto_Ascend(DistWorldSystem *system, FieldT
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowMespritBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_WaitForAnimation(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9355,7 +9340,7 @@ static int EventCmdShowMespritBoulderTuto_WaitForAnimation(DistWorldSystem *syst
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdShowMespritBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowMespritBoulderTuto_Descend(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataShowMespritBoulderTuto *runData = GetLoadedEventDataBuffer(system);
 
@@ -9387,21 +9372,21 @@ static const DistWorldEventCmdHandler sShowMespritBoulderTutoHandlers[] = {
 
 const DistWorldCameraAngleTemplate sGiratinaRoomPlatformsShownCameraAngle = {
     .bounds = {
-        .startTileX = 0x0,
-        .startTileY = 0x0,
-        .startTileZ = 0x0,
-        .sizeX = 0x0,
-        .sizeY = 0x0,
-        .sizeZ = 0x0,
+        .startTileX = 0,
+        .startTileY = 0,
+        .startTileZ = 0,
+        .sizeX = 0,
+        .sizeY = 0,
+        .sizeZ = 0,
     },
-    .angleX = 0x10,
-    .angleY = 0x0,
-    .angleZ = 0x0,
+    .angleX = 16,
+    .angleY = 0,
+    .angleZ = 0,
     .playerDir = FACE_UP,
-    .transitionSteps = 0x14
+    .transitionSteps = 20
 };
 
-static int EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataGiratinaRoomPlatforms));
 
@@ -9414,7 +9399,7 @@ static int EventCmdShowGiratinaRoomPlatforms_DoCameraTransition(DistWorldSystem 
     return EVENT_CMD_HANDLER_RES_LOOP;
 }
 
-static int EventCmdShowGiratinaRoomPlatforms_ShowPlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdShowGiratinaRoomPlatforms_ShowPlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = GetLoadedEventDataBuffer(system);
 
@@ -9422,7 +9407,7 @@ static int EventCmdShowGiratinaRoomPlatforms_ShowPlatforms(DistWorldSystem *syst
 
     if (runData->delay <= 0) {
         runData->delay = GIRATINA_ROOM_SHOW_PLATFORMS_DELAY;
-        Sound_StopEffect(SEQ_SE_PL_SYUWA3_sseq, 0);
+        Sound_StopEffect(SEQ_SE_PL_SYUWA3, 0);
         ShowGhostPropGroup(system, runData->ghostPropGroup);
         runData->ghostPropGroup++;
 
@@ -9439,7 +9424,7 @@ static const DistWorldEventCmdHandler sShowGiratinaRoomPlatformsHandlers[] = {
     [EVENT_CMD_SHOW_GIRATINA_ROOM_PLATFORMS_STATE_SHOW_PLATFORMS] = EventCmdShowGiratinaRoomPlatforms_ShowPlatforms
 };
 
-static int EventCmdHideGiratinaRoomPlatforms_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdHideGiratinaRoomPlatforms_Init(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = ResetLoadedEventDataBuffer(system, sizeof(CmdRunDataGiratinaRoomPlatforms));
     runData->delay = GIRATINA_ROOM_HIDE_PLATFORMS_INITIAL_DELAY;
@@ -9449,7 +9434,7 @@ static int EventCmdHideGiratinaRoomPlatforms_Init(DistWorldSystem *system, Field
     return EVENT_CMD_HANDLER_RES_LOOP;
 }
 
-static int EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = GetLoadedEventDataBuffer(system);
 
@@ -9458,7 +9443,7 @@ static int EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *syst
     if (runData->delay <= 0) {
         if (runData->ghostPropGroup >= GIRATINA_ROOM_PLATFORMS_FIRST_GHOST_PROP_GROUP) {
             runData->delay = GIRATINA_ROOM_HIDE_PLATFORMS_DELAY;
-            Sound_StopEffect(SEQ_SE_PL_SYUWA3_sseq, 0);
+            Sound_StopEffect(SEQ_SE_PL_SYUWA3, 0);
             HideGhostPropGroup(system, runData->ghostPropGroup);
             runData->ghostPropGroup--;
         } else {
@@ -9470,7 +9455,7 @@ static int EventCmdHideGiratinaRoomPlatforms_HidePlatforms(DistWorldSystem *syst
     return EVENT_CMD_HANDLER_RES_CONTINUE;
 }
 
-static int EventCmdHideGiratinaRoomPlatforms_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
+static enum EventCmdHandlerResult EventCmdHideGiratinaRoomPlatforms_Wait(DistWorldSystem *system, FieldTask *task, u16 *cmdState, const void *params)
 {
     CmdRunDataGiratinaRoomPlatforms *runData = GetLoadedEventDataBuffer(system);
 
@@ -9504,9 +9489,9 @@ static BOOL DistWorldBounds_AreCoordinatesInBounds(int tileX, int tileY, int til
     return FALSE;
 }
 
-static int CalculateCameraAngleDelta(u16 currentAngleComponent, u16 targetAngleComponent)
+static int CalculateCameraAngleDelta(u16 currAngleComponent, u16 targetAngleComponent)
 {
-    int angleComponentDelta = (s16)targetAngleComponent - (s16)currentAngleComponent;
+    int angleComponentDelta = (s16)targetAngleComponent - (s16)currAngleComponent;
     int fixedAngleComponentDelta = angleComponentDelta;
 
     if (fixedAngleComponentDelta < 0) {
@@ -9516,7 +9501,7 @@ static int CalculateCameraAngleDelta(u16 currentAngleComponent, u16 targetAngleC
     if (fixedAngleComponentDelta > S16_SIGN_MASK) {
         fixedAngleComponentDelta = (fixedAngleComponentDelta + S16_SIGN_MASK) % S16_SIGN_MASK;
 
-        if (currentAngleComponent < targetAngleComponent) {
+        if (currAngleComponent < targetAngleComponent) {
             fixedAngleComponentDelta = -fixedAngleComponentDelta;
         }
 
@@ -9545,10 +9530,10 @@ static void ApplyRotationToTargetFx32(fx32 *target, fx32 angle)
 
     if (*target < 0) {
         do {
-            *target += FX32_ONE * 360;
+            *target += FX32_CONST(360);
         } while (*target < 0);
     } else {
-        *target %= FX32_ONE * 360;
+        *target %= FX32_CONST(360);
     }
 }
 
@@ -9592,21 +9577,21 @@ BOOL DistWorld_IsValidTileOnCurrentFloatingPlatform(FieldSystem *fieldSystem, in
     return TRUE;
 }
 
-BOOL DistWorld_AreCoordsValidOnCurrentFloatingPlatformKind(FieldSystem *fieldSystem, int tileX, int tileY, int tileZ)
+BOOL DistWorld_AreCoordsValidOnCurrentFloatingPlatformType(FieldSystem *fieldSystem, int tileX, int tileY, int tileZ)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-    s16 floatingPlatformKind = GetCurrentFloatingPlatformKind(system);
+    s16 floatingPlatformType = GetCurrentFloatingPlatformType(system);
 
-    return HasFloatingPlatformAtCoords(system, tileX, tileY, tileZ, floatingPlatformKind);
+    return HasFloatingPlatformAtCoords(system, tileX, tileY, tileZ, floatingPlatformType);
 }
 
 void DistWorld_FindAndPrepareNewCurrentFloatingPlatform(FieldSystem *fieldSystem, int tileX, int tileY, int tileZ)
 {
     DistWorldSystem *system = fieldSystem->unk_04->dynamicMapFeaturesData;
-    s16 floatingPlatformKind = GetCurrentFloatingPlatformKind(system);
+    s16 floatingPlatformType = GetCurrentFloatingPlatformType(system);
 
-    if (HasFloatingPlatformAtCoords(system, tileX, tileY, tileZ, floatingPlatformKind) == TRUE) {
-        FindAndPrepareNewCurrentFloatingPlatform(system, tileX, tileY, tileZ, floatingPlatformKind);
+    if (HasFloatingPlatformAtCoords(system, tileX, tileY, tileZ, floatingPlatformType) == TRUE) {
+        FindAndPrepareNewCurrentFloatingPlatform(system, tileX, tileY, tileZ, floatingPlatformType);
         return;
     }
 
@@ -9634,7 +9619,7 @@ BOOL DistWorld_GetTileBehaviorOnCurrentFloatingPlatform(FieldSystem *fieldSystem
     return TRUE;
 }
 
-void DistWorld_LoadFloorOffsets(int mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
+void DistWorld_LoadFloorOffsets(enum MapHeaderID mapHeaderID, int *offsetTileX, int *offsetAltitude, int *offsetTileZ)
 {
     DistWorldMapInfoFile file;
     NARC *narc = NARC_ctor(NARC_INDEX_FIELDDATA__TORNWORLD__TW_ARC, HEAP_ID_FIELD1);
@@ -9650,19 +9635,19 @@ static u32 DistWorldSystem_GetMapHeaderID(DistWorldSystem *system)
     return system->fieldSystem->location->mapHeaderID;
 }
 
-static enum AvatarDistortionState GetAvatarDistortionStateForFloatingPlatformKind(u32 platformKind)
+static enum AvatarDistortionState GetAvatarDistortionStateForFloatingPlatformType(u32 platformType)
 {
-    switch (platformKind) {
-    case FLOATING_PLATFORM_KIND_FLOOR:
+    switch (platformType) {
+    case FLOATING_PLATFORM_TYPE_FLOOR:
         return AVATAR_DISTORTION_STATE_FLOOR;
 
-    case FLOATING_PLATFORM_KIND_WEST_WALL:
+    case FLOATING_PLATFORM_TYPE_WEST_WALL:
         return AVATAR_DISTORTION_STATE_WEST_WALL;
 
-    case FLOATING_PLATFORM_KIND_EAST_WALL:
+    case FLOATING_PLATFORM_TYPE_EAST_WALL:
         return AVATAR_DISTORTION_STATE_EAST_WALL;
 
-    case FLOATING_PLATFORM_KIND_CEILING:
+    case FLOATING_PLATFORM_TYPE_CEILING:
         return AVATAR_DISTORTION_STATE_CEILING;
     }
 
@@ -9766,22 +9751,22 @@ static void SetMapObjectPos(MapObject *mapObj, const VecFx32 *pos)
 }
 
 static const fx32 sFloatingPlatformJumpOffsets[MAP_OBJECT_TILE_SIZE / FX32_ONE] = {
-    4 * FX32_ONE,
-    6 * FX32_ONE,
-    8 * FX32_ONE,
-    10 * FX32_ONE,
-    11 * FX32_ONE,
-    12 * FX32_ONE,
-    12 * FX32_ONE,
-    12 * FX32_ONE,
-    11 * FX32_ONE,
-    10 * FX32_ONE,
-    9 * FX32_ONE,
-    8 * FX32_ONE,
-    6 * FX32_ONE,
-    4 * FX32_ONE,
-    0 * FX32_ONE,
-    0 * FX32_ONE
+    FX32_CONST(4),
+    FX32_CONST(6),
+    FX32_CONST(8),
+    FX32_CONST(10),
+    FX32_CONST(11),
+    FX32_CONST(12),
+    FX32_CONST(12),
+    FX32_CONST(12),
+    FX32_CONST(11),
+    FX32_CONST(10),
+    FX32_CONST(9),
+    FX32_CONST(8),
+    FX32_CONST(6),
+    FX32_CONST(4),
+    FX32_CONST(0),
+    FX32_CONST(0)
 };
 
 static const FloatingPlatformJumpPointHandler sFloatingPlatformJumpPointHandlers[1] = {
@@ -9789,368 +9774,366 @@ static const FloatingPlatformJumpPointHandler sFloatingPlatformJumpPointHandlers
 };
 
 static const int sSkyCloudsCharNARCIndexes[SKY_CLOUD_RESOURCE_COUNT] = {
-    0x4,
-    0x7,
-    0xA,
-    0xD,
-    0x10,
-    0x13,
-    0x16
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22
 };
 
 static const int sSkyCloudsCellNARCIndexes[SKY_CLOUD_RESOURCE_COUNT] = {
-    0x3,
-    0x6,
-    0x9,
-    0xC,
-    0xF,
-    0x12,
-    0x15
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21
 };
 
 static const int sSkyCloudsAnimNARCIndexes[SKY_CLOUD_RESOURCE_COUNT] = {
-    0x5,
-    0x8,
-    0xB,
-    0xE,
-    0x11,
-    0x14,
-    0x17
+    5,
+    8,
+    11,
+    14,
+    17,
+    20,
+    23
 };
 
 static const int sSkyCloudsPlttNARCIndexes[1] = {
-    0x18
+    24
 };
 
 static const DistWorldSkyCloudResourceIDs sSkyCloudsResIDs[SKY_CLOUD_RESOURCE_COUNT] = {
-    { .charResID = 0x0, .plttResID = 0x0, .cellResID = 0x0, .animResID = 0x0 },
-    { .charResID = 0x1, .plttResID = 0x0, .cellResID = 0x1, .animResID = 0x1 },
-    { .charResID = 0x2, .plttResID = 0x0, .cellResID = 0x2, .animResID = 0x2 },
-    { .charResID = 0x3, .plttResID = 0x0, .cellResID = 0x3, .animResID = 0x3 },
-    { .charResID = 0x4, .plttResID = 0x0, .cellResID = 0x4, .animResID = 0x4 },
-    { .charResID = 0x5, .plttResID = 0x0, .cellResID = 0x5, .animResID = 0x5 },
-    { .charResID = 0x6, .plttResID = 0x0, .cellResID = 0x6, .animResID = 0x6 }
+    { .charResID = 0, .plttResID = 0, .cellResID = 0, .animResID = 0 },
+    { .charResID = 1, .plttResID = 0, .cellResID = 1, .animResID = 1 },
+    { .charResID = 2, .plttResID = 0, .cellResID = 2, .animResID = 2 },
+    { .charResID = 3, .plttResID = 0, .cellResID = 3, .animResID = 3 },
+    { .charResID = 4, .plttResID = 0, .cellResID = 4, .animResID = 4 },
+    { .charResID = 5, .plttResID = 0, .cellResID = 5, .animResID = 5 },
+    { .charResID = 6, .plttResID = 0, .cellResID = 6, .animResID = 6 }
 };
 
 static const DistWorldSkyCloudTemplate sSkyCloudsTemplates[SKY_CLOUD_COUNT] = {
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
-        .initialRotAngle = FX32_ONE * 0,
-        .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .resIDsIndex = 6,
+        .group = 3,
+        .initialRotAngle = FX32_CONST(0),
+        .rotAngleOffset = FX32_CONST(135),
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
-        .initialRotAngle = FX32_ONE * 180,
-        .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .resIDsIndex = 6,
+        .group = 3,
+        .initialRotAngle = FX32_CONST(180),
+        .rotAngleOffset = FX32_CONST(135),
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
-        .initialRotAngle = FX32_ONE * 90,
-        .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .resIDsIndex = 6,
+        .group = 3,
+        .initialRotAngle = FX32_CONST(90),
+        .rotAngleOffset = FX32_CONST(135),
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
-        .resIDsIndex = 0x6,
-        .group = 0x3,
-        .initialRotAngle = FX32_ONE * 270,
-        .rotAngleOffset = FX32_ONE * 135,
-        .distToCenter = 0x68,
+        .resIDsIndex = 6,
+        .group = 3,
+        .initialRotAngle = FX32_CONST(270),
+        .rotAngleOffset = FX32_CONST(135),
+        .distToCenter = 104,
         .baseRotAngleDelta = FX32_CONST(1.25),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 108, 0x0 },
-        .scale = { FX32_ONE * 2, FX32_ONE * 2, FX32_ONE * 2 },
+        .basePos = { FX32_CONST(128), FX32_CONST(108), 0 },
+        .scale = { FX32_CONST(2), FX32_CONST(2), FX32_CONST(2) },
     },
     {
-        .resIDsIndex = 0x1,
-        .group = 0x2,
-        .initialRotAngle = FX32_ONE * 0,
-        .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x3C,
+        .resIDsIndex = 1,
+        .group = 2,
+        .initialRotAngle = FX32_CONST(0),
+        .rotAngleOffset = FX32_CONST(90),
+        .distToCenter = 60,
         .baseRotAngleDelta = FX32_CONST(1),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x2,
-        .group = 0x2,
-        .initialRotAngle = FX32_ONE * 180,
-        .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x3C,
+        .resIDsIndex = 2,
+        .group = 2,
+        .initialRotAngle = FX32_CONST(180),
+        .rotAngleOffset = FX32_CONST(90),
+        .distToCenter = 60,
         .baseRotAngleDelta = FX32_CONST(1),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x3,
-        .group = 0x1,
-        .initialRotAngle = FX32_ONE * 315,
-        .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x2A,
+        .resIDsIndex = 3,
+        .group = 1,
+        .initialRotAngle = FX32_CONST(315),
+        .rotAngleOffset = FX32_CONST(90),
+        .distToCenter = 42,
         .baseRotAngleDelta = FX32_CONST(0.75),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x4,
-        .group = 0x1,
-        .initialRotAngle = FX32_ONE * 135,
-        .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x2A,
+        .resIDsIndex = 4,
+        .group = 1,
+        .initialRotAngle = FX32_CONST(135),
+        .rotAngleOffset = FX32_CONST(90),
+        .distToCenter = 42,
         .baseRotAngleDelta = FX32_CONST(0.75),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     },
     {
-        .resIDsIndex = 0x5,
-        .group = 0x0,
-        .initialRotAngle = FX32_ONE * 0,
-        .rotAngleOffset = FX32_ONE * 90,
-        .distToCenter = 0x0,
+        .resIDsIndex = 5,
+        .group = 0,
+        .initialRotAngle = FX32_CONST(0),
+        .rotAngleOffset = FX32_CONST(90),
+        .distToCenter = 0,
         .baseRotAngleDelta = FX32_CONST(0.5),
-        .basePos = { FX32_ONE * 128, FX32_ONE * 128, 0x0 },
+        .basePos = { FX32_CONST(128), FX32_CONST(128), 0 },
         .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
     }
 };
 
-static const fx32 sSkyCloudsRotAngleDeltas[SKY_KIND_COUNT][SKY_CLOUD_GROUP_COUNT] = {
+static const fx32 sSkyCloudsRotAngleDeltas[SKY_TYPE_COUNT][SKY_CLOUD_GROUP_COUNT] = {
     { FX32_CONST(0), FX32_CONST(0), FX32_CONST(0), FX32_CONST(0) },
     { FX32_CONST(0.5), FX32_CONST(1.5), FX32_CONST(3), FX32_CONST(5) },
     { FX32_CONST(-2), FX32_CONST(-4.5), FX32_CONST(-7), FX32_CONST(-12.5) },
 };
 
-static const u32 sProp3DModelNARCIndexByKind[PROP_KIND_COUNT] = {
-    [PROP_KIND_SMALL_PLATFORM] = distortion_world_small_platform_nsbmd,
-    [PROP_KIND_FLOATING_BLUE_ROCK] = distortion_world_floating_blue_rock_nsbmd,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1] = distortion_world_medium_elevator_platform_1_nsbmd,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2] = distortion_world_medium_elevator_platform_2_nsbmd,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW] = distortion_world_medium_elevator_platform_sw_nsbmd,
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_1] = distortion_world_medium_moving_platform_1_nsbmd,
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_2] = distortion_world_medium_moving_platform_2_nsbmd,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3] = distortion_world_medium_elevator_platform_3_nsbmd,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_1] = distortion_world_large_elevator_platform_1_nsbmd,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4] = distortion_world_medium_elevator_platform_4_nsbmd,
-    [PROP_KIND_HORIZONTAL_PLATFORM_1] = distortion_world_horizontal_platform_1_nsbmd,
-    [PROP_KIND_VERTICAL_PLATFORM_1] = distortion_world_vertical_platform_1_nsbmd,
-    [PROP_KIND_VERTICAL_PLATFORM_2] = distortion_world_vertical_platform_2_nsbmd,
-    [PROP_KIND_HORIZONTAL_PLATFORM_2] = distortion_world_horizontal_platform_2_nsbmd,
-    [PROP_KIND_ROTATED_PLATFORM_EAST] = distortion_world_rotated_platform_east_nsbmd,
-    [PROP_KIND_ROTATED_PLATFORM_WEST] = distortion_world_rotated_platform_west_nsbmd,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_2] = distortion_world_large_elevator_platform_2_nsbmd,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_3] = distortion_world_large_elevator_platform_3_nsbmd,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_4] = distortion_world_large_elevator_platform_4_nsbmd,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5] = distortion_world_medium_elevator_platform_5_nsbmd,
-    [PROP_KIND_GIRATINA_SHADOW] = distortion_world_giratina_shadow_nsbmd,
-    [PROP_KIND_WATERFALL] = distortion_world_waterfall_nsbmd,
-    [PROP_KIND_LAND_VINE_FLOWER] = distortion_world_land_vine_flower_nsbmd,
-    [PROP_KIND_LAND_ROCK] = distortion_world_land_rock_nsbmd,
-    [PROP_KIND_PORTAL] = distortion_world_portal_nsbmd
+static const u32 sProp3DModelNARCIndexByType[PROP_TYPE_COUNT] = {
+    [PROP_TYPE_SMALL_PLATFORM] = distortion_world_small_platform_nsbmd,
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = distortion_world_floating_blue_rock_nsbmd,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = distortion_world_medium_elevator_platform_1_nsbmd,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = distortion_world_medium_elevator_platform_2_nsbmd,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = distortion_world_medium_elevator_platform_sw_nsbmd,
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = distortion_world_medium_moving_platform_1_nsbmd,
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = distortion_world_medium_moving_platform_2_nsbmd,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = distortion_world_medium_elevator_platform_3_nsbmd,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = distortion_world_large_elevator_platform_1_nsbmd,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = distortion_world_medium_elevator_platform_4_nsbmd,
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = distortion_world_horizontal_platform_1_nsbmd,
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = distortion_world_vertical_platform_1_nsbmd,
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = distortion_world_vertical_platform_2_nsbmd,
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = distortion_world_horizontal_platform_2_nsbmd,
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = distortion_world_rotated_platform_east_nsbmd,
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = distortion_world_rotated_platform_west_nsbmd,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = distortion_world_large_elevator_platform_2_nsbmd,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = distortion_world_large_elevator_platform_3_nsbmd,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = distortion_world_large_elevator_platform_4_nsbmd,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = distortion_world_medium_elevator_platform_5_nsbmd,
+    [PROP_TYPE_GIRATINA_SHADOW] = distortion_world_giratina_shadow_nsbmd,
+    [PROP_TYPE_WATERFALL] = distortion_world_waterfall_nsbmd,
+    [PROP_TYPE_LAND_VINE_FLOWER] = distortion_world_land_vine_flower_nsbmd,
+    [PROP_TYPE_LAND_ROCK] = distortion_world_land_rock_nsbmd,
+    [PROP_TYPE_PORTAL] = distortion_world_portal_nsbmd
 };
 
-static const u32 sPropAnimSetNARCIndexByKind[PROP_ANIM_KIND_COUNT] = {
-    [PROP_ANIM_KIND_GIRATINA_SHADOW] = distortion_world_giratina_shadow_nsbta,
-    [PROP_ANIM_KIND_LAND_VINE_FLOWER] = distortion_world_land_vine_flower_nsbca,
-    [PROP_ANIM_KIND_LAND_ROCK] = distortion_world_land_rock_nsbca,
-    [PROP_ANIM_KIND_WATERFALL] = distortion_world_waterfall_nsbta,
-    [PROP_ANIM_KIND_PORTAL] = distortion_world_portal_nsbca
+static const u32 sPropAnimSetNARCIndexByType[PROP_ANIM_TYPE_COUNT] = {
+    [PROP_ANIM_TYPE_GIRATINA_SHADOW] = distortion_world_giratina_shadow_nsbta,
+    [PROP_ANIM_TYPE_LAND_VINE_FLOWER] = distortion_world_land_vine_flower_nsbca,
+    [PROP_ANIM_TYPE_LAND_ROCK] = distortion_world_land_rock_nsbca,
+    [PROP_ANIM_TYPE_WATERFALL] = distortion_world_waterfall_nsbta,
+    [PROP_ANIM_TYPE_PORTAL] = distortion_world_portal_nsbca
 };
 
-// clang-format off
-static const DistWorldPropAnimInfo sPropAnimInfoByKind[PROP_KIND_COUNT] = {
-    [PROP_KIND_SMALL_PLATFORM] = {
-        .propKind = PROP_KIND_SMALL_PLATFORM,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+static const DistWorldPropAnimInfo sPropAnimInfoByType[PROP_TYPE_COUNT] = {
+    [PROP_TYPE_SMALL_PLATFORM] = {
+        .propType = PROP_TYPE_SMALL_PLATFORM,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_FLOATING_BLUE_ROCK] = {
-        .propKind = PROP_KIND_FLOATING_BLUE_ROCK,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = {
+        .propType = PROP_TYPE_FLOATING_BLUE_ROCK,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1] = {
-        .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = {
+        .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2] = {
-        .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = {
+        .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW] = {
-        .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = {
+        .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_1] = {
-        .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = {
+        .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_2] = {
-        .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = {
+        .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3] = {
-        .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = {
+        .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_1] = {
-        .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_1,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = {
+        .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4] = {
-        .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = {
+        .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_HORIZONTAL_PLATFORM_1] = {
-        .propKind = PROP_KIND_HORIZONTAL_PLATFORM_1,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = {
+        .propType = PROP_TYPE_HORIZONTAL_PLATFORM_1,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_VERTICAL_PLATFORM_1] = {
-        .propKind = PROP_KIND_VERTICAL_PLATFORM_1,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = {
+        .propType = PROP_TYPE_VERTICAL_PLATFORM_1,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_VERTICAL_PLATFORM_2] = {
-        .propKind = PROP_KIND_VERTICAL_PLATFORM_2,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = {
+        .propType = PROP_TYPE_VERTICAL_PLATFORM_2,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_HORIZONTAL_PLATFORM_2] = {
-        .propKind = PROP_KIND_HORIZONTAL_PLATFORM_2,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = {
+        .propType = PROP_TYPE_HORIZONTAL_PLATFORM_2,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_ROTATED_PLATFORM_EAST] = {
-        .propKind = PROP_KIND_ROTATED_PLATFORM_EAST,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = {
+        .propType = PROP_TYPE_ROTATED_PLATFORM_EAST,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_ROTATED_PLATFORM_WEST] = {
-        .propKind = PROP_KIND_ROTATED_PLATFORM_WEST,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = {
+        .propType = PROP_TYPE_ROTATED_PLATFORM_WEST,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_2] = {
-        .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_2,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = {
+        .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_3] = {
-        .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_3,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = {
+        .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_4] = {
-        .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_4,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = {
+        .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5] = {
-        .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5,
-        .animKind = PROP_ANIM_KIND_INVALID,
-        .isStatic = TRUE
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = {
+        .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
+        .animType = PROP_ANIM_TYPE_INVALID,
+        .isStatic = TRUE,
     },
-    [PROP_KIND_GIRATINA_SHADOW] = {
-        .propKind = PROP_KIND_GIRATINA_SHADOW,
-        .animKind = PROP_ANIM_KIND_GIRATINA_SHADOW,
-        .isStatic = FALSE
+    [PROP_TYPE_GIRATINA_SHADOW] = {
+        .propType = PROP_TYPE_GIRATINA_SHADOW,
+        .animType = PROP_ANIM_TYPE_GIRATINA_SHADOW,
+        .isStatic = FALSE,
     },
-    [PROP_KIND_WATERFALL] = {
-        .propKind = PROP_KIND_WATERFALL,
-        .animKind = PROP_ANIM_KIND_WATERFALL,
-        .isStatic = FALSE
+    [PROP_TYPE_WATERFALL] = {
+        .propType = PROP_TYPE_WATERFALL,
+        .animType = PROP_ANIM_TYPE_WATERFALL,
+        .isStatic = FALSE,
     },
-    [PROP_KIND_LAND_VINE_FLOWER] = {
-        .propKind = PROP_KIND_LAND_VINE_FLOWER,
-        .animKind = PROP_ANIM_KIND_LAND_VINE_FLOWER,
-        .isStatic = FALSE
+    [PROP_TYPE_LAND_VINE_FLOWER] = {
+        .propType = PROP_TYPE_LAND_VINE_FLOWER,
+        .animType = PROP_ANIM_TYPE_LAND_VINE_FLOWER,
+        .isStatic = FALSE,
     },
-    [PROP_KIND_LAND_ROCK] = {
-        .propKind = PROP_KIND_LAND_ROCK,
-        .animKind = PROP_ANIM_KIND_LAND_ROCK,
-        .isStatic = FALSE
+    [PROP_TYPE_LAND_ROCK] = {
+        .propType = PROP_TYPE_LAND_ROCK,
+        .animType = PROP_ANIM_TYPE_LAND_ROCK,
+        .isStatic = FALSE,
     },
-    [PROP_KIND_PORTAL] = {
-        .propKind = PROP_KIND_PORTAL,
-        .animKind = PROP_ANIM_KIND_PORTAL,
-        .isStatic = FALSE
+    [PROP_TYPE_PORTAL] = {
+        .propType = PROP_TYPE_PORTAL,
+        .animType = PROP_ANIM_TYPE_PORTAL,
+        .isStatic = FALSE,
     }
 };
-// clang-format on
 
-static const VecFx32 sPropInitialPosOffsetByKind[PROP_KIND_COUNT] = {
-    [PROP_KIND_SMALL_PLATFORM] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_FLOATING_BLUE_ROCK] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_1] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 8 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_HORIZONTAL_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_VERTICAL_PLATFORM_1] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_VERTICAL_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_HORIZONTAL_PLATFORM_2] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_ROTATED_PLATFORM_EAST] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_ROTATED_PLATFORM_WEST] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_2] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 8 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_3] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_4] = { 0 + -FX32_ONE * 8, -FX32_ONE * 25, -FX32_ONE * 6 + FX32_ONE * 16 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5] = { 0x0, -FX32_ONE * 25, -FX32_ONE * 6 },
-    [PROP_KIND_GIRATINA_SHADOW] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_KIND_WATERFALL] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_KIND_LAND_VINE_FLOWER] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_KIND_LAND_ROCK] = { 0x0, -FX32_ONE * 32, -FX32_ONE * 6 },
-    [PROP_KIND_PORTAL] = { 0x0, -FX32_ONE * 14, FX32_ONE * 8 }
+static const VecFx32 sPropInitialPosOffsetByType[PROP_TYPE_COUNT] = {
+    [PROP_TYPE_SMALL_PLATFORM] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = { 0 + FX32_CONST(-8), FX32_CONST(-25), FX32_CONST(-6) + FX32_CONST(8) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = { 0 + FX32_CONST(-8), FX32_CONST(-25), FX32_CONST(-6) + FX32_CONST(8) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = { 0 + FX32_CONST(-8), FX32_CONST(-25), FX32_CONST(-6) + FX32_CONST(16) },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = { 0, FX32_CONST(-25), FX32_CONST(-6) },
+    [PROP_TYPE_GIRATINA_SHADOW] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_WATERFALL] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_LAND_VINE_FLOWER] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_LAND_ROCK] = { 0, FX32_CONST(-32), FX32_CONST(-6) },
+    [PROP_TYPE_PORTAL] = { 0, FX32_CONST(-14), FX32_CONST(8) }
 };
 
-static const VecFx32 sPropScaleByKind[PROP_KIND_COUNT] = {
-    [PROP_KIND_SMALL_PLATFORM] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_FLOATING_BLUE_ROCK] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_HORIZONTAL_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_VERTICAL_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_VERTICAL_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_HORIZONTAL_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_ROTATED_PLATFORM_EAST] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_ROTATED_PLATFORM_WEST] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_3] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_4] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_GIRATINA_SHADOW] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_WATERFALL] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
-    [PROP_KIND_LAND_VINE_FLOWER] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 8 },
-    [PROP_KIND_LAND_ROCK] = { 0x0, 0x0, 0x0 },
-    [PROP_KIND_PORTAL] = { 0x0, 0x0, 0x0 }
+static const VecFx32 sPropScaleByType[PROP_TYPE_COUNT] = {
+    [PROP_TYPE_SMALL_PLATFORM] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_GIRATINA_SHADOW] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_WATERFALL] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4 },
+    [PROP_TYPE_LAND_VINE_FLOWER] = { FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 4, FX32_ONE + 0x100 * 8 },
+    [PROP_TYPE_LAND_ROCK] = { 0, 0, 0 },
+    [PROP_TYPE_PORTAL] = { 0, 0, 0 }
 };
 
 static const OverworldAnimManagerFuncs sPlatformPropAnimFuncs = {
@@ -10169,98 +10152,96 @@ static const OverworldAnimManagerFuncs sObstaclePropAnimFuncs = {
     DistWorldObstacleProp_AnimRender
 };
 
-static const OverworldAnimManagerFuncs *const sPropAnimFuncsByKind[PROP_KIND_COUNT] = {
-    [PROP_KIND_SMALL_PLATFORM] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_FLOATING_BLUE_ROCK] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_1] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_MOVING_PLATFORM_2] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_3] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_1] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_HORIZONTAL_PLATFORM_1] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_VERTICAL_PLATFORM_1] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_VERTICAL_PLATFORM_2] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_HORIZONTAL_PLATFORM_2] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_ROTATED_PLATFORM_EAST] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_ROTATED_PLATFORM_WEST] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_2] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_3] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_LARGE_ELEVATOR_PLATFORM_4] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5] = &sPlatformPropAnimFuncs,
-    [PROP_KIND_GIRATINA_SHADOW] = &sGiratinaShadowPropAnimFuncs,
-    [PROP_KIND_WATERFALL] = &sSimplePropAnimFuncs,
-    [PROP_KIND_LAND_VINE_FLOWER] = &sObstaclePropAnimFuncs,
-    [PROP_KIND_LAND_ROCK] = &sObstaclePropAnimFuncs,
-    [PROP_KIND_PORTAL] = &sSimplePropAnimFuncs
+static const OverworldAnimManagerFuncs *const sPropAnimFuncsByType[PROP_TYPE_COUNT] = {
+    [PROP_TYPE_SMALL_PLATFORM] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_FLOATING_BLUE_ROCK] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_1] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_MOVING_PLATFORM_2] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_3] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_HORIZONTAL_PLATFORM_1] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_VERTICAL_PLATFORM_1] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_VERTICAL_PLATFORM_2] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_HORIZONTAL_PLATFORM_2] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_ROTATED_PLATFORM_EAST] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_ROTATED_PLATFORM_WEST] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_3] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5] = &sPlatformPropAnimFuncs,
+    [PROP_TYPE_GIRATINA_SHADOW] = &sGiratinaShadowPropAnimFuncs,
+    [PROP_TYPE_WATERFALL] = &sSimplePropAnimFuncs,
+    [PROP_TYPE_LAND_VINE_FLOWER] = &sObstaclePropAnimFuncs,
+    [PROP_TYPE_LAND_ROCK] = &sObstaclePropAnimFuncs,
+    [PROP_TYPE_PORTAL] = &sSimplePropAnimFuncs
 };
 
-// clang-format off
 static const DistWorldMapConnections sDistWorldMapConnectionList[DISTORTION_WORLD_MAP_COUNT] = {
     {
         .prevID = MAP_HEADER_INVALID,
         .currID = MAP_HEADER_DISTORTION_WORLD_1F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B1F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B1F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_1F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B1F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B2F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B2F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B1F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B2F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B3F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B3F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B2F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B3F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B4F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B4F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B3F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B4F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B5F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B5F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B4F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B5F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B6F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B6F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B5F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B6F,
-        .nextID = MAP_HEADER_DISTORTION_WORLD_B7F
+        .nextID = MAP_HEADER_DISTORTION_WORLD_B7F,
     },
     {
         .prevID = MAP_HEADER_DISTORTION_WORLD_B6F,
         .currID = MAP_HEADER_DISTORTION_WORLD_B7F,
-        .nextID = MAP_HEADER_INVALID
+        .nextID = MAP_HEADER_INVALID,
     },
     {
         .prevID = MAP_HEADER_INVALID,
         .currID = MAP_HEADER_DISTORTION_WORLD_TURNBACK_CAVE_ROOM,
-        .nextID = MAP_HEADER_INVALID
+        .nextID = MAP_HEADER_INVALID,
     },
     {
         .prevID = MAP_HEADER_INVALID,
         .currID = MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM,
-        .nextID = MAP_HEADER_INVALID
-     }
+        .nextID = MAP_HEADER_INVALID,
+    }
 };
-// clang-format on
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplate1F_1 = {
-    .index = 0x0,
-    .tileX = 0x28,
-    .tileY = 0x121,
-    .tileZ = 0x36,
-    .elevatorPathIndex = 0x0,
+    .index = 0,
+    .tileX = 40,
+    .tileY = 289,
+    .tileZ = 54,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
@@ -10270,26 +10251,26 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplates1F[] =
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB1F_1 = {
-    .index = 0x0,
-    .tileX = 0x28,
-    .tileY = 0x101,
-    .tileZ = 0x36,
-    .elevatorPathIndex = 0x1,
+    .index = 0,
+    .tileX = 40,
+    .tileY = 257,
+    .tileZ = 54,
+    .elevatorPathIndex = 1,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B1F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB1F_2 = {
-    .index = 0x1,
-    .tileX = 0x21,
-    .tileY = 0x101,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x2,
+    .index = 1,
+    .tileX = 33,
+    .tileY = 257,
+    .tileZ = 45,
+    .elevatorPathIndex = 2,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
@@ -10300,218 +10281,218 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB1F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_1 = {
-    .index = 0x0,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x3,
+    .index = 0,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 45,
+    .elevatorPathIndex = 3,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B2F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_2 = {
-    .index = 0x1,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x26,
-    .elevatorPathIndex = 0x0,
+    .index = 1,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 38,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_3 = {
-    .index = 0x2,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x17,
-    .elevatorPathIndex = 0x0,
+    .index = 2,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 23,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_4 = {
-    .index = 0x3,
-    .tileX = 0x21,
-    .tileY = 0xE1,
-    .tileZ = 0x8,
-    .elevatorPathIndex = 0x0,
+    .index = 3,
+    .tileX = 33,
+    .tileY = 225,
+    .tileZ = 8,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_5 = {
-    .index = 0x4,
-    .tileX = 0x31,
-    .tileY = 0xE1,
-    .tileZ = 0x8,
-    .elevatorPathIndex = 0x0,
+    .index = 4,
+    .tileX = 49,
+    .tileY = 225,
+    .tileZ = 8,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_6 = {
-    .index = 0x5,
-    .tileX = 0x38,
-    .tileY = 0xE1,
-    .tileZ = 0x8,
-    .elevatorPathIndex = 0x0,
+    .index = 5,
+    .tileX = 56,
+    .tileY = 225,
+    .tileZ = 8,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_7 = {
-    .index = 0x6,
-    .tileX = 0x31,
-    .tileY = 0xE1,
-    .tileZ = 0x1F,
-    .elevatorPathIndex = 0x0,
+    .index = 6,
+    .tileX = 49,
+    .tileY = 225,
+    .tileZ = 31,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_8 = {
-    .index = 0x7,
-    .tileX = 0x41,
-    .tileY = 0xE1,
-    .tileZ = 0x1F,
-    .elevatorPathIndex = 0x4,
+    .index = 7,
+    .tileX = 65,
+    .tileY = 225,
+    .tileZ = 31,
+    .elevatorPathIndex = 4,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_9 = {
-    .index = 0x8,
-    .tileX = 0x38,
-    .tileY = 0xE1,
-    .tileZ = 0x34,
-    .elevatorPathIndex = 0x0,
+    .index = 8,
+    .tileX = 56,
+    .tileY = 225,
+    .tileZ = 52,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_1,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_10 = {
-    .index = 0x9,
-    .tileX = 0x21,
-    .tileY = 0xE9,
-    .tileZ = 0xF,
-    .elevatorPathIndex = 0x0,
+    .index = 9,
+    .tileX = 33,
+    .tileY = 233,
+    .tileZ = 15,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_11 = {
-    .index = 0xA,
-    .tileX = 0x31,
-    .tileY = 0xE9,
-    .tileZ = 0xF,
-    .elevatorPathIndex = 0x0,
+    .index = 10,
+    .tileX = 49,
+    .tileY = 233,
+    .tileZ = 15,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_12 = {
-    .index = 0xB,
-    .tileX = 0x41,
-    .tileY = 0xE9,
-    .tileZ = 0xF,
-    .elevatorPathIndex = 0x0,
+    .index = 11,
+    .tileX = 65,
+    .tileY = 233,
+    .tileZ = 15,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_13 = {
-    .index = 0xC,
-    .tileX = 0x41,
-    .tileY = 0xE9,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x0,
+    .index = 12,
+    .tileX = 65,
+    .tileY = 233,
+    .tileZ = 45,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_14 = {
-    .index = 0xD,
-    .tileX = 0x41,
-    .tileY = 0xE9,
-    .tileZ = 0x34,
-    .elevatorPathIndex = 0x0,
+    .index = 13,
+    .tileX = 65,
+    .tileY = 233,
+    .tileZ = 52,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_15 = {
-    .index = 0xE,
-    .tileX = 0x29,
-    .tileY = 0xE9,
-    .tileZ = 0x34,
-    .elevatorPathIndex = 0x0,
+    .index = 14,
+    .tileX = 41,
+    .tileY = 233,
+    .tileZ = 52,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_16 = {
-    .index = 0xF,
-    .tileX = 0x31,
-    .tileY = 0xE9,
-    .tileZ = 0x2D,
-    .elevatorPathIndex = 0x0,
+    .index = 15,
+    .tileX = 49,
+    .tileY = 233,
+    .tileZ = 45,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_17 = {
-    .index = 0x10,
-    .tileX = 0x1A,
-    .tileY = 0xE9,
-    .tileZ = 0x26,
-    .elevatorPathIndex = 0x0,
+    .index = 16,
+    .tileX = 26,
+    .tileY = 233,
+    .tileZ = 38,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB2F_18 = {
-    .index = 0x11,
-    .tileX = 0x31,
-    .tileY = 0xE9,
-    .tileZ = 0x26,
-    .elevatorPathIndex = 0x0,
+    .index = 17,
+    .tileX = 49,
+    .tileY = 233,
+    .tileZ = 38,
+    .elevatorPathIndex = 0,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_NONE,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_MOVING_PLATFORM_2,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_MOVING_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
@@ -10538,50 +10519,50 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB2F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_1 = {
-    .index = 0x0,
-    .tileX = 0x41,
-    .tileY = 0xC1,
-    .tileZ = 0x1F,
-    .elevatorPathIndex = 0x5,
+    .index = 0,
+    .tileX = 65,
+    .tileY = 193,
+    .tileZ = 31,
+    .elevatorPathIndex = 5,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x7,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_SW,
+    .destIndex = 7,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_SW,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B3F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_2 = {
-    .index = 0x1,
-    .tileX = 0x4F,
-    .tileY = 0xC1,
-    .tileZ = 0x3E,
-    .elevatorPathIndex = 0x6,
+    .index = 1,
+    .tileX = 79,
+    .tileY = 193,
+    .tileZ = 62,
+    .elevatorPathIndex = 6,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B3F_2
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_3 = {
-    .index = 0x2,
-    .tileX = 0x5F,
-    .tileY = 0xC1,
-    .tileZ = 0x46,
-    .elevatorPathIndex = 0x7,
+    .index = 2,
+    .tileX = 95,
+    .tileY = 193,
+    .tileZ = 70,
+    .elevatorPathIndex = 7,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB3F_4 = {
-    .index = 0x3,
-    .tileX = 0x60,
-    .tileY = 0xC1,
-    .tileZ = 0x2B,
-    .elevatorPathIndex = 0x8,
+    .index = 3,
+    .tileX = 96,
+    .tileY = 193,
+    .tileZ = 43,
+    .elevatorPathIndex = 8,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x2,
-    .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_1,
+    .destIndex = 2,
+    .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
@@ -10594,38 +10575,38 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB3F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB4F_1 = {
-    .index = 0x0,
-    .tileX = 0x4F,
-    .tileY = 0xA1,
-    .tileZ = 0x3E,
-    .elevatorPathIndex = 0xA,
+    .index = 0,
+    .tileX = 79,
+    .tileY = 161,
+    .tileZ = 62,
+    .elevatorPathIndex = 10,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B4F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB4F_2 = {
-    .index = 0x1,
-    .tileX = 0x5F,
-    .tileY = 0xA1,
-    .tileZ = 0x46,
-    .elevatorPathIndex = 0xB,
+    .index = 1,
+    .tileX = 95,
+    .tileY = 161,
+    .tileZ = 70,
+    .elevatorPathIndex = 11,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x2,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_4,
+    .destIndex = 2,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B4F_2
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB4F_3 = {
-    .index = 0x2,
-    .tileX = 0x4E,
-    .tileY = 0xA1,
-    .tileZ = 0x4D,
-    .elevatorPathIndex = 0xC,
+    .index = 2,
+    .tileX = 78,
+    .tileY = 161,
+    .tileZ = 77,
+    .elevatorPathIndex = 12,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_2,
+    .destIndex = 0,
+    .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B4F_3
 };
 
@@ -10637,38 +10618,38 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB4F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB5F_1 = {
-    .index = 0x0,
-    .tileX = 0x4E,
-    .tileY = 0x81,
-    .tileZ = 0x4D,
-    .elevatorPathIndex = 0xD,
+    .index = 0,
+    .tileX = 78,
+    .tileY = 129,
+    .tileZ = 77,
+    .elevatorPathIndex = 13,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x2,
-    .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_2,
+    .destIndex = 2,
+    .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_2,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B5F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB5F_2 = {
-    .index = 0x1,
-    .tileX = 0x57,
-    .tileY = 0x81,
-    .tileZ = 0x43,
-    .elevatorPathIndex = 0xE,
+    .index = 1,
+    .tileX = 87,
+    .tileY = 129,
+    .tileZ = 67,
+    .elevatorPathIndex = 14,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_4,
+    .destIndex = 0,
+    .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB5F_3 = {
-    .index = 0x2,
-    .tileX = 0x60,
-    .tileY = 0x81,
-    .tileZ = 0x2B,
-    .elevatorPathIndex = 0xF,
+    .index = 2,
+    .tileX = 96,
+    .tileY = 129,
+    .tileZ = 43,
+    .elevatorPathIndex = 15,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x3,
-    .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_1,
+    .destIndex = 3,
+    .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_1,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B5F_3
 };
 
@@ -10680,26 +10661,26 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB5F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB6F_1 = {
-    .index = 0x0,
-    .tileX = 0x57,
-    .tileY = 0x73,
-    .tileZ = 0x43,
-    .elevatorPathIndex = 0x11,
+    .index = 0,
+    .tileX = 87,
+    .tileY = 115,
+    .tileZ = 67,
+    .elevatorPathIndex = 17,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_LARGE_ELEVATOR_PLATFORM_4,
+    .destIndex = 1,
+    .propType = PROP_TYPE_LARGE_ELEVATOR_PLATFORM_4,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B6F_1
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB6F_2 = {
-    .index = 0x1,
-    .tileX = 0x55,
-    .tileY = 0x73,
-    .tileZ = 0x56,
-    .elevatorPathIndex = 0x12,
+    .index = 1,
+    .tileX = 85,
+    .tileY = 115,
+    .tileZ = 86,
+    .elevatorPathIndex = 18,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_DOWN,
-    .destIndex = 0x0,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5,
+    .destIndex = 0,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_INVALID
 };
 
@@ -10710,14 +10691,14 @@ static const DistWorldMovingPlatformTemplate *sMovingPlatformsMapTemplatesB6F[] 
 };
 
 static const DistWorldMovingPlatformTemplate sMovingPlatformMapTemplateB7F_1 = {
-    .index = 0x0,
-    .tileX = 0x55,
-    .tileY = 0x41,
-    .tileZ = 0x56,
-    .elevatorPathIndex = 0x13,
+    .index = 0,
+    .tileX = 85,
+    .tileY = 65,
+    .tileZ = 86,
+    .elevatorPathIndex = 19,
     .elevatorDir = MOVING_PLATFORM_ELEVATOR_DIR_UP,
-    .destIndex = 0x1,
-    .propKind = PROP_KIND_MEDIUM_ELEVATOR_PLATFORM_5,
+    .destIndex = 1,
+    .propType = PROP_TYPE_MEDIUM_ELEVATOR_PLATFORM_5,
     .persistedFlag = DIST_WORLD_PLATFORM_FLAG_B7F_1
 };
 
@@ -10739,294 +10720,294 @@ static const DistWorldMovingPlatformMapTemplates sMovingPlatformsMapTemplates[MO
 
 static const DistWorldElevatorPlatformPath sElevatorPlatformPaths[ELEVATOR_PLATFORM_PATH_COUNT] = {
     {
-        .index = 0x0,
+        .index = 0,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x10,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -16,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B1F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x1,
+        .index = 1,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B1F_1,
     },
     {
-        .index = 0x2,
+        .index = 2,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x1C,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -28,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B2F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x3,
+        .index = 3,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B2F_1,
     },
     {
-        .index = 0x4,
+        .index = 4,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B3F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x5,
+        .index = 5,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B3F_1,
     },
     {
-        .index = 0x6,
+        .index = 6,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B3F_2,
     },
     {
-        .index = 0x7,
+        .index = 7,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_2,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x8,
-        .nextIndex = 0x9,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .index = 8,
+        .nextIndex = 9,
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B5F_3,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x9,
+        .index = 9,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0xA,
+        .index = 10,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B3F_2,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_1,
     },
     {
-        .index = 0xB,
+        .index = 11,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_2,
     },
     {
-        .index = 0xC,
+        .index = 12,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B5F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B4F_3,
     },
     {
-        .index = 0xD,
+        .index = 13,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B4F_3,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B5F_1,
     },
     {
-        .index = 0xE,
+        .index = 14,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0xE,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xC,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -14,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -12,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B6F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0xF,
-        .nextIndex = 0x10,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .index = 15,
+        .nextIndex = 16,
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B5F_3,
     },
     {
-        .index = 0x10,
+        .index = 16,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0xA,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 10,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x11,
+        .index = 17,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0xE,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x1,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 14,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 1,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B6F_1,
     },
     {
-        .index = 0x12,
+        .index = 18,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x32,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0x11,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -50,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -17,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(-4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_B7F_1,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x13,
+        .index = 19,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x32,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 50,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_B7F_1,
     },
     {
-        .index = 0x14,
+        .index = 20,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = 0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = 0x12,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = 32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = 18,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
     {
-        .index = 0x15,
+        .index = 21,
         .nextIndex = ELEVATOR_PLATFORM_PATH_INVALID,
-        .finalTileXOffset = 0x0,
-        .finalTileYOffset = -0x20,
-        .finalTileZOffset = 0x0,
-        .changeMapsTileXOffset = 0x0,
-        .changeMapsTileYOffset = -0xE,
-        .changeMapsTileZOffset = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 4, 0x0 },
+        .finalTileXOffset = 0,
+        .finalTileYOffset = -32,
+        .finalTileZOffset = 0,
+        .changeMapsTileXOffset = 0,
+        .changeMapsTileYOffset = -14,
+        .changeMapsTileZOffset = 0,
+        .posDelta = { 0, FX32_CONST(4), 0 },
         .persistedFlagToSet = DIST_WORLD_PLATFORM_FLAG_INVALID,
         .persistedFlagToClear = DIST_WORLD_PLATFORM_FLAG_INVALID,
     },
 };
 
-static const DistWorldEventCmdHandler *sEventCmdHandlers[EVENT_CMD_KIND_COUNT] = {
+static const DistWorldEventCmdHandler *sEventCmdHandlers[EVENT_CMD_TYPE_COUNT] = {
     [EVENT_CMD_SET_MAP_OBJECT_ANIMATION] = sSetMapObjectAnimationHandlers,
     [EVENT_CMD_MOVE_PLATFORM] = sMovePlatformHandlers,
     [EVENT_CMD_ADD_MAP_OBJECT_WITH_LOCAL_ID] = sAddMapObjWithLocalIDHandlers,
@@ -11048,7 +11029,7 @@ static const DistWorldEventCmdHandler *sEventCmdHandlers[EVENT_CMD_KIND_COUNT] =
 };
 
 static const CmdParamsStartScript sMapEventCmdParams1F_CynthiaElevatorText_1 = {
-    .scriptID = 0x4
+    .scriptID = 4
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParams1F_CynthiaElevatorText_2 = {
@@ -11057,11 +11038,11 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParams1F_CynthiaEle
 
 static const DistWorldEventCmd sMapEvent1F_CynthiaElevatorText[] = {
     {
-        .kind = EVENT_CMD_START_SCRIPT,
+        .type = EVENT_CMD_START_SCRIPT,
         .params = &sMapEventCmdParams1F_CynthiaElevatorText_1,
     },
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParams1F_CynthiaElevatorText_2,
     },
     { EVENT_CMD_END, NULL }
@@ -11069,18 +11050,18 @@ static const DistWorldEventCmd sMapEvent1F_CynthiaElevatorText[] = {
 
 static const DistWorldEvent sMapEvents1F[] = {
     {
-        .tileX = 0x28,
-        .tileY = 0x121,
-        .tileZ = 0x34,
+        .tileX = 40,
+        .tileY = 289,
+        .tileZ = 52,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_1F,
         .cmds = sMapEvent1F_CynthiaElevatorText,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsB1F_Mesprit_1 = {
-    .scriptID = 0x3
+    .scriptID = 3
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB1F_Mesprit_2 = {
@@ -11094,15 +11075,15 @@ static const CmdParamsAddMapObjWithLocalID sMapEventCmdParamsB1F_Mesprit_3 = {
 
 static const DistWorldEventCmd sMapEventB1F_Mesprit[] = {
     {
-        .kind = EVENT_CMD_START_SCRIPT,
+        .type = EVENT_CMD_START_SCRIPT,
         .params = &sMapEventCmdParamsB1F_Mesprit_1,
     },
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParamsB1F_Mesprit_2,
     },
     {
-        .kind = EVENT_CMD_ADD_MAP_OBJECT_WITH_LOCAL_ID,
+        .type = EVENT_CMD_ADD_MAP_OBJECT_WITH_LOCAL_ID,
         .params = &sMapEventCmdParamsB1F_Mesprit_3,
     },
     { EVENT_CMD_END, NULL }
@@ -11110,24 +11091,24 @@ static const DistWorldEventCmd sMapEventB1F_Mesprit[] = {
 
 static const DistWorldEvent sMapEventsB1F[] = {
     {
-        .tileX = 0xF,
-        .tileY = 0x101,
-        .tileZ = 0x3A,
+        .tileX = 15,
+        .tileY = 257,
+        .tileZ = 58,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B1F,
         .cmds = sMapEventB1F_Mesprit,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2N_1 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2N_2 = {
@@ -11136,39 +11117,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2N_3 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P2N[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P2N_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P2N_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P2N_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3S_1 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3S_2 = {
@@ -11177,39 +11158,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3S_3 = {
-    .platformIndex = 0x1,
+    .platformIndex = 1,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P3S[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P3S_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P3S_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P3S_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3N_1 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3N_2 = {
@@ -11218,39 +11199,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P3N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P3N_3 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P3N[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P3N_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P3N_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P3N_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4S_1 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -8,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4S_2 = {
@@ -11259,39 +11240,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4S_3 = {
-    .platformIndex = 0x2,
+    .platformIndex = 2,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x8,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 8,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P4S[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P4S_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P4S_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P4S_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4E_1 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4E_2 = {
@@ -11300,39 +11281,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P4E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P4E_3 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P4E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P4E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P4E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P4E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P5W_1 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P5W_2 = {
@@ -11341,39 +11322,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P5W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P5W_3 = {
-    .platformIndex = 0x3,
+    .platformIndex = 3,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P5W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P5W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P5W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P5W_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P6S_1 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 37,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P6S_2 = {
@@ -11382,39 +11363,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P6S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P6S_3 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -37,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P6S[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P6S_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P6S_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P6S_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P9N_1 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 37,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P9N_2 = {
@@ -11423,39 +11404,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P9N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P9N_3 = {
-    .platformIndex = 0x5,
+    .platformIndex = 5,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x25,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -37,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P9N[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P9N_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P9N_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P9N_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7E_1 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7E_2 = {
@@ -11464,39 +11445,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7E_3 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 0,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P7E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P7E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P7E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P7E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P8W_1 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x0,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 0,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P8W_2 = {
@@ -11505,39 +11486,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P8W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P8W_3 = {
-    .platformIndex = 0x6,
+    .platformIndex = 6,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P8W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P8W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P8W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P8W_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P10E_1 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P10E_2 = {
@@ -11546,39 +11527,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P10E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P10E_3 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P10E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P10E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P10E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P10E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11W_1 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11W_2 = {
@@ -11587,39 +11568,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11W_3 = {
-    .platformIndex = 0x9,
+    .platformIndex = 9,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P11W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P11W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P11W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P11W_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11E_1 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11E_2 = {
@@ -11628,39 +11609,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P11E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P11E_3 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P11E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P11E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P11E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P11E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12W_1 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12W_2 = {
@@ -11669,39 +11650,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12W_3 = {
-    .platformIndex = 0xA,
+    .platformIndex = 10,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P12W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P12W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P12W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P12W_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12S_1 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 23,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12S_2 = {
@@ -11710,39 +11691,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P12S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P12S_3 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -23,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P12S[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P12S_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P12S_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P12S_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13N_1 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * 4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 23,
+    .posDelta = { 0, 0, FX32_CONST(4) },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13N_2 = {
@@ -11751,39 +11732,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13N_3 = {
-    .platformIndex = 0xB,
+    .platformIndex = 11,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = -0x17,
-    .posDelta = { 0x0, 0x0, FX32_ONE * -4 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = -23,
+    .posDelta = { 0, 0, FX32_CONST(-4) },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P13N[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P13N_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P13N_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P13N_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13W_1 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13W_2 = {
@@ -11792,39 +11773,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P13W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P13W_3 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P13W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P13W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P13W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P13W_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P16E_1 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P16E_2 = {
@@ -11833,39 +11814,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P16E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P16E_3 = {
-    .platformIndex = 0xC,
+    .platformIndex = 12,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x9,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 9,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P16E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P16E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P16E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P16E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P14W_1 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = TRUE,
-    .finalTileXOffset = -0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P14W_2 = {
@@ -11874,39 +11855,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P14W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P14W_3 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P14W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P14W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P14W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P14W_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P15E_1 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = FALSE,
-    .finalTileXOffset = -0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * -4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = -17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(-4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P15E_2 = {
@@ -11915,39 +11896,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P15E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P15E_3 = {
-    .platformIndex = 0xD,
+    .platformIndex = 13,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x11,
-    .finalTileYOffset = 0x0,
-    .finalTileZOffset = 0x0,
-    .posDelta = { FX32_ONE * 4, 0x0, 0x0 },
-    .dummy04 = 0x2,
+    .finalTileXOffset = 17,
+    .finalTileYOffset = 0,
+    .finalTileZOffset = 0,
+    .posDelta = { FX32_CONST(4), 0, 0 },
+    .dummy04 = 2,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P15E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P15E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P15E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P15E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P18N_1 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(-2), 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P18N_2 = {
@@ -11956,39 +11937,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P18N_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P18N_3 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(2), 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P18N[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P18N_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P18N_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P18N_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7S_1 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(-2), 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7S_2 = {
@@ -11997,39 +11978,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P7S_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P7S_3 = {
-    .platformIndex = 0x11,
+    .platformIndex = 17,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(2), 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P7S[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P7S_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P7S_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P7S_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P17E_1 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(-2), 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P17E_2 = {
@@ -12038,39 +12019,39 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P17E_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P17E_3 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(2), 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P17E[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P17E_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P17E_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P17E_3,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2W_1 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = FALSE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = -0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * -2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = -8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(-2), 0 },
+    .dummy04 = 1,
 };
 
 static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2W_2 = {
@@ -12079,26 +12060,26 @@ static const CmdParamsSetMapObjectAnimation sMapEventCmdParamsB2F_P2W_2 = {
 };
 
 static const CmdParamsMovePlatform sMapEventCmdParamsB2F_P2W_3 = {
-    .platformIndex = 0x10,
+    .platformIndex = 16,
     .movePlayer = TRUE,
-    .finalTileXOffset = 0x0,
-    .finalTileYOffset = 0x8,
-    .finalTileZOffset = 0x0,
-    .posDelta = { 0x0, FX32_ONE * 2, 0x0 },
-    .dummy04 = 0x1,
+    .finalTileXOffset = 0,
+    .finalTileYOffset = 8,
+    .finalTileZOffset = 0,
+    .posDelta = { 0, FX32_CONST(2), 0 },
+    .dummy04 = 1,
 };
 
 static const DistWorldEventCmd sMapEventB2F_P2W[] = {
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P2W_1,
     },
     {
-        .kind = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
+        .type = EVENT_CMD_SET_MAP_OBJECT_ANIMATION,
         .params = &sMapEventCmdParamsB2F_P2W_2,
     },
     {
-        .kind = EVENT_CMD_MOVE_PLATFORM,
+        .type = EVENT_CMD_MOVE_PLATFORM,
         .params = &sMapEventCmdParamsB2F_P2W_3,
     },
     { EVENT_CMD_END, NULL }
@@ -12118,202 +12099,202 @@ static const DistWorldEventCmd sMapEventB2F_P2W[] = {
 //                 trigger is located on the platform
 static const DistWorldEvent sMapEventsB2F[] = {
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0x24,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 36,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P2N,
     },
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0x19,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 25,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P3S,
     },
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0x15,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 21,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P3N,
     },
     {
-        .tileX = 0x21,
-        .tileY = 0xE1,
-        .tileZ = 0xA,
+        .tileX = 33,
+        .tileY = 225,
+        .tileZ = 10,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P4S,
     },
     {
-        .tileX = 0x23,
-        .tileY = 0xE1,
-        .tileZ = 0x8,
+        .tileX = 35,
+        .tileY = 225,
+        .tileZ = 8,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P4E,
     },
     {
-        .tileX = 0x2F,
-        .tileY = 0xE1,
-        .tileZ = 0x8,
+        .tileX = 47,
+        .tileY = 225,
+        .tileZ = 8,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P5W,
     },
     {
-        .tileX = 0x38,
-        .tileY = 0xE1,
-        .tileZ = 0xA,
+        .tileX = 56,
+        .tileY = 225,
+        .tileZ = 10,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P6S,
     },
     {
-        .tileX = 0x38,
-        .tileY = 0xE1,
-        .tileZ = 0x32,
+        .tileX = 56,
+        .tileY = 225,
+        .tileZ = 50,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P9N,
     },
     {
-        .tileX = 0x33,
-        .tileY = 0xE1,
-        .tileZ = 0x1F,
+        .tileX = 51,
+        .tileY = 225,
+        .tileZ = 31,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P7E,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE1,
-        .tileZ = 0x1F,
+        .tileX = 63,
+        .tileY = 225,
+        .tileZ = 31,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P8W,
     },
     {
-        .tileX = 0x23,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 35,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P10E,
     },
     {
-        .tileX = 0x2F,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 47,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P11W,
     },
     {
-        .tileX = 0x33,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 51,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P11E,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE9,
-        .tileZ = 0xF,
+        .tileX = 63,
+        .tileY = 233,
+        .tileZ = 15,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P12W,
     },
     {
-        .tileX = 0x41,
-        .tileY = 0xE9,
-        .tileZ = 0x11,
+        .tileX = 65,
+        .tileY = 233,
+        .tileZ = 17,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P12S,
     },
     {
-        .tileX = 0x41,
-        .tileY = 0xE9,
-        .tileZ = 0x2B,
+        .tileX = 65,
+        .tileY = 233,
+        .tileZ = 43,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P13N,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE9,
-        .tileZ = 0x2D,
+        .tileX = 63,
+        .tileY = 233,
+        .tileZ = 45,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P13W,
     },
     {
-        .tileX = 0x33,
-        .tileY = 0xE9,
-        .tileZ = 0x2D,
+        .tileX = 51,
+        .tileY = 233,
+        .tileZ = 45,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P16E,
     },
     {
-        .tileX = 0x3F,
-        .tileY = 0xE9,
-        .tileZ = 0x34,
+        .tileX = 63,
+        .tileY = 233,
+        .tileZ = 52,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P14W,
     },
     {
-        .tileX = 0x2B,
-        .tileY = 0xE9,
-        .tileZ = 0x34,
+        .tileX = 43,
+        .tileY = 233,
+        .tileZ = 52,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P15E,
     },
     {
-        .tileX = 0x31,
-        .tileY = 0xE9,
-        .tileZ = 0x24,
+        .tileX = 49,
+        .tileY = 233,
+        .tileZ = 36,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P18N,
     },
     {
-        .tileX = 0x31,
-        .tileY = 0xE1,
-        .tileZ = 0x21,
+        .tileX = 49,
+        .tileY = 225,
+        .tileZ = 33,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P7S,
     },
     {
-        .tileX = 0x1C,
-        .tileY = 0xE9,
-        .tileZ = 0x26,
+        .tileX = 28,
+        .tileY = 233,
+        .tileZ = 38,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P17E,
     },
     {
-        .tileX = 0x1F,
-        .tileY = 0xE1,
-        .tileZ = 0x26,
+        .tileX = 31,
+        .tileY = 225,
+        .tileZ = 38,
         .flagCond = FLAG_COND_NONE,
-        .flagCondVal = 0x0,
+        .flagCondVal = 0,
         .cmds = sMapEventB2F_P2W,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsB3F_Cyrus_1 = {
-    .scriptID = 0x2
+    .scriptID = 2
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB3F_Cyrus_2 = {
@@ -12322,11 +12303,11 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB3F_Cyrus_2 =
 
 static const DistWorldEventCmd sMapEventB3F_Cyrus[] = {
     {
-        .kind = EVENT_CMD_START_SCRIPT,
+        .type = EVENT_CMD_START_SCRIPT,
         .params = &sMapEventCmdParamsB3F_Cyrus_1,
     },
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParamsB3F_Cyrus_2,
     },
     { EVENT_CMD_END, NULL }
@@ -12334,44 +12315,44 @@ static const DistWorldEventCmd sMapEventB3F_Cyrus[] = {
 
 static const DistWorldEvent sMapEventsB3F[] = {
     {
-        .tileX = 0x41,
-        .tileY = 0xC1,
-        .tileZ = 0x29,
+        .tileX = 65,
+        .tileY = 193,
+        .tileZ = 41,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_SAW_B1F_MESPRIT,
         .cmds = sMapEventB3F_Cyrus,
     },
     {
-        .tileX = 0x41,
-        .tileY = 0xC1,
-        .tileZ = 0x29,
+        .tileX = 65,
+        .tileY = 193,
+        .tileZ = 41,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_TALKED_TO_B2F_CYNTHIA,
         .cmds = sMapEventB3F_Cyrus,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsCascadeDown sMapEventCmdParamsB4F_Waterfall = {
     {
         .movementAxis = AXIS_Y,
         .movementDir = CASCADE_MOVEMENT_DIR_DOWN,
-        .finishingPosFixTileX = 0x0,
-        .finishingPosFixTileY = -0x2A,
-        .finishingPosFixTileZ = 0x0,
-        .finalPosOffsetTileX = 0x0,
-        .finalPosOffsetTileY = -0x298,
-        .finalPosOffsetTileZ = 0x0,
-        .mapLoadPosOffsetTileX = 0x0,
-        .mapLoadPosOffsetTileY = -0x15,
-        .mapLoadPosOffsetTileZ = 0x0,
-        .posDelta = { 0x0, FX32_ONE * -1, 0x0 },
+        .finishingPosFixTileX = 0,
+        .finishingPosFixTileY = -42,
+        .finishingPosFixTileZ = 0,
+        .finalPosOffsetTileX = 0,
+        .finalPosOffsetTileY = -664,
+        .finalPosOffsetTileZ = 0,
+        .mapLoadPosOffsetTileX = 0,
+        .mapLoadPosOffsetTileY = -21,
+        .mapLoadPosOffsetTileZ = 0,
+        .posDelta = { 0, FX32_CONST(-1), 0 },
     },
 };
 
 static const DistWorldEventCmd sMapEventB4F_Waterfall[] = {
     {
-        .kind = EVENT_CMD_CASCADE_DOWN,
+        .type = EVENT_CMD_CASCADE_DOWN,
         .params = &sMapEventCmdParamsB4F_Waterfall,
     },
     { EVENT_CMD_END, NULL }
@@ -12382,9 +12363,9 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsB4F_Giratina1_1 =
     .initialTileY = 169,
     .initialTileZ = 9,
     .rotAnglesIndex = 1,
-    .soundKind = GIRATINA_SHADOW_PROP_SFX_KIND_CRY,
+    .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
     .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
-    .posDelta = { 0, 0, FX32_ONE * 48 },
+    .posDelta = { 0, 0, FX32_CONST(48) },
     .movementAnimSteps = 64,
 };
 
@@ -12394,11 +12375,11 @@ static const CmdParamsSetGiratinaAnimationFlag sMapEventCmdParamsB4F_Giratina1_2
 
 static const DistWorldEventCmd sMapEventB4F_Giratina1[] = {
     {
-        .kind = EVENT_CMD_SHOW_GIRATINA_SHADOW,
+        .type = EVENT_CMD_SHOW_GIRATINA_SHADOW,
         .params = &sMapEventCmdParamsB4F_Giratina1_1,
     },
     {
-        .kind = EVENT_CMD_SET_GIRATINA_ANIMATION_FLAG,
+        .type = EVENT_CMD_SET_GIRATINA_ANIMATION_FLAG,
         .params = &sMapEventCmdParamsB4F_Giratina1_2,
     },
     { EVENT_CMD_END, NULL }
@@ -12409,9 +12390,9 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsB4F_Giratina2_1 =
     .initialTileY = 137,
     .initialTileZ = 32,
     .rotAnglesIndex = 3,
-    .soundKind = GIRATINA_SHADOW_PROP_SFX_KIND_CRY,
+    .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_CRY,
     .scale = { FX32_ONE, FX32_ONE, FX32_ONE },
-    .posDelta = { FX32_ONE * 48, 0, 0 },
+    .posDelta = { FX32_CONST(48), 0, 0 },
     .movementAnimSteps = 72
 };
 
@@ -12421,11 +12402,11 @@ static const CmdParamsSetGiratinaAnimationFlag sMapEventCmdParamsB4F_Giratina2_2
 
 static const DistWorldEventCmd sMapEventB4F_Giratina2[] = {
     {
-        .kind = EVENT_CMD_SHOW_GIRATINA_SHADOW,
+        .type = EVENT_CMD_SHOW_GIRATINA_SHADOW,
         .params = &sMapEventCmdParamsB4F_Giratina2_1,
     },
     {
-        .kind = EVENT_CMD_SET_GIRATINA_ANIMATION_FLAG,
+        .type = EVENT_CMD_SET_GIRATINA_ANIMATION_FLAG,
         .params = &sMapEventCmdParamsB4F_Giratina2_2,
     },
     { EVENT_CMD_END, NULL }
@@ -12433,52 +12414,52 @@ static const DistWorldEventCmd sMapEventB4F_Giratina2[] = {
 
 static const DistWorldEvent sMapEventsB4F[] = {
     {
-        .tileX = 0x41,
-        .tileY = 0xA1,
-        .tileZ = 0x39,
+        .tileX = 65,
+        .tileY = 161,
+        .tileZ = 57,
         .flagCond = FLAG_COND_GIRATINA_SHADOW,
         .flagCondVal = GIRATINA_SHADOW_ANIM_B4F_1,
         .cmds = sMapEventB4F_Giratina1,
     },
     {
-        .tileX = 0x62,
-        .tileY = 0xA1,
-        .tileZ = 0x38,
+        .tileX = 98,
+        .tileY = 161,
+        .tileZ = 56,
         .flagCond = FLAG_COND_GIRATINA_SHADOW,
         .flagCondVal = GIRATINA_SHADOW_ANIM_B4F_2,
         .cmds = sMapEventB4F_Giratina2,
     },
     {
-        .tileX = 0x62,
-        .tileY = 0xA1,
-        .tileZ = 0x39,
+        .tileX = 98,
+        .tileY = 161,
+        .tileZ = 57,
         .flagCond = FLAG_COND_GIRATINA_SHADOW,
         .flagCondVal = GIRATINA_SHADOW_ANIM_B4F_2,
         .cmds = sMapEventB4F_Giratina2,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsCascadeUp sMapEventCmdParamsB5F_Waterfall = {
     {
         .movementAxis = AXIS_Y,
         .movementDir = CASCADE_MOVEMENT_DIR_UP,
-        .finishingPosFixTileX = 0x0,
-        .finishingPosFixTileY = 0x2A,
-        .finishingPosFixTileZ = 0x0,
-        .finalPosOffsetTileX = 0x0,
-        .finalPosOffsetTileY = 0x298,
-        .finalPosOffsetTileZ = 0x0,
-        .mapLoadPosOffsetTileX = 0x0,
-        .mapLoadPosOffsetTileY = 0x14,
-        .mapLoadPosOffsetTileZ = 0x0,
-        .posDelta = { 0x0, FX32_ONE * 8, 0x0 },
+        .finishingPosFixTileX = 0,
+        .finishingPosFixTileY = 42,
+        .finishingPosFixTileZ = 0,
+        .finalPosOffsetTileX = 0,
+        .finalPosOffsetTileY = 664,
+        .finalPosOffsetTileZ = 0,
+        .mapLoadPosOffsetTileX = 0,
+        .mapLoadPosOffsetTileY = 20,
+        .mapLoadPosOffsetTileZ = 0,
+        .posDelta = { 0, FX32_CONST(8), 0 },
     },
 };
 
 static const DistWorldEventCmd sMapEventB5F_Waterfall[] = {
     {
-        .kind = EVENT_CMD_CASCADE_UP,
+        .type = EVENT_CMD_CASCADE_UP,
         .params = &sMapEventCmdParamsB5F_Waterfall,
     },
     { EVENT_CMD_END, NULL }
@@ -12486,7 +12467,7 @@ static const DistWorldEventCmd sMapEventB5F_Waterfall[] = {
 
 static const DistWorldEventCmd sMapEventB5F_UxieTuto[] = {
     {
-        .kind = EVENT_CMD_SHOW_UXIE_BOULDER_TUTO,
+        .type = EVENT_CMD_SHOW_UXIE_BOULDER_TUTO,
         .params = NULL,
     },
     { EVENT_CMD_END, NULL }
@@ -12494,7 +12475,7 @@ static const DistWorldEventCmd sMapEventB5F_UxieTuto[] = {
 
 static const DistWorldEventCmd sMapEventB5F_AzelfTuto[] = {
     {
-        .kind = EVENT_CMD_SHOW_AZELF_BOULDER_TUTO,
+        .type = EVENT_CMD_SHOW_AZELF_BOULDER_TUTO,
         .params = NULL,
     },
     { EVENT_CMD_END, NULL }
@@ -12502,7 +12483,7 @@ static const DistWorldEventCmd sMapEventB5F_AzelfTuto[] = {
 
 static const DistWorldEventCmd sMapEventB5F_MespritTuto[] = {
     {
-        .kind = EVENT_CMD_SHOW_MESPRIT_BOULDER_TUTO,
+        .type = EVENT_CMD_SHOW_MESPRIT_BOULDER_TUTO,
         .params = NULL,
     },
     { EVENT_CMD_END, NULL }
@@ -12510,58 +12491,58 @@ static const DistWorldEventCmd sMapEventB5F_MespritTuto[] = {
 
 static const DistWorldEvent sMapEventsB5F[] = {
     {
-        .tileX = 0x56,
-        .tileY = 0x81,
-        .tileZ = 0x35,
+        .tileX = 86,
+        .tileY = 129,
+        .tileZ = 53,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_TUTO_SEEN,
         .cmds = sMapEventB5F_UxieTuto,
     },
     {
-        .tileX = 0x57,
-        .tileY = 0x81,
-        .tileZ = 0x35,
+        .tileX = 87,
+        .tileY = 129,
+        .tileZ = 53,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_TUTO_SEEN,
         .cmds = sMapEventB5F_UxieTuto,
     },
     {
-        .tileX = 0x64,
-        .tileY = 0x81,
-        .tileZ = 0x43,
+        .tileX = 100,
+        .tileY = 129,
+        .tileZ = 67,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_TUTO_SEEN,
         .cmds = sMapEventB5F_AzelfTuto,
     },
     {
-        .tileX = 0x64,
-        .tileY = 0x81,
-        .tileZ = 0x44,
+        .tileX = 100,
+        .tileY = 129,
+        .tileZ = 68,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_TUTO_SEEN,
         .cmds = sMapEventB5F_AzelfTuto,
     },
     {
-        .tileX = 0x50,
-        .tileY = 0x81,
-        .tileZ = 0x43,
+        .tileX = 80,
+        .tileY = 129,
+        .tileZ = 67,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_TUTO_SEEN,
         .cmds = sMapEventB5F_MespritTuto,
     },
     {
-        .tileX = 0x50,
-        .tileY = 0x81,
-        .tileZ = 0x44,
+        .tileX = 80,
+        .tileY = 129,
+        .tileZ = 68,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_TUTO_SEEN,
         .cmds = sMapEventB5F_MespritTuto,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsB7F_CynthiaCyrus_1 = {
-    .scriptID = 0x4
+    .scriptID = 4
 };
 
 static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB7F_CynthiaCyrus_2 = {
@@ -12570,11 +12551,11 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsB7F_CynthiaCy
 
 static const DistWorldEventCmd sMapEventB7F_CynthiaCyrus[] = {
     {
-        .kind = EVENT_CMD_START_SCRIPT,
+        .type = EVENT_CMD_START_SCRIPT,
         .params = &sMapEventCmdParamsB7F_CynthiaCyrus_1,
     },
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParamsB7F_CynthiaCyrus_2,
     },
     { EVENT_CMD_END, NULL }
@@ -12582,30 +12563,30 @@ static const DistWorldEventCmd sMapEventB7F_CynthiaCyrus[] = {
 
 static const DistWorldEvent sMapEventsB7F[] = {
     {
-        .tileX = 0x54,
-        .tileY = 0x41,
-        .tileZ = 0x4C,
+        .tileX = 84,
+        .tileY = 65,
+        .tileZ = 76,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
         .cmds = sMapEventB7F_CynthiaCyrus,
     },
     {
-        .tileX = 0x55,
-        .tileY = 0x41,
-        .tileZ = 0x4C,
+        .tileX = 85,
+        .tileY = 65,
+        .tileZ = 76,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
         .cmds = sMapEventB7F_CynthiaCyrus,
     },
     {
-        .tileX = 0x56,
-        .tileY = 0x41,
-        .tileZ = 0x4C,
+        .tileX = 86,
+        .tileY = 65,
+        .tileZ = 76,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
         .cmds = sMapEventB7F_CynthiaCyrus,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const CmdParamsPuzzleFlag sMapEventCmdParamsGiratinaRoom_ShowPlatforms_2 = {
@@ -12614,11 +12595,11 @@ static const CmdParamsPuzzleFlag sMapEventCmdParamsGiratinaRoom_ShowPlatforms_2 
 
 static const DistWorldEventCmd sMapEventGiratinaRoom_ShowPlatforms[] = {
     {
-        .kind = EVENT_CMD_SHOW_GIRATINA_ROOM_PLATFORMS,
+        .type = EVENT_CMD_SHOW_GIRATINA_ROOM_PLATFORMS,
         .params = NULL,
     },
     {
-        .kind = EVENT_CMD_SET_PUZZLE_FLAG,
+        .type = EVENT_CMD_SET_PUZZLE_FLAG,
         .params = &sMapEventCmdParamsGiratinaRoom_ShowPlatforms_2,
     },
     { EVENT_CMD_END, NULL }
@@ -12630,18 +12611,18 @@ static const CmdParamsPuzzleFlag sMapEventCmdParamsGiratinaRoom_HidePlatforms_2 
 
 static const DistWorldEventCmd sMapEventGiratinaRoom_HidePlatforms[] = {
     {
-        .kind = EVENT_CMD_HIDE_GIRATINA_ROOM_PLATFORMS,
+        .type = EVENT_CMD_HIDE_GIRATINA_ROOM_PLATFORMS,
         .params = NULL,
     },
     {
-        .kind = EVENT_CMD_CLEAR_PUZZLE_FLAG,
+        .type = EVENT_CMD_CLEAR_PUZZLE_FLAG,
         .params = &sMapEventCmdParamsGiratinaRoom_HidePlatforms_2,
     },
     { EVENT_CMD_END, NULL }
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsGiratinaRoom_FirstShadow_1 = {
-    .scriptID = 0x7
+    .scriptID = 7
 };
 
 static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsGiratinaRoom_FirstShadow_2 = {
@@ -12649,9 +12630,9 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsGiratinaRoom_Firs
     .initialTileY = -4,
     .initialTileZ = 22,
     .rotAnglesIndex = 3,
-    .soundKind = GIRATINA_SHADOW_PROP_SFX_KIND_NONE,
+    .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_NONE,
     .scale = { FX32_ONE / 4, FX32_ONE / 4, FX32_ONE / 4 },
-    .posDelta = { FX32_ONE * 16, 0, 0 },
+    .posDelta = { FX32_CONST(16), 0, 0 },
     .movementAnimSteps = 48
 };
 
@@ -12661,15 +12642,15 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsGiratinaRoom_
 
 static const DistWorldEventCmd sMapEventGiratinaRoom_FirstShadow[] = {
     {
-        .kind = EVENT_CMD_START_SCRIPT,
+        .type = EVENT_CMD_START_SCRIPT,
         .params = &sMapEventCmdParamsGiratinaRoom_FirstShadow_1,
     },
     {
-        .kind = EVENT_CMD_SHOW_GIRATINA_SHADOW,
+        .type = EVENT_CMD_SHOW_GIRATINA_SHADOW,
         .params = &sMapEventCmdParamsGiratinaRoom_FirstShadow_2,
     },
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParamsGiratinaRoom_FirstShadow_3,
     },
     { EVENT_CMD_END, NULL }
@@ -12680,9 +12661,9 @@ static const DistWorldGiratinaShadowTemplate sMapEventCmdParamsGiratinaRoom_Seco
     .initialTileY = -34,
     .initialTileZ = 8,
     .rotAnglesIndex = 4,
-    .soundKind = GIRATINA_SHADOW_PROP_SFX_KIND_FLEE,
+    .soundType = GIRATINA_SHADOW_PROP_SFX_TYPE_FLEE,
     .scale = { FX32_ONE / 2, FX32_ONE / 2, FX32_ONE / 2 },
-    .posDelta = { 0, FX32_ONE * 32, FX32_ONE * 2 },
+    .posDelta = { 0, FX32_CONST(32), FX32_CONST(2) },
     .movementAnimSteps = 32
 };
 
@@ -12692,11 +12673,11 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsGiratinaRoom_
 
 static const DistWorldEventCmd sMapEventGiratinaRoom_SecondShadow[] = {
     {
-        .kind = EVENT_CMD_SHOW_GIRATINA_SHADOW,
+        .type = EVENT_CMD_SHOW_GIRATINA_SHADOW,
         .params = &sMapEventCmdParamsGiratinaRoom_SecondShadow_1,
     },
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParamsGiratinaRoom_SecondShadow_2,
     },
     { EVENT_CMD_END, NULL }
@@ -12707,20 +12688,20 @@ static const CmdParamsSetDistortionWorldProgress sMapEventCmdParamsGiratinaRoom_
 };
 
 static const CmdParamsStartScript sMapEventCmdParamsGiratinaRoom_Arrival_3 = {
-    .scriptID = 0x8
+    .scriptID = 8
 };
 
 static const DistWorldEventCmd sMapEventGiratinaRoom_Arrival[] = {
     {
-        .kind = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
+        .type = EVENT_CMD_SET_DISTORTION_WORLD_PROGRESS,
         .params = &sMapEventCmdParamsGiratinaRoom_Arrival_1,
     },
     {
-        .kind = EVENT_CMD_PLAY_GIRATINA_ARRIVAL,
+        .type = EVENT_CMD_PLAY_GIRATINA_ARRIVAL,
         .params = NULL,
     },
     {
-        .kind = EVENT_CMD_START_SCRIPT,
+        .type = EVENT_CMD_START_SCRIPT,
         .params = &sMapEventCmdParamsGiratinaRoom_Arrival_3,
     },
     { EVENT_CMD_END, NULL }
@@ -12728,46 +12709,46 @@ static const DistWorldEventCmd sMapEventGiratinaRoom_Arrival[] = {
 
 static const DistWorldEvent sMapEventsGiratinaRoom[] = {
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x17,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 23,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_FALSE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_GIRATINA_ROOM_PLATFORMS_VISIBLE,
         .cmds = sMapEventGiratinaRoom_ShowPlatforms,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x18,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 24,
         .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
         .flagCondVal = DIST_WORLD_PUZZLE_FLAG_GIRATINA_ROOM_PLATFORMS_VISIBLE,
         .cmds = sMapEventGiratinaRoom_HidePlatforms,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x18,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 24,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE,
         .cmds = sMapEventGiratinaRoom_FirstShadow,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0x11,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 17,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_GIRATINA_ROOM_FIRST_SHADOW,
         .cmds = sMapEventGiratinaRoom_SecondShadow,
     },
     {
-        .tileX = 0xF,
-        .tileY = 0x1,
-        .tileZ = 0xE,
+        .tileX = 15,
+        .tileY = 1,
+        .tileZ = 14,
         .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
         .flagCondVal = DIST_WORLD_PROGRESS_GIRATINA_ROOM_SECOND_SHADOW,
         .cmds = sMapEventGiratinaRoom_Arrival,
     },
-    { 0x0, 0x0, 0x0, FLAG_COND_NONE, 0x0, NULL }
+    { 0, 0, 0, FLAG_COND_NONE, 0, NULL }
 };
 
 static const DistWorldMapEvents sMapEvents[] = {
@@ -12784,50 +12765,50 @@ static const DistWorldMapEvents sMapEvents[] = {
 
 static const DistWorldSimplePropTemplate sSimpleProps1F[] = {
     {
-        .propKind = PROP_KIND_PORTAL,
+        .propType = PROP_TYPE_PORTAL,
         .tileX = 55,
         .tileY = 289,
         .tileZ = 39,
         .flagCond = FLAG_COND_NONE,
         .flagCondVal = 0,
     },
-    { 0, PROP_KIND_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
+    { 0, PROP_TYPE_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
 };
 
 static const DistWorldSimplePropTemplate sSimplePropsB5F[] = {
     {
-        .propKind = PROP_KIND_WATERFALL,
+        .propType = PROP_TYPE_WATERFALL,
         .tileX = 106,
         .tileY = 153,
         .tileZ = 78,
         .flagCond = FLAG_COND_NONE,
         .flagCondVal = 0,
     },
-    { 0, PROP_KIND_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
+    { 0, PROP_TYPE_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
 };
 
 static const DistWorldSimplePropTemplate sSimplePropsGiratinaRoom[] = {
     {
-        .propKind = PROP_KIND_PORTAL,
+        .propType = PROP_TYPE_PORTAL,
         .tileX = 15,
         .tileY = 1,
         .tileZ = 12,
         .flagCond = FLAG_COND_WORLD_PROGRESS_GEQ,
         .flagCondVal = DIST_WORLD_PROGRESS_BATTLED_GIRATINA,
     },
-    { 0, PROP_KIND_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
+    { 0, PROP_TYPE_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
 };
 
 static const DistWorldSimplePropTemplate sSimplePropsTurnbackCaveRoom[] = {
     {
-        .propKind = PROP_KIND_PORTAL,
+        .propType = PROP_TYPE_PORTAL,
         .tileX = 116,
         .tileY = 65,
         .tileZ = 74,
         .flagCond = FLAG_COND_NONE,
         .flagCondVal = 0,
     },
-    { 0, PROP_KIND_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
+    { 0, PROP_TYPE_INVALID, 0, 0, 0, FLAG_COND_NONE, 0 }
 };
 
 static const DistWorldSimplePropMapTemplates sSimplePropsMapTemplates[] = {
@@ -12840,23 +12821,23 @@ static const DistWorldSimplePropMapTemplates sSimplePropsMapTemplates[] = {
 
 static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaPortal = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_1F_CYNTHIA_PORTAL,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_DOWN,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x37,
-        .z = 0x28,
-        .y = (289 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 55,
+        .z = 40,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(289),
     },
 };
 
@@ -12864,21 +12845,21 @@ static const DistWorldObjectEvent sMapObjectEvent1F_CynthiaElevator = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_LEQ,
     .flagCondVal = DIST_WORLD_PROGRESS_JUMPED_ON_1F_ELEVATOR,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_1F_CYNTHIA_ELEVATOR,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_RIGHT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x27,
-        .z = 0x34,
-        .y = (289 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 39,
+        .z = 52,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(289),
     },
 };
 
@@ -12890,23 +12871,23 @@ static const DistWorldObjectEvent *sMapObjectEvents1F[] = {
 
 static const DistWorldObjectEvent sMapObjectEventB1F_Mesprit = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B1F_MESPRIT,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B1F_MESPRIT,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xC,
-        .z = 0x39,
-        .y = (257 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 12,
+        .z = 57,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(257),
     },
 };
 
@@ -12919,21 +12900,21 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia1 = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_SAW_B1F_MESPRIT,
     .rotated = TRUE,
-    .rotationAngle = 0x5A,
+    .rotationAngle = 90,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B2F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_DOWN,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x1E,
-        .z = 0x14,
-        .y = (233 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 30,
+        .z = 20,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(233),
     },
 };
 
@@ -12941,21 +12922,21 @@ static const DistWorldObjectEvent sMapObjectEventB2F_Cynthia2 = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_TALKED_TO_B2F_CYNTHIA,
     .rotated = TRUE,
-    .rotationAngle = 0x5A,
+    .rotationAngle = 90,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B2F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x1E,
-        .z = 0x14,
-        .y = (232 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 30,
+        .z = 20,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(232),
     },
 };
 
@@ -12967,23 +12948,23 @@ static const DistWorldObjectEvent *sMapObjectEventsB2F[] = {
 
 static const DistWorldObjectEvent sMapObjectEventB3F_Cyrus = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B3F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x41,
-        .z = 0x31,
-        .y = (193 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 65,
+        .z = 49,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(193),
     },
 };
 
@@ -12994,23 +12975,23 @@ static const DistWorldObjectEvent *sMapObjectEventsB3F[] = {
 
 static const DistWorldObjectEvent sMapObjectEventB4F_Cyrus = {
     .flagCond = FLAG_COND_CYRUS_APPEARANCE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B4F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_067,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_LEFT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x1,
-        .movementRangeZ = 0x0,
-        .x = 0x59,
-        .z = 0x40,
-        .y = (161 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 1,
+        .movementRangeZ = 0,
+        .x = 89,
+        .z = 64,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(161),
     },
 };
 
@@ -13023,21 +13004,21 @@ static const DistWorldObjectEvent sMapObjectEventB5F_MespritBoulder = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B5F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_MESPRIT_BOULDER,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4B,
-        .z = 0x44,
-        .y = (129 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 75,
+        .z = 68,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
@@ -13045,21 +13026,21 @@ static const DistWorldObjectEvent sMapObjectEventB5F_AzelfBoulder = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B5F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_AZELF_BOULDER,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x62,
-        .z = 0x43,
-        .y = (129 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 98,
+        .z = 67,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
@@ -13067,87 +13048,87 @@ static const DistWorldObjectEvent sMapObjectEventB5F_UxieBoulder = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B5F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_UXIE_BOULDER,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x56,
-        .z = 0x38,
-        .y = (129 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 86,
+        .z = 56,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(129),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB5F_Uxie = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_UXIE,
         .graphicsID = OBJ_EVENT_GFX_UXIE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x56,
-        .z = 0x3A,
-        .y = (113 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 86,
+        .z = 58,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB5F_Azelf = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_AZELF,
         .graphicsID = OBJ_EVENT_GFX_AZELF,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x43,
-        .y = (117 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 67,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(117),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB5F_Mesprit = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B5F_MESPRIT,
         .graphicsID = OBJ_EVENT_GFX_MESPRIT,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4D,
-        .z = 0x44,
-        .y = (121 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 77,
+        .z = 68,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(121),
     },
 };
 
@@ -13165,21 +13146,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderOutside = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B6F_OUTSIDE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_OUTSIDE,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4B,
-        .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 75,
+        .z = 68,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13187,21 +13168,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderOutside = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B6F_OUTSIDE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_OUTSIDE,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x62,
-        .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 98,
+        .z = 67,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13209,21 +13190,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderOutside = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B6F_OUTSIDE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_OUTSIDE,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2712,
+        .hiddenFlag = 0,
+        .script = 10002,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x56,
-        .z = 0x38,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 86,
+        .z = 56,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13231,21 +13212,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Mesprit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_IN_B6F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B6F_MESPRIT,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x44,
-        .z = 0x40,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 68,
+        .z = 64,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13253,21 +13234,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Uxie = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_IN_B6F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B6F_UXIE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x52,
-        .z = 0x3C,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 82,
+        .z = 60,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13275,21 +13256,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Azelf = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_IN_B6F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF,
         .graphicsID = OBJ_EVENT_GFX_DIST_WORLD_B6F_AZELF,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x47,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 71,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13297,21 +13278,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_Cynthia = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_TALKED_TO_B3F_CYRUS,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x50,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 80,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13319,219 +13300,219 @@ static const DistWorldObjectEvent sMapObjectEventB6F_CynthiaElevator = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_FINISHED_BOULDER_PUZZLE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_RIGHT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x54,
-        .z = 0x54,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 84,
+        .z = 84,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText1 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_PIT_TEXT_1,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x44,
-        .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 68,
+        .z = 67,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText2 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_PIT_TEXT_2,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4B,
-        .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 75,
+        .z = 67,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderPitText3 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_PIT_TEXT_3,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x4F,
-        .z = 0x43,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 79,
+        .z = 67,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText1 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_PIT_TEXT_1,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x34,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 52,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText2 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_PIT_TEXT_2,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x38,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 56,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderPitText3 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_PIT_TEXT_3,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x3C,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 60,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText1 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_PIT_TEXT_1,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 68,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText2 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_PIT_TEXT_2,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x64,
-        .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 100,
+        .z = 68,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderPitText3 = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_PIT_TEXT_3,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x8,
+        .hiddenFlag = 0,
+        .script = 8,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x69,
-        .z = 0x44,
-        .y = (115 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 105,
+        .z = 68,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(115),
     },
 };
 
@@ -13539,21 +13520,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_MespritBoulderInPit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_MESPRIT_BOULDER_IN_B6F_PIT,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_MESPRIT_BOULDER_IN_PIT,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x44,
-        .z = 0x42,
-        .y = (113 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 68,
+        .z = 66,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13561,21 +13542,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_AzelfBoulderInPit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_AZELF_BOULDER_IN_B6F_PIT,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_AZELF_BOULDER_IN_PIT,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x60,
-        .z = 0x45,
-        .y = (113 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 96,
+        .z = 69,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13583,21 +13564,21 @@ static const DistWorldObjectEvent sMapObjectEventB6F_UxieBoulderInPit = {
     .flagCond = FLAG_COND_BOULDER_PUZZLE_TRUE,
     .flagCondVal = DIST_WORLD_PUZZLE_FLAG_UXIE_BOULDER_IN_B6F_PIT,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B6F_UXIE_BOULDER_IN_PIT,
         .graphicsID = OBJ_EVENT_GFX_STRENGTH_BOULDER,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x54,
-        .z = 0x3C,
-        .y = (113 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 84,
+        .z = 60,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(113),
     },
 };
 
@@ -13629,21 +13610,21 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaInitial = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 74,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13651,21 +13632,21 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaTalking = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_LISTENED_TO_CYNTHIA_CYRUS,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_RIGHT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x54,
-        .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 84,
+        .z = 74,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13673,21 +13654,21 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CynthiaPostBattle = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_GEQ,
     .flagCondVal = DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x59,
-        .z = 0x45,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 89,
+        .z = 69,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13695,21 +13676,21 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusInitial = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_LEQ,
     .flagCondVal = DIST_WORLD_PROGRESS_ENTERED_B7F,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_DOWN,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x46,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 70,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13717,21 +13698,21 @@ static const DistWorldObjectEvent sMapObjectEventB7F_CyrusTalking = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_LISTENED_TO_CYNTHIA_CYRUS,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_B7F_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_LEFT,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x55,
-        .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 85,
+        .z = 74,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
@@ -13748,65 +13729,65 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Giratina = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_GIRATINA_ARRIVED,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_GIRATINA,
         .graphicsID = OBJ_EVENT_GFX_GIRATINA_ORIGIN,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x5,
+        .hiddenFlag = 0,
+        .script = 5,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0xD,
-        .y = (1 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 13,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cynthia = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA,
         .graphicsID = OBJ_EVENT_GFX_CYNTHIA,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0x17,
-        .y = (1 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 23,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Cyrus = {
     .flagCond = FLAG_COND_MANUAL_ADD_ONLY,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS,
         .graphicsID = OBJ_EVENT_GFX_CYRUS,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x0,
+        .hiddenFlag = 0,
+        .script = 0,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0x17,
-        .y = (1 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 23,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
@@ -13814,21 +13795,21 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_Portal = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_BATTLED_GIRATINA,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_PORTAL,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x3,
+        .hiddenFlag = 0,
+        .script = 3,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0xF,
-        .z = 0xD,
-        .y = (1 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 15,
+        .z = 13,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(1),
     },
 };
 
@@ -13836,21 +13817,21 @@ static const DistWorldObjectEvent sMapObjectEventGiratinaRoom_CynthiaText = {
     .flagCond = FLAG_COND_WORLD_PROGRESS_EQ,
     .flagCondVal = DIST_WORLD_PROGRESS_BATTLED_GIRATINA,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA_TEXT,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x6,
+        .hiddenFlag = 0,
+        .script = 6,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
         .x = GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_X,
         .z = GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Z,
-        .y = (GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Y << 4) * FX32_ONE,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(GIRATINA_ROOM_POST_BATTLE_CYNTHIA_TILE_Y),
     },
 };
 
@@ -13865,31 +13846,31 @@ static const DistWorldObjectEvent *sMapObjectEventsGiratinaRoom[] = {
 
 static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_Portal = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_TURNBACK_CAVE_PORTAL,
         .graphicsID = OBJ_EVENT_GFX_INVISIBLE,
         .movementType = MOVEMENT_TYPE_NONE,
         .trainerType = TRAINER_TYPE_NONE,
-        .hiddenFlag = 0x0,
-        .script = 0x2,
+        .hiddenFlag = 0,
+        .script = 2,
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x74,
-        .z = 0x4A,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 116,
+        .z = 74,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 
 static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_GriseousOrbItem = {
     .flagCond = FLAG_COND_NONE,
-    .flagCondVal = 0x0,
+    .flagCondVal = 0,
     .rotated = FALSE,
-    .rotationAngle = 0x0,
+    .rotationAngle = 0,
     .objEvent = {
         .localID = DIST_WORLD_MAP_OBJECT_TURNBACK_CAVE_GRISEOUS_ORB_ITEM,
         .graphicsID = OBJ_EVENT_GFX_POKEBALL,
@@ -13898,12 +13879,12 @@ static const DistWorldObjectEvent sMapObjectEventTurnbackCaveRoom_GriseousOrbIte
         .hiddenFlag = FLAG_OBTAINED_DISTORTION_WORLD_TURNBACK_CAVE_ROOM_GRISEOUS_ORB,
         .script = SCRIPT_ID(VISIBLE_ITEMS, 321),
         .dir = FACE_UP,
-        .data = { 0x0, 0x0, 0x0 },
-        .movementRangeX = 0x0,
-        .movementRangeZ = 0x0,
-        .x = 0x59,
-        .z = 0x37,
-        .y = (65 << 4) * FX32_ONE,
+        .data = { 0, 0, 0 },
+        .movementRangeX = 0,
+        .movementRangeZ = 0,
+        .x = 89,
+        .z = 55,
+        .y = MAP_OBJECT_COORD_EDGE_TO_FX32(65),
     },
 };
 

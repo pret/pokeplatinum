@@ -357,7 +357,7 @@ static BOOL BerryPatches_TaskMain(FieldTask *taskManager)
         task->timer = 0;
         task->state = BERRY_WATERING_STATE_INPUT;
     case BERRY_WATERING_STATE_INPUT:
-        if (gSystem.heldKeys & PAD_KEY_LEFT) {
+        if (JOY_HELD(PAD_KEY_LEFT)) {
             MapObject *adjacentObject = BerryPatches_GetAdjacentObject(fieldSystem, FACE_LEFT);
 
             if ((adjacentObject == NULL) || !BerryPatches_IsBerryPatch(adjacentObject)) {
@@ -368,7 +368,7 @@ static BOOL BerryPatches_TaskMain(FieldTask *taskManager)
                 task->state = BERRY_WATERING_STATE_ANIMATION;
                 break;
             }
-        } else if (gSystem.heldKeys & PAD_KEY_RIGHT) {
+        } else if (JOY_HELD(PAD_KEY_RIGHT)) {
             MapObject *adjacentObject = BerryPatches_GetAdjacentObject(fieldSystem, FACE_RIGHT);
 
             if ((adjacentObject == NULL) || !BerryPatches_IsBerryPatch(adjacentObject)) {
@@ -379,11 +379,11 @@ static BOOL BerryPatches_TaskMain(FieldTask *taskManager)
                 task->state = BERRY_WATERING_STATE_ANIMATION;
                 break;
             }
-        } else if ((gSystem.heldKeys & PAD_KEY_UP) && (task->direction == FACE_DOWN)) {
+        } else if (JOY_HELD(PAD_KEY_UP) && task->direction == FACE_DOWN) {
             PlayerAvatar_TryFace(fieldSystem->playerAvatar, FACE_UP);
             task->state = BERRY_WATERING_STATE_CLEANUP;
             break;
-        } else if ((gSystem.heldKeys & PAD_KEY_DOWN) && (task->direction == FACE_UP)) {
+        } else if (JOY_HELD(PAD_KEY_DOWN) && task->direction == FACE_UP) {
             task->state = BERRY_WATERING_STATE_CLEANUP;
             break;
         }

@@ -192,7 +192,7 @@ static BOOL State_OnIntroScreen(PoketchLinkSearcher *appData)
                 ChangeState(appData, STATE_SHOW_RESULTS);
             }
         } else {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP);
         }
     }
 

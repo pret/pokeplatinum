@@ -1,20 +1,10 @@
-#include "generated/badges.h"
-#include "generated/battle_tower_modes.h"
-#include "generated/berry_growth_stages.h"
-#include "generated/catching_show_points_category.h"
-#include "generated/comm_club_ret_codes.h"
 #include "generated/days_of_week.h"
-#include "generated/fade_types.h"
-#include "generated/game_records.h"
 #include "generated/genders.h"
 #include "generated/items.h"
 #include "generated/journal_location_events.h"
 #include "generated/journal_online_events.h"
 #include "generated/map_headers.h"
-#include "generated/mart_decor_id.h"
-#include "generated/mart_frontier_id.h"
-#include "generated/mart_seal_id.h"
-#include "generated/mart_specialties_id.h"
+#include "constants/mart.h"
 #include "generated/movement_types.h"
 #include "generated/moves.h"
 #include "generated/mystery_gift_delivery_stages.h"
@@ -26,21 +16,23 @@
 #include "res/sound/pl_sound_data.naix"
 #include "generated/signpost_commands.h"
 #include "generated/signpost_types.h"
-#include "generated/time_of_day.h"
-#include "generated/trainer_score_events.h"
 #include "generated/trainers.h"
-#include "generated/villa_furniture_type.h"
 #include "constants/accessories.h"
 #include "constants/animation_tags.h"
+#include "constants/badges.h"
 #include "constants/battle.h"
 #include "constants/battle_tower.h"
-#include "constants/battle/battle_script.h"
+#include "constants/berry_growth_stages.h"
 #include "constants/boat_cutscene.h"
+#include "constants/catching_show_points_category.h"
 #include "constants/colors.h"
+#include "constants/communication.h"
 #include "constants/distortion_world.h"
 #include "constants/elevator_dirs.h"
 #include "constants/fade_screen.h"
+#include "constants/fade_types.h"
 #include "constants/forms.h"
+#include "constants/game_records.h"
 #include "constants/honey_tree.h"
 #include "constants/init_script_types.h"
 #include "constants/items.h"
@@ -55,8 +47,11 @@
 #include "constants/scrcmd.h"
 #include "constants/sound_volume.h"
 #include "constants/string.h"
+#include "constants/time_of_day.h"
+#include "constants/trainer_score_events.h"
 #include "constants/tv_broadcast.h"
 #include "constants/union_room_message_types.h"
+#include "constants/villa_furniture_type.h"
 #include "constants/villa_visitors.h"
 #include "constants/vs_seeker.h"
 
@@ -5190,7 +5185,7 @@
     .endm
 
     .macro NPCMessage messageID
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     Message \messageID
@@ -5200,7 +5195,7 @@
     .endm
 
     .macro EventMessage messageID
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     Message \messageID
     WaitButton
@@ -5209,10 +5204,10 @@
     .endm
 
     .macro PokemonCryAndMessage species, messageID, unused=0
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
-    WaitSE SE_CONFIRM_sseq_3
+    WaitSE SEQ_SE_CONFIRM
     PlayCry \species, \unused
     Message \messageID
     WaitCry
@@ -5222,7 +5217,7 @@
     .endm
 
     .macro PokeMartCommonWithGreeting unused=1
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CallCommonScript CommonScript_VendorGreetingGeneric
@@ -5232,7 +5227,7 @@
     .endm
 
     .macro PokeMartSpecialtiesWithGreeting martID
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     CallCommonScript CommonScript_VendorGreetingGeneric

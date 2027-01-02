@@ -104,7 +104,7 @@ BattleTowerBattleSalon_OnFrame_EnterBattleSalon:
     End
 
 BattleTowerBattleSalon_Attendant:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     BufferPlayerName 0
@@ -152,7 +152,7 @@ BattleTowerBattleSalon_BufferSpeciesAndMoveNames:
     Return
 
 BattleTowerBattleSalon_Cheryl:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfEq VAR_BATTLE_TOWER_BATTLE_SALON_STATE, 2, BattleTowerBattleSalon_CherylDontTeamUp
@@ -184,7 +184,7 @@ BattleTowerBattleSalon_CherylTeamUp:
     End
 
 BattleTowerBattleSalon_Mira:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfEq VAR_BATTLE_TOWER_BATTLE_SALON_STATE, 2, BattleTowerBattleSalon_MiraDontTeamUp
@@ -213,7 +213,7 @@ BattleTowerBattleSalon_MiraTeamUp:
     End
 
 BattleTowerBattleSalon_Riley:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfEq VAR_BATTLE_TOWER_BATTLE_SALON_STATE, 2, BattleTowerBattleSalon_RileyDontTeamUp
@@ -240,7 +240,7 @@ BattleTowerBattleSalon_RileyTeamUp:
     End
 
 BattleTowerBattleSalon_Marley:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfEq VAR_BATTLE_TOWER_BATTLE_SALON_STATE, 2, BattleTowerBattleSalon_MarleyDontTeamUp
@@ -267,7 +267,7 @@ BattleTowerBattleSalon_MarleyTeamUp:
     End
 
 BattleTowerBattleSalon_Buck:
-    PlaySE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
     GoToIfEq VAR_BATTLE_TOWER_BATTLE_SALON_STATE, 2, BattleTowerBattleSalon_BuckDontTeamUp

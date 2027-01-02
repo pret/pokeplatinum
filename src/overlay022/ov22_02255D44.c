@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "generated/trainer_score_events.h"
+#include "constants/trainer_score_events.h"
 
 #include "struct_defs/contest_photo.h"
 #include "struct_defs/dress_up_photo.h"
@@ -266,7 +266,7 @@ int ov22_02255E50(ApplicationManager *appMan, int *param1)
         }
         break;
     case 5:
-        if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) | (gSystem.touchPressed)) {
+        if ((JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) | (gSystem.touchPressed)) {
             ov22_0225A628(&v0->unk_5C4, 26, 385, 48);
             RenderControlFlags_SetSpeedUpOnTouch(FALSE);
             (*param1)++;
@@ -543,7 +543,7 @@ int VisualCompetition_Main(ApplicationManager *appMan, int *param1)
         break;
     case 10:
         ov22_0225718C(v0);
-        Sound_PlayEffect(SEQ_SE_DP_CON_016_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_CON_016);
         (*param1)++;
         break;
     case 11:
@@ -552,7 +552,7 @@ int VisualCompetition_Main(ApplicationManager *appMan, int *param1)
         break;
     case 12:
         if (IsScreenFadeDone()) {
-            Sound_SetSceneAndPlayBGM(SOUND_SCENE_7, SEQ_CO_DRESS_sseq, 0);
+            Sound_SetSceneAndPlayBGM(SOUND_SCENE_7, SEQ_CO_DRESS, 0);
             (*param1)++;
         }
         break;
@@ -572,7 +572,7 @@ int VisualCompetition_Main(ApplicationManager *appMan, int *param1)
 
         if (0 == v2) {
             (*param1) = 15;
-            Sound_PlayEffect(SEQ_SE_DP_MAZYO_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_MAZYO);
         }
 
         ov22_0225890C(&v0->unk_4FC);
@@ -585,7 +585,7 @@ int VisualCompetition_Main(ApplicationManager *appMan, int *param1)
 
         if (0 == v2) {
             (*param1) = 15;
-            Sound_PlayEffect(SEQ_SE_DP_MAZYO_sseq);
+            Sound_PlayEffect(SEQ_SE_DP_MAZYO);
         }
 
         ov22_02257564(v0);
@@ -600,12 +600,12 @@ int VisualCompetition_Main(ApplicationManager *appMan, int *param1)
         }
         break;
     case 19:
-        if (Sound_IsEffectPlaying(SEQ_SE_DP_MAZYO_sseq) == TRUE) {
+        if (Sound_IsEffectPlaying(SEQ_SE_DP_MAZYO) == TRUE) {
             break;
         }
 
         StartScreenFade(FADE_MAIN_THEN_SUB, FADE_TYPE_UNK_26, FADE_TYPE_UNK_26, COLOR_BLACK, 6, 1, HEAP_ID_13);
-        Sound_PlayEffect(SEQ_SE_DP_CON_017_sseq);
+        Sound_PlayEffect(SEQ_SE_DP_CON_017);
         (*param1)++;
         break;
     case 20:

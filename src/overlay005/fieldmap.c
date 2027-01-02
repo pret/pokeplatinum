@@ -54,6 +54,7 @@
 #include "field_map_change.h"
 #include "field_message.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "game_overlay.h"
@@ -78,7 +79,6 @@
 #include "script_manager.h"
 #include "system.h"
 #include "unk_0202419C.h"
-#include "unk_020559DC.h"
 #include "vram_transfer.h"
 
 #define FIELD_MAP_INIT_STATE_RESET         0
@@ -183,7 +183,7 @@ static BOOL FieldMap_Init(ApplicationManager *appMan, int *state)
             }
         }
 
-        Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_FIELD1, fieldSystem->mapLoadMode->unk_04);
+        Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_FIELD1, fieldSystem->mapLoadMode->heapSize);
         GF_ASSERT(fieldSystem->unk_04 == NULL);
 
         fieldSystem->unk_04 = Heap_Alloc(HEAP_ID_FIELD1, sizeof(FieldSystem_sub2));
@@ -472,7 +472,7 @@ void FieldMap_ChangeZoneDistortionWorld(FieldSystem *fieldSystem, enum MapHeader
 static void ov5_021D134C(FieldSystem *fieldSystem, u8 param1)
 {
     if (FieldSystem_IsRunningTask(fieldSystem) == 0) {
-        sub_020559DC(fieldSystem);
+        FieldSystem_UpdateDateTime(fieldSystem);
     }
 
     AreaLightManager_UpdateActiveTemplate(fieldSystem->areaLightMan);

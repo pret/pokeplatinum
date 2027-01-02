@@ -1,7 +1,7 @@
 #ifndef POKEPLATINUM_IMAGE_CLIPS_H
 #define POKEPLATINUM_IMAGE_CLIPS_H
 
-#include "generated/backdrops.h"
+#include "constants/backdrops.h"
 #include "generated/pokemon_contest_ranks.h"
 
 #include "struct_defs/contest_photo.h"
