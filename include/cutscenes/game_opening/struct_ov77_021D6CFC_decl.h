@@ -1,6 +1,6 @@
 #ifndef POKEPLATINUM_STRUCT_OV77_021D6CFC_DECL_H
 #define POKEPLATINUM_STRUCT_OV77_021D6CFC_DECL_H
 
-typedef struct UnkStruct_ov77_021D6CFC_t UnkStruct_ov77_021D6CFC;
+typedef struct OpeningCutsceneSpriteParticleManager_t OpeningCutsceneSpriteParticleManager;
 
 #endif // POKEPLATINUM_STRUCT_OV77_021D6CFC_DECL_H
