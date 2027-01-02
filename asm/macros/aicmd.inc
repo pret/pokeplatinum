@@ -323,14 +323,14 @@
     .long (\jump-.) / 4 - 1
     .endm
 
-    .macro IfCurrentMoveKills roll_damage:req, jump:req
-    .long AICMD_IFCURRENTMOVEKILLS
+    .macro IfCurrentMoveKOs roll_damage:req, jump:req
+    .long AICMD_IFCURRENTMOVEKOS
     .long \roll_damage
     .long (\jump-.) / 4 - 1
     .endm
 
-    .macro IfCurrentMoveDoesNotKill roll_damage:req, jump:req
-    .long AICMD_IFCURRENTMOVEDOESNOTKILL
+    .macro IfCurrentMoveDoesNotKO roll_damage:req, jump:req
+    .long AICMD_IFCURRENTMOVEDOESNOTKO
     .long \roll_damage
     .long (\jump-.) / 4 - 1
     .endm
@@ -500,8 +500,8 @@
     .long (\jump-.) / 4 - 1
     .endm
 
-    .macro IfFieldConditionsMask field_conditions:req, jump:req
-    .long AICMD_IFFIELDCONDITIONSMASK
+    .macro IfFieldConditionActive field_conditions:req, jump:req
+    .long AICMD_IFFIELDCONDITIONACTIVE
     .long \field_conditions
     .long (\jump-.) / 4 - 1
     .endm
@@ -512,14 +512,14 @@
     .long \side_conditions
     .endm
 
-    .macro IfAnyPartyMemberIsWounded battler:req, jump:req
-    .long AICMD_IFANYPARTYMEMBERISWOUNDED
+    .macro IfAnyPartyMemberMissingHP battler:req, jump:req
+    .long AICMD_IFANYPARTYMEMBERMISSINGHP
     .long \battler
     .long (\jump-.) / 4 - 1
     .endm
 
-    .macro IfAnyPartyMemberUsedPP battler:req, jump:req
-    .long AICMD_IFANYPARTYMEMBERUSEDPP
+    .macro IfAnyPartyMemberMissingPP battler:req, jump:req
+    .long AICMD_IFANYPARTYMEMBERMISSINGPP
     .long \battler
     .long (\jump-.) / 4 - 1
     .endm

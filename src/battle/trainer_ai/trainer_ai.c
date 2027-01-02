@@ -1,7 +1,7 @@
 #include "constants/battle/trainer_ai.h"
 
 #include <nitro.h>
-#include <string.h>
+#include <stddef.h>
 
 #include "constants/battle.h"
 #include "constants/items.h"
@@ -60,7 +60,7 @@ static const u16 sAltPowerMoveEffects[] = {
     0xFFFF
 };
 
-typedef void (*AICommandFunc)(BattleSystem *, BattleContext *);
+typedef void (*AICommandFunc)(BattleSystem *battleSystem, BattleContext *ctx);
 
 enum AIEvalStep {
     AI_EVAL_STEP_INIT,
@@ -121,8 +121,8 @@ static void AICmd_IfStatStageLessThan(BattleSystem *battleSys, BattleContext *ba
 static void AICmd_IfStatStageGreaterThan(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfStatStageEqualTo(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfStatStageNotEqualTo(BattleSystem *battleSys, BattleContext *battleCtx);
-static void AICmd_IfCurrentMoveKills(BattleSystem *battleSys, BattleContext *battleCtx);
-static void AICmd_IfCurrentMoveDoesNotKill(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfCurrentMoveKOs(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfCurrentMoveDoesNotKO(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfMoveKnown(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfMoveNotKnown(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfMoveEffectKnown(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -154,10 +154,10 @@ static void AICmd_FlagBattlerIsType(BattleSystem *battleSys, BattleContext *batt
 static void AICmd_CheckBattlerAbility(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfActivatedFlashFire(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfHeldItemEqualTo(BattleSystem *battleSys, BattleContext *battleCtx);
-static void AICmd_IfFieldConditionsMask(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfFieldConditionActive(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_LoadSpikesLayers(BattleSystem *battleSys, BattleContext *battleCtx);
-static void AICmd_IfAnyPartyMemberIsWounded(BattleSystem *battleSys, BattleContext *battleCtx);
-static void AICmd_IfAnyPartyMemberUsedPP(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfAnyPartyMemberMissingHP(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfAnyPartyMemberMissingPP(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_LoadFlingPower(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_LoadCurrentMovePP(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfCanUseLastResort(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -216,7 +216,7 @@ void TrainerAI_Init(BattleSystem *battleSys, BattleContext *battleCtx, u8 battle
 
     // explicit memset
     u8 *adrs = (u8 *)&AI_CONTEXT;
-    for (i = 0; i < XtOffset(AIContext *, battlerMoves); i++) {
+    for (i = 0; i < offsetof(AIContext, battlerMoves); i++) {
         adrs[i] = 0;
     }
 
@@ -1522,7 +1522,7 @@ static void AICmd_IfStatStageNotEqualTo(BattleSystem *battleSys, BattleContext *
     }
 }
 
-static void AICmd_IfCurrentMoveKills(BattleSystem *battleSys, BattleContext *battleCtx)
+static void AICmd_IfCurrentMoveKOs(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     AIScript_Iter(battleCtx, 1);
 
@@ -1573,7 +1573,7 @@ static void AICmd_IfCurrentMoveKills(BattleSystem *battleSys, BattleContext *bat
     }
 }
 
-static void AICmd_IfCurrentMoveDoesNotKill(BattleSystem *battleSys, BattleContext *battleCtx)
+static void AICmd_IfCurrentMoveDoesNotKO(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     AIScript_Iter(battleCtx, 1);
 
@@ -1933,7 +1933,7 @@ static void AICmd_IfHeldItemEqualTo(BattleSystem *battleSys, BattleContext *batt
     }
 }
 
-static void AICmd_IfFieldConditionsMask(BattleSystem *battleSys, BattleContext *battleCtx)
+static void AICmd_IfFieldConditionActive(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     AIScript_Iter(battleCtx, 1);
 
@@ -1965,7 +1965,7 @@ static void AICmd_LoadSpikesLayers(BattleSystem *battleSys, BattleContext *battl
     }
 }
 
-static void AICmd_IfAnyPartyMemberIsWounded(BattleSystem *battleSys, BattleContext *battleCtx)
+static void AICmd_IfAnyPartyMemberMissingHP(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     AIScript_Iter(battleCtx, 1);
 
@@ -1984,7 +1984,7 @@ static void AICmd_IfAnyPartyMemberIsWounded(BattleSystem *battleSys, BattleConte
     }
 }
 
-static void AICmd_IfAnyPartyMemberUsedPP(BattleSystem *battleSys, BattleContext *battleCtx)
+static void AICmd_IfAnyPartyMemberMissingPP(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     AIScript_Iter(battleCtx, 1);
 
@@ -2798,34 +2798,28 @@ static u8 AIScript_Battler(BattleContext *battleCtx, u8 inBattler)
  */
 static s32 TrainerAI_CalcAllDamage(BattleSystem *battleSys, BattleContext *battleCtx, int attacker, u16 *moves, s32 *damageVals, u16 heldItem, u8 *ivs, int ability, int embargoTurns, BOOL varyDamage)
 {
-    int i, noCalcIdx, altPowerIdx;
-    s32 maxDamage;
-    u8 damageRoll;
-
-    maxDamage = 0;
+    int i;
+    s32 maxDamage = 0;
 
     // Step 1: Compute the true damage of a given move.
     for (i = 0; i < LEARNED_MOVES_MAX; i++) {
-        noCalcIdx = 0;
-        while (sNoDamageCalcMoveEffects[noCalcIdx] != 0xFFFF) {
+        int noCalcIdx;
+        for (noCalcIdx = 0; sNoDamageCalcMoveEffects[noCalcIdx] != 0xFFFF; noCalcIdx++) {
             if (MOVE_DATA(moves[i]).effect == sNoDamageCalcMoveEffects[noCalcIdx]) {
                 break;
             }
-
-            noCalcIdx++;
         }
 
-        altPowerIdx = 0;
-        while (sAltPowerMoveEffects[altPowerIdx] != 0xFFFF) {
+        int altPowerIdx;
+        for (altPowerIdx = 0; sAltPowerMoveEffects[altPowerIdx] != 0xFFFF; altPowerIdx++) {
             if (MOVE_DATA(moves[i]).effect == sAltPowerMoveEffects[altPowerIdx]) {
                 break;
             }
-
-            altPowerIdx++;
         }
 
         if (sAltPowerMoveEffects[altPowerIdx] != 0xFFFF
             || (moves[i] != MOVE_NONE && sNoDamageCalcMoveEffects[noCalcIdx] == 0xFFFF && MOVE_DATA(moves[i]).power > 1)) {
+            u8 damageRoll;
             if (varyDamage == TRUE) {
                 damageRoll = AI_CONTEXT.moveDamageRolls[i];
             } else {
