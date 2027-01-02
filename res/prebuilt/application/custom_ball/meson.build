@@ -1,2 +1,1 @@
 subdir('data')
-subdir('edit')
