@@ -7778,7 +7778,7 @@
                               29](FreeGiratinaShadowPropRenderer,func) found in local src_overlay009_ov9_02249960.c.o
                                30](DistWorldPropRenderer_InvalidateAnimated,func) found in local src_overlay009_ov9_02249960.c.o
                                 31](DistWorldPropAnimInfo_IsStatic,func) found in local src_overlay009_ov9_02249960.c.o
-                                 32](sPropAnimInfoByKind,object) found in local src_overlay009_ov9_02249960.c.o
+                                 32](sPropAnimInfoByType,object) found in local src_overlay009_ov9_02249960.c.o
                                   33](EventCmdSetGiratinaAnimationFlag_Handle,func) found in local src_overlay009_ov9_02249960.c.o
                                    34](SystemFlag_HandleGiratinaAnimation,func) found in global src_system_flags.c.o
                                     35](HandleFlag,func) found in local src_system_flags.c.o
@@ -7791,13 +7791,13 @@
                                    34](InitFieldTaskContext,func) found in local src_overlay009_ov9_02249960.c.o
                                    34](FieldSystem_CreateTask,func) found in global src_field_task.c.o
                                     35](CreateTaskManager,func) found in local src_field_task.c.o
-                                   34](JumpOnFloatingPlatform,func) found in local src_overlay009_ov9_02249960.c.o
+                                   34](FieldTask_JumpOnFloatingPlatform,func) found in local src_overlay009_ov9_02249960.c.o
                                     35](FieldTask_GetFieldSystem,func) found in global src_field_task.c.o
                                     35](FieldTask_GetEnv,func) found in global src_field_task.c.o
                                     35](GetFieldTaskContext,func) found in local src_overlay009_ov9_02249960.c.o
                                     35](LocalMapObj_IsAnimationSet,func) found in global src_unk_020655F4.c.o
                                      36](MapObject_CheckStatusFlag,func) found in global src_map_object.c.o
-                                    35](GetCurrentFloatingPlatformKind2,func) found in local src_overlay009_ov9_02249960.c.o
+                                    35](GetCurrentFloatingPlatformType2,func) found in local src_overlay009_ov9_02249960.c.o
                                     35](MovementAction_TurnActionTowardsDir,func) found in global src_unk_020655F4.c.o
                                      36](gMovementActionCodes,object) found in global src_unk_020EDBAC.c.o
                                       37](Unk_020EDD8C,object) found in local src_unk_020EDBAC.c.o
@@ -8825,7 +8825,7 @@
                                     35](PrepareNewCurrentFloatingPlatform,func) found in local src_overlay009_ov9_02249960.c.o
                                      36](SetPersistedCurrentFloatingPlatformIndex,func) found in local src_overlay009_ov9_02249960.c.o
                                      36](LoadFloatingPlatformTerrainAttributes,func) found in local src_overlay009_ov9_02249960.c.o
-                                    35](GetAvatarDistortionStateForFloatingPlatformKind,func) found in local src_overlay009_ov9_02249960.c.o
+                                    35](GetAvatarDistortionStateForFloatingPlatformType,func) found in local src_overlay009_ov9_02249960.c.o
                                     35](PlayerAvatar_SetDistortionState,func) found in global src_player_avatar.c.o
                                      36](PlayerAvatar_ClearMovementFlag,func) found in local src_player_avatar.c.o
                                      36](PlayerAvatar_TurnOnMovementFlagBits,func) found in local src_player_avatar.c.o
@@ -17905,12 +17905,12 @@
                                                                        70](DistWorldMapFile_GetGhostPropTriggers,func) found in local src_overlay009_ov9_02249960.c.o
                                                                     67](FreeUnusedPropRenderers,func) found in local src_overlay009_ov9_02249960.c.o
                                                                      68](HasActiveGhostProp,func) found in local src_overlay009_ov9_02249960.c.o
-                                                                      69](GetAnimManagerGhostPropKind,func) found in local src_overlay009_ov9_02249960.c.o
-                                                                       70](OverworldAnimManager_GetDistWorldGhostPropKind,func) found in global src_overworld_anim_manager.c.o
+                                                                      69](GetAnimManagerGhostPropType,func) found in local src_overlay009_ov9_02249960.c.o
+                                                                       70](OverworldAnimManager_GetDistWorldGhostPropType,func) found in global src_overworld_anim_manager.c.o
                                                                      68](HasActiveMovingPlatformProp,func) found in local src_overlay009_ov9_02249960.c.o
                                                                      68](IsGiratinaShadowPropRendererValid,func) found in local src_overlay009_ov9_02249960.c.o
                                                                      68](HasActiveSimpleProp,func) found in local src_overlay009_ov9_02249960.c.o
-                                                                     68](InvalidateAllPropRenderersOfKind,func) found in local src_overlay009_ov9_02249960.c.o
+                                                                     68](InvalidateAllPropRenderersOfType,func) found in local src_overlay009_ov9_02249960.c.o
                                                                       69](DistWorldPropRenderer_Invalidate,func) found in local src_overlay009_ov9_02249960.c.o
                                                                      68](HasActiveGhostProp2,func) found in local src_overlay009_ov9_02249960.c.o
                                                                      68](HasActiveMovingPlatformProp2,func) found in local src_overlay009_ov9_02249960.c.o
@@ -37112,7 +37112,7 @@
                                   33](EventCmdHideGiratinaRoomPlatforms_Init,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](EventCmdMovePlatform_EndMovement,func) found in local src_overlay009_ov9_02249960.c.o
                                    34](FindAndPrepareNewCurrentFloatingPlatform,func) found in local src_overlay009_ov9_02249960.c.o
-                                   34](GetCurrentFloatingPlatformKindSafely,func) found in local src_overlay009_ov9_02249960.c.o
+                                   34](GetCurrentFloatingPlatformTypeSafely,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](EventCmdMovePlatform_Move,func) found in local src_overlay009_ov9_02249960.c.o
                                    34](GetMovingPlatformPropPos,func) found in local src_overlay009_ov9_02249960.c.o
                                    34](SetMapObjectPos,func) found in local src_overlay009_ov9_02249960.c.o
@@ -37155,7 +37155,7 @@
                                    34](SystemFlag_CheckDistortionWorldSteppingStones,func) found in global src_system_flags.c.o
                                    34](PlaySoundIfNotActive,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](DistWorldMovingPlatformProp_AnimExit,func) found in local src_overlay009_ov9_02249960.c.o
-                                   34](DistWorldPropAnimInfo_IsAnimKindValid,func) found in local src_overlay009_ov9_02249960.c.o
+                                   34](DistWorldPropAnimInfo_IsAnimTypeValid,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](DistWorldMovingPlatformProp_AnimInit,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](DistWorldObstacleProp_AnimRender,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](DistWorldObstacleProp_AnimTick,func) found in local src_overlay009_ov9_02249960.c.o
@@ -37166,7 +37166,7 @@
                                     35](GetProp3DModel,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](DistWorldObstacleProp_AnimExit,func) found in local src_overlay009_ov9_02249960.c.o
                                   33](DistWorldObstacleProp_AnimInit,func) found in local src_overlay009_ov9_02249960.c.o
-                                   34](OverworldAnimManager_SetDistWorldGhostPropKind,func) found in global src_overworld_anim_manager.c.o
+                                   34](OverworldAnimManager_SetDistWorldGhostPropType,func) found in global src_overworld_anim_manager.c.o
                                    34](Simple3D_GetAnimFrameCount,func) found in global src_simple3d.c.o
                                    34](Simple3D_SetAnimFrame,func) found in global src_simple3d.c.o
                                   33](EventCmdPlayGiratinaArrival_Wait,func) found in local src_overlay009_ov9_02249960.c.o
@@ -37310,10 +37310,10 @@
                              28](InitSkyBackgroundDarkness,func) found in local src_overlay009_ov9_02249960.c.o
                              28](CameraInit,func) found in local src_overlay009_ov9_02249960.c.o
                               29](GetPersistedCameraAngles,func) found in local src_overlay009_ov9_02249960.c.o
-                              29](CameraTransitionTask,func) found in local src_overlay009_ov9_02249960.c.o
+                              29](Task_CameraTransition,func) found in local src_overlay009_ov9_02249960.c.o
                              28](FieldTaskContextNoOp1,func) found in local src_overlay009_ov9_02249960.c.o
                              28](InitPlayer,func) found in local src_overlay009_ov9_02249960.c.o
-                              29](GetCurrentFloatingPlatformKind,func) found in local src_overlay009_ov9_02249960.c.o
+                              29](GetCurrentFloatingPlatformType,func) found in local src_overlay009_ov9_02249960.c.o
                              28](AddMapObjectsForCurrentAndNextMap,func) found in local src_overlay009_ov9_02249960.c.o
                              28](InitSimplePropsForCurrentAndNextMaps,func) found in local src_overlay009_ov9_02249960.c.o
                              28](InitAllGhostPropManagers,func) found in local src_overlay009_ov9_02249960.c.o
@@ -37513,7 +37513,7 @@
                       21](PlayerAvatar_WillBeOnWaterDistortion,func) found in local src_player_move.c.o
                       21](PlayerAvatar_WillJumpTwiceDistortion,func) found in local src_player_move.c.o
                      20](DistWorld_IsValidTileOnCurrentFloatingPlatform,func) found in global src_overlay009_ov9_02249960.c.o
-                     20](DistWorld_AreCoordsValidOnCurrentFloatingPlatformKind,func) found in global src_overlay009_ov9_02249960.c.o
+                     20](DistWorld_AreCoordsValidOnCurrentFloatingPlatformType,func) found in global src_overlay009_ov9_02249960.c.o
                       21](HasFloatingPlatformAtCoords,func) found in local src_overlay009_ov9_02249960.c.o
                      20](DistWorld_FindAndPrepareNewCurrentFloatingPlatform,func) found in global src_overlay009_ov9_02249960.c.o
                     19](PlayerAvatar_StartMoveInit,func) found in local src_player_move.c.o
@@ -37664,7 +37664,7 @@
                       21](HandleElevatorPlatformPropAnimatorAt,func) found in local src_overlay009_ov9_02249960.c.o
                        22](FindMovingPlatformPropAnimatorAt,func) found in local src_overlay009_ov9_02249960.c.o
                        22](CreateElevatorPlatformHandlerTask,func) found in local src_overlay009_ov9_02249960.c.o
-                        23](CallElevatorPlatformHandler,func) found in local src_overlay009_ov9_02249960.c.o
+                        23](FieldTask_CallElevatorPlatformHandler,func) found in local src_overlay009_ov9_02249960.c.o
                       21](HandleEventAt,func) found in local src_overlay009_ov9_02249960.c.o
                        22](GetEventsForMap,func) found in local src_overlay009_ov9_02249960.c.o
                        22](RunEvent,func) found in local src_overlay009_ov9_02249960.c.o
@@ -57159,9 +57159,9 @@
   020715B8 00000000 .text   $t	(src_overworld_anim_manager.c.o)
   020715BC 00000004 .text   OverworldAnimManager_GetUserData	(src_overworld_anim_manager.c.o)
   020715BC 00000000 .text   $t	(src_overworld_anim_manager.c.o)
-  020715C0 00000004 .text   OverworldAnimManager_SetDistWorldGhostPropKind	(src_overworld_anim_manager.c.o)
+  020715C0 00000004 .text   OverworldAnimManager_SetDistWorldGhostPropType	(src_overworld_anim_manager.c.o)
   020715C0 00000000 .text   $t	(src_overworld_anim_manager.c.o)
-  020715C4 00000004 .text   OverworldAnimManager_GetDistWorldGhostPropKind	(src_overworld_anim_manager.c.o)
+  020715C4 00000004 .text   OverworldAnimManager_GetDistWorldGhostPropType	(src_overworld_anim_manager.c.o)
   020715C4 00000000 .text   $t	(src_overworld_anim_manager.c.o)
   020715C8 00000004 .text   OverworldAnimManager_SetTickSysTask	(src_overworld_anim_manager.c.o)
   020715C8 00000000 .text   $t	(src_overworld_anim_manager.c.o)
@@ -81427,7 +81427,7 @@
   0224A0B4 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224A0C8 00000014 .text   CameraFree	(src_overlay009_ov9_02249960.c.o)
   0224A0C8 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224A0DC 0000006A .text   CameraTransitionTask	(src_overlay009_ov9_02249960.c.o)
+  0224A0DC 0000006A .text   Task_CameraTransition	(src_overlay009_ov9_02249960.c.o)
   0224A0DC 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224A148 0000009A .text   DoCameraTransition	(src_overlay009_ov9_02249960.c.o)
   0224A148 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
@@ -81504,7 +81504,7 @@
   0224AA34 000000A0 .text   CreateJumpOnFloatingPlatformTask	(src_overlay009_ov9_02249960.c.o)
   0224AAD0 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224AAD4 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224AAD4 00000184 .text   JumpOnFloatingPlatform	(src_overlay009_ov9_02249960.c.o)
+  0224AAD4 00000184 .text   FieldTask_JumpOnFloatingPlatform	(src_overlay009_ov9_02249960.c.o)
   0224AC48 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224AC58 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224AC58 00000168 .text   TickJumpOnFloatingPlatformMovementAnimation	(src_overlay009_ov9_02249960.c.o)
@@ -81605,7 +81605,7 @@
   0224B8DC 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224B8DC 0000007C .text   HasActiveGhostProp	(src_overlay009_ov9_02249960.c.o)
   0224B950 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
-  0224B958 0000000C .text   GetAnimManagerGhostPropKind	(src_overlay009_ov9_02249960.c.o)
+  0224B958 0000000C .text   GetAnimManagerGhostPropType	(src_overlay009_ov9_02249960.c.o)
   0224B958 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224B964 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224B964 000000E4 .text   DistWorldPlatformProp_AnimInit	(src_overlay009_ov9_02249960.c.o)
@@ -81737,13 +81737,13 @@
   0224C44C 00000024 .text   FreeFloatingPlatformManagerTerrainAttrs	(src_overlay009_ov9_02249960.c.o)
   0224C46C 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224C470 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224C470 00000024 .text   GetCurrentFloatingPlatformKind2	(src_overlay009_ov9_02249960.c.o)
+  0224C470 00000024 .text   GetCurrentFloatingPlatformType2	(src_overlay009_ov9_02249960.c.o)
   0224C490 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224C494 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224C494 00000024 .text   GetCurrentFloatingPlatformKind	(src_overlay009_ov9_02249960.c.o)
+  0224C494 00000024 .text   GetCurrentFloatingPlatformType	(src_overlay009_ov9_02249960.c.o)
   0224C4B4 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224C4B8 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224C4B8 0000003C .text   GetCurrentFloatingPlatformKindSafely	(src_overlay009_ov9_02249960.c.o)
+  0224C4B8 0000003C .text   GetCurrentFloatingPlatformTypeSafely	(src_overlay009_ov9_02249960.c.o)
   0224C4F0 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224C4F4 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224C4F4 00000038 .text   LoadFloatingPlatformTerrainAttributes	(src_overlay009_ov9_02249960.c.o)
@@ -81883,7 +81883,7 @@
   0224D078 00000020 .text   CreateElevatorPlatformHandlerTask	(src_overlay009_ov9_02249960.c.o)
   0224D094 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224D098 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224D098 00000030 .text   CallElevatorPlatformHandler	(src_overlay009_ov9_02249960.c.o)
+  0224D098 00000030 .text   FieldTask_CallElevatorPlatformHandler	(src_overlay009_ov9_02249960.c.o)
   0224D0C4 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224D0C8 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224D0C8 000001C0 .text   DistWorldElevatorPlatform_BeginMovement	(src_overlay009_ov9_02249960.c.o)
@@ -81932,7 +81932,7 @@
   0224D938 0000001A .text   DistWorldPropRenderer_InvalidateAnimated	(src_overlay009_ov9_02249960.c.o)
   0224D938 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224D954 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224D954 00000040 .text   InvalidateAllPropRenderersOfKind	(src_overlay009_ov9_02249960.c.o)
+  0224D954 00000040 .text   InvalidateAllPropRenderersOfType	(src_overlay009_ov9_02249960.c.o)
   0224D990 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224D994 00000026 .text   FreePropRenderBuffers	(src_overlay009_ov9_02249960.c.o)
   0224D994 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
@@ -81950,7 +81950,7 @@
   0224DAB8 00000034 .text   SetPropPolygonID	(src_overlay009_ov9_02249960.c.o)
   0224DAE8 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224DAEC 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  0224DAEC 00000018 .text   DistWorldPropAnimInfo_IsAnimKindValid	(src_overlay009_ov9_02249960.c.o)
+  0224DAEC 00000018 .text   DistWorldPropAnimInfo_IsAnimTypeValid	(src_overlay009_ov9_02249960.c.o)
   0224DB00 00000000 .text   $d	(src_overlay009_ov9_02249960.c.o)
   0224DB04 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   0224DB04 00000018 .text   DistWorldPropAnimInfo_IsStatic	(src_overlay009_ov9_02249960.c.o)
@@ -82377,7 +82377,7 @@
   02250F90 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   02250FBC 0000001C .text   DistWorld_IsValidTileOnCurrentFloatingPlatform	(src_overlay009_ov9_02249960.c.o)
   02250FBC 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  02250FD8 00000026 .text   DistWorld_AreCoordsValidOnCurrentFloatingPlatformKind	(src_overlay009_ov9_02249960.c.o)
+  02250FD8 00000026 .text   DistWorld_AreCoordsValidOnCurrentFloatingPlatformType	(src_overlay009_ov9_02249960.c.o)
   02250FD8 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   02251000 00000044 .text   DistWorld_FindAndPrepareNewCurrentFloatingPlatform	(src_overlay009_ov9_02249960.c.o)
   02251000 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
@@ -82387,7 +82387,7 @@
   02251094 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   022510D0 00000008 .text   DistWorldSystem_GetMapHeaderID	(src_overlay009_ov9_02249960.c.o)
   022510D0 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
-  022510D8 0000002C .text   GetAvatarDistortionStateForFloatingPlatformKind	(src_overlay009_ov9_02249960.c.o)
+  022510D8 0000002C .text   GetAvatarDistortionStateForFloatingPlatformType	(src_overlay009_ov9_02249960.c.o)
   022510D8 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
   02251104 0000009A .text   CheckFlagCondition	(src_overlay009_ov9_02249960.c.o)
   02251104 00000000 .text   $t	(src_overlay009_ov9_02249960.c.o)
@@ -82430,7 +82430,7 @@
   02251288 00000008 .rodata sMapEventCmdParamsB2F_P13W_2	(src_overlay009_ov9_02249960.c.o)
   02251290 00000008 .rodata sMapEventCmdParamsB2F_P16E_2	(src_overlay009_ov9_02249960.c.o)
   02251298 00000008 .rodata sMapEventCmdParamsB2F_P15E_2	(src_overlay009_ov9_02249960.c.o)
-  022512A0 00000008 .rodata @25356	(src_overlay009_ov9_02249960.c.o)
+  022512A0 00000008 .rodata @25361	(src_overlay009_ov9_02249960.c.o)
   022512A8 00000008 .rodata sMapEventCmdParamsB2F_P17E_2	(src_overlay009_ov9_02249960.c.o)
   022512B0 00000008 .rodata sMapEventCmdParamsB2F_P3S_2	(src_overlay009_ov9_02249960.c.o)
   022512B8 00000008 .rodata sMapEventCmdParamsB2F_P11W_2	(src_overlay009_ov9_02249960.c.o)
@@ -82458,7 +82458,7 @@
   0225136C 0000000C .rodata sCyrusB4FMiddleAnimCmds	(src_overlay009_ov9_02249960.c.o)
   02251378 0000000C .rodata sCyrusB4FLeftmostAnimCmds	(src_overlay009_ov9_02249960.c.o)
   02251384 0000000C .rodata sCyrusB4FAnimCmds	(src_overlay009_ov9_02249960.c.o)
-  02251390 0000000C .rodata @25460	(src_overlay009_ov9_02249960.c.o)
+  02251390 0000000C .rodata @25465	(src_overlay009_ov9_02249960.c.o)
   0225139C 0000000C .rodata sHideGiratinaRoomPlatformsHandlers	(src_overlay009_ov9_02249960.c.o)
   022513A8 00000010 .rodata @22001	(src_overlay009_ov9_02249960.c.o)
   022513B8 00000010 .rodata sMapEventB5F_AzelfTuto	(src_overlay009_ov9_02249960.c.o)
@@ -82475,7 +82475,7 @@
   02251468 00000014 .rodata sMovingPlatformPropAnimFuncs	(src_overlay009_ov9_02249960.c.o)
   0225147C 00000014 .rodata sObstaclePropAnimFuncs	(src_overlay009_ov9_02249960.c.o)
   02251490 00000014 .rodata sPlayGiratinaArrivalHandlers	(src_overlay009_ov9_02249960.c.o)
-  022514A4 00000014 .rodata sPropAnimSetNARCIndexByKind	(src_overlay009_ov9_02249960.c.o)
+  022514A4 00000014 .rodata sPropAnimSetNARCIndexByType	(src_overlay009_ov9_02249960.c.o)
   022514B8 00000014 .rodata sGiratinaShadowPropAnimFuncs	(src_overlay009_ov9_02249960.c.o)
   022514CC 00000014 .rodata @21497	(src_overlay009_ov9_02249960.c.o)
   022514E0 00000014 .rodata sLoadNextFloorHandlers	(src_overlay009_ov9_02249960.c.o)
@@ -82615,7 +82615,7 @@
   02252244 00000020 .rodata sMapEventB2F_P11E	(src_overlay009_ov9_02249960.c.o)
   02252264 00000020 .rodata sMapEventB2F_P12W	(src_overlay009_ov9_02249960.c.o)
   02252284 00000020 .rodata sGiratinaSpriteBasePalette	(src_overlay009_ov9_02249960.c.o)
-  022522A4 00000020 .rodata @25654	(src_overlay009_ov9_02249960.c.o)
+  022522A4 00000020 .rodata @25659	(src_overlay009_ov9_02249960.c.o)
   022522C4 00000020 .rodata sMapEventGiratinaRoom_FirstShadow	(src_overlay009_ov9_02249960.c.o)
   022522E4 00000020 .rodata sMapEventB2F_P12S	(src_overlay009_ov9_02249960.c.o)
   02252304 00000020 .rodata sMapEventB2F_P13N	(src_overlay009_ov9_02249960.c.o)
@@ -82689,14 +82689,14 @@
   02252E64 00000050 .rodata sMespritBoulderTutoAnimationPlayerBottom	(src_overlay009_ov9_02249960.c.o)
   02252EB4 00000058 .rodata sMapObjectEvents	(src_overlay009_ov9_02249960.c.o)
   02252F0C 00000060 .rodata sMapEventsGiratinaRoom	(src_overlay009_ov9_02249960.c.o)
-  02252F6C 00000064 .rodata sPropAnimFuncsByKind	(src_overlay009_ov9_02249960.c.o)
-  02252FD0 00000064 .rodata sProp3DModelNARCIndexByKind	(src_overlay009_ov9_02249960.c.o)
+  02252F6C 00000064 .rodata sPropAnimFuncsByType	(src_overlay009_ov9_02249960.c.o)
+  02252FD0 00000064 .rodata sProp3DModelNARCIndexByType	(src_overlay009_ov9_02249960.c.o)
   02253034 00000070 .rodata sMapEventsB5F	(src_overlay009_ov9_02249960.c.o)
   022530A4 00000078 .rodata sDistWorldMapConnectionList	(src_overlay009_ov9_02249960.c.o)
   0225311C 000000B4 .rodata sBoulderFallLocations	(src_overlay009_ov9_02249960.c.o)
-  022531D0 000000C8 .rodata sPropAnimInfoByKind	(src_overlay009_ov9_02249960.c.o)
-  02253298 0000012C .rodata sPropInitialPosOffsetByKind	(src_overlay009_ov9_02249960.c.o)
-  022533C4 0000012C .rodata sPropScaleByKind	(src_overlay009_ov9_02249960.c.o)
+  022531D0 000000C8 .rodata sPropAnimInfoByType	(src_overlay009_ov9_02249960.c.o)
+  02253298 0000012C .rodata sPropInitialPosOffsetByType	(src_overlay009_ov9_02249960.c.o)
+  022533C4 0000012C .rodata sPropScaleByType	(src_overlay009_ov9_02249960.c.o)
   022534F0 00000190 .rodata sMapEventsB2F	(src_overlay009_ov9_02249960.c.o)
   02253680 000001B0 .rodata sSkyCloudsTemplates	(src_overlay009_ov9_02249960.c.o)
   02253830 000002C0 .rodata sElevatorPlatformPaths	(src_overlay009_ov9_02249960.c.o)
