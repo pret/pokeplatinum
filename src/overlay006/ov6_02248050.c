@@ -100,35 +100,32 @@ static void ov6_02248050(MapObjectManager *param0, u32 param1, Easy3DObject *par
 
 static void ov6_022480BC(PlayerAvatar *const playerAvatar, Easy3DObject *param1)
 {
-    int v0;
-    int v1, v2;
-    VecFx32 v3;
+    VecFx32 pos;
+    PlayerAvatar_GetPosPtr(playerAvatar, &pos);
 
-    PlayerAvatar_GetPosPtr(playerAvatar, &v3);
+    int xPos = PlayerAvatar_GetXPos(playerAvatar);
+    int yPos = PlayerAvatar_GetZPos(playerAvatar);
+    enum Direction dir = PlayerAvatar_GetFacingDir(playerAvatar);
 
-    v1 = PlayerAvatar_GetXPos(playerAvatar);
-    v2 = PlayerAvatar_GetZPos(playerAvatar);
-    v0 = PlayerAvatar_GetFacingDir(playerAvatar);
-
-    switch (v0) {
-    case 0:
-        v2--;
+    switch (dir) {
+    case DIR_NORTH:
+        yPos--;
         break;
-    case 1:
-        v2++;
+    case DIR_SOUTH:
+        yPos++;
         break;
-    case 2:
-        v1--;
+    case DIR_WEST:
+        xPos--;
         break;
-    case 3:
-        v1++;
+    case DIR_EAST:
+        xPos++;
         break;
     default:
         GF_ASSERT(FALSE);
         break;
     }
 
-    Easy3DObject_SetPosition(param1, (((v1) << 4) * FX32_ONE) + ((16 * FX32_ONE) >> 1), v3.y, (((v2) << 4) * FX32_ONE) + ((16 * FX32_ONE) >> 1));
+    Easy3DObject_SetPosition(param1, (((xPos) << 4) * FX32_ONE) + ((16 * FX32_ONE) >> 1), pos.y, (((yPos) << 4) * FX32_ONE) + ((16 * FX32_ONE) >> 1));
 }
 
 static void ov6_02248124(PlayerAvatar *const playerAvatar, Easy3DObject *param1)

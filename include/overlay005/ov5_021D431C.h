@@ -17,7 +17,7 @@ void ov5_021D4334(const int param0, const int param1, UnkStruct_ov5_021D432C *pa
 BOOL ov5_021D433C(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1);
 BOOL ov5_021D453C(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1);
 BOOL ov5_021D4858(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, const u8 param2);
-BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, const u8 param2);
+BOOL ov5_021D4A24(FieldSystem *fieldSystem, UnkStruct_ov5_021D432C *param1, const u8 dir);
 void DoorAnimation_FindDoorAndLoad(FieldSystem *fieldSystem, const int x, const int z, const u8 tag);
 void DoorAnimation_PlayOpenAnimation(FieldSystem *fieldSystem, const u8 tag);
 void DoorAnimation_PlayCloseAnimation(FieldSystem *fieldSystem, const u8 tag);

@@ -1661,7 +1661,7 @@ static BOOL WaitScrollingSignpostInput(ScriptContext *ctx)
     u8 *printerID = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_MESSAGE_ID);
     u16 *destVar = FieldSystem_GetVarPointer(fieldSystem, ctx->data[0]);
     u8 unused = Signpost_GetType(fieldSystem->signpost);
-    int dir = 0xffff;
+    enum Direction dir = DIR_CANARY;
 
     if (FieldMessage_FinishedPrinting(*printerID) == TRUE) {
         *destVar = 2;
@@ -1708,7 +1708,7 @@ static BOOL HandleSignpostInput(ScriptContext *ctx)
 {
     FieldSystem *fieldSystem = ctx->fieldSystem;
     u16 *destVar = FieldSystem_GetVarPointer(fieldSystem, ctx->data[0]);
-    int dir = 0xffff;
+    enum Direction dir = DIR_CANARY;
 
     if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
         *destVar = 0;
@@ -2434,7 +2434,7 @@ static BOOL ScrCmd_FacePlayer(ScriptContext *ctx)
 {
     FieldSystem *fieldSystem = ctx->fieldSystem;
     PlayerAvatar *playerAvatar = fieldSystem->playerAvatar;
-    int dir = Direction_GetOpposite(PlayerAvatar_GetFacingDir(playerAvatar));
+    enum Direction dir = Direction_GetOpposite(PlayerAvatar_GetFacingDir(playerAvatar));
     MapObject **object = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_TARGET_OBJECT);
 
     if (*object == NULL) {
@@ -3623,17 +3623,17 @@ static BOOL ScrCmd_UseRockClimb(ScriptContext *ctx)
 
 static BOOL ScrCmd_UseSurf(ScriptContext *ctx)
 {
-    int direction;
+    enum Direction dir;
 
     RadarChain_Clear(ctx->fieldSystem->chain);
 
     if (PlayerAvatar_DistortionStateOnFloor(ctx->fieldSystem->playerAvatar) == TRUE) {
-        direction = PlayerAvatar_GetFacingDir(ctx->fieldSystem->playerAvatar);
+        dir = PlayerAvatar_GetFacingDir(ctx->fieldSystem->playerAvatar);
     } else {
-        direction = PlayerAvatar_GetMovingDir(ctx->fieldSystem->playerAvatar);
+        dir = PlayerAvatar_GetMovingDir(ctx->fieldSystem->playerAvatar);
     }
 
-    FieldTask_StartUseSurf(ctx->task, direction, ScriptContext_GetVar(ctx));
+    FieldTask_StartUseSurf(ctx->task, dir, ScriptContext_GetVar(ctx));
 
     return TRUE;
 }
@@ -3650,7 +3650,7 @@ static BOOL ScrCmd_UseFly(ScriptContext *ctx)
     u16 x = ScriptContext_GetVar(ctx);
     u16 z = ScriptContext_GetVar(ctx);
 
-    FieldTask_StartMapChangeFly(ctx->fieldSystem, mapID, -1, x, z, FACE_DOWN);
+    FieldTask_StartMapChangeFly(ctx->fieldSystem, mapID, -1, x, z, DIR_SOUTH);
     return TRUE;
 }
 
@@ -6503,7 +6503,7 @@ static BOOL ScrCmd_2B5(ScriptContext *ctx)
     location->x = x;
     location->z = z;
     location->warpId = WARP_ID_NONE;
-    location->faceDirection = FACE_DOWN;
+    location->faceDirection = DIR_SOUTH;
 
     return FALSE;
 }

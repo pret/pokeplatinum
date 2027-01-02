@@ -33,7 +33,7 @@ BOOL ScrCmd_StartApproachingTrainerTask(ScriptContext *ctx)
     int *scriptID;
     int *trainerID;
     enum ApproachType *approachType;
-    int *direction;
+    enum Direction *direction;
     SysTask **task;
     MapObject **mapObj;
     PlayerAvatar *playerAvatar;

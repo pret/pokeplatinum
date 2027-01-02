@@ -56,7 +56,7 @@ typedef struct {
 } UnkStruct_020648F4;
 
 typedef struct {
-    s8 unk_00;
+    s8 direction; // Direction
     s8 unk_01;
     s8 unk_02;
     s8 unk_03;
@@ -283,7 +283,7 @@ static void sub_02064668(MapObject *mapObj, int param1, int param2, int param3)
 
 void sub_02064690(MapObject *mapObj)
 {
-    int v0;
+    int dir;
     UnkStruct_02064668 *v1 = sub_02062A78(mapObj);
 
     switch (v1->unk_00) {
@@ -291,10 +291,9 @@ void sub_02064690(MapObject *mapObj)
         sub_02062D10(mapObj);
         MapObject_SetEndMovementOff(mapObj);
 
-        v0 = MapObject_GetFacingDir(mapObj);
-        v0 = MovementAction_TurnActionTowardsDir(v0, MOVEMENT_ACTION_FACE_NORTH);
+        dir = MovementAction_TurnActionTowardsDir(MapObject_GetFacingDir(mapObj), MOVEMENT_ACTION_FACE_NORTH);
 
-        sub_02065668(mapObj, v0);
+        sub_02065668(mapObj, dir);
 
         v1->unk_00++;
         break;
@@ -314,18 +313,18 @@ void sub_02064690(MapObject *mapObj)
 
         v1->unk_00++;
     case 3:
-        v0 = sub_02065330(v1->unk_0C, -1);
-        MapObject_TryFaceAndTurn(mapObj, v0);
+        dir = sub_02065330(v1->unk_0C, -1);
+        MapObject_TryFaceAndTurn(mapObj, dir);
 
         if (v1->unk_04 == 1) {
-            if (sub_0206489C(mapObj, v0) == 0) {
+            if (sub_0206489C(mapObj, dir) == 0) {
                 v1->unk_00 = 0;
                 break;
             }
         }
 
         {
-            u32 v2 = sub_02063EBC(mapObj, v0);
+            u32 v2 = sub_02063EBC(mapObj, dir);
 
             if (v2 != 0) {
                 if (v1->unk_04 == 2) {
@@ -340,9 +339,9 @@ void sub_02064690(MapObject *mapObj)
             }
         }
 
-        v0 = MovementAction_TurnActionTowardsDir(v0, v1->unk_08);
+        dir = MovementAction_TurnActionTowardsDir(dir, v1->unk_08);
 
-        sub_02065668(mapObj, v0);
+        sub_02065668(mapObj, dir);
         sub_02062D04(mapObj);
 
         v1->unk_00++;
@@ -488,7 +487,7 @@ void sub_02064960(MapObject *mapObj)
 static void sub_0206496C(MapObject *mapObj, int param1)
 {
     UnkStruct_0206496C *v0 = sub_02062A54(mapObj, (sizeof(UnkStruct_0206496C)));
-    v0->unk_00 = param1;
+    v0->direction = param1;
 
     sub_02062A0C(mapObj, 0x0);
     sub_02062D10(mapObj);
@@ -562,11 +561,12 @@ static int sub_02064A1C(MapObject *mapObj, UnkStruct_0206496C *param1)
 
 static int sub_02064A58(MapObject *mapObj, UnkStruct_0206496C *param1)
 {
-    int v0, v1, *v2;
-    int v3[5] = { 0, 2, 1, 3, -1 };
-    int v4[5] = { 0, 3, 1, 2, -1 };
+    int i;
+    enum Direction v1, *v2;
+    enum Direction v3[5] = { DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NONE };
+    enum Direction v4[5] = { DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NONE };
 
-    if (param1->unk_00 == 2) {
+    if (param1->direction == DIR_WEST) {
         v2 = v3;
     } else {
         v2 = v4;
@@ -574,21 +574,21 @@ static int sub_02064A58(MapObject *mapObj, UnkStruct_0206496C *param1)
 
     v1 = MapObject_GetFacingDir(mapObj);
 
-    for (v0 = 0; v2[v0] != -1; v0++) {
-        if (v1 == v2[v0]) {
+    for (i = 0; v2[i] != DIR_NONE; i++) {
+        if (v1 == v2[i]) {
             break;
         }
     }
 
-    GF_ASSERT(v2[v0] != -1);
+    GF_ASSERT(v2[i] != DIR_NONE);
 
-    v0++;
+    i++;
 
-    if (v2[v0] == -1) {
-        v0 = 0;
+    if (v2[i] == DIR_NONE) {
+        i = 0;
     }
 
-    v1 = v2[v0];
+    v1 = v2[i];
 
     MapObject_TryFace(mapObj, v1);
 
@@ -654,11 +654,12 @@ static int sub_02064B5C(MapObject *mapObj, UnkStruct_0206496C *param1)
 
 static int sub_02064B74(MapObject *mapObj, UnkStruct_0206496C *param1)
 {
-    int v0, v1, *v2;
-    int v3[5] = { 0, 2, 1, 3, -1 };
-    int v4[5] = { 0, 3, 1, 2, -1 };
+    int i;
+    enum Direction v1, *v2;
+    enum Direction v3[5] = { DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST, DIR_NONE };
+    enum Direction v4[5] = { DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST, DIR_NONE };
 
-    if (param1->unk_00 == 2) {
+    if (param1->direction == DIR_WEST) {
         v2 = v3;
     } else {
         v2 = v4;
@@ -666,31 +667,26 @@ static int sub_02064B74(MapObject *mapObj, UnkStruct_0206496C *param1)
 
     v1 = MapObject_GetFacingDir(mapObj);
 
-    for (v0 = 0; v2[v0] != -1; v0++) {
-        if (v1 == v2[v0]) {
+    for (i = 0; v2[i] != DIR_NONE; i++) {
+        if (v1 == v2[i]) {
             break;
         }
     }
 
-    GF_ASSERT(v2[v0] != -1);
+    GF_ASSERT(v2[i] != DIR_NONE);
 
-    v0++;
+    i++;
 
-    if (v2[v0] == -1) {
-        v0 = 0;
+    if (v2[i] == DIR_NONE) {
+        i = 0;
     }
 
-    v1 = v2[v0];
+    v1 = v2[i];
 
     MapObject_TryFace(mapObj, v1);
 
-    {
-        int v5 = MapObject_GetFacingDir(mapObj);
-        int v6 = MapObject_GetInitialDir(mapObj);
-
-        if (v5 == v6) {
-            param1->unk_00 = Direction_GetOpposite(param1->unk_00);
-        }
+    if (MapObject_GetFacingDir(mapObj) == MapObject_GetInitialDir(mapObj)) {
+        param1->direction = Direction_GetOpposite(param1->direction);
     }
 
     param1->unk_02 = 0;
@@ -724,16 +720,16 @@ void sub_02064C48(MapObject *mapObj)
 
 static int sub_02064C6C(MapObject *mapObj, UnkStruct_02064C28 *param1)
 {
-    int v0 = MapObject_GetInitialDir(mapObj);
+    enum Direction dir = MapObject_GetInitialDir(mapObj);
 
     if (param1->unk_02 == 1) {
-        v0 = Direction_GetOpposite(v0);
+        dir = Direction_GetOpposite(dir);
     }
 
-    MapObject_Turn(mapObj, v0);
+    MapObject_Turn(mapObj, dir);
 
     if (sub_0206553C(mapObj) == 0) {
-        MapObject_TryFace(mapObj, v0);
+        MapObject_TryFace(mapObj, dir);
     }
 
     param1->unk_00 = 1;
@@ -751,43 +747,42 @@ static int sub_02064CA8(MapObject *mapObj, UnkStruct_02064C28 *param1)
         v3 = MapObject_GetZ(mapObj);
 
         if ((v0 == v2) && (v1 == v3)) {
-            int v4 = Direction_GetOpposite(MapObject_GetMovingDir(mapObj));
+            enum Direction oppositeDir = Direction_GetOpposite(MapObject_GetMovingDir(mapObj));
 
-            MapObject_Turn(mapObj, v4);
+            MapObject_Turn(mapObj, oppositeDir);
 
             if (sub_0206553C(mapObj) == 0) {
-                MapObject_TryFace(mapObj, v4);
+                MapObject_TryFace(mapObj, oppositeDir);
             }
 
             param1->unk_02 = 0;
         }
     }
 
-    {
-        int v5, v6;
-        u32 v7;
+    enum Direction dir;
+    int v6;
+    u32 v7;
 
-        v5 = MapObject_GetMovingDir(mapObj);
-        v7 = sub_02063EBC(mapObj, v5);
+    dir = MapObject_GetMovingDir(mapObj);
+    v7 = sub_02063EBC(mapObj, dir);
 
-        if (v7 & (1 << 0)) {
-            param1->unk_02 = 1;
-            v5 = Direction_GetOpposite(v5);
-            v7 = sub_02063EBC(mapObj, v5);
-        }
+    if (v7 & (1 << 0)) {
+        param1->unk_02 = 1;
+        dir = Direction_GetOpposite(dir);
+        v7 = sub_02063EBC(mapObj, dir);
+    }
 
-        v6 = 0xc;
+    v6 = 0xc;
 
-        if (v7 != 0) {
-            v6 = 0x20;
-        }
+    if (v7 != 0) {
+        v6 = 0x20;
+    }
 
-        v6 = MovementAction_TurnActionTowardsDir(v5, v6);
-        sub_02065668(mapObj, v6);
+    v6 = MovementAction_TurnActionTowardsDir(dir, v6);
+    sub_02065668(mapObj, v6);
 
-        if (sub_0206553C(mapObj) == 1) {
-            sub_02065568(mapObj, &param1->unk_04);
-        }
+    if (sub_0206553C(mapObj) == 1) {
+        sub_02065568(mapObj, &param1->unk_04);
     }
 
     sub_02062D04(mapObj);
@@ -951,31 +946,31 @@ static int sub_02064EEC(MapObject *mapObj, UnkStruct_02064D98 *param1)
 
     {
         const int *v8;
-        int v9, v10;
+        int dir, v10;
         u32 v11;
 
         v8 = sub_02065358(param1->unk_04);
-        v9 = v8[param1->unk_01];
+        dir = v8[param1->unk_01];
 
-        MapObject_Turn(mapObj, v9);
+        MapObject_Turn(mapObj, dir);
 
         if (sub_0206553C(mapObj) == 0) {
-            MapObject_TryFace(mapObj, v9);
+            MapObject_TryFace(mapObj, dir);
         }
 
-        v11 = sub_02063EBC(mapObj, v9);
+        v11 = sub_02063EBC(mapObj, dir);
 
         if (v11 & (1 << 0)) {
             param1->unk_01++;
-            v9 = v8[param1->unk_01];
+            dir = v8[param1->unk_01];
 
-            MapObject_Turn(mapObj, v9);
+            MapObject_Turn(mapObj, dir);
 
             if (sub_0206553C(mapObj) == 0) {
-                MapObject_TryFace(mapObj, v9);
+                MapObject_TryFace(mapObj, dir);
             }
 
-            v11 = sub_02063EBC(mapObj, v9);
+            v11 = sub_02063EBC(mapObj, dir);
         }
 
         v10 = 0xc;
@@ -984,7 +979,7 @@ static int sub_02064EEC(MapObject *mapObj, UnkStruct_02064D98 *param1)
             v10 = 0x20;
         }
 
-        v10 = MovementAction_TurnActionTowardsDir(v9, v10);
+        v10 = MovementAction_TurnActionTowardsDir(dir, v10);
         sub_02065668(mapObj, v10);
 
         if (sub_0206553C(mapObj) == 1) {
@@ -1098,12 +1093,12 @@ static int sub_02065124(MapObject *mapObj, UnkStruct_0206502C *param1)
     if (MapObject_GetTrainerType(mapObj) == 0xa) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
         PlayerAvatar *playerAvatar = FieldSystem_GetPlayerAvatar(fieldSystem);
-        int v2 = MapObject_GetFacingDir(mapObj);
+        enum Direction dir = MapObject_GetFacingDir(mapObj);
         int v3 = MapObject_GetDataAt(mapObj, 0);
-        int v4 = MapObject_GetDistanceToPlayer(mapObj, playerAvatar, v2, v3);
+        int v4 = MapObject_GetDistanceToPlayer(mapObj, playerAvatar, dir, v3);
 
         if (v4 != -1) {
-            int v5 = MovementAction_TurnActionTowardsDir(v2, MOVEMENT_ACTION_JUMP_ON_SPOT_FAST_NORTH);
+            int v5 = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_JUMP_ON_SPOT_FAST_NORTH);
 
             sub_02065668(mapObj, v4);
             sub_02062D04(mapObj);

@@ -38,7 +38,7 @@ typedef struct DistWorldSurfMountResources {
 } DistWorldSurfMountResources;
 
 typedef struct DistWorldSurfMountUserData {
-    enum FaceDirection dir;
+    enum Direction dir;
     enum AvatarDistortionState avatarDistortionState;
     FieldEffectManager *fieldEffMan;
     DistWorldSurfMountResources *resources;
@@ -63,7 +63,7 @@ typedef struct DistWorldSurfMountRenderer {
 
 static void DistWorldSurfMountResources_Init(DistWorldSurfMountResources *resources);
 static void DistWorldSurfMountResources_Free(DistWorldSurfMountResources *resources);
-static void GetFixedRotationAngles(enum AvatarDistortionState avatarDistortionState, enum FaceDirection dir, Simple3DRotationAngles *outRotAngles);
+static void GetFixedRotationAngles(enum AvatarDistortionState avatarDistortionState, enum Direction dir, Simple3DRotationAngles *outRotAngles);
 
 static const OverworldAnimManagerFuncs sDistWorldSurfMountRendererAnimFuncs;
 static const VecFx32 sInitialMountPosFixes[AVATAR_DISTORTION_STATE_MAX];
@@ -100,7 +100,7 @@ static void DistWorldSurfMountResources_Free(DistWorldSurfMountResources *resour
     Simple3D_FreeModel(&resources->surfMountModel);
 }
 
-OverworldAnimManager *DistWorldSurfMountRenderer_HandleSurfBegin(PlayerAvatar *playerAvatar, int mountTileX, int mountTileY, int mountTileZ, enum FaceDirection dir, BOOL syncPos, enum AvatarDistortionState avatarDistortionState)
+OverworldAnimManager *DistWorldSurfMountRenderer_HandleSurfBegin(PlayerAvatar *playerAvatar, int mountTileX, int mountTileY, int mountTileZ, enum Direction dir, BOOL syncPos, enum AvatarDistortionState avatarDistortionState)
 {
     VecFx32 mountPos = { 0, 0, 0 };
     DistWorldSurfMountUserData userData;
@@ -249,7 +249,7 @@ static void DistWorldSurfMountRenderer_AnimRender(OverworldAnimManager *animMan,
     renderer->counter++;
 }
 
-static void GetFixedRotationAngles(enum AvatarDistortionState avatarDistortionState, enum FaceDirection dir, Simple3DRotationAngles *outRotAngles)
+static void GetFixedRotationAngles(enum AvatarDistortionState avatarDistortionState, enum Direction dir, Simple3DRotationAngles *outRotAngles)
 {
     GF_ASSERT((u32)avatarDistortionState < AVATAR_DISTORTION_STATE_MAX);
     *outRotAngles = sFixedRotAngles[avatarDistortionState][dir];
@@ -261,7 +261,7 @@ Simple3DRotationAngles *DistWorldSurfMountRenderer_GetSurfMountRotationAngles(Ov
     return &renderer->rotAngles;
 }
 
-void DistWorldSurfMountRenderer_SetFixedRotationAngles(OverworldAnimManager *animMan, enum FaceDirection dir, enum AvatarDistortionState avatarDistortionState)
+void DistWorldSurfMountRenderer_SetFixedRotationAngles(OverworldAnimManager *animMan, enum Direction dir, enum AvatarDistortionState avatarDistortionState)
 {
     DistWorldSurfMountRenderer *renderer = OverworldAnimManager_GetFuncsContext(animMan);
     GetFixedRotationAngles(avatarDistortionState, dir, &renderer->rotAngles);
@@ -343,39 +343,39 @@ static const u32 sOrbitAngles[AVATAR_DISTORTION_STATE_MAX] = {
 
 static const Simple3DRotationAngles sFixedRotAngles[AVATAR_DISTORTION_STATE_MAX][MAX_DIR] = {
     [AVATAR_DISTORTION_STATE_NONE] = {
-        [FACE_UP] = { 0, 180, 0 },
-        [FACE_DOWN] = { 0, 0, 0 },
-        [FACE_LEFT] = { 0, 270, 0 },
-        [FACE_RIGHT] = { 0, 90, 0 },
+        [DIR_NORTH] = { 0, 180, 0 },
+        [DIR_SOUTH] = { 0, 0, 0 },
+        [DIR_WEST] = { 0, 270, 0 },
+        [DIR_EAST] = { 0, 90, 0 },
     },
     [AVATAR_DISTORTION_STATE_ACTIVE] = {
-        [FACE_UP] = { 0, 180, 0 },
-        [FACE_DOWN] = { 0, 0, 0 },
-        [FACE_LEFT] = { 0, 270, 0 },
-        [FACE_RIGHT] = { 0, 90, 0 },
+        [DIR_NORTH] = { 0, 180, 0 },
+        [DIR_SOUTH] = { 0, 0, 0 },
+        [DIR_WEST] = { 0, 270, 0 },
+        [DIR_EAST] = { 0, 90, 0 },
     },
     [AVATAR_DISTORTION_STATE_FLOOR] = {
-        [FACE_UP] = { 0, 180, 0 },
-        [FACE_DOWN] = { 0, 0, 0 },
-        [FACE_LEFT] = { 0, 270, 0 },
-        [FACE_RIGHT] = { 0, 90, 0 },
+        [DIR_NORTH] = { 0, 180, 0 },
+        [DIR_SOUTH] = { 0, 0, 0 },
+        [DIR_WEST] = { 0, 270, 0 },
+        [DIR_EAST] = { 0, 90, 0 },
     },
     [AVATAR_DISTORTION_STATE_WEST_WALL] = {
-        [FACE_UP] = { 0, 180, 0 },
-        [FACE_DOWN] = { 0, 0, 0 },
-        [FACE_LEFT] = { 0, 270, 0 },
-        [FACE_RIGHT] = { 0, 90, 0 },
+        [DIR_NORTH] = { 0, 180, 0 },
+        [DIR_SOUTH] = { 0, 0, 0 },
+        [DIR_WEST] = { 0, 270, 0 },
+        [DIR_EAST] = { 0, 90, 0 },
     },
     [AVATAR_DISTORTION_STATE_EAST_WALL] = {
-        [FACE_UP] = { 0, 180, 0 },
-        [FACE_DOWN] = { 0, 0, 0 },
-        [FACE_LEFT] = { 0, 270, 0 },
-        [FACE_RIGHT] = { 0, 90, 0 },
+        [DIR_NORTH] = { 0, 180, 0 },
+        [DIR_SOUTH] = { 0, 0, 0 },
+        [DIR_WEST] = { 0, 270, 0 },
+        [DIR_EAST] = { 0, 90, 0 },
     },
     [AVATAR_DISTORTION_STATE_CEILING] = {
-        [FACE_UP] = { 180, 180, 0 },
-        [FACE_DOWN] = { 180, 0, 0 },
-        [FACE_LEFT] = { 180, 90, 0 },
-        [FACE_RIGHT] = { 180, 270, 0 },
+        [DIR_NORTH] = { 180, 180, 0 },
+        [DIR_SOUTH] = { 180, 0, 0 },
+        [DIR_WEST] = { 180, 90, 0 },
+        [DIR_EAST] = { 180, 270, 0 },
     },
 };

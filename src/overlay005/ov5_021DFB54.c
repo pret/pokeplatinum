@@ -58,7 +58,7 @@ typedef struct MonRideTask {
 
 typedef struct SurfTaskEnv {
     int state;
-    int direction;
+    enum Direction direction;
     int dummy;
     MonRideTask monRideTask;
     FieldSystem *fieldSystem;
@@ -69,7 +69,7 @@ typedef struct SurfTaskEnv {
 
 typedef struct RockClimbTaskEnv {
     int state;
-    int direction;
+    enum Direction direction;
     int dummy;
     FieldSystem *fieldSystem;
     PlayerAvatar *playerAvatar;
@@ -81,7 +81,7 @@ typedef struct RockClimbTaskEnv {
 
 typedef struct WaterfallTaskEnv {
     int state;
-    int direction;
+    enum Direction direction;
     int movementCounter;
     int targetX;
     int targetY;
@@ -98,7 +98,7 @@ typedef struct WaterfallTaskEnv {
 
 typedef struct {
     int unk_00;
-    int unk_04;
+    enum Direction direction;
     FieldSystem *fieldSystem;
     PlayerAvatar *playerAvatar;
     MapObject *unk_10;
@@ -107,7 +107,7 @@ typedef struct {
 
 typedef struct {
     int unk_00;
-    int unk_04;
+    enum Direction direction;
     FieldSystem *fieldSystem;
     PlayerAvatar *playerAvatar;
     MapObject *unk_10;
@@ -137,25 +137,25 @@ typedef struct {
     PlayerAvatar *playerAvatar;
 } UnkStruct_ov5_021E0FF0;
 
-static int ov5_021DFE68(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
-static int ov5_021DFEF4(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
-static int ov5_021DFF1C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
-static void ov5_021DFF88(int param0, FieldSystem *param1, PlayerAvatar *playerAvatar, MapObject *param3);
+static int ov5_021DFE68(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3);
+static int ov5_021DFEF4(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3);
+static int ov5_021DFF1C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3);
+static void ov5_021DFF88(enum Direction dir, FieldSystem *param1, PlayerAvatar *playerAvatar, MapObject *param3);
 static BOOL ov5_021DFFBC(FieldTask *param0);
-static void SurfTask_Start(FieldSystem *fieldSystem, int direction, const MonRideTask *monRideTask);
+static void SurfTask_Start(FieldSystem *fieldSystem, enum Direction dir, const MonRideTask *monRideTask);
 static BOOL FieldTask_UseSurf(FieldTask *task);
-static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
-static void ov5_021E0390(int param0, FieldSystem *param1, PlayerAvatar *playerAvatar);
+static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3);
+static void ov5_021E0390(enum Direction dir, FieldSystem *fieldSystem, PlayerAvatar *playerAvatar);
 static BOOL ov5_021E03C8(FieldTask *param0);
-static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
-static BOOL FieldSystem_TryGetStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3);
+static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3);
+static BOOL FieldSystem_TryGetStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dirUnused, int param3);
 static void FieldSystem_CreateTaskStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar);
 static BOOL FieldTask_StuckInDeepMud(FieldTask *param0);
 static int ov5_021E067C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2);
 static int ov5_021E06A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar);
 static void RockClimbTask_Start(FieldSystem *fieldSystem, int param1, const MonRideTask *param2);
 static BOOL FieldTask_UseRockClimb(FieldTask *param0);
-static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, int param1, const MonRideTask *monRideTask);
+static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, enum Direction direction, const MonRideTask *monRideTask);
 static BOOL FieldTask_UseWaterfall(FieldTask *param0);
 static SysTask *ov5_021E0F54(FieldSystem *fieldSystem, u32 param1);
 static void ov5_021E0FC0(SysTask *param0);
@@ -165,7 +165,7 @@ static void NewMonRideCutIn(FieldSystem *fieldSystem, MonRideTask *monRideTask);
 static BOOL CheckMonRideCutInFinished(MonRideTask *monRideTask);
 static void PlayerAvatar_Redraw(PlayerAvatar *playerAvatar, int param1);
 static void ov5_021E10C0(void *param0, const Billboard *param1);
-static MapObject *ov5_021E10D4(PlayerAvatar *playerAvatar, int param1);
+static MapObject *ov5_021E10D4(PlayerAvatar *playerAvatar, enum Direction dir);
 static void *MonRideTaskEnv_New(int size);
 static void MonRideTaskEnv_Free(void *taskEnv);
 static Pokemon *GetPokemonByIndex(FieldSystem *fieldSystem, int partySlot);
@@ -299,7 +299,8 @@ static void PlayerAvatar_RequestStateCycle(PlayerAvatar *playerAvatar)
 
 static void PlayerAvatar_RequestStateSurf(PlayerAvatar *playerAvatar)
 {
-    int v0, v1;
+    int v0;
+    enum Direction dir;
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
     enum AvatarDistortionState distortionState = PlayerAvatar_MapDistortionState(playerAvatar);
@@ -312,16 +313,16 @@ static void PlayerAvatar_RequestStateSurf(PlayerAvatar *playerAvatar)
     PlayerAvatar_SetSurfMountAnimManager(playerAvatar, NULL);
 
     if (PlayerAvatar_DistortionStateOnFloor(playerAvatar) == TRUE) {
-        v1 = PlayerAvatar_GetFacingDir(playerAvatar);
+        dir = PlayerAvatar_GetFacingDir(playerAvatar);
     } else {
-        v1 = PlayerAvatar_GetMovingDir(playerAvatar);
+        dir = PlayerAvatar_GetMovingDir(playerAvatar);
     }
 
     if (distortionState == AVATAR_DISTORTION_STATE_NONE) {
-        v5 = SurfMountRenderer_HandleSurfBegin(mapObj, 0, 0, v1, TRUE);
+        v5 = SurfMountRenderer_HandleSurfBegin(mapObj, 0, 0, dir, TRUE);
         v0 = PLAYER_AVATAR_SURFING;
     } else {
-        v5 = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, 0, 0, 0, v1, 1, distortionState);
+        v5 = DistWorldSurfMountRenderer_HandleSurfBegin(playerAvatar, 0, 0, 0, dir, 1, distortionState);
         v0 = PLAYER_AVATAR_DISTORTION_WORLD_SURF;
     }
 
@@ -416,7 +417,7 @@ static void (*const sPlayerAvatarRequestStateTbl[10])(PlayerAvatar *) = {
     ov5_021DFDC4
 };
 
-int ov5_021DFDE0(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum FaceDirection dir, int param3)
+int ov5_021DFDE0(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3)
 {
     {
         MapObject *v0;
@@ -434,7 +435,7 @@ int ov5_021DFDE0(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Face
         return 0;
     }
 
-    if (PlayerAvatar_CheckStartMove(playerAvatar, dir) == 0) {
+    if (PlayerAvatar_CheckStartMove(playerAvatar, dir) == FALSE) {
         return 0;
     }
 
@@ -453,97 +454,91 @@ int ov5_021DFDE0(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Face
     return 0;
 }
 
-static int ov5_021DFE68(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static int ov5_021DFE68(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3)
 {
-    int v0 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(playerAvatar, param2);
+    int v0 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(playerAvatar, dir);
 
     if (param3 & 1 << 2) {
-        if (DistWorld_HandlePlayerMoved(fieldSystem, param2) == 1) {
+        if (DistWorld_HandlePlayerMoved(fieldSystem, dir) == 1) {
             return 1;
         }
     }
 
     if (param3 & 1 << 0) {
-        if (ov5_021DFF1C(fieldSystem, playerAvatar, param2, v0) == 1) {
+        if (ov5_021DFF1C(fieldSystem, playerAvatar, dir, v0) == 1) {
             return 1;
         }
     }
 
     if (param3 & 1 << 1) {
-        if (ov5_021E04A8(fieldSystem, playerAvatar, param2, v0) == 1) {
+        if (ov5_021E04A8(fieldSystem, playerAvatar, dir, v0) == 1) {
             return 1;
         }
     }
 
-    if (ov5_021E032C(fieldSystem, playerAvatar, param2, v0) == 1) {
+    if (ov5_021E032C(fieldSystem, playerAvatar, dir, v0) == 1) {
         return 1;
     }
 
-    if (FieldSystem_TryGetStuckInDeepMud(fieldSystem, playerAvatar, param2, v0) == TRUE) {
+    if (FieldSystem_TryGetStuckInDeepMud(fieldSystem, playerAvatar, dir, v0) == TRUE) {
         return 1;
     }
 
     return 0;
 }
 
-static int ov5_021DFEF4(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static int ov5_021DFEF4(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3)
 {
-    int v0 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(playerAvatar, param2);
+    int v0 = PlayerAvatar_GetMoveStateFromPlayerAvatarState(playerAvatar, dir);
 
-    if (FieldSystem_TryGetStuckInDeepMud(fieldSystem, playerAvatar, param2, v0) == TRUE) {
+    if (FieldSystem_TryGetStuckInDeepMud(fieldSystem, playerAvatar, dir, v0) == TRUE) {
         return 1;
     }
 
     return 0;
 }
 
-static int ov5_021DFF1C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static int ov5_021DFF1C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3)
 {
     if (param3 != 1) {
         return 0;
     }
 
-    {
-        MapObject *mapObj = ov5_021E10D4(playerAvatar, param2);
+    MapObject *mapObj = ov5_021E10D4(playerAvatar, dir);
 
-        if (mapObj == NULL) {
-            return 0;
-        }
+    if (mapObj == NULL) {
+        return 0;
+    }
 
-        {
-            int v1 = MapObject_GetGraphicsID(mapObj);
+    int v1 = MapObject_GetGraphicsID(mapObj);
 
-            if (v1 != 0x54) {
+    if (v1 != 0x54) {
+        return 0;
+    }
+
+    u32 v2 = sub_02063EBC(mapObj, dir);
+
+    v2 &= ~(1 << 0);
+
+    if (v2 != 0) {
+        if (PersistedMapFeatures_IsCurrentDynamicMap(fieldSystem, DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) == 1) {
+            if (DistWorld_WillBoulderBeAtFallLocation(mapObj, dir) == 0) {
                 return 0;
             }
+        } else {
+            return 0;
         }
-
-        {
-            u32 v2 = sub_02063EBC(mapObj, param2);
-
-            v2 &= ~(1 << 0);
-
-            if (v2 != 0) {
-                if (PersistedMapFeatures_IsCurrentDynamicMap(fieldSystem, DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) == 1) {
-                    if (DistWorld_WillBoulderBeAtFallLocation(mapObj, param2) == 0) {
-                        return 0;
-                    }
-                } else {
-                    return 0;
-                }
-            }
-        }
-
-        ov5_021DFF88(param2, fieldSystem, playerAvatar, mapObj);
-        return 1;
     }
+
+    ov5_021DFF88(dir, fieldSystem, playerAvatar, mapObj);
+    return 1;
 }
 
-static void ov5_021DFF88(int param0, FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, MapObject *param3)
+static void ov5_021DFF88(enum Direction dir, FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, MapObject *param3)
 {
     UnkStruct_ov5_021DFF88 *v0 = MonRideTaskEnv_New(sizeof(UnkStruct_ov5_021DFF88));
 
-    v0->unk_04 = param0;
+    v0->direction = dir;
     v0->fieldSystem = fieldSystem;
     v0->unk_10 = param3;
     v0->playerAvatar = playerAvatar;
@@ -570,11 +565,11 @@ static BOOL ov5_021DFFBC(FieldTask *param0)
             }
         }
 
-        int v3 = MovementAction_TurnActionTowardsDir(v0->unk_04, MOVEMENT_ACTION_WALK_SLOW_NORTH);
+        int v3 = MovementAction_TurnActionTowardsDir(v0->direction, MOVEMENT_ACTION_WALK_SLOW_NORTH);
 
         LocalMapObj_SetAnimationCode(v2, v3);
 
-        v3 = MovementAction_TurnActionTowardsDir(v0->unk_04, MOVEMENT_ACTION_WALK_ON_SPOT_NORMAL_NORTH);
+        v3 = MovementAction_TurnActionTowardsDir(v0->direction, MOVEMENT_ACTION_WALK_ON_SPOT_NORMAL_NORTH);
         LocalMapObj_SetAnimationCode(v1, v3);
         Sound_PlayEffect(SEQ_SE_DP_UG_023);
 
@@ -615,11 +610,11 @@ static BOOL ov5_021DFFBC(FieldTask *param0)
     return 0;
 }
 
-static void SurfTask_Start(FieldSystem *fieldSystem, int direction, const MonRideTask *monRideTask)
+static void SurfTask_Start(FieldSystem *fieldSystem, enum Direction dir, const MonRideTask *monRideTask)
 {
     SurfTaskEnv *taskEnv = MonRideTaskEnv_New(sizeof(SurfTaskEnv));
 
-    taskEnv->direction = direction;
+    taskEnv->direction = dir;
     taskEnv->fieldSystem = fieldSystem;
     taskEnv->playerAvatar = fieldSystem->playerAvatar;
     taskEnv->playerObject = PlayerAvatar_GetMapObject(taskEnv->playerAvatar);
@@ -628,14 +623,14 @@ static void SurfTask_Start(FieldSystem *fieldSystem, int direction, const MonRid
     FieldTask_InitCall(fieldSystem->task, FieldTask_UseSurf, taskEnv);
 }
 
-void FieldTask_StartUseSurf(FieldTask *task, int direction, int partySlot)
+void FieldTask_StartUseSurf(FieldTask *task, enum Direction dir, int partySlot)
 {
     MonRideTask monRideTask;
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
     Pokemon *partyMon = GetPokemonByIndex(fieldSystem, partySlot);
 
     MonRideTask_Init(fieldSystem, partyMon, &monRideTask);
-    SurfTask_Start(fieldSystem, direction, &monRideTask);
+    SurfTask_Start(fieldSystem, dir, &monRideTask);
 }
 
 BOOL PlayerAvatar_CanUseSurf(PlayerAvatar *playerAvatar, u32 currTileBehavior, u32 nextTileBehavior)
@@ -747,7 +742,7 @@ static BOOL FieldTask_UseSurf(FieldTask *task)
     return FALSE;
 }
 
-static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3)
 {
     if ((param3 != 1) || (PlayerAvatar_GetPlayerState(playerAvatar) != PLAYER_AVATAR_SURFING)) {
         return 0;
@@ -758,9 +753,9 @@ static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, in
         MapObject *v1 = PlayerAvatar_GetMapObject(playerAvatar);
 
         if (PlayerAvatar_DistortionGravityChanged(playerAvatar) == FALSE) {
-            collision = PlayerAvatar_CheckCollision(playerAvatar, v1, param2);
+            collision = PlayerAvatar_CheckCollision(playerAvatar, v1, dir);
         } else {
-            collision = PlayerAvatar_CheckDistortionCollision(playerAvatar, v1, param2);
+            collision = PlayerAvatar_CheckDistortionCollision(playerAvatar, v1, dir);
         }
 
         if (collision == PLAYER_COLLISION_WATER) {
@@ -774,19 +769,19 @@ static int ov5_021E032C(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, in
         }
     }
 
-    ov5_021E0390(param2, fieldSystem, playerAvatar);
+    ov5_021E0390(dir, fieldSystem, playerAvatar);
     return 1;
 }
 
-static void ov5_021E0390(int param0, FieldSystem *fieldSystem, PlayerAvatar *param2)
+static void ov5_021E0390(enum Direction dir, FieldSystem *fieldSystem, PlayerAvatar *playerAvatar)
 {
     UnkStruct_ov5_021E0390 *v0 = MonRideTaskEnv_New(sizeof(UnkStruct_ov5_021E0390));
 
-    v0->unk_04 = param0;
+    v0->direction = dir;
     v0->fieldSystem = fieldSystem;
-    v0->playerAvatar = param2;
-    v0->unk_10 = PlayerAvatar_GetMapObject(param2);
-    v0->unk_14 = PlayerAvatar_GetSurfMountAnimManager(param2);
+    v0->playerAvatar = playerAvatar;
+    v0->unk_10 = PlayerAvatar_GetMapObject(playerAvatar);
+    v0->unk_14 = PlayerAvatar_GetSurfMountAnimManager(playerAvatar);
 
     FieldSystem_CreateTask(fieldSystem, ov5_021E03C8, v0);
 }
@@ -815,7 +810,7 @@ static BOOL ov5_021E03C8(FieldTask *param0)
 
             PlayerAvatar_Redraw(v0->playerAvatar, v1);
 
-            v1 = MovementAction_TurnActionTowardsDir(v0->unk_04, v3[distortionState]);
+            v1 = MovementAction_TurnActionTowardsDir(v0->direction, v3[distortionState]);
             LocalMapObj_SetAnimationCode(v0->unk_10, v1);
             v0->unk_00++;
         }
@@ -841,25 +836,25 @@ static BOOL ov5_021E03C8(FieldTask *param0)
     return 0;
 }
 
-static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static int ov5_021E04A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dir, int param3)
 {
-    if ((param2 != 1) || (param3 != 1) || (PlayerAvatar_GetPlayerState(playerAvatar) != PLAYER_AVATAR_SURFING)) {
+    if (dir != DIR_SOUTH || param3 != 1 || PlayerAvatar_GetPlayerState(playerAvatar) != PLAYER_AVATAR_SURFING) {
         return 0;
     }
 
     {
-        u8 v0 = PlayerAvatar_GetTileBehaviorFromDir(playerAvatar, param2);
+        u8 v0 = PlayerAvatar_GetTileBehaviorFromDir(playerAvatar, dir);
 
         if (TileBehavior_IsWaterfall(v0) == 0) {
             return 0;
         }
     }
 
-    ov5_021E097C(fieldSystem, param2);
+    ov5_021E097C(fieldSystem, dir);
     return 1;
 }
 
-static BOOL FieldSystem_TryGetStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, int param2, int param3)
+static BOOL FieldSystem_TryGetStuckInDeepMud(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar, enum Direction dirUnused, int param3)
 {
     if (PlayerAvatar_CheckEscapedFromDeepMud(playerAvatar) == TRUE) {
         return FALSE;
@@ -912,13 +907,13 @@ static BOOL FieldTask_StuckInDeepMud(FieldTask *fieldTaskEnv)
 
         stuckInDeepMudTaskEnv->state++;
     case 2: {
-        enum FaceDirection playerInitialDirection = PlayerAvatar_GetFacingDir(stuckInDeepMudTaskEnv->playerAvatar);
+        enum Direction playerInitialDirection = PlayerAvatar_GetFacingDir(stuckInDeepMudTaskEnv->playerAvatar);
         u32 movementAction;
         u32 pressedKeys = gSystem.pressedKeys;
         u32 heldKeys = gSystem.heldKeys;
-        enum FaceDirection playerNewDirection = PlayerAvatar_CalcFaceDirection(stuckInDeepMudTaskEnv->playerAvatar, pressedKeys, heldKeys);
+        enum Direction playerNewDirection = PlayerAvatar_CalcFaceDirection(stuckInDeepMudTaskEnv->playerAvatar, pressedKeys, heldKeys);
 
-        if (playerNewDirection == -1 || playerNewDirection == playerInitialDirection) {
+        if (playerNewDirection == DIR_NONE || playerNewDirection == playerInitialDirection) {
             break;
         }
 
@@ -975,26 +970,20 @@ static int ov5_021E06A8(FieldSystem *fieldSystem, PlayerAvatar *playerAvatar)
         return 0;
     }
 
-    {
-        int v0 = PlayerAvatar_GetMovingDir(playerAvatar);
-        MapObject *v1 = ov5_021E10D4(playerAvatar, v0);
+    enum Direction dir = PlayerAvatar_GetMovingDir(playerAvatar);
+    MapObject *v1 = ov5_021E10D4(playerAvatar, dir);
 
-        if (v1 == NULL) {
-            return 0;
-        }
-
-        {
-            int v2 = MapObject_GetGraphicsID(v1);
-
-            if (v2 != 0x76) {
-                return 0;
-            }
-        }
-
-        ov5_021EC7F0(v1);
-        MapObject_Delete(v1);
-        Sound_PlayEffect(SEQ_SE_DP_FW291);
+    if (v1 == NULL) {
+        return 0;
     }
+
+    if (MapObject_GetGraphicsID(v1) != 0x76) {
+        return 0;
+    }
+
+    ov5_021EC7F0(v1);
+    MapObject_Delete(v1);
+    Sound_PlayEffect(SEQ_SE_DP_FW291);
 
     return 0;
 }
@@ -1022,7 +1011,7 @@ void FieldTask_StartUseRockClimb(FieldTask *task, int direction, int partySlot)
     RockClimbTask_Start(fieldSystem, direction, &monRideTask);
 }
 
-BOOL PlayerAvatar_CanUseRockClimb(u32 metatileBehavior, int facingDir)
+BOOL PlayerAvatar_CanUseRockClimb(u32 metatileBehavior, enum Direction facingDir)
 {
     switch (facingDir) {
     case DIR_NORTH:
@@ -1161,7 +1150,7 @@ static int SubTask_RockClimb_WaitFinished(RockClimbTaskEnv *taskEnv)
     return 1;
 }
 
-static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, int direction, const MonRideTask *monRideTask)
+static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, enum Direction direction, const MonRideTask *monRideTask)
 {
     WaterfallTaskEnv *taskEnv = MonRideTaskEnv_New(sizeof(WaterfallTaskEnv));
 
@@ -1177,13 +1166,13 @@ static WaterfallTaskEnv *WaterfallTaskEnv_New(FieldSystem *fieldSystem, int dire
     return taskEnv;
 }
 
-void ov5_021E097C(FieldSystem *fieldSystem, int param1)
+void ov5_021E097C(FieldSystem *fieldSystem, enum Direction direction)
 {
-    WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, param1, NULL);
+    WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, direction, NULL);
     FieldSystem_CreateTask(fieldSystem, FieldTask_UseWaterfall, taskEnv);
 }
 
-void FieldTask_StartUseWaterfall(FieldTask *task, int direction, int partySlot)
+void FieldTask_StartUseWaterfall(FieldTask *task, enum Direction direction, int partySlot)
 {
     MonRideTask monRideTask;
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
@@ -1191,10 +1180,8 @@ void FieldTask_StartUseWaterfall(FieldTask *task, int direction, int partySlot)
 
     MonRideTask_Init(fieldSystem, partyMon, &monRideTask);
 
-    {
-        WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, direction, &monRideTask);
-        FieldTask_InitCall(task, FieldTask_UseWaterfall, taskEnv);
-    }
+    WaterfallTaskEnv *taskEnv = WaterfallTaskEnv_New(fieldSystem, direction, &monRideTask);
+    FieldTask_InitCall(task, FieldTask_UseWaterfall, taskEnv);
 }
 
 static BOOL FieldTask_UseWaterfall(FieldTask *param0)
@@ -1757,10 +1744,10 @@ static void ov5_021E10C0(void *param0, const Billboard *param1)
     DistWorld_UnbindMapObjectRotator(fieldSystem, param1);
 }
 
-static MapObject *ov5_021E10D4(PlayerAvatar *playerAvatar, int param1)
+static MapObject *ov5_021E10D4(PlayerAvatar *playerAvatar, enum Direction dir)
 {
-    int v0 = PlayerAvatar_GetXPos(playerAvatar) + MapObject_GetDxFromDir(param1);
-    int v1 = PlayerAvatar_GetZPos(playerAvatar) + MapObject_GetDzFromDir(param1);
+    int v0 = PlayerAvatar_GetXPos(playerAvatar) + MapObject_GetDxFromDir(dir);
+    int v1 = PlayerAvatar_GetZPos(playerAvatar) + MapObject_GetDzFromDir(dir);
     const MapObjectManager *v2 = MapObject_MapObjectManager(PlayerAvatar_GetMapObject(playerAvatar));
     MapObject *v3 = sub_0206326C(v2, v0, v1, 0);
 

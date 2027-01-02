@@ -15,7 +15,7 @@ const ObjectEventGfxRenderDetailsEntry *ov5_021ECD04(const MapObject *param0);
 int ov5_021ECD38(const MapObject *param0);
 void *ov5_021ECD68(const MapObjectManager *param0, u32 param1, int param2);
 void ov5_021ECDA0(const MapObject *param0, VecFx32 *param1);
-void ov5_021ECDFC(MapObject *param0, int param1);
+void ov5_021ECDFC(MapObject *param0, enum Direction dir);
 void ov5_021ECE18(MapObject *param0);
 void ov5_021ECE30(MapObject *param0);
 void ov5_021ECE34(MapObject *param0);

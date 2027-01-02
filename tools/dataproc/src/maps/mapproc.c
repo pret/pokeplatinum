@@ -37,7 +37,7 @@ enum { F_EVENTS_NAIX, F_GROUPS_NAIX, F_HEADERS_H, F_ENCOUNTER_RATES_H, F_LOCALS_
 #define L_MOVEMENT_TYPE     "enum MovementType"
 #define L_TRAINER_TYPE      "enum TrainerType"
 #define L_VAR_FLAG          "enum VarFlag"
-#define L_MAP_OBJECT_DIR    "DIR_"
+#define L_MAP_OBJECT_DIR    "enum Direction"
 #define L_MAP_HEADER        "enum MapHeaderID"
 #define L_MAP_FILE          "enum MapFileID"
 #define L_TRAINER_ID        "enum TrainerID"
@@ -97,8 +97,8 @@ static Driver driver = {
         LOOKUP_ENUM("constants/fieldmap.h",           L_MAP_TYPE),
         LOOKUP_ENUM("constants/overworld_weather.h",  L_WEATHER),
         LOOKUP_ENUM("constants/battle/backgrounds.h", L_BATTLE_BACKGROUND),
+        LOOKUP_ENUM("constants/map_object.h",         L_MAP_OBJECT_DIR),
 
-        LOOKUP_DEFINES("constants/map_object.h",                  L_MAP_OBJECT_DIR),
         LOOKUP_DEFINES("res/field/area_data/area_data.naix",      L_AREA_DATA),
         LOOKUP_DEFINES("res/graphics/signposts/field_board.naix", L_CITY_MAP),
         LOOKUP_DEFINES("res/graphics/signposts/field_board.naix", L_ROUTE_MAP),

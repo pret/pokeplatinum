@@ -292,7 +292,7 @@ typedef struct GoodInteractionEvent {
 static void SecretBases_CalculateBaseCollision(SecretBase *secretBase, u32 *baseCollision);
 static void SecretBases_SendBaseEntrancesBuffer(void);
 static void SecretBases_ClearAllBaseEntranceProps(void);
-static void SecretBases_SetBaseEntrancePropLocation(int x, int z, int dir, int netID);
+static void SecretBases_SetBaseEntrancePropLocation(int x, int z, enum Direction dir, int netID);
 static void SecretBases_StartMoveToFromSecretBaseTask(FieldSystem *fieldSystem, int x, int z, int dir, int netID, BOOL forceExit);
 static void SecretBases_StartExitBasePromptTask(FieldSystem *fieldSystem, int x, int z, int dir, int baseOwnerNetID, int netID);
 static void SecretBases_StartEnterBasePromptTask(FieldSystem *fieldSystem, int x, int z, int dir, int baseOwnerNetID, int netID);
@@ -1491,7 +1491,7 @@ int CommPacketSizeOf_BaseEntrancesBuffer(void)
     return sizeof(secretBasesEnv->baseEntrancesBuffer);
 }
 
-static void SecretBases_SetBaseEntrancePropLocation(int x, int z, int dir, int netID)
+static void SecretBases_SetBaseEntrancePropLocation(int x, int z, enum Direction dir, int netID)
 {
     secretBasesEnv->baseEntrancePropDirs[netID] = dir;
     secretBasesEnv->baseEntrancePropXCoords[netID] = x;
@@ -1820,7 +1820,7 @@ static void SecretBases_DiggerDrillTask(SysTask *sysTask, void *data)
     case DRILL_STATE_CREATE_ENTRANCE: {
         int x = CommPlayer_GetXInFrontOfPlayer(CommSys_CurNetId());
         int z = CommPlayer_GetZInFrontOfPlayer(CommSys_CurNetId());
-        int dir = CommPlayer_GetOppositeDir(PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
+        enum Direction dir = CommPlayer_GetOppositeDir(PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar));
 
         UndergroundTextPrinter_PrintText(UndergroundMan_GetCommonTextPrinter(), UndergroundCommon_Text_DiscoveredCavern, FALSE, NULL);
         SecretBases_SetBaseEntrancePropLocation(x, z, dir, NETID_CURRENT_PLAYER_BASE);

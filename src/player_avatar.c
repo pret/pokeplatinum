@@ -99,7 +99,7 @@ void PlayerAvatar_InitMapFeatures(PlayerAvatar *playerAvatar, int dynamicMapFeat
         if (dynamicMapFeaturesID != DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) {
             int x = PlayerAvatar_GetXPos(playerAvatar);
             int z = PlayerAvatar_GetZPos(playerAvatar);
-            int dir = PlayerAvatar_GetFacingDir(playerAvatar);
+            enum Direction dir = PlayerAvatar_GetFacingDir(playerAvatar);
             OverworldAnimManager *animManager = SurfMountRenderer_HandleSurfBegin(mapObj, x, z, dir, TRUE);
 
             PlayerAvatar_SetSurfMountAnimManager(playerAvatar, animManager);
@@ -222,7 +222,7 @@ static MapObject *MapObjectMan_GetPlayerMapObjectCheckNull(const MapObjectManage
  *
  * @return facing direction
  */
-int PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar)
+enum Direction PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar)
 {
     return MapObject_GetFacingDir(PlayerAvatar_GetMapObject(playerAvatar));
 }
@@ -230,7 +230,7 @@ int PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar)
 /**
  * Sets the facing direction of the player avatar's map object if the change direction lock is off
  */
-void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, int dir)
+void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     MapObject_TryFace(PlayerAvatar_GetMapObject(playerAvatar), dir);
 }
@@ -240,7 +240,7 @@ void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, int dir)
  *
  * @return moving direction
  */
-int PlayerAvatar_GetMovingDir(PlayerAvatar *const playerAvatar)
+enum Direction PlayerAvatar_GetMovingDir(PlayerAvatar *const playerAvatar)
 {
     return MapObject_GetMovingDir(PlayerAvatar_GetMapObject(playerAvatar));
 }
@@ -250,7 +250,7 @@ int PlayerAvatar_GetMovingDir(PlayerAvatar *const playerAvatar)
  *
  * @return facing direction when on the floor, moving direction otherwise
  */
-int PlayerAvatar_GetDistortionDir(PlayerAvatar *const playerAvatar)
+enum Direction PlayerAvatar_GetDistortionDir(PlayerAvatar *const playerAvatar)
 {
     if (PlayerAvatar_DistortionStateOnFloor(playerAvatar) == TRUE) {
         return PlayerAvatar_GetFacingDir(playerAvatar);
@@ -536,7 +536,7 @@ int PlayerAvatar_AddMoveSpeed(PlayerAvatar *playerAvatar, int dSpeed, int maxSpe
 /**
  * Sets the horizontal facing direction of the player avatar
  */
-void PlayerAvatar_SetFaceLeftOrRight(PlayerAvatar *playerAvatar, enum FaceDirection leftOrRight)
+void PlayerAvatar_SetFaceLeftOrRight(PlayerAvatar *playerAvatar, enum Direction leftOrRight)
 {
     playerAvatar->faceLeftOrRight = leftOrRight;
 }
@@ -546,7 +546,7 @@ void PlayerAvatar_SetFaceLeftOrRight(PlayerAvatar *playerAvatar, enum FaceDirect
  *
  * @return playerAvatar->faceLeftOrRight
  */
-enum FaceDirection PlayerAvatar_GetFaceLeftOrRight(PlayerAvatar *playerAvatar)
+enum Direction PlayerAvatar_GetFaceLeftOrRight(PlayerAvatar *playerAvatar)
 {
     return playerAvatar->faceLeftOrRight;
 }
@@ -555,7 +555,7 @@ enum FaceDirection PlayerAvatar_GetFaceLeftOrRight(PlayerAvatar *playerAvatar)
  * Sets the vertical facing direction of the player avatar
  *
  */
-void PlayerAvatar_SetFaceUpOrDown(PlayerAvatar *playerAvatar, enum FaceDirection faceUpOrDown)
+void PlayerAvatar_SetFaceUpOrDown(PlayerAvatar *playerAvatar, enum Direction faceUpOrDown)
 {
     playerAvatar->faceUpOrDown = faceUpOrDown;
 }
@@ -565,7 +565,7 @@ void PlayerAvatar_SetFaceUpOrDown(PlayerAvatar *playerAvatar, enum FaceDirection
  *
  * @return playerAvatar->faceUpOrDown
  */
-enum FaceDirection PlayerAvatar_GetFaceUpOrDown(PlayerAvatar *playerAvatar)
+enum Direction PlayerAvatar_GetFaceUpOrDown(PlayerAvatar *playerAvatar)
 {
     return playerAvatar->faceUpOrDown;
 }
@@ -573,7 +573,7 @@ enum FaceDirection PlayerAvatar_GetFaceUpOrDown(PlayerAvatar *playerAvatar)
 /**
  * Sets the horizontal and vertical facing directions of the player avatar
  */
-void PlayerAvatar_SetFaceDirection(PlayerAvatar *playerAvatar, enum FaceDirection faceLeftOrRight, enum FaceDirection faceUpOrDown)
+void PlayerAvatar_SetFaceDirection(PlayerAvatar *playerAvatar, enum Direction faceLeftOrRight, enum Direction faceUpOrDown)
 {
     PlayerAvatar_SetFaceLeftOrRight(playerAvatar, faceLeftOrRight);
     PlayerAvatar_SetFaceUpOrDown(playerAvatar, faceUpOrDown);

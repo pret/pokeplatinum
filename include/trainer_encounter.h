@@ -9,10 +9,10 @@
 #include "sys_task_manager.h"
 
 BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL hasTwoAliveMons);
-int MapObject_GetDistanceToPlayer(const MapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int range);
+int MapObject_GetDistanceToPlayer(const MapObject *mapObj, PlayerAvatar *playerAvatar, enum Direction direction, int range);
 int MapObject_GetTrainerID(MapObject *mapObj);
 BOOL FieldSystem_IsTrainerDefeated(FieldSystem *fieldSystem, MapObject *mapObj);
-SysTask *TrainerEncounter_StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, int direction, int sightRange, int unused, int approachType, int approachNum);
+SysTask *TrainerEncounter_StartApproachingTrainerTask(FieldSystem *fieldSystem, MapObject *mapObj, PlayerAvatar *playerAvatar, enum Direction direction, int sightRange, int unused, int approachType, int approachNum);
 BOOL TrainerEncounter_IsApproachingTrainerTaskDone(SysTask *task);
 void TrainerEncounter_FreeApproachingTrainerTask(SysTask *task);
 

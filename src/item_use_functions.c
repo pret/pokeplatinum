@@ -195,7 +195,7 @@ void ItemUseContext_Init(FieldSystem *fieldSystem, ItemUseContext *ctxOut)
 
     ctxOut->currTileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, x, z);
 
-    int playerDirection = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum Direction playerDirection = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
     switch (playerDirection) {
     case DIR_NORTH:
@@ -228,7 +228,7 @@ static void ItemUseContext_InitForDistortionWorld(FieldSystem *fieldSystem, Item
     ctxOut->playerState = PlayerAvatar_GetPlayerState(fieldSystem->playerAvatar);
     ctxOut->currTileBehavior = PlayerAvatar_GetDistortionCurrTileBehaviour(fieldSystem->playerAvatar);
 
-    int distortionDir = PlayerAvatar_GetDistortionDir(fieldSystem->playerAvatar);
+    enum Direction distortionDir = PlayerAvatar_GetDistortionDir(fieldSystem->playerAvatar);
     ctxOut->facingTileBehavior = PlayerAvatar_GetDistortionFacingTileBehaviour(fieldSystem->playerAvatar, distortionDir);
 
     ctxOut->berryPatchFlags = BerryPatches_GetPatchFlags(fieldSystem, NULL);

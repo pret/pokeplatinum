@@ -253,8 +253,8 @@ typedef struct EternaGymCameraManager {
     int destZ;
     int startX;
     int startZ;
-    int movementDirX;
-    int movementDirZ;
+    enum Direction movementDirX;
+    enum Direction movementDirZ;
     MapObject *cameraObj;
 } EternaGymCameraManager;
 
@@ -307,7 +307,7 @@ typedef struct VeilstoneGymCameraManager {
     int playerZ;
     int destX;
     int destZ;
-    int movementDirection;
+    enum Direction movementDirection;
     int distanceToTravel;
     int traveledDistance;
     BOOL movementFinished;
@@ -318,7 +318,7 @@ typedef struct VeilstoneGymCameraManager {
 typedef struct VeilstoneGym_BagAnimation {
     int state;
     int elapsedFrames;
-    int direction;
+    enum Direction direction;
     int bagX;
     int bagZ;
     int traveledCoordinates;
@@ -365,7 +365,7 @@ typedef struct HearthomeGymSystem HearthomeGymSystem;
 
 typedef struct HearthomeGymTrainer {
     int initialized;
-    int initialDir;
+    enum Direction initialDir;
     int unk_08;
     SysTask *emptyTask;
     OverworldAnimManager *animMan;
@@ -2828,7 +2828,8 @@ static BOOL FieldTask_EternaGym_AdvanceClockState(FieldTask *task)
         return TRUE;
     case 7:
         if (EternaGym_MoveCamera(&clockMan->cameraMan) == TRUE) {
-            int destX = ETERNA_GYM_RIGHT_FOUNTAIN_X, destZ = ETERNA_GYM_FOUNTAIN_Z, movementDirX = DIR_EAST;
+            int destX = ETERNA_GYM_RIGHT_FOUNTAIN_X, destZ = ETERNA_GYM_FOUNTAIN_Z;
+            enum Direction movementDirX = DIR_EAST;
 
             if (eternaClockPersisted->state == ETERNA_CLOCK_DEFEATED_THIRD_TRAINER) {
                 destX = ETERNA_GYM_LEFT_FOUNTAIN_X;
@@ -2933,15 +2934,15 @@ BOOL EternaGym_AdvanceClockState(FieldSystem *fieldSystem, Window *window, Messa
     return TRUE;
 }
 
-BOOL EternaGym_IsHourHandJumpTile(FieldSystem *fieldSystem, int tileX, int tileZ, int direction)
+BOOL EternaGym_IsHourHandJumpTile(FieldSystem *fieldSystem, int tileX, int tileZ, enum Direction dir)
 {
     PersistedMapFeatures *persistedFeatures = MiscSaveBlock_GetPersistedMapFeatures(FieldSystem_GetSaveData(fieldSystem));
     EternaGymClockPersistedFeature *eternaClockPersisted = PersistedMapFeatures_GetBuffer(persistedFeatures, DYNAMIC_MAP_FEATURES_ETERNA_GYM);
     const EternaClockHourHandJumpTile *hourHandJumpTile = &sEternaGymHourHandJumpTiles[eternaClockPersisted->state];
 
     if (hourHandJumpTile->x == tileX && hourHandJumpTile->z == tileZ) {
-        if ((hourHandJumpTile->isJumpAxisNorthSouth == FALSE && (direction == DIR_WEST || direction == DIR_EAST))
-            || (hourHandJumpTile->isJumpAxisNorthSouth == TRUE && (direction == DIR_NORTH || direction == DIR_SOUTH))) {
+        if ((hourHandJumpTile->isJumpAxisNorthSouth == FALSE && (dir == DIR_WEST || dir == DIR_EAST))
+            || (hourHandJumpTile->isJumpAxisNorthSouth == TRUE && (dir == DIR_NORTH || dir == DIR_SOUTH))) {
             return TRUE;
         }
     }
@@ -3552,7 +3553,7 @@ BOOL VeilstoneGym_HitPunchingBag(FieldSystem *fieldSystem)
     }
 
     int x, z, bagTravelDistance;
-    int playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+    enum Direction playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
     VeilstoneGymSystem *gymSystem = fieldSystem->unk_04->dynamicMapFeaturesData;
 
     PlayerAvatar_MoveCoordsInDirection(fieldSystem->playerAvatar, playerDir, &x, &z);
@@ -3963,7 +3964,7 @@ BOOL HearthomeGym_CheckIfPlayerSeesTrainer(FieldSystem *fieldSystem)
         return FALSE;
     }
 
-    int playerDirOpposite;
+    enum Direction playerDirOpposite;
     int objIndex = 0;
     MapObject *trainerObj = NULL;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;

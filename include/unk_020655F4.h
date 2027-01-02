@@ -1,6 +1,7 @@
 #ifndef POKEPLATINUM_UNK_020655F4_H
 #define POKEPLATINUM_UNK_020655F4_H
 
+#include "constants/map_object.h"
 #include "generated/movement_actions.h"
 
 #include "struct_decls/map_object.h"
@@ -18,7 +19,7 @@ void sub_020656DC(MapObject *mapObj);
 SysTask *MapObject_StartAnimation(MapObject *mapObj, const MapObjectAnimCmd *animCmd);
 BOOL MapObject_HasAnimationEnded(SysTask *task);
 void MapObject_FinishAnimation(SysTask *task);
-enum MovementAction MovementAction_TurnActionTowardsDir(int targetDir, enum MovementAction movementAction);
+enum MovementAction MovementAction_TurnActionTowardsDir(enum Direction targetDir, enum MovementAction movementAction);
 int MovementAction_GetDirFromAction(enum MovementAction movementAction);
 void MapObject_DoMovementAction(MapObject *mapObj);
 BOOL sub_020658DC(MapObject *mapObj);

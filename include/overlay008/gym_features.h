@@ -1,6 +1,8 @@
 #ifndef POKEPLATINUM_GYM_FEATURES_H
 #define POKEPLATINUM_GYM_FEATURES_H
 
+#include "constants/map_object.h"
+
 #include "struct_decls/map_object.h"
 
 #include "field/field_system_decl.h"
@@ -71,7 +73,7 @@ void EternaGym_DynamicMapFeaturesInit(FieldSystem *fieldSystem);
 void EternaGym_DynamicMapFeaturesFree(FieldSystem *fieldSystem);
 BOOL EternaGym_DynamicMapFeaturesCheckCollision(FieldSystem *fieldSystem, const int tileX, const int tileZ, const fx32 height, BOOL *outIsColliding);
 BOOL EternaGym_AdvanceClockState(FieldSystem *fieldSystem, Window *window, MessageLoader *msgLoader, String *msgBuf);
-BOOL EternaGym_IsHourHandJumpTile(FieldSystem *fieldSystem, int tileX, int tileZ, int direction);
+BOOL EternaGym_IsHourHandJumpTile(FieldSystem *fieldSystem, int tileX, int tileZ, enum Direction dir);
 
 void VeilstoneGym_DynamicMapFeaturesInit(FieldSystem *fieldSystem);
 void VeilstoneGym_DynamicMapFeaturesFree(FieldSystem *fieldSystem);

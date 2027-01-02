@@ -207,7 +207,7 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
 
     if (input->dummy5 == FALSE) {
         int playerEvent = PLAYER_EVENT_NONE;
-        enum FaceDirection direction = PlayerAvatar_CalcFaceDirection(fieldSystem->playerAvatar, input->pressedKeys, input->heldKeys);
+        enum Direction dir = PlayerAvatar_CalcFaceDirection(fieldSystem->playerAvatar, input->pressedKeys, input->heldKeys);
 
         if (SystemFlag_HandleStrengthActive(SaveData_GetVarsFlags(fieldSystem->saveData), HANDLE_FLAG_CHECK)) {
             playerEvent |= PLAYER_EVENT_USED_STRENGTH;
@@ -221,7 +221,7 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
             playerEvent |= PLAYER_EVENT_DISTORTION_WORLD;
         }
 
-        if (ov5_021DFDE0(fieldSystem, fieldSystem->playerAvatar, direction, playerEvent) == TRUE) {
+        if (ov5_021DFDE0(fieldSystem, fieldSystem->playerAvatar, dir, playerEvent) == TRUE) {
             return TRUE;
         }
     }
@@ -298,7 +298,7 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
             }
         }
 
-        int distortionDir = PlayerAvatar_GetDistortionDir(fieldSystem->playerAvatar);
+        enum Direction distortionDir = PlayerAvatar_GetDistortionDir(fieldSystem->playerAvatar);
         u32 distortionBehavior = PlayerAvatar_GetDistortionFacingTileBehaviour(fieldSystem->playerAvatar, distortionDir);
         int distortionScript = Field_TileBehaviorToScript(fieldSystem, distortionBehavior);
 
@@ -308,7 +308,7 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
         }
 
         int playerX, playerZ;
-        int playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
+        enum Direction playerDir = PlayerAvatar_GetFacingDir(fieldSystem->playerAvatar);
 
         Field_Step(fieldSystem, &playerX, &playerZ);
 

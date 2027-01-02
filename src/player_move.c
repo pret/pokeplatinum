@@ -44,108 +44,108 @@ typedef struct {
     s16 padding;
 } DistortionWorldStepDirection;
 
-static BOOL PlayerAvatar_CheckStartMoveInternal(PlayerAvatar *playerAvatar, int dir);
+static BOOL PlayerAvatar_CheckStartMoveInternal(PlayerAvatar *playerAvatar, enum Direction dir);
 static void PlayerAvatar_StartMoveInit(PlayerAvatar *playerAvatar, int dir, u16 keyPad, u16 keyPress);
 static void PlayerAvatar_EnableTileBehaviorCheck(PlayerAvatar *playerAvatar);
 static void PlayerAvatar_PlayWalkSE(PlayerAvatar *playerAvatar);
-static BOOL PlayerAvatar_TryMoveFromCurTileBehavior(PlayerAvatar *playerAvatar, int dir);
+static BOOL PlayerAvatar_TryMoveFromCurTileBehavior(PlayerAvatar *playerAvatar, enum Direction dir);
 static u32 PlayerAvatar_GetTileMovement(PlayerAvatar *playerAvatar, int dir);
-static int PlayerAvatar_TryMoveTileBehavior(PlayerAvatar *playerAvatar, u32 tileMove, int dir);
+static int PlayerAvatar_TryMoveTileBehavior(PlayerAvatar *playerAvatar, u32 tileMove, enum Direction dir);
 static void PlayerAvatar_ClearTileForcedMovement(PlayerAvatar *playerAvatar);
 static enum PlayerHeightChange PlayerAvatar_CheckIceHeightChange(PlayerAvatar *playerAvatar, int dir);
 static BOOL PlayerAvatar_UpdateIceSpeedFromHeightChange(PlayerAvatar *playerAvatar, enum PlayerHeightChange heightChange);
-static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, int dir);
-static void PlayerAvatar_SetMovementFromState(PlayerAvatar *playerAvatar, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_Normal(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress);
-static int PlayerAvatar_UpdateMoveState2(PlayerAvatar *playerAvatar, int dir);
+static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, enum Direction dir);
+static void PlayerAvatar_SetMovementFromState(PlayerAvatar *playerAvatar, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_Normal(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress);
+static int PlayerAvatar_UpdateMoveState2(PlayerAvatar *playerAvatar, enum Direction dir);
 static enum AvatarMoveState PlayerAvatar_ValidateState(enum AvatarMoveState moveState);
 static enum MovementAction MapObject_GetDeepSnowMovementAction(MapObject *mapObj, u8 tileBehavior, enum MovementAction defaultAction);
 static int MapObject_DummyReturnMovementAction(MapObject *mapObj, u8 tileBehavior, int movementAction);
-static int PlayerAvatar_UpdateMoveState(PlayerAvatar *playerAvatar, int dir);
-static void PlayerAvatar_SetMovement_NotMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_NormalOverworld(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_DistortionFloor(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_DistortionWestWall(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_DistortionEastWall(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_DistortionCeiling(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_Turning(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_Bike(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress);
+static int PlayerAvatar_UpdateMoveState(PlayerAvatar *playerAvatar, enum Direction nextDir);
+static void PlayerAvatar_SetMovement_NotMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dirUnused, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_NormalOverworld(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_DistortionFloor(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_DistortionWestWall(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_DistortionEastWall(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_DistortionCeiling(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_Turning(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_Bike(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress);
 static void PlayerAvatar_TryCyclingGearChange(PlayerAvatar *playerAvatar, u16 pad);
-int PlayerAvatar_GetMovementActionFromSpeed(PlayerAvatar *playerAvatar, int dir);
+int PlayerAvatar_GetMovementActionFromSpeed(PlayerAvatar *playerAvatar, enum Direction dir);
 static int PlayerAvatar_AccelerateBike(PlayerAvatar *playerAvatar);
 static int PlayerAvatar_DecelerateBike(PlayerAvatar *playerAvatar);
-static void PlayerAvatar_SetMovement_BikeThirdGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeThirdGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress);
 static int PlayerAvatar_UpdateBikeStateThirdGear(PlayerAvatar *playerAvatar, int dir);
 static int PlayerAvatarBikeState_GetMoveStateThirdGear(int bikeState);
 static int PlayerAvatar_GetBikeStateThirdGear(PlayerAvatar *playerAvatar, int dir);
-static void PlayerAvatar_SetMovement_BikeThirdGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeThirdGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeThirdGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeFourthGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress);
-static enum AvatarBikeState PlayerAvatar_UpdateBikeStateFourthGear(PlayerAvatar *playerAvatar, int dir);
+static void PlayerAvatar_SetMovement_BikeThirdGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dirUnused, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeThirdGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeThirdGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeFourthGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress);
+static enum AvatarBikeState PlayerAvatar_UpdateBikeStateFourthGear(PlayerAvatar *playerAvatar, enum Direction dir);
 static enum AvatarMoveState PlayerAvatarBikeState_GetMoveStateFourthGear(enum AvatarBikeState bikeState);
-static enum AvatarBikeState PlayerAvatar_GetBikeStateFourthGear(PlayerAvatar *playerAvatar, int dir);
-static void PlayerAvatar_SetMovement_BikeFourthGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeFourthGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static void PlayerAvatar_SetMovement_BikeFourthGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress);
-static u32 PlayerAvatar_CheckMapObjCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillJump(PlayerAvatar *playerAvatar, MapObject *mapObj, int direction);
-static BOOL PlayerAvatar_WillJumpTwice(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillWarp(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillHitBikeRamp(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillBeOnWater(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillBeOnBikeBridge(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_CheckBikeCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillBeOnWaterDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static int PlayerAvatar_CheckDistortionMapObjectCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
-static enum FaceDirection Movement_FaceLeftRightFromInput(u16 pad);
-static enum FaceDirection Movement_FaceUpDownFromInput(u16 pad);
-static enum FaceDirection PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys);
+static enum AvatarBikeState PlayerAvatar_GetBikeStateFourthGear(PlayerAvatar *playerAvatar, enum Direction dir);
+static void PlayerAvatar_SetMovement_BikeFourthGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeFourthGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static void PlayerAvatar_SetMovement_BikeFourthGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress);
+static u32 PlayerAvatar_CheckMapObjCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillJump(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction direction);
+static BOOL PlayerAvatar_WillJumpTwice(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillWarp(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillHitBikeRamp(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillBeOnWater(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillBeOnBikeBridge(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_CheckBikeCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillBeOnWaterDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static int PlayerAvatar_CheckDistortionMapObjectCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir);
+static enum Direction Movement_FaceLeftRightFromInput(u16 pad);
+static enum Direction Movement_FaceUpDownFromInput(u16 pad);
+static enum Direction PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys);
 static BOOL MovementAction_IsWalkOnSpotSlow(enum MovementAction pamovementActionram0);
 static void PlayerAvatar_IncrementStepsRecord(PlayerAvatar *playerAvatar);
 static BOOL PlayerAvatar_IsOnBikeBridgeWrongDirection(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir);
 static BOOL PlayerAvatar_IsOnCyclingRoadBridge(PlayerAvatar *playerAvatar, u32 tileBehavior, int dir);
 static void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, MapObject *mapObj, enum MovementAction movementAction, int actionSpeed);
 
-static const DistortionWorldStepDirection sDistortionStepDirectionFloor[4] = {
-    { 0x0, 0x0, -1 },
-    { 0x0, 0x0, 0x1 },
-    { -1, 0x0, 0x0 },
-    { 0x1, 0x0, 0x0 }
+static const DistortionWorldStepDirection sDistortionStepDirectionFloor[MAX_DIR] = {
+    [DIR_NORTH] = { 0x0, 0x0, -1 },
+    [DIR_SOUTH] = { 0x0, 0x0, 0x1 },
+    [DIR_WEST] = { -1, 0x0, 0x0 },
+    [DIR_EAST] = { 0x1, 0x0, 0x0 }
 };
 
-static const DistortionWorldStepDirection sDistortionStepDirectionWestWall[4] = {
-    { 0x0, 0x1, 0x0 },
-    { 0x0, -1, 0x0 },
-    { 0x0, 0x0, 0x1 },
-    { 0x0, 0x0, -1 }
+static const DistortionWorldStepDirection sDistortionStepDirectionWestWall[MAX_DIR] = {
+    [DIR_NORTH] = { 0x0, 0x1, 0x0 },
+    [DIR_SOUTH] = { 0x0, -1, 0x0 },
+    [DIR_WEST] = { 0x0, 0x0, 0x1 },
+    [DIR_EAST] = { 0x0, 0x0, -1 }
 };
 
-static const DistortionWorldStepDirection sDistortionStepDirectionEastWall[4] = {
-    { 0x0, 0x1, 0x0 },
-    { 0x0, -1, 0x0 },
-    { 0x0, 0x0, -1 },
-    { 0x0, 0x0, 0x1 }
+static const DistortionWorldStepDirection sDistortionStepDirectionEastWall[MAX_DIR] = {
+    [DIR_NORTH] = { 0x0, 0x1, 0x0 },
+    [DIR_SOUTH] = { 0x0, -1, 0x0 },
+    [DIR_WEST] = { 0x0, 0x0, -1 },
+    [DIR_EAST] = { 0x0, 0x0, 0x1 }
 };
 
-static const DistortionWorldStepDirection sDistortionStepDirectionCeiling[4] = {
-    { 0x0, 0x0, 0x1 },
-    { 0x0, 0x0, -1 },
-    { -1, 0x0, 0x0 },
-    { 0x1, 0x0, 0x0 }
+static const DistortionWorldStepDirection sDistortionStepDirectionCeiling[MAX_DIR] = {
+    [DIR_NORTH] = { 0x0, 0x0, 0x1 },
+    [DIR_SOUTH] = { 0x0, 0x0, -1 },
+    [DIR_WEST] = { -1, 0x0, 0x0 },
+    [DIR_EAST] = { 0x1, 0x0, 0x0 }
 };
 
 const TileBehaviorCheck sTileBehaviorCheckTable[];
-static int (*const sTileMovementFunctions[6])(PlayerAvatar *, int);
+static BOOL (*const sTileMovementFunctions[TILE_MOVE_MAX])(PlayerAvatar *, enum Direction);
 
 /**
  * Main function that handles player movement, called by the field system when processing input.
  */
-void PlayerAvatar_MoveMain(PlayerAvatar *playerAvatar, const LandDataManager *landManager, int dir, u16 keyPad, u16 keyPress, BOOL tappedPoketch)
+void PlayerAvatar_MoveMain(PlayerAvatar *playerAvatar, const LandDataManager *landManager, enum Direction dir, u16 keyPad, u16 keyPress, BOOL tappedPoketch)
 {
     if (dir == DIR_NONE) {
         dir = PlayerAvatar_CalcFaceDirectionInternal(playerAvatar, keyPad, keyPress);
@@ -186,7 +186,7 @@ void PlayerAvatar_MoveMain(PlayerAvatar *playerAvatar, const LandDataManager *la
  *
  * @return TRUE if the player has begun moving, FALSE if the player is still
  */
-BOOL PlayerAvatar_CheckStartMove(PlayerAvatar *playerAvatar, int dir)
+BOOL PlayerAvatar_CheckStartMove(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     return PlayerAvatar_CheckStartMoveInternal(playerAvatar, dir);
 }
@@ -196,7 +196,7 @@ BOOL PlayerAvatar_CheckStartMove(PlayerAvatar *playerAvatar, int dir)
  *
  * @return TRUE if the player has begun moving, FALSE if the player is still
  */
-static BOOL PlayerAvatar_CheckStartMoveInternal(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_CheckStartMoveInternal(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
@@ -450,7 +450,7 @@ BOOL PlayerAvatar_CheckForceStopMovement(PlayerAvatar *playerAvatar)
 /**
  * Stops the player avatar's movement and turns them to face in the given direction
  */
-void PlayerAvatar_ForceStopMovement(PlayerAvatar *playerAvatar, int dir)
+void PlayerAvatar_ForceStopMovement(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_NONE);
     PlayerAvatar_SetPlayerMoveState(playerAvatar, PLAYER_MOVE_STATE_NONE);
@@ -469,7 +469,7 @@ void PlayerAvatar_ForceStopMovement(PlayerAvatar *playerAvatar, int dir)
  *
  * @return TRUE is the tile movement function altered the player's movement
  */
-static BOOL PlayerAvatar_TryMoveFromCurTileBehavior(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TryMoveFromCurTileBehavior(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     u32 tileMovement = PlayerAvatar_GetTileMovement(playerAvatar, dir);
 
@@ -518,7 +518,7 @@ static const TileBehaviorCheck sTileBehaviorCheckTable[] = {
  *
  * @return TRUE is the tile movement function altered the player's movement
  */
-static BOOL PlayerAvatar_TryMoveTileBehavior(PlayerAvatar *playerAvatar, u32 tileMove, int dir)
+static BOOL PlayerAvatar_TryMoveTileBehavior(PlayerAvatar *playerAvatar, u32 tileMove, enum Direction dir)
 {
     if (sTileMovementFunctions[tileMove](playerAvatar, dir) == TRUE) {
         return TRUE;
@@ -532,7 +532,7 @@ static BOOL PlayerAvatar_TryMoveTileBehavior(PlayerAvatar *playerAvatar, u32 til
  *
  * @return FALSE
  */
-static BOOL PlayerAvatar_TileMove_None(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TileMove_None(PlayerAvatar *playerAvatar, enum Direction dirUnused)
 {
     PlayerAvatar_ClearTileForcedMovement(playerAvatar);
     return FALSE;
@@ -541,10 +541,10 @@ static BOOL PlayerAvatar_TileMove_None(PlayerAvatar *playerAvatar, int dir)
 /**
  * Movement function for Ice tiles. Causes sliding until an object is hit.
  */
-static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, enum Direction dirUnused)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
-    int moveDir = MapObject_GetMovingDir(mapObj);
+    enum Direction moveDir = MapObject_GetMovingDir(mapObj);
     enum PlayerHeightChange heightChange = PlayerAvatar_CheckIceHeightChange(playerAvatar, moveDir);
     u32 collision = PlayerAvatar_CheckCollision(playerAvatar, mapObj, moveDir);
 
@@ -570,7 +570,7 @@ static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, int dir)
         PlayerAvatar_SetMovement(playerAvatar, mapObj, MovementAction_TurnActionTowardsDir(moveDir, MOVEMENT_ACTION_WALK_SLOW_NORTH), PLAYER_ACTION_SPEED_SLOW);
         PlayerAvatar_SetIgnoreTileBehavior(playerAvatar, 1);
         PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_MOVING);
 
         return TRUE;
@@ -590,7 +590,7 @@ static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, int dir)
         PlayerAvatar_SetMovement(playerAvatar, mapObj, MovementAction_TurnActionTowardsDir(moveDir, MOVEMENT_ACTION_WALK_SLOW_NORTH), PLAYER_ACTION_SPEED_SLOW);
         PlayerAvatar_SetIgnoreTileBehavior(playerAvatar, 1);
         PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
     } else {
         MapObject_SetStatusFlagOn(mapObj, MAP_OBJ_STATUS_LOCK_DIR | MAP_OBJ_STATUS_PAUSE_ANIMATION);
         PlayerAvatar_SetIceMovement(playerAvatar, moveDir);
@@ -603,10 +603,10 @@ static BOOL PlayerAvatar_TileMove_Ice(PlayerAvatar *playerAvatar, int dir)
 /**
  * Movement function for Bike Slope tiles. Causes the player to go up if they're going north, on a bike, and are at full speed. Causes the player to go down when going south.
  */
-static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
-    int moveDir = MapObject_GetMovingDir(mapObj);
+    enum Direction moveDir = MapObject_GetMovingDir(mapObj);
 
     Sound_PlayEffect(SEQ_SE_DP_SUNA);
 
@@ -632,7 +632,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
         PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
         PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_MOVING);
         PlayerAvatar_SetMoveThroughMudFlag(playerAvatar, TRUE);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         return TRUE;
     } else if (moveDir == DIR_SOUTH) {
         if (PlayerAvatar_CheckMoveThroughMudFlag(playerAvatar) == FALSE) {
@@ -643,7 +643,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
                 PlayerAvatar_SetSpeed(playerAvatar, AVATAR_MOVE_SPEED_3);
             }
 
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
             return TRUE;
         } else {
             MapObject_SetStatusFlagOn(mapObj, MAP_OBJ_STATUS_LOCK_DIR | MAP_OBJ_STATUS_PAUSE_ANIMATION);
@@ -651,7 +651,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
             PlayerAvatar_SetForceMovement(playerAvatar, TRUE);
             PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_MOVING);
             PlayerAvatar_SetMoveThroughMudFlag(playerAvatar, TRUE);
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
             return TRUE;
         }
     }
@@ -662,7 +662,7 @@ static BOOL PlayerAvatar_TileMove_BikeSlope(PlayerAvatar *playerAvatar, int dir)
 /**
  * Movement function for Bike Ramp tiles. Causes the player to launch east if on a bike.
  */
-static BOOL PlayerAvatar_TileMove_BikeRampEast(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TileMove_BikeRampEast(PlayerAvatar *playerAvatar, enum Direction dirUnused)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     int moveDir = MapObject_GetMovingDir(mapObj);
@@ -683,7 +683,7 @@ static BOOL PlayerAvatar_TileMove_BikeRampEast(PlayerAvatar *playerAvatar, int d
 /**
  * Movement function for Bike Ramp tiles. Causes the player to launch west if on a bike.
  */
-static BOOL PlayerAvatar_TileMove_BikeRampWest(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TileMove_BikeRampWest(PlayerAvatar *playerAvatar, enum Direction dirUnused)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     int moveDir = MapObject_GetMovingDir(mapObj);
@@ -704,9 +704,9 @@ static BOOL PlayerAvatar_TileMove_BikeRampWest(PlayerAvatar *playerAvatar, int d
 /**
  * Movement function for Cycling Road tiles. Causes the player to be forced downward if there's no input.
  */
-static BOOL PlayerAvatar_TileMove_CyclingRoadDown(PlayerAvatar *playerAvatar, int dir)
+static BOOL PlayerAvatar_TileMove_CyclingRoadDown(PlayerAvatar *playerAvatar, enum Direction dirUnused)
 {
-    int moveDir = DIR_SOUTH;
+    int moveDir = DIR_SOUTH; // enum Direction doesn't match here.
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     u32 collision = PlayerAvatar_CheckCollision(playerAvatar, mapObj, moveDir);
 
@@ -726,7 +726,7 @@ static BOOL PlayerAvatar_TileMove_CyclingRoadDown(PlayerAvatar *playerAvatar, in
     return TRUE;
 }
 
-static BOOL (*const sTileMovementFunctions[TILE_MOVE_MAX])(PlayerAvatar *, int) = {
+static BOOL (*const sTileMovementFunctions[TILE_MOVE_MAX])(PlayerAvatar *, enum Direction) = {
     [TILE_MOVE_NONE] = PlayerAvatar_TileMove_None,
     [TILE_MOVE_ICE] = PlayerAvatar_TileMove_Ice,
     [TILE_MOVE_BIKE_SLOPE] = PlayerAvatar_TileMove_BikeSlope,
@@ -813,7 +813,7 @@ static BOOL PlayerAvatar_UpdateIceSpeedFromHeightChange(PlayerAvatar *playerAvat
 /**
  * Set movement function for the forced movement caused by ice tiles.
  */
-static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, int dir)
+static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     int movementAction = MOVEMENT_ACTION_WALK_FAST_NORTH;
@@ -842,7 +842,7 @@ static void PlayerAvatar_SetIceMovement(PlayerAvatar *playerAvatar, int dir)
 /**
  * General set movement function. Branches into the corresponding set movements for walking, surfing, and biking.
  */
-static void PlayerAvatar_SetMovementFromState(PlayerAvatar *playerAvatar, const LandDataManager *landManager, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovementFromState(PlayerAvatar *playerAvatar, const LandDataManager *landManager, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int state = PlayerAvatar_GetPlayerState(playerAvatar);
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
@@ -864,7 +864,7 @@ static void PlayerAvatar_SetMovementFromState(PlayerAvatar *playerAvatar, const 
 /**
  * Set movement function for walking, running, and surfing
  */
-static void PlayerAvatar_SetMovement_Normal(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_Normal(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int moveState = PlayerAvatar_UpdateMoveState2(playerAvatar, dir);
 
@@ -884,7 +884,7 @@ static void PlayerAvatar_SetMovement_Normal(PlayerAvatar *playerAvatar, MapObjec
 /**
  * Calls PlayerAvatar_UpdateMoveState with redundant checks
  */
-static int PlayerAvatar_UpdateMoveState2(PlayerAvatar *playerAvatar, int dir)
+static int PlayerAvatar_UpdateMoveState2(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     enum AvatarMoveState updateMoveState = PlayerAvatar_UpdateMoveState(playerAvatar, dir);
     enum AvatarMoveState moveState = PlayerAvatar_ValidateState(updateMoveState); // Redundant
@@ -950,15 +950,14 @@ static int MapObject_DummyReturnMovementAction(MapObject *mapObj, u8 tileBehavio
  *
  * @return enum AvatarMoveState
  */
-static int PlayerAvatar_UpdateMoveState(PlayerAvatar *playerAvatar, int nextDir)
+static int PlayerAvatar_UpdateMoveState(PlayerAvatar *playerAvatar, enum Direction nextDir)
 {
     if (nextDir == DIR_NONE) {
         PlayerAvatar_SetMoveState(playerAvatar, AVATAR_MOVE_STATE_NONE);
         return AVATAR_MOVE_STATE_NONE;
     }
 
-    int curDir = PlayerAvatar_GetFacingDir(playerAvatar);
-
+    enum Direction curDir = PlayerAvatar_GetFacingDir(playerAvatar);
     enum AvatarDistortionState distortionState = PlayerAvatar_MapDistortionState(playerAvatar);
 
     if (distortionState != AVATAR_DISTORTION_STATE_NONE
@@ -979,7 +978,7 @@ static int PlayerAvatar_UpdateMoveState(PlayerAvatar *playerAvatar, int nextDir)
 /**
  * Set movement function for the not moving state while walking, running, or surfing
  */
-static void PlayerAvatar_SetMovement_NotMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_NotMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dirUnused, u16 keyPad, u16 keyPress)
 {
     int movementAction = MovementAction_TurnActionTowardsDir(MapObject_GetFacingDir(mapObj), MOVEMENT_ACTION_FACE_NORTH);
     PlayerAvatar_SetMovement(playerAvatar, mapObj, movementAction, PLAYER_ACTION_SPEED_NOT_MOVING);
@@ -988,7 +987,7 @@ static void PlayerAvatar_SetMovement_NotMoving(PlayerAvatar *playerAvatar, MapOb
 /**
  * Set movement function for the moving state while walking, running, or surfing. Accounts for distortion world.
  */
-static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     enum AvatarDistortionState distortionState = PlayerAvatar_MapDistortionState(playerAvatar);
 
@@ -1013,7 +1012,7 @@ static void PlayerAvatar_SetMovement_Moving(PlayerAvatar *playerAvatar, MapObjec
 /**
  * Set movement function for the moving state while walking, running, or surfing in the overworld.
  */
-static void PlayerAvatar_SetMovement_NormalOverworld(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_NormalOverworld(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int movementAction;
     int speed;
@@ -1081,7 +1080,7 @@ static void PlayerAvatar_SetMovement_NormalOverworld(PlayerAvatar *playerAvatar,
 /**
  * Set movement function for the moving state while walking, running, or surfing on the distortion floor.
  */
-static void PlayerAvatar_SetMovement_DistortionFloor(PlayerAvatar *playerAvatar, MapObject *mapObject, int dir, u16 unused3, u16 keyPress)
+static void PlayerAvatar_SetMovement_DistortionFloor(PlayerAvatar *playerAvatar, MapObject *mapObject, enum Direction dir, u16 unused3, u16 keyPress)
 {
     int movementAction;
     int speed;
@@ -1150,7 +1149,7 @@ static void PlayerAvatar_SetMovement_DistortionFloor(PlayerAvatar *playerAvatar,
 /**
  * Common set movement function for the moving state while walking, running, or surfing in the distortion world. Called by all gravity variants.
  */
-static void PlayerAvatar_UpdateMovement_NormalDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress, const int *walkActionTable, const int *runActionTable, const int *surfActionTable, const int *collisionActionTable, const int *turnDirTable)
+static void PlayerAvatar_UpdateMovement_NormalDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress, const int *walkActionTable, const int *runActionTable, const int *surfActionTable, const int *collisionActionTable, const enum Direction *turnDirTable)
 {
     int movementAction;
     int actionSpeed;
@@ -1197,13 +1196,13 @@ static void PlayerAvatar_UpdateMovement_NormalDistortion(PlayerAvatar *playerAva
 /**
  * Set movement function for the moving state while walking, running, or surfing on the distortion west wall.
  */
-static void PlayerAvatar_SetMovement_DistortionWestWall(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_DistortionWestWall(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
-    int walkActionTable[4] = { MOVEMENT_ACTION_105, MOVEMENT_ACTION_106, MOVEMENT_ACTION_107, MOVEMENT_ACTION_108 };
-    int runActionTable[4] = { MOVEMENT_ACTION_121, MOVEMENT_ACTION_122, MOVEMENT_ACTION_123, MOVEMENT_ACTION_124 };
-    int surfActionTable[4] = { MOVEMENT_ACTION_105, MOVEMENT_ACTION_106, MOVEMENT_ACTION_107, MOVEMENT_ACTION_108 };
-    int collisionActionTable[4] = { MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_WEST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_SOUTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH };
-    int turnDirTable[4] = { DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
+    int walkActionTable[MAX_DIR] = { MOVEMENT_ACTION_105, MOVEMENT_ACTION_106, MOVEMENT_ACTION_107, MOVEMENT_ACTION_108 };
+    int runActionTable[MAX_DIR] = { MOVEMENT_ACTION_121, MOVEMENT_ACTION_122, MOVEMENT_ACTION_123, MOVEMENT_ACTION_124 };
+    int surfActionTable[MAX_DIR] = { MOVEMENT_ACTION_105, MOVEMENT_ACTION_106, MOVEMENT_ACTION_107, MOVEMENT_ACTION_108 };
+    int collisionActionTable[MAX_DIR] = { MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_WEST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_SOUTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH };
+    enum Direction turnDirTable[MAX_DIR] = { DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
 
     PlayerAvatar_UpdateMovement_NormalDistortion(playerAvatar, mapObj, dir, keyPad, keyPress, walkActionTable, runActionTable, surfActionTable, collisionActionTable, turnDirTable);
 }
@@ -1211,13 +1210,13 @@ static void PlayerAvatar_SetMovement_DistortionWestWall(PlayerAvatar *playerAvat
 /**
  * Set movement function for the moving state while walking, running, or surfing on the distortion east wall.
  */
-static void PlayerAvatar_SetMovement_DistortionEastWall(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_DistortionEastWall(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
-    int walkActionTable[4] = { MOVEMENT_ACTION_109, MOVEMENT_ACTION_110, MOVEMENT_ACTION_111, MOVEMENT_ACTION_112 };
-    int runActionTable[4] = { MOVEMENT_ACTION_125, MOVEMENT_ACTION_126, MOVEMENT_ACTION_127, MOVEMENT_ACTION_128 };
-    int surfActionTable[4] = { MOVEMENT_ACTION_109, MOVEMENT_ACTION_110, MOVEMENT_ACTION_111, MOVEMENT_ACTION_112 };
-    int collisionActionTable[4] = { MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_WEST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_SOUTH };
-    int turnDirTable[4] = { DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
+    int walkActionTable[MAX_DIR] = { MOVEMENT_ACTION_109, MOVEMENT_ACTION_110, MOVEMENT_ACTION_111, MOVEMENT_ACTION_112 };
+    int runActionTable[MAX_DIR] = { MOVEMENT_ACTION_125, MOVEMENT_ACTION_126, MOVEMENT_ACTION_127, MOVEMENT_ACTION_128 };
+    int surfActionTable[MAX_DIR] = { MOVEMENT_ACTION_109, MOVEMENT_ACTION_110, MOVEMENT_ACTION_111, MOVEMENT_ACTION_112 };
+    int collisionActionTable[MAX_DIR] = { MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_WEST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_SOUTH };
+    enum Direction turnDirTable[MAX_DIR] = { DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
 
     PlayerAvatar_UpdateMovement_NormalDistortion(playerAvatar, mapObj, dir, keyPad, keyPress, walkActionTable, runActionTable, surfActionTable, collisionActionTable, turnDirTable);
 }
@@ -1225,13 +1224,13 @@ static void PlayerAvatar_SetMovement_DistortionEastWall(PlayerAvatar *playerAvat
 /**
  * Set movement function for the moving state while walking, running, or surfing on the distortion ceiling.
  */
-static void PlayerAvatar_SetMovement_DistortionCeiling(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_DistortionCeiling(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
-    int walkActionTable[4] = { MOVEMENT_ACTION_113, MOVEMENT_ACTION_114, MOVEMENT_ACTION_115, MOVEMENT_ACTION_116 };
-    int runActionTable[4] = { MOVEMENT_ACTION_129, MOVEMENT_ACTION_130, MOVEMENT_ACTION_131, MOVEMENT_ACTION_132 };
-    int surfActionTable[4] = { MOVEMENT_ACTION_113, MOVEMENT_ACTION_114, MOVEMENT_ACTION_115, MOVEMENT_ACTION_116 };
-    int collisionActionTable[4] = { MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_SOUTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_WEST };
-    int turnDirTable[4] = { DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
+    int walkActionTable[MAX_DIR] = { MOVEMENT_ACTION_113, MOVEMENT_ACTION_114, MOVEMENT_ACTION_115, MOVEMENT_ACTION_116 };
+    int runActionTable[MAX_DIR] = { MOVEMENT_ACTION_129, MOVEMENT_ACTION_130, MOVEMENT_ACTION_131, MOVEMENT_ACTION_132 };
+    int surfActionTable[MAX_DIR] = { MOVEMENT_ACTION_113, MOVEMENT_ACTION_114, MOVEMENT_ACTION_115, MOVEMENT_ACTION_116 };
+    int collisionActionTable[MAX_DIR] = { MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_SOUTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_EAST, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_WEST };
+    enum Direction turnDirTable[MAX_DIR] = { DIR_NORTH, DIR_SOUTH, DIR_WEST, DIR_EAST };
 
     PlayerAvatar_UpdateMovement_NormalDistortion(playerAvatar, mapObj, dir, keyPad, keyPress, walkActionTable, runActionTable, surfActionTable, collisionActionTable, turnDirTable);
 }
@@ -1239,23 +1238,23 @@ static void PlayerAvatar_SetMovement_DistortionCeiling(PlayerAvatar *playerAvata
 /**
  * Set movement function for the moving state while turning. Accounts for the distortion world.
  */
-static void PlayerAvatar_SetMovement_Turning(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_Turning(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
-    int actionDir = dir;
+    enum Direction actionDir = dir;
 
     enum AvatarDistortionState distortionState = PlayerAvatar_MapDistortionState(playerAvatar);
 
     switch (distortionState) {
     case AVATAR_DISTORTION_STATE_WEST_WALL:
-        int westWallDirTable[4] = { DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_NORTH };
+        enum Direction westWallDirTable[4] = { DIR_WEST, DIR_EAST, DIR_SOUTH, DIR_NORTH };
         actionDir = westWallDirTable[dir];
         break;
     case AVATAR_DISTORTION_STATE_EAST_WALL:
-        int eastWallDirTable[4] = { DIR_EAST, DIR_WEST, DIR_NORTH, DIR_SOUTH };
+        enum Direction eastWallDirTable[4] = { DIR_EAST, DIR_WEST, DIR_NORTH, DIR_SOUTH };
         actionDir = eastWallDirTable[dir];
         break;
     case AVATAR_DISTORTION_STATE_CEILING:
-        int cielingDirTable[4] = { DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_WEST };
+        enum Direction cielingDirTable[4] = { DIR_SOUTH, DIR_NORTH, DIR_EAST, DIR_WEST };
         actionDir = cielingDirTable[dir];
         break;
     }
@@ -1269,7 +1268,7 @@ static void PlayerAvatar_SetMovement_Turning(PlayerAvatar *playerAvatar, MapObje
 /**
  * Set movement function for biking. Branches based on the cycling gear
  */
-static void PlayerAvatar_SetMovement_Bike(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_Bike(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     if (PlayerAvatar_GetCyclingGear(playerAvatar) == 1) {
         PlayerAvatar_SetMovement_BikeFourthGear(playerAvatar, mapObj, landDataManager, dir, keyPad, keyPress);
@@ -1313,7 +1312,7 @@ static void PlayerAvatar_TryCyclingGearChange(PlayerAvatar *playerAvatar, u16 pa
 /**
  * Gets the movement action in the current direction based on the player avatar's current speed.
  */
-int PlayerAvatar_GetMovementActionFromSpeed(PlayerAvatar *playerAvatar, int dir)
+int PlayerAvatar_GetMovementActionFromSpeed(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     int movementAction = MOVEMENT_ACTION_WALK_SLIGHTLY_FAST_NORTH;
 
@@ -1385,7 +1384,7 @@ static int PlayerAvatar_DecelerateBike(PlayerAvatar *playerAvatar)
 /**
  * Set movement function for the bike in third gear.
  */
-static void PlayerAvatar_SetMovement_BikeThirdGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeThirdGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int bikeState = PlayerAvatar_UpdateBikeStateThirdGear(playerAvatar, dir);
 
@@ -1473,7 +1472,7 @@ static int PlayerAvatar_GetBikeStateThirdGear(PlayerAvatar *playerAvatar, int di
 /**
  * Set movement function for a stopped bike in third gear.
  */
-static void PlayerAvatar_SetMovement_BikeThirdGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeThirdGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dirUnused, u16 keyPad, u16 keyPress)
 {
     int movementAction = MovementAction_TurnActionTowardsDir(MapObject_GetFacingDir(mapObj), MOVEMENT_ACTION_FACE_NORTH);
 
@@ -1484,7 +1483,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearStop(PlayerAvatar *playerAvata
 /**
  * Set movement function for a moving bike in third gear.
  */
-static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int movementAction;
     int actionSpeed;
@@ -1513,7 +1512,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAva
         dir = MapObject_GetMovingDir(mapObj);
         MapObject_Turn(mapObj, dir);
         PlayerAvatar_ClearSpeed(playerAvatar);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
     } else if (collision != PLAYER_COLLISION_NONE) {
         if (PlayerAvatar_IsOnBikeBridgeWrongDirection(playerAvatar, mapObj, dir) == FALSE) {
             movementAction = MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH;
@@ -1531,7 +1530,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAva
             dir = MapObject_GetMovingDir(mapObj);
             MapObject_Turn(mapObj, dir);
             PlayerAvatar_ClearSpeed(playerAvatar);
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         }
     } else {
         movementAction = MOVEMENT_ACTION_WALK_SLIGHTLY_FASTER_NORTH;
@@ -1548,7 +1547,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearMoving(PlayerAvatar *playerAva
 /**
  * Set movement function for a turning bike in third gear.
  */
-static void PlayerAvatar_SetMovement_BikeThirdGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeThirdGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     PlayerAvatar_ClearSpeed(playerAvatar);
 
@@ -1564,7 +1563,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearTurning(PlayerAvatar *playerAv
 /**
  * Set movement function for a braking bike in third gear.
  */
-static void PlayerAvatar_SetMovement_BikeThirdGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeThirdGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int actionSpeed;
     int movementAction;
@@ -1609,7 +1608,7 @@ static void PlayerAvatar_SetMovement_BikeThirdGearBrake(PlayerAvatar *playerAvat
 /**
  * Set movement function for the bike in fourth gear.
  */
-static void PlayerAvatar_SetMovement_BikeFourthGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeFourthGear(PlayerAvatar *playerAvatar, MapObject *mapObj, const LandDataManager *landDataManager, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     enum AvatarBikeState bikeState = PlayerAvatar_UpdateBikeStateFourthGear(playerAvatar, dir);
 
@@ -1634,7 +1633,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGear(PlayerAvatar *playerAvatar, 
  *
  * @return enum AvatarBikeState
  */
-static enum AvatarBikeState PlayerAvatar_UpdateBikeStateFourthGear(PlayerAvatar *playerAvatar, int dir)
+static enum AvatarBikeState PlayerAvatar_UpdateBikeStateFourthGear(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     enum AvatarBikeState bikeState = PlayerAvatar_GetBikeStateFourthGear(playerAvatar, dir);
     enum AvatarMoveState moveState = PlayerAvatarBikeState_GetMoveStateFourthGear(bikeState);
@@ -1670,7 +1669,7 @@ static enum AvatarMoveState PlayerAvatarBikeState_GetMoveStateFourthGear(enum Av
  *
  * @return enum AvatarBikeState
  */
-static enum AvatarBikeState PlayerAvatar_GetBikeStateFourthGear(PlayerAvatar *playerAvatar, int dir)
+static enum AvatarBikeState PlayerAvatar_GetBikeStateFourthGear(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     int speed = PlayerAvatar_GetSpeed(playerAvatar);
 
@@ -1684,7 +1683,7 @@ static enum AvatarBikeState PlayerAvatar_GetBikeStateFourthGear(PlayerAvatar *pl
         return AVATAR_BIKE_STATE_BRAKE;
     }
 
-    int facingDir = PlayerAvatar_GetFacingDir(playerAvatar);
+    enum Direction facingDir = PlayerAvatar_GetFacingDir(playerAvatar);
 
     if (facingDir != dir && PlayerAvatar_GetMoveState(playerAvatar) != AVATAR_MOVE_STATE_MOVING) {
         if (speed < AVATAR_MOVE_SPEED_BIKE_BRAKE) {
@@ -1703,7 +1702,7 @@ static enum AvatarBikeState PlayerAvatar_GetBikeStateFourthGear(PlayerAvatar *pl
 /**
  * Set movement function for a stopped bike in fourth gear.
  */
-static void PlayerAvatar_SetMovement_BikeFourthGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeFourthGearStop(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int movementAction = MovementAction_TurnActionTowardsDir(MapObject_GetFacingDir(mapObj), MOVEMENT_ACTION_FACE_NORTH);
 
@@ -1714,7 +1713,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearStop(PlayerAvatar *playerAvat
 /**
  * Set movement function for a moving bike in fourth gear.
  */
-static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int movementAction;
     int actionSpeed;
@@ -1756,7 +1755,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAv
         actionSpeed = PLAYER_ACTION_SPEED_NOT_MOVING;
         MapObject_Turn(mapObj, dir);
         PlayerAvatar_ClearSpeed(playerAvatar);
-        PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+        PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
     } else if (collision != PLAYER_COLLISION_NONE) {
         if (PlayerAvatar_IsOnBikeBridgeWrongDirection(playerAvatar, mapObj, dir) == FALSE) {
             movementAction = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_WALK_ON_SPOT_SLOW_NORTH);
@@ -1774,7 +1773,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAv
             movementAction = MovementAction_TurnActionTowardsDir(dir, MOVEMENT_ACTION_FACE_NORTH);
             MapObject_Turn(mapObj, dir);
             PlayerAvatar_ClearSpeed(playerAvatar);
-            PlayerAvatar_SetFaceDirection(playerAvatar, FACE_NONE, FACE_NONE);
+            PlayerAvatar_SetFaceDirection(playerAvatar, DIR_NONE, DIR_NONE);
         }
     } else {
         actionSpeed = PLAYER_ACTION_SPEED_FAST;
@@ -1790,7 +1789,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearMoving(PlayerAvatar *playerAv
 /**
  * Set movement function for a turning bike in fourth gear.
  */
-static void PlayerAvatar_SetMovement_BikeFourthGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeFourthGearTurning(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     PlayerAvatar_ClearSpeed(playerAvatar);
 
@@ -1806,7 +1805,7 @@ static void PlayerAvatar_SetMovement_BikeFourthGearTurning(PlayerAvatar *playerA
 /**
  * Set movement function for a braking bike in fourth gear.
  */
-static void PlayerAvatar_SetMovement_BikeFourthGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir, u16 keyPad, u16 keyPress)
+static void PlayerAvatar_SetMovement_BikeFourthGearBrake(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir, u16 keyPad, u16 keyPress)
 {
     int actionSpeed;
     int movementAction;
@@ -1862,15 +1861,15 @@ static void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, MapObject *mapO
  *
  * @return Collision mask as specified by PLAYER_COLLISION_ flags
  */
-u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int direction)
+u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     u32 collisionFlag = PLAYER_COLLISION_NONE;
-    u32 objCollision = PlayerAvatar_CheckMapObjCollision(playerAvatar, mapObj, direction);
+    u32 objCollision = PlayerAvatar_CheckMapObjCollision(playerAvatar, mapObj, dir);
 
     if (objCollision & (MAP_OBJ_COLLISION_WILL_COLLIDE | MAP_OBJ_COLLISION_HEIGHT_CHANGE)) {
         collisionFlag |= PLAYER_COLLISION_WILL_COLLIDE;
 
-        if (PlayerAvatar_WillWarp(playerAvatar, mapObj, direction)) {
+        if (PlayerAvatar_WillWarp(playerAvatar, mapObj, dir)) {
             collisionFlag |= PLAYER_COLLISION_WARP;
         }
     }
@@ -1879,27 +1878,27 @@ u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, i
         collisionFlag |= PLAYER_COLLISION_1;
     }
 
-    if (PlayerAvatar_WillJump(playerAvatar, mapObj, direction)) {
+    if (PlayerAvatar_WillJump(playerAvatar, mapObj, dir)) {
         collisionFlag |= PLAYER_COLLISION_JUMP;
     }
 
-    if (PlayerAvatar_WillJumpTwice(playerAvatar, mapObj, direction)) {
+    if (PlayerAvatar_WillJumpTwice(playerAvatar, mapObj, dir)) {
         collisionFlag |= PLAYER_COLLISION_JUMP_TWICE;
     }
 
-    if (PlayerAvatar_WillHitBikeRamp(playerAvatar, mapObj, direction) == TRUE) {
+    if (PlayerAvatar_WillHitBikeRamp(playerAvatar, mapObj, dir) == TRUE) {
         collisionFlag |= PLAYER_COLLISION_BIKE_RAMP;
     }
 
-    if (PlayerAvatar_WillBeOnWater(playerAvatar, mapObj, direction) == TRUE) {
+    if (PlayerAvatar_WillBeOnWater(playerAvatar, mapObj, dir) == TRUE) {
         collisionFlag |= PLAYER_COLLISION_WATER;
     }
 
-    if (PlayerAvatar_WillBeOnBikeBridge(playerAvatar, mapObj, direction) == TRUE) {
+    if (PlayerAvatar_WillBeOnBikeBridge(playerAvatar, mapObj, dir) == TRUE) {
         collisionFlag |= PLAYER_COLLISION_BIKE_BRIDGE | PLAYER_COLLISION_WILL_COLLIDE;
     }
 
-    if (PlayerAvatar_CheckBikeCollision(playerAvatar, mapObj, direction) == TRUE) {
+    if (PlayerAvatar_CheckBikeCollision(playerAvatar, mapObj, dir) == TRUE) {
         collisionFlag |= PLAYER_COLLISION_WILL_COLLIDE;
     }
 
@@ -1911,7 +1910,7 @@ u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, i
  *
  * @return Collision mask as specified by MAP_OBJ_COLLISION_ flags
  */
-static u32 PlayerAvatar_CheckMapObjCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static u32 PlayerAvatar_CheckMapObjCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(dir);
     int y = MapObject_GetY(mapObj);
@@ -1953,20 +1952,20 @@ static u32 PlayerAvatar_CheckMapObjCollision(PlayerAvatar *playerAvatar, MapObje
  *
  * @return TRUE if the next tile behavior is a Jump tile in the given direction
  */
-static BOOL PlayerAvatar_WillJump(PlayerAvatar *playerAvatar, MapObject *mapObj, int direction)
+static BOOL PlayerAvatar_WillJump(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
-    if (direction != DIR_NONE) {
+    if (dir != DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
-        int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(direction);
-        int z = MapObject_GetZ(mapObj) + MapObject_GetDzFromDir(direction);
+        int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(dir);
+        int z = MapObject_GetZ(mapObj) + MapObject_GetDzFromDir(dir);
 
-        if (DynamicMapFeatures_WillPlayerJumpEternaGymClock(fieldSystem, x, z, 0, direction) == TRUE) {
+        if (DynamicMapFeatures_WillPlayerJumpEternaGymClock(fieldSystem, x, z, 0, dir) == TRUE) {
             return TRUE;
         }
 
         u8 tileBehavior = TerrainCollisionManager_GetTileBehavior(fieldSystem, x, z);
 
-        switch (direction) {
+        switch (dir) {
         case DIR_NORTH:
             if (TileBehavior_IsJumpNorth(tileBehavior) == TRUE) {
                 return TRUE;
@@ -1998,7 +1997,7 @@ static BOOL PlayerAvatar_WillJump(PlayerAvatar *playerAvatar, MapObject *mapObj,
  *
  * @return TRUE if the next tile behavior is a Jump Twice tile in the given direction
  */
-static BOOL PlayerAvatar_WillJumpTwice(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillJumpTwice(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     BOOL ret = FALSE;
 
@@ -2025,6 +2024,7 @@ static BOOL PlayerAvatar_WillJumpTwice(PlayerAvatar *playerAvatar, MapObject *ma
 
         if (ret == TRUE) {
             if (PersistedMapFeatures_IsCurrentDynamicMap(fieldSystem, DYNAMIC_MAP_FEATURES_DISTORTION_WORLD) == TRUE) {
+                // dir incorrectly passed here?
                 if (DistWorld_IsBlockedByCynthia(fieldSystem, x, z, dir) == TRUE) {
                     ret = FALSE;
                 }
@@ -2040,7 +2040,7 @@ static BOOL PlayerAvatar_WillJumpTwice(PlayerAvatar *playerAvatar, MapObject *ma
  *
  * @return TRUE if the current tile behavior is a Warp tile or the next tile is a Door tile in the given direction is a Door tile
  */
-static BOOL PlayerAvatar_WillWarp(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillWarp(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     if (dir != DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2088,7 +2088,7 @@ static BOOL PlayerAvatar_WillWarp(PlayerAvatar *playerAvatar, MapObject *mapObj,
  *
  * @return TRUE if the next tile behavior is a Bike Ramp tile in the given direction
  */
-static BOOL PlayerAvatar_WillHitBikeRamp(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillHitBikeRamp(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     if (dir != DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2113,7 +2113,7 @@ static BOOL PlayerAvatar_WillHitBikeRamp(PlayerAvatar *playerAvatar, MapObject *
  *
  * @return TRUE if the next tile behavior is a Water tile in the given direction
  */
-static BOOL PlayerAvatar_WillBeOnWater(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillBeOnWater(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     if (dir != DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2134,7 +2134,7 @@ static BOOL PlayerAvatar_WillBeOnWater(PlayerAvatar *playerAvatar, MapObject *ma
  *
  * @return TRUE if the next tile behavior is a Bike Bridge tile in the given direction
  */
-static BOOL PlayerAvatar_WillBeOnBikeBridge(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillBeOnBikeBridge(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     if (dir != DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2171,7 +2171,7 @@ static BOOL PlayerAvatar_WillBeOnBikeBridge(PlayerAvatar *playerAvatar, MapObjec
  *
  * @return TRUE if the player is on a bike and next tile behavior is a tile that doesn't allow bike movement in the given direction
  */
-static BOOL PlayerAvatar_CheckBikeCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_CheckBikeCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     if (dir != DIR_NONE && PlayerAvatar_GetPlayerState(playerAvatar) == PLAYER_AVATAR_CYCLING) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2208,7 +2208,7 @@ static BOOL PlayerAvatar_CheckBikeCollision(PlayerAvatar *playerAvatar, MapObjec
  *
  * @return MAP_OBJ_COLLISION_ mask
  */
-static int PlayerAvatar_CheckDistortionMapObjectCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static int PlayerAvatar_CheckDistortionMapObjectCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     u32 collision = MAP_OBJ_COLLISION_NONE;
     FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2239,7 +2239,7 @@ static int PlayerAvatar_CheckDistortionMapObjectCollision(PlayerAvatar *playerAv
  *
  * @return TRUE if the player is on a bike and next tile behavior is a distortion world surf tile in the given direction
  */
-static BOOL PlayerAvatar_WillBeOnWaterDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillBeOnWaterDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     if (dir != DIR_NONE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -2268,7 +2268,7 @@ static BOOL PlayerAvatar_WillBeOnWaterDistortion(PlayerAvatar *playerAvatar, Map
  *
  * @return Collision mask as specified by PLAYER_COLLISION_ flags
  */
-u32 PlayerAvatar_CheckDistortionCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+u32 PlayerAvatar_CheckDistortionCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     u32 playerCollision = PLAYER_COLLISION_NONE;
     u32 mapObjCollision = PlayerAvatar_CheckDistortionMapObjectCollision(playerAvatar, mapObj, dir);
@@ -2297,7 +2297,7 @@ u32 PlayerAvatar_CheckDistortionCollision(PlayerAvatar *playerAvatar, MapObject 
  *
  * @return TRUE if the player is on a bike and next tile behavior is a distortion world jump twice tile in the given direction
  */
-static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, int dir)
+static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, MapObject *mapObj, enum Direction dir)
 {
     BOOL ret = FALSE;
     if (dir != DIR_NONE && PlayerAvatar_MapDistortionState(playerAvatar) == AVATAR_DISTORTION_STATE_FLOOR) {
@@ -2336,9 +2336,9 @@ static BOOL PlayerAvatar_WillJumpTwiceDistortion(PlayerAvatar *playerAvatar, Map
 /**
  * Calculates the player's direction based on their most recent movement. Wrapper for the internal function.
  *
- * @return enum FaceDirection
+ * @return enum Direction
  */
-enum FaceDirection PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
+enum Direction PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
 {
     return PlayerAvatar_CalcFaceDirectionInternal(playerAvatar, pressedKeys, heldKeys);
 }
@@ -2346,60 +2346,60 @@ enum FaceDirection PlayerAvatar_CalcFaceDirection(PlayerAvatar *playerAvatar, u1
 /**
  * Gets the facing direction, only considering left and right directions
  *
- * @return FACE_LEFT, FACE_RIGHT, or FACE_NONE
+ * @return DIR_WEST, DIR_EAST, or DIR_NONE
  */
-static enum FaceDirection Movement_FaceLeftRightFromInput(u16 pad)
+static enum Direction Movement_FaceLeftRightFromInput(u16 pad)
 {
     if (pad & PAD_KEY_LEFT) {
-        return FACE_LEFT;
+        return DIR_WEST;
     }
 
     if (pad & PAD_KEY_RIGHT) {
-        return FACE_RIGHT;
+        return DIR_EAST;
     }
 
-    return FACE_NONE;
+    return DIR_NONE;
 }
 
 /**
  * Gets the facing direction, only considering up and down directions
  *
- * @return FACE_UP, FACE_DOWN, or FACE_NONE
+ * @return DIR_NORTH, DIR_SOUTH, or DIR_NONE
  */
-static enum FaceDirection Movement_FaceUpDownFromInput(u16 pad)
+static enum Direction Movement_FaceUpDownFromInput(u16 pad)
 {
     if (pad & PAD_KEY_UP) {
-        return FACE_UP;
+        return DIR_NORTH;
     }
 
     if (pad & PAD_KEY_DOWN) {
-        return FACE_DOWN;
+        return DIR_SOUTH;
     }
 
-    return FACE_NONE;
+    return DIR_NONE;
 }
 
 /**
  * Internal function to calculate the player's facing direction based on their most recent movement direction
  *
- * @return enum FaceDirection
+ * @return enum Direction
  */
-static enum FaceDirection PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
+static enum Direction PlayerAvatar_CalcFaceDirectionInternal(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys)
 {
-    enum FaceDirection inputFaceLeftOrRight = Movement_FaceLeftRightFromInput(heldKeys);
-    enum FaceDirection inputFaceUpOrDown = Movement_FaceUpDownFromInput(heldKeys);
+    enum Direction inputFaceLeftOrRight = Movement_FaceLeftRightFromInput(heldKeys);
+    enum Direction inputFaceUpOrDown = Movement_FaceUpDownFromInput(heldKeys);
 
-    if (inputFaceLeftOrRight == FACE_NONE) {
+    if (inputFaceLeftOrRight == DIR_NONE) {
         return inputFaceUpOrDown;
     }
 
-    if (inputFaceUpOrDown == FACE_NONE) {
+    if (inputFaceUpOrDown == DIR_NONE) {
         return inputFaceLeftOrRight;
     }
 
-    int dir = PlayerAvatar_GetMovingDir(playerAvatar);
-    enum FaceDirection avatarFaceLeftOrRight = PlayerAvatar_GetFaceLeftOrRight(playerAvatar);
-    enum FaceDirection avatarFaceUpOrDown = PlayerAvatar_GetFaceUpOrDown(playerAvatar);
+    enum Direction dir = PlayerAvatar_GetMovingDir(playerAvatar);
+    enum Direction avatarFaceLeftOrRight = PlayerAvatar_GetFaceLeftOrRight(playerAvatar);
+    enum Direction avatarFaceUpOrDown = PlayerAvatar_GetFaceUpOrDown(playerAvatar);
 
     if (dir != DIR_NONE) {
         if (inputFaceLeftOrRight == avatarFaceLeftOrRight && inputFaceUpOrDown == avatarFaceUpOrDown) {
@@ -2495,7 +2495,7 @@ BOOL PlayerAvatar_IsRunning(PlayerAvatar *playerAvatar)
  *
  * @return enum AvatarMoveState
  */
-enum AvatarMoveState PlayerAvatar_GetMoveStateFromPlayerAvatarState(PlayerAvatar *playerAvatar, int dir)
+enum AvatarMoveState PlayerAvatar_GetMoveStateFromPlayerAvatarState(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     int tempState, avatarMoveState, state = PlayerAvatar_GetPlayerState(playerAvatar);
 
@@ -2531,7 +2531,7 @@ enum AvatarMoveState PlayerAvatar_GetMoveStateFromPlayerAvatarState(PlayerAvatar
 u32 PlayerAvatar_GetMovementActionAnimCode(PlayerAvatar *playerAvatar, u16 pressedKeys, u16 heldKeys, int actionSpeed, int isRunning, int _collision)
 {
     u32 movementAction;
-    int facingDir = PlayerAvatar_CalcFaceDirectionInternal(playerAvatar, pressedKeys, heldKeys);
+    enum Direction facingDir = PlayerAvatar_CalcFaceDirectionInternal(playerAvatar, pressedKeys, heldKeys);
     int moveState = PlayerAvatar_GetMoveStateFromPlayerAvatarState(playerAvatar, facingDir);
 
     PlayerAvatar_SetMoveState(playerAvatar, moveState);
@@ -2617,7 +2617,7 @@ void PlayerAvatar_SetMapObjMovement(PlayerAvatar *playerAvatar, enum MovementAct
  *
  * @return Tile behavior as specified by TILE_BEHAVIOR_ enum
  */
-u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, int dir)
+u32 PlayerAvatar_GetTileBehaviorFromDir(PlayerAvatar *playerAvatar, enum Direction dir)
 {
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
     return MapObject_GetTileBehaviorFromDir(mapObj, dir);
@@ -2720,7 +2720,7 @@ static BOOL PlayerAvatar_IsOnCyclingRoadBridge(PlayerAvatar *playerAvatar, u32 t
  *
  * @return Sets xOut, yOut, and zOut to the coordinates in a step distance of the given direction of the player
  */
-void PlayerAvatar_GetStepDistortionWorldPos(PlayerAvatar *playerAvatar, int dir, int *xOut, int *yOut, int *zOut)
+void PlayerAvatar_GetStepDistortionWorldPos(PlayerAvatar *playerAvatar, enum Direction dir, int *xOut, int *yOut, int *zOut)
 {
     const DistortionWorldStepDirection *stepDirection;
     enum AvatarDistortionState distortionState = PlayerAvatar_MapDistortionState(playerAvatar);
@@ -2754,7 +2754,7 @@ void PlayerAvatar_GetStepDistortionWorldPos(PlayerAvatar *playerAvatar, int dir,
  *
  * @return enum TileBehavior
  */
-u32 PlayerAvatar_GetDistortionFacingTileBehaviour(PlayerAvatar *playerAvatar, int distortionDir)
+u32 PlayerAvatar_GetDistortionFacingTileBehaviour(PlayerAvatar *playerAvatar, enum Direction distortionDir)
 {
     u32 tileBehavior;
 
@@ -2804,7 +2804,7 @@ u32 PlayerAvatar_GetDistortionCurrTileBehaviour(PlayerAvatar *playerAvatar)
  */
 void PlayerAvatar_GetFacingDistortionWorldPos(PlayerAvatar *const playerAvatar, int *xOut, int *yOut, int *zOut)
 {
-    int dir = PlayerAvatar_GetDistortionDir(playerAvatar);
+    enum Direction dir = PlayerAvatar_GetDistortionDir(playerAvatar);
     MapObject *mapObj = PlayerAvatar_GetMapObject(playerAvatar);
 
     *xOut = MapObject_GetX(mapObj);

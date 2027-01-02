@@ -40,13 +40,13 @@ typedef struct {
 
 static void ov5_021F1CF8(UnkStruct_021F1CF8 *param0);
 static void ov5_021F1D80(UnkStruct_021F1CF8 *param0);
-static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, int param2, int param3);
-static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, int param2, int param3);
+static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir);
+static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir);
 static OverworldAnimManager *ov5_021F1ECC(const MapObject *param0, int param1);
 
 static const u32 Unk_ov5_0220039C[10];
 static const u32 Unk_ov5_02200374[10];
-static const int Unk_ov5_022003C4[4][4];
+static const int Unk_ov5_022003C4[MAX_DIR][MAX_DIR];
 static const OverworldAnimManagerFuncs Unk_ov5_02200360;
 
 void *ov5_021F1CC8(FieldEffectManager *param0)
@@ -91,27 +91,27 @@ static void ov5_021F1D80(UnkStruct_021F1CF8 *param0)
     }
 }
 
-static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, int param2, int param3)
+static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir)
 {
     int v0;
     Simple3DRenderObj *v1 = NULL;
 
     switch (param1) {
     case 0:
-        v0 = 0 + param2;
+        v0 = 0 + facingDir;
         v1 = &param0->unk_194[v0];
         break;
     case 1:
-        v0 = Unk_ov5_022003C4[param3][param2];
+        v0 = Unk_ov5_022003C4[prevFacingDir][facingDir];
         v1 = &param0->unk_194[v0];
         break;
     case 2:
     case 4:
-        v0 = 0 + param2;
+        v0 = 0 + facingDir;
         v1 = &param0->unk_4DC[v0];
         break;
     case 3:
-        v0 = Unk_ov5_022003C4[param3][param2];
+        v0 = Unk_ov5_022003C4[prevFacingDir][facingDir];
         v1 = &param0->unk_4DC[v0];
         break;
     }
@@ -120,27 +120,27 @@ static Simple3DRenderObj *ov5_021F1DA4(UnkStruct_021F1CF8 *param0, int param1, i
     return v1;
 }
 
-static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, int param2, int param3)
+static Simple3DModel *ov5_021F1E24(UnkStruct_021F1CF8 *param0, int param1, enum Direction facingDir, enum Direction prevFacingDir)
 {
     int v0 = 0;
     Simple3DModel *v1 = NULL;
 
     switch (param1) {
     case 0:
-        v0 = 0 + param2;
+        v0 = 0 + facingDir;
         v1 = &param0->unk_04[v0];
         break;
     case 1:
-        v0 = Unk_ov5_022003C4[param3][param2];
+        v0 = Unk_ov5_022003C4[prevFacingDir][facingDir];
         v1 = &param0->unk_04[v0];
         break;
     case 2:
     case 4:
-        v0 = 0 + param2;
+        v0 = 0 + facingDir;
         v1 = &param0->unk_CC[v0];
         break;
     case 3:
-        v0 = Unk_ov5_022003C4[param3][param2];
+        v0 = Unk_ov5_022003C4[prevFacingDir][facingDir];
         v1 = &param0->unk_CC[v0];
         break;
     }
@@ -187,15 +187,15 @@ static OverworldAnimManager *ov5_021F1ECC(const MapObject *param0, int param1)
     int v3 = MapObject_GetXPrev(param0);
     int v4 = MapObject_GetZPrev(param0);
     fx32 v5 = MapObject_GetPosY(param0);
-    int v6 = MapObject_GetFacingDir(param0);
-    int v7 = MapObject_GetPrevFacingDir(param0);
+    enum Direction facingDir = MapObject_GetFacingDir(param0);
+    enum Direction prevFacingDir = MapObject_GetPrevFacingDir(param0);
     int v8 = MapObject_CalculateTaskPriority(param0, 2);
     FieldEffectManager *v9 = MapObject_GetFieldEffectManager(param0);
     UnkStruct_021F1CF8 *v10 = FieldEffectManager_GetRendererContext(v9, 11);
 
     v2.unk_00 = param1;
-    v2.unk_08 = ov5_021F1DA4(v10, param1, v6, v7);
-    v2.unk_04 = ov5_021F1E24(v10, param1, v6, v7);
+    v2.unk_08 = ov5_021F1DA4(v10, param1, facingDir, prevFacingDir);
+    v2.unk_04 = ov5_021F1E24(v10, param1, facingDir, prevFacingDir);
 
     VecFx32_SetPosFromMapCoords(v3, v4, &v0);
     v0.y = v5;
@@ -316,12 +316,34 @@ static const u32 Unk_ov5_02200374[10] = {
     bike_tracks_snow_lower_right_nsbmd
 };
 
-static const int Unk_ov5_022003C4[4][4] = {
-    { 0x4, 0x4, 0x7, 0x6 },
-    { 0x4, 0x4, 0x9, 0x8 },
-    { 0x8, 0x6, 0x5, 0x5 },
-    { 0x9, 0x7, 0x5, 0x5 }
+// clang-format off
+static const int Unk_ov5_022003C4[MAX_DIR][MAX_DIR] = {
+    [DIR_NORTH] = {
+        [DIR_NORTH] = 0x4,
+        [DIR_SOUTH] = 0x4,
+        [DIR_WEST] = 0x7,
+        [DIR_EAST] = 0x6
+    },
+    [DIR_SOUTH] = {
+        [DIR_NORTH] = 0x4,
+        [DIR_SOUTH] = 0x4,
+        [DIR_WEST] = 0x9,
+        [DIR_EAST] = 0x8
+    },
+    [DIR_WEST] = {
+        [DIR_NORTH] = 0x8,
+        [DIR_SOUTH] = 0x6,
+        [DIR_WEST] = 0x5,
+        [DIR_EAST] = 0x5
+    },
+    [DIR_EAST] = {
+        [DIR_NORTH] = 0x9,
+        [DIR_SOUTH] = 0x7,
+        [DIR_WEST] = 0x5,
+        [DIR_EAST] = 0x5
+    }
 };
+// clang-format on
 
 static const OverworldAnimManagerFuncs Unk_ov5_02200360 = {
     (sizeof(UnkStruct_021F1FE4)),

@@ -16,7 +16,7 @@ typedef struct {
     u8 unk_01;
     s8 unk_02;
     s8 unk_03;
-    s8 unk_04;
+    s8 unk_04; // direction
     s8 unk_05;
     s8 unk_06;
     s8 unk_07;
@@ -202,11 +202,11 @@ static int sub_02067540(MapObject *param0)
         v0->unk_01++;
     }
     case 1: {
-        int v3[2][2] = {
-            { 2, 3 },
-            { 0, 1 },
+        enum Direction v3[2][2] = {
+            { DIR_WEST, DIR_EAST },
+            { DIR_NORTH, DIR_SOUTH },
         };
-        int v4 = v3[v0->unk_05][v0->unk_06];
+        enum Direction v4 = v3[v0->unk_05][v0->unk_06];
         int v5 = MovementAction_TurnActionTowardsDir(v4, MOVEMENT_ACTION_FACE_NORTH);
 
         sub_02065668(param0, v5);
@@ -305,16 +305,17 @@ static int sub_02067658(MapObject *param0)
 static int sub_020676D4(MapObject *param0)
 {
     UnkStruct_020674AC *v0;
-    int v1[2][4] = {
-        { 0, 2, 1, 3 },
-        { 0, 3, 1, 2 },
+    enum Direction v1[2][4] = {
+        { DIR_NORTH, DIR_WEST, DIR_SOUTH, DIR_EAST },
+        { DIR_NORTH, DIR_EAST, DIR_SOUTH, DIR_WEST },
     };
 
     v0 = sub_02062AA0(param0);
 
     switch (v0->unk_01) {
     case 0: {
-        int v2, v3 = MapObject_GetFacingDir(param0);
+        int v2;
+        enum Direction v3 = MapObject_GetFacingDir(param0);
 
         for (v2 = 0; (v2 < 4 && v3 != v1[v0->unk_05][v2]); v2++) {
             (void)0;
@@ -327,7 +328,7 @@ static int sub_020676D4(MapObject *param0)
         v0->unk_01++;
     }
     case 1: {
-        int v4 = v1[v0->unk_05][v0->unk_06];
+        enum Direction v4 = v1[v0->unk_05][v0->unk_06];
         int v5 = MovementAction_TurnActionTowardsDir(v4, MOVEMENT_ACTION_FACE_NORTH);
 
         sub_02065668(param0, v5);

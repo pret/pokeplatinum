@@ -252,22 +252,24 @@ static int ov5_021F4AB4(const MapObject *param0, int param1, VecFx32 *param2)
 {
     u32 v0;
     VecFx32 v1;
-    int v2, v3, v4, v5, v6;
+    int v2;
+    enum Direction dir;
+    int v4, v5, v6;
 
     GF_ASSERT(param1);
 
     v4 = MapObject_GetX(param0);
     v5 = MapObject_GetY(param0);
     v6 = MapObject_GetZ(param0);
-    v3 = MapObject_GetFacingDir(param0);
+    dir = MapObject_GetFacingDir(param0);
 
     MapObject_GetPosPtr(param0, &v1);
 
     for (v2 = 0; v2 < param1; v2++) {
-        v4 += MapObject_GetDxFromDir(v3);
-        v6 += MapObject_GetDzFromDir(v3);
+        v4 += MapObject_GetDxFromDir(dir);
+        v6 += MapObject_GetDzFromDir(dir);
 
-        v0 = sub_02063E18(param0, &v1, v4, v5, v6, v3);
+        v0 = sub_02063E18(param0, &v1, v4, v5, v6, dir);
 
         if ((v0 != 0) && (v0 != (1 << 0))) {
             if (v0 == (1 << 2)) {

@@ -145,7 +145,7 @@ void ov5_021ECDA0(const MapObject *param0, VecFx32 *adjustedObjectPos)
     adjustedObjectPos->z = objectPosition.z + jumpOffset.z + posOffset.z + terrainSpriteOffset.z;
 }
 
-void ov5_021ECDFC(MapObject *mapObj, int dir)
+void ov5_021ECDFC(MapObject *mapObj, enum Direction dir)
 {
     MapObject_TryFace(mapObj, dir);
 

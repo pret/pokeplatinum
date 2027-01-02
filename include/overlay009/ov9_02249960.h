@@ -1,13 +1,14 @@
 #ifndef POKEPLATINUM_OV9_02249960_H
 #define POKEPLATINUM_OV9_02249960_H
 
+#include "constants/map_object.h"
+
 #include "struct_decls/map_object.h"
 
 #include "field/field_system_decl.h"
 
 #include "billboard.h"
 #include "field_task.h"
-#include "location.h"
 
 #define GHOST_PROP_GROUP_MAX_COUNT 24
 
@@ -88,17 +89,17 @@ void DistWorld_ResetPersistedCameraAngles(FieldSystem *fieldSystem);
 int DistWorld_GetMapObjectRotatorAnimFrame(FieldSystem *fieldSystem, MapObject *mapObj);
 void DistWorld_BindMapObjectRotator(FieldSystem *fieldSystem, Billboard *billboard, int initialAngle);
 void DistWorld_UnbindMapObjectRotator(FieldSystem *fieldSystem, const Billboard *billboard);
-BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum FaceDirection playerDir);
-BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum FaceDirection playerDir);
+BOOL DistWorld_HandlePlayerMoved(FieldSystem *fieldSystem, enum Direction playerDir);
+BOOL DistWorld_HandlePlayerMovementEnd(FieldSystem *fieldSystem, enum Direction playerDir);
 BOOL DistWorld_HandlePlayerPositionChanged(FieldSystem *fieldSystem);
-BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum FaceDirection transitionDir);
+BOOL DistWorld_CheckMapTransition(FieldSystem *fieldSystem, enum Direction transitionDir);
 void DistWorld_RenderInactiveFloor(FieldSystem *fieldSystem);
 void DistWorld_TickInactiveFloor(FieldSystem *fieldSystem);
 void DistWorld_StartGiratinaShadowEvent(FieldSystem *fieldSystem, u16 eventIndex);
 void DistWorld_FinishGiratinaShadowEvent(FieldSystem *fieldSystem);
 void DistWorld_AddMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID);
 void DistWorld_DeleteMapObjectWithLocalID(FieldSystem *fieldSystem, u16 mapObjLocalID);
-BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum FaceDirection boulderDir);
+BOOL DistWorld_WillBoulderBeAtFallLocation(const MapObject *boulderMapObj, enum Direction boulderDir);
 BOOL DistWorld_IsBoulderAtFallLocation(const MapObject *boulderMapObj);
 DistWorldFallingBoulder *DistWorldFallingBoulder_New(FieldSystem *fieldSystem, FieldTask *boulderFieldTask, MapObject *boulderMapObj);
 BOOL DistWorldFallingBoulder_Tick(DistWorldFallingBoulder *boulder);

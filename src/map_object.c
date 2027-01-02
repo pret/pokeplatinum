@@ -52,11 +52,11 @@ typedef struct MapObject {
     u32 trainerType;
     u32 flag;
     u32 script;
-    int initialDir;
-    int facingDir;
-    int movingDir;
+    enum Direction initialDir;
+    enum Direction facingDir;
+    enum Direction movingDir;
     int prevFacingDir;
-    int prevMovingDir;
+    enum Direction prevMovingDir;
     int data[3];
     int movementRangeX;
     int movementRangeZ;
@@ -1276,23 +1276,23 @@ u32 MapObject_GetScript(const MapObject *mapObj)
     return mapObj->script;
 }
 
-void MapObject_SetInitialDir(MapObject *mapObj, int initialDir)
+void MapObject_SetInitialDir(MapObject *mapObj, enum Direction initialDir)
 {
     mapObj->initialDir = initialDir;
 }
 
-u32 MapObject_GetInitialDir(const MapObject *mapObj)
+enum Direction MapObject_GetInitialDir(const MapObject *mapObj)
 {
     return mapObj->initialDir;
 }
 
-void MapObject_Face(MapObject *mapObj, int dir)
+void MapObject_Face(MapObject *mapObj, enum Direction dir)
 {
     mapObj->prevFacingDir = mapObj->facingDir;
     mapObj->facingDir = dir;
 }
 
-void MapObject_TryFace(MapObject *mapObj, int dir)
+void MapObject_TryFace(MapObject *mapObj, enum Direction dir)
 {
     if (!MapObject_CheckStatus(mapObj, MAP_OBJ_STATUS_LOCK_DIR)) {
         mapObj->prevFacingDir = mapObj->facingDir;
@@ -1300,28 +1300,28 @@ void MapObject_TryFace(MapObject *mapObj, int dir)
     }
 }
 
-int MapObject_GetFacingDir(const MapObject *mapObj)
+enum Direction MapObject_GetFacingDir(const MapObject *mapObj)
 {
     return mapObj->facingDir;
 }
 
-int MapObject_GetPrevFacingDir(const MapObject *mapObj)
+enum Direction MapObject_GetPrevFacingDir(const MapObject *mapObj)
 {
     return mapObj->prevFacingDir;
 }
 
-void MapObject_Turn(MapObject *mapObj, int dir)
+void MapObject_Turn(MapObject *mapObj, enum Direction dir)
 {
     mapObj->prevMovingDir = mapObj->movingDir;
     mapObj->movingDir = dir;
 }
 
-int MapObject_GetMovingDir(const MapObject *mapObj)
+enum Direction MapObject_GetMovingDir(const MapObject *mapObj)
 {
     return mapObj->movingDir;
 }
 
-void MapObject_TryFaceAndTurn(MapObject *mapObj, int dir)
+void MapObject_TryFaceAndTurn(MapObject *mapObj, enum Direction dir)
 {
     MapObject_TryFace(mapObj, dir);
     MapObject_Turn(mapObj, dir);

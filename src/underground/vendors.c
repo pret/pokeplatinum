@@ -936,7 +936,7 @@ void UndergroundVendors_StartShopMenuTask(FieldSystem *fieldSystem)
 {
     int x = CommPlayer_GetXInFrontOfPlayer(CommSys_CurNetId());
     int z = CommPlayer_GetZInFrontOfPlayer(CommSys_CurNetId());
-    int dir = CommPlayer_GetOppositeDir(CommPlayer_Dir(CommSys_CurNetId()));
+    enum Direction dir = CommPlayer_GetOppositeDir(CommPlayer_Dir(CommSys_CurNetId()));
     const int unused = 6;
     int vendorIndex;
     int vendorType = UndergroundVendors_FindVendorAtCoordinates(x, z, &vendorIndex);

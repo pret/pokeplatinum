@@ -10,7 +10,7 @@ static const Location sPlayerStartLocation = {
     .warpId = WARP_ID_NONE,
     .x = 4,
     .z = 6,
-    .faceDirection = FACE_UP,
+    .faceDirection = DIR_NORTH,
 };
 
 static const Location sPlayerFirstRespawnLocation = {
@@ -18,7 +18,7 @@ static const Location sPlayerFirstRespawnLocation = {
     .warpId = WARP_ID_NONE,
     .x = 116,
     .z = 886,
-    .faceDirection = FACE_DOWN,
+    .faceDirection = DIR_SOUTH,
 };
 
 void SetPlayerStartLocation(Location *outLocation)

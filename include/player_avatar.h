@@ -3,6 +3,7 @@
 
 #include <nitro/fx/fx.h>
 
+#include "constants/map_object.h"
 #include "constants/player_avatar.h"
 
 #include "struct_decls/map_object.h"
@@ -11,7 +12,6 @@
 
 #include "field/field_system_decl.h"
 
-#include "location.h"
 #include "overworld_anim_manager.h"
 
 enum PlayerAvatarMovementFlag {
@@ -41,8 +41,8 @@ typedef struct PlayerAvatar {
     int playerAvatarState;
     int gender;
     int speed;
-    enum FaceDirection faceLeftOrRight;
-    enum FaceDirection faceUpOrDown;
+    enum Direction faceLeftOrRight;
+    enum Direction faceUpOrDown;
     MapObject *mapObject;
     OverworldAnimManager *surfMountAnimMan;
     PlayerData *player;
@@ -55,10 +55,10 @@ void PlayerAvatar_InitMapFeatures(PlayerAvatar *playerAvatar, int dynamicMapFeat
 void PlayerAvatar_Free(PlayerAvatar *playerAvatar);
 void PlayerAvatar_Delete(PlayerAvatar *playerAvatar);
 MapObject *MapObjectMan_GetPlayerMapObject(const MapObjectManager *param0);
-int PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar);
-void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, int param1);
-int PlayerAvatar_GetMovingDir(PlayerAvatar *const playerAvatar);
-int PlayerAvatar_GetDistortionDir(PlayerAvatar *const playerAvatar);
+enum Direction PlayerAvatar_GetFacingDir(PlayerAvatar *const playerAvatar);
+void PlayerAvatar_TryFace(PlayerAvatar *playerAvatar, enum Direction dir);
+enum Direction PlayerAvatar_GetMovingDir(PlayerAvatar *const playerAvatar);
+enum Direction PlayerAvatar_GetDistortionDir(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_GetXPos(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_GetZPos(PlayerAvatar *const playerAvatar);
 int PlayerAvatar_XPosPrev(PlayerAvatar *const playerAvatar);
@@ -84,11 +84,11 @@ int PlayerAvatar_GetSpeed(PlayerAvatar *playerAvatar);
 void PlayerAvatar_SetSpeed(PlayerAvatar *playerAvatar, int param1);
 void PlayerAvatar_ClearSpeed(PlayerAvatar *playerAvatar);
 int PlayerAvatar_AddMoveSpeed(PlayerAvatar *playerAvatar, int param1, int param2);
-void PlayerAvatar_SetFaceLeftOrRight(PlayerAvatar *playerAvatar, enum FaceDirection leftOrRight);
-enum FaceDirection PlayerAvatar_GetFaceLeftOrRight(PlayerAvatar *playerAvatar);
-void PlayerAvatar_SetFaceUpOrDown(PlayerAvatar *playerAvatar, enum FaceDirection faceUpOrDown);
-enum FaceDirection PlayerAvatar_GetFaceUpOrDown(PlayerAvatar *playerAvatar);
-void PlayerAvatar_SetFaceDirection(PlayerAvatar *playerAvatar, enum FaceDirection faceLeftOrRight, enum FaceDirection faceUpOrDown);
+void PlayerAvatar_SetFaceLeftOrRight(PlayerAvatar *playerAvatar, enum Direction leftOrRight);
+enum Direction PlayerAvatar_GetFaceLeftOrRight(PlayerAvatar *playerAvatar);
+void PlayerAvatar_SetFaceUpOrDown(PlayerAvatar *playerAvatar, enum Direction faceUpOrDown);
+enum Direction PlayerAvatar_GetFaceUpOrDown(PlayerAvatar *playerAvatar);
+void PlayerAvatar_SetFaceDirection(PlayerAvatar *playerAvatar, enum Direction faceLeftOrRight, enum Direction faceUpOrDown);
 void PlayerAvatar_SetSurfMountAnimManager(PlayerAvatar *playerAvatar, OverworldAnimManager *surfMountAnimMan);
 OverworldAnimManager *PlayerAvatar_GetSurfMountAnimManager(PlayerAvatar *playerAvatar);
 PlayerData *PlayerAvatar_PlayerData(PlayerAvatar *playerAvatar);

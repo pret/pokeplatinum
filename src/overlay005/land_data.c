@@ -169,12 +169,12 @@ enum MapModelLoadSubTask {
     MAP_MODEL_LOADER_SUBTASK_END_TASK = 5
 };
 
-enum Direction {
-    DIRECTION_INVALID,
-    DIRECTION_EAST,
-    DIRECTION_SOUTH,
-    DIRECTION_WEST,
-    DIRECTION_NORTH
+enum LandDirection {
+    LAND_DIRECTION_INVALID,
+    LAND_DIRECTION_EAST,
+    LAND_DIRECTION_SOUTH,
+    LAND_DIRECTION_WEST,
+    LAND_DIRECTION_NORTH
 };
 
 static SysTask *LandDataManager_LazyLoadMapModel(NARC *landDataNARC, const int mapModelDataSize, NNSG3dRenderObj *mapRenderObj, NNSG3dResFileHeader **mapModelFile, NNSG3dResTex *mapTexture, BOOL *loadedMapValid, BOOL *loadTaskRunning);
@@ -706,11 +706,11 @@ void LandDataManager_Tick(FieldSystem *fieldSystem, LandDataManager *landDataMan
                     if (trackedTarget->prevPosition.x > trackedTarget->position->x) {
                         trackedTarget->higherMovementCoord = &trackedTarget->prevPosition.x;
                         trackedTarget->lowerMovementCoord = &trackedTarget->position->x;
-                        trackedTarget->movingDirection = DIRECTION_WEST;
+                        trackedTarget->movingDirection = LAND_DIRECTION_WEST;
                     } else {
                         trackedTarget->higherMovementCoord = &trackedTarget->position->x;
                         trackedTarget->lowerMovementCoord = &trackedTarget->prevPosition.x;
-                        trackedTarget->movingDirection = DIRECTION_EAST;
+                        trackedTarget->movingDirection = LAND_DIRECTION_EAST;
                     }
 
                     if (trackedTarget->prevPosition.x % (MAP_OBJECT_TILE_SIZE / 2) != 0) {
@@ -724,11 +724,11 @@ void LandDataManager_Tick(FieldSystem *fieldSystem, LandDataManager *landDataMan
                     if (landDataMan->lazyLoaderTrackedTarget.prevPosition.z > landDataMan->lazyLoaderTrackedTarget.position->z) {
                         trackedTarget->higherMovementCoord = &trackedTarget->prevPosition.z;
                         trackedTarget->lowerMovementCoord = &trackedTarget->position->z;
-                        trackedTarget->movingDirection = DIRECTION_NORTH;
+                        trackedTarget->movingDirection = LAND_DIRECTION_NORTH;
                     } else {
                         trackedTarget->higherMovementCoord = &trackedTarget->position->z;
                         trackedTarget->lowerMovementCoord = &trackedTarget->prevPosition.z;
-                        trackedTarget->movingDirection = DIRECTION_SOUTH;
+                        trackedTarget->movingDirection = LAND_DIRECTION_SOUTH;
                     }
 
                     if (trackedTarget->prevPosition.z % (MAP_OBJECT_TILE_SIZE / 2) != 0) {
@@ -899,7 +899,7 @@ static void LandDataManager_QueueLazyLoadNextMapPair(const int trackedTargetMapM
     int firstQuadrantToLoad, secondQuadrantToLoad;
 
     switch (trackedTargetDirection) {
-    case DIRECTION_NORTH:
+    case LAND_DIRECTION_NORTH:
         // The tracked target is going north, and is currently in one of the bottom quadrants within its map,
         // which means that it will end up in the top quadrants of its map.
         //
@@ -972,7 +972,7 @@ static void LandDataManager_QueueLazyLoadNextMapPair(const int trackedTargetMapM
         LandDataManager_QueueLazyLoadMapPair(firstMapMatrixIndexToLoad, secondMapMatrixIndexToLoad, firstQuadrantToLoad, secondQuadrantToLoad, trackedTargetDirection, landDataMan);
         break;
 
-    case DIRECTION_WEST:
+    case LAND_DIRECTION_WEST:
         // The tracked target is going west, and is currently in one of the right quadrants within its map,
         // which means that it will end up in the left quadrants of its map.
         //
@@ -1049,7 +1049,7 @@ static void LandDataManager_QueueLazyLoadNextMapPair(const int trackedTargetMapM
         LandDataManager_QueueLazyLoadMapPair(firstMapMatrixIndexToLoad, secondMapMatrixIndexToLoad, firstQuadrantToLoad, secondQuadrantToLoad, trackedTargetDirection, landDataMan);
         break;
 
-    case DIRECTION_EAST:
+    case LAND_DIRECTION_EAST:
         // The tracked target is going east, and is currently in one of the left quadrants within its map,
         // which means that it will end up in the right quadrants of its map.
         //
@@ -1124,7 +1124,7 @@ static void LandDataManager_QueueLazyLoadNextMapPair(const int trackedTargetMapM
         LandDataManager_QueueLazyLoadMapPair(firstMapMatrixIndexToLoad, secondMapMatrixIndexToLoad, firstQuadrantToLoad, secondQuadrantToLoad, trackedTargetDirection, landDataMan);
         break;
 
-    case DIRECTION_SOUTH:
+    case LAND_DIRECTION_SOUTH:
         // The tracked target is going south, and is currently in one of the top quadrants within its map,
         // which means that it will end up in the bottom quadrants of its map.
         //
@@ -1272,7 +1272,7 @@ static u32 LandData_CalculateNextTileIndex(const u8 trackedTargetDirection, cons
     int nextTileIndexCandidate;
 
     switch (trackedTargetDirection) {
-    case DIRECTION_EAST:
+    case LAND_DIRECTION_EAST:
         nextTileIndexCandidate = (trackedTargetTileIndex % mapMatrixWidthTiles) + 1;
 
         if (nextTileIndexCandidate >= mapMatrixWidthTiles) {
@@ -1282,7 +1282,7 @@ static u32 LandData_CalculateNextTileIndex(const u8 trackedTargetDirection, cons
         nextTileIndex = trackedTargetTileIndex + 1;
         break;
 
-    case DIRECTION_SOUTH:
+    case LAND_DIRECTION_SOUTH:
         nextTileIndexCandidate = trackedTargetTileIndex + mapMatrixWidthTiles;
 
         if (nextTileIndexCandidate >= mapMatrixHeight * MAP_TILES_COUNT_Z * mapMatrixWidthTiles) {
@@ -1292,7 +1292,7 @@ static u32 LandData_CalculateNextTileIndex(const u8 trackedTargetDirection, cons
         nextTileIndex = trackedTargetTileIndex + mapMatrixWidthTiles;
         break;
 
-    case DIRECTION_WEST:
+    case LAND_DIRECTION_WEST:
         nextTileIndexCandidate = (trackedTargetTileIndex % mapMatrixWidthTiles) - 1;
 
         if (nextTileIndexCandidate < 0) {
@@ -1302,7 +1302,7 @@ static u32 LandData_CalculateNextTileIndex(const u8 trackedTargetDirection, cons
         nextTileIndex = trackedTargetTileIndex - 1;
         break;
 
-    case DIRECTION_NORTH:
+    case LAND_DIRECTION_NORTH:
         nextTileIndexCandidate = trackedTargetTileIndex - mapMatrixWidthTiles;
 
         if (nextTileIndexCandidate < 0) {
@@ -1323,16 +1323,16 @@ static u32 LandData_CalculateNextTileIndex(const u8 trackedTargetDirection, cons
 static u8 LandData_CalculateNextQuadrant(const u8 direction, const int quadrant)
 {
     switch (direction) {
-    case DIRECTION_NORTH:
+    case LAND_DIRECTION_NORTH:
         return QUADRANT_GO_TOP(quadrant);
 
-    case DIRECTION_SOUTH:
+    case LAND_DIRECTION_SOUTH:
         return QUADRANT_GO_BOTTOM(quadrant);
 
-    case DIRECTION_WEST:
+    case LAND_DIRECTION_WEST:
         return QUADRANT_GO_LEFT(quadrant);
 
-    case DIRECTION_EAST:
+    case LAND_DIRECTION_EAST:
         return QUADRANT_GO_RIGHT(quadrant);
     }
 }
@@ -1372,21 +1372,21 @@ static void LandData_CalculateNextOppositeQuadrant(const u8 direction, const int
 static u8 LandData_GetOppositeDirection(const u8 direction)
 {
     switch (direction) {
-    case DIRECTION_NORTH:
-        return DIRECTION_SOUTH;
+    case LAND_DIRECTION_NORTH:
+        return LAND_DIRECTION_SOUTH;
 
-    case DIRECTION_SOUTH:
-        return DIRECTION_NORTH;
+    case LAND_DIRECTION_SOUTH:
+        return LAND_DIRECTION_NORTH;
 
-    case DIRECTION_EAST:
-        return DIRECTION_WEST;
+    case LAND_DIRECTION_EAST:
+        return LAND_DIRECTION_WEST;
 
-    case DIRECTION_WEST:
-        return DIRECTION_EAST;
+    case LAND_DIRECTION_WEST:
+        return LAND_DIRECTION_EAST;
 
     default:
         GF_ASSERT(FALSE);
-        return DIRECTION_INVALID;
+        return LAND_DIRECTION_INVALID;
     }
 }
 
@@ -1461,25 +1461,25 @@ static void LandDataManager_ResetMapQuadrantsToCancelLazyLoad(LandDataManager *l
 static void LandDataManager_CancelMapQuadrantsToLazyLoad(const u8 trackedTargetDirection, LandDataManager *landDataMan)
 {
     switch (trackedTargetDirection) {
-    case DIRECTION_NORTH:
+    case LAND_DIRECTION_NORTH:
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_BOTTOM_LEFT] = TRUE;
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_BOTTOM_RIGHT] = TRUE;
 
         break;
 
-    case DIRECTION_EAST:
+    case LAND_DIRECTION_EAST:
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_TOP_LEFT] = TRUE;
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_BOTTOM_LEFT] = TRUE;
 
         break;
 
-    case DIRECTION_SOUTH:
+    case LAND_DIRECTION_SOUTH:
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_TOP_LEFT] = TRUE;
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_TOP_RIGHT] = TRUE;
 
         break;
 
-    case DIRECTION_WEST:
+    case LAND_DIRECTION_WEST:
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_TOP_RIGHT] = TRUE;
         landDataMan->mapQuadrantsToCancelLazyLoad[QUADRANT_BOTTOM_RIGHT] = TRUE;
 
@@ -2327,11 +2327,11 @@ void LandDataManager_DistortionWorldTick(FieldSystem *fieldSystem, LandDataManag
                     if (trackedTarget->prevPosition.x > trackedTarget->position->x) {
                         trackedTarget->higherMovementCoord = &trackedTarget->prevPosition.x;
                         trackedTarget->lowerMovementCoord = &trackedTarget->position->x;
-                        trackedTarget->movingDirection = DIRECTION_WEST;
+                        trackedTarget->movingDirection = LAND_DIRECTION_WEST;
                     } else {
                         trackedTarget->higherMovementCoord = &trackedTarget->position->x;
                         trackedTarget->lowerMovementCoord = &trackedTarget->prevPosition.x;
-                        trackedTarget->movingDirection = DIRECTION_EAST;
+                        trackedTarget->movingDirection = LAND_DIRECTION_EAST;
                     }
 
                     if (trackedTarget->prevPosition.x % (MAP_OBJECT_TILE_SIZE / 2) != 0) {
@@ -2345,11 +2345,11 @@ void LandDataManager_DistortionWorldTick(FieldSystem *fieldSystem, LandDataManag
                     if (landDataMan->lazyLoaderTrackedTarget.prevPosition.z > landDataMan->lazyLoaderTrackedTarget.position->z) {
                         trackedTarget->higherMovementCoord = &trackedTarget->prevPosition.z;
                         trackedTarget->lowerMovementCoord = &trackedTarget->position->z;
-                        trackedTarget->movingDirection = DIRECTION_NORTH;
+                        trackedTarget->movingDirection = LAND_DIRECTION_NORTH;
                     } else {
                         trackedTarget->higherMovementCoord = &trackedTarget->position->z;
                         trackedTarget->lowerMovementCoord = &trackedTarget->prevPosition.z;
-                        trackedTarget->movingDirection = DIRECTION_SOUTH;
+                        trackedTarget->movingDirection = LAND_DIRECTION_SOUTH;
                     }
 
                     if (trackedTarget->prevPosition.z % (MAP_OBJECT_TILE_SIZE / 2) != 0) {

@@ -69,8 +69,8 @@ static void sub_02063DA8(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBeha
 static void MapObject_DetermineElevatedBridgeStatus(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 static void MapObject_EmptyFunction(MapObject *mapObj, u8 currTileBehavior, u8 prevTileBehavior, const ObjectEventGfxRenderDetailsEntry *renderDetails);
 
-static BOOL (*const Unk_020EE76C[4])(u8);
-static BOOL (*const Unk_020EE77C[4])(u8);
+static BOOL (*const Unk_020EE76C[MAX_DIR])(u8);
+static BOOL (*const Unk_020EE77C[MAX_DIR])(u8);
 
 void MapObject_InitMove(MapObject *mapObj)
 {
@@ -573,7 +573,7 @@ static void MapObject_EmptyFunction(MapObject *mapObj, u8 currTileBehavior, u8 p
     return;
 }
 
-u32 sub_02063E18(const MapObject *mapObj, const VecFx32 *pos, int x, int y, int z, int dir)
+u32 sub_02063E18(const MapObject *mapObj, const VecFx32 *pos, int x, int y, int z, enum Direction dir)
 {
     u32 collisionFlag = MAP_OBJ_COLLISION_NONE;
 
@@ -603,7 +603,7 @@ u32 sub_02063E18(const MapObject *mapObj, const VecFx32 *pos, int x, int y, int 
     return collisionFlag;
 }
 
-u32 sub_02063E94(const MapObject *mapObj, int x, int y, int z, int dir)
+u32 sub_02063E94(const MapObject *mapObj, int x, int y, int z, enum Direction dir)
 {
     VecFx32 pos;
 
@@ -611,7 +611,7 @@ u32 sub_02063E94(const MapObject *mapObj, int x, int y, int z, int dir)
     return sub_02063E18(mapObj, &pos, x, y, z, dir);
 }
 
-u32 sub_02063EBC(const MapObject *mapObj, int dir)
+u32 sub_02063EBC(const MapObject *mapObj, enum Direction dir)
 {
     int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(dir);
     int y = MapObject_GetY(mapObj);
@@ -703,7 +703,7 @@ int MapObject_IsOutOfRange(const MapObject *mapObj, int x, int y, int z)
     return FALSE;
 }
 
-int sub_02064004(const MapObject *mapObj, int x, int z, int dir)
+int sub_02064004(const MapObject *mapObj, int x, int z, enum Direction dir)
 {
     if (sub_02062FDC(mapObj) == FALSE) {
         FieldSystem *fieldSystem = MapObject_FieldSystem(mapObj);
@@ -722,18 +722,18 @@ int sub_02064004(const MapObject *mapObj, int x, int z, int dir)
     return FALSE;
 }
 
-static BOOL (*const Unk_020EE76C[4])(u8) = {
-    TileBehavior_BlocksMovementNorthward,
-    TileBehavior_BlocksMovementSouthward,
-    TileBehavior_BlocksMovementWestward,
-    TileBehavior_BlocksMovementEastward
+static BOOL (*const Unk_020EE76C[MAX_DIR])(u8) = {
+    [DIR_NORTH] = TileBehavior_BlocksMovementNorthward,
+    [DIR_SOUTH] = TileBehavior_BlocksMovementSouthward,
+    [DIR_WEST] = TileBehavior_BlocksMovementWestward,
+    [DIR_EAST] = TileBehavior_BlocksMovementEastward
 };
 
-static BOOL (*const Unk_020EE77C[4])(u8) = {
-    TileBehavior_BlocksMovementSouthward,
-    TileBehavior_BlocksMovementNorthward,
-    TileBehavior_BlocksMovementEastward,
-    TileBehavior_BlocksMovementWestward
+static BOOL (*const Unk_020EE77C[MAX_DIR])(u8) = {
+    [DIR_NORTH] = TileBehavior_BlocksMovementSouthward,
+    [DIR_SOUTH] = TileBehavior_BlocksMovementNorthward,
+    [DIR_WEST] = TileBehavior_BlocksMovementEastward,
+    [DIR_EAST] = TileBehavior_BlocksMovementWestward
 };
 
 int MapObject_IsOnWater(MapObject *mapObj, u32 tileBehavior)
@@ -836,12 +836,12 @@ static const int sMapObjectDzDir[] = {
     [DIR_EAST] = 0
 };
 
-int MapObject_GetDxFromDir(int dir)
+int MapObject_GetDxFromDir(enum Direction dir)
 {
     return sMapObjectDxDir[dir];
 }
 
-int MapObject_GetDzFromDir(int dir)
+int MapObject_GetDzFromDir(enum Direction dir)
 {
     return sMapObjectDzDir[dir];
 }
@@ -864,7 +864,7 @@ void MapObject_UpdateCoords(MapObject *mapObj)
     MapObject_SetZPrev(mapObj, MapObject_GetZ(mapObj));
 }
 
-u32 MapObject_GetTileBehaviorFromDir(MapObject *mapObj, int dir)
+u32 MapObject_GetTileBehaviorFromDir(MapObject *mapObj, enum Direction dir)
 {
     int x = MapObject_GetX(mapObj) + MapObject_GetDxFromDir(dir);
     int z = MapObject_GetZ(mapObj) + MapObject_GetDzFromDir(dir);
@@ -1011,7 +1011,7 @@ static const int sOppositeDirections[] = {
     [DIR_EAST] = DIR_WEST
 };
 
-int Direction_GetOpposite(int dir)
+enum Direction Direction_GetOpposite(enum Direction dir)
 {
     return sOppositeDirections[dir];
 }
