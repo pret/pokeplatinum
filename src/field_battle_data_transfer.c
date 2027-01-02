@@ -27,6 +27,7 @@
 #include "comm_manager.h"
 #include "communication_system.h"
 #include "field_overworld_state.h"
+#include "field_rtc.h"
 #include "game_options.h"
 #include "game_records.h"
 #include "heap.h"
@@ -52,7 +53,6 @@
 #include "trainer_info.h"
 #include "tv_segment.h"
 #include "unk_0203266C.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 #include "wifi_history_save_data.h"
 

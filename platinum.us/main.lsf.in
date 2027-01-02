@@ -229,7 +229,7 @@ Static main
 	Object src/field_bgm.c
 	Object src/overworld_map_history.c
 	Object src/field_transition.c
-	Object src/unk_020559DC.c
+	Object src/field_rtc.c
 	Object src/berry_patch_manager.c
 	Object src/catching_show.c
 	Object src/poketch.c

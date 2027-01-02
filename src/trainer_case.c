@@ -12,6 +12,7 @@
 
 #include "battle_frontier_save.h"
 #include "charcode_util.h"
+#include "field_rtc.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "game_records.h"
@@ -26,7 +27,6 @@
 #include "underground.h"
 #include "union_room.h"
 #include "unk_0203D1B8.h"
-#include "unk_020559DC.h"
 #include "vars_flags.h"
 
 #define TRAINER_CASE_MAX_TIMES_LINKED        999999
