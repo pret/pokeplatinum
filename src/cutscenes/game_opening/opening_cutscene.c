@@ -1149,7 +1149,7 @@ static BOOL OpeningCutscene_GameFreakLogo_Main(OpeningCutsceneGameFreakLogoScene
         }
         break;
     case GAMEFREAKLOGO_SCENE_STATE_FADE_OUT:
-        if ((logoScene->fadeEnd) && (frameNum >= 490)) {
+        if (logoScene->fadeEnd && frameNum >= 490) {
             StartScreenFade(FADE_SUB_THEN_MAIN, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_BLACK, 18, 1, HEAP_ID_OPENING);
             (*logoState)++;
         }
@@ -1472,43 +1472,36 @@ static void OpeningCutscene_Battle_Load2D(OpeningCutsceneBattleScene *battleScen
     u8 v0;
     NARC *v1 = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
 
-    {
-        Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 96, 0, 0x20 * 0xc, 0x20 * 0xc, 0x20 * 2, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 95, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 96, 0, 0x20 * 0xc, 0x20 * 0xc, 0x20 * 2, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 95, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 3, 0, 0, 0, HEAP_ID_OPENING);
 
-        Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 13, 0, 0x20 * 0xe, 0x20 * 0xe, 0x20 * 2, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 13, 0, 0x20 * 0xe, 0x20 * 0xe, 0x20 * 2, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 2, 0, 0, 0, HEAP_ID_OPENING);
 
-        {
-            NARC *v2;
+    NARC *v2;
 
-            v2 = NARC_ctor(NARC_INDEX_DATA__WEATHER_SYS, HEAP_ID_OPENING);
+    v2 = NARC_ctor(NARC_INDEX_DATA__WEATHER_SYS, HEAP_ID_OPENING);
 
-            Graphics_LoadTilesToBgLayerFromOpenNARC(v2, 56, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-            Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
-            Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 32 * 32, 0, 0, HEAP_ID_OPENING);
-            Graphics_LoadPaletteFromOpenNARC(v2, 55, 0, 0x20 * 0, 0x20, HEAP_ID_OPENING);
-            NARC_dtor(v2);
-        }
-    }
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v2, 56, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v2, 57, battleScene->bgConfig, 1, 32 * 32, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadPaletteFromOpenNARC(v2, 55, 0, 0x20 * 0, 0x20, HEAP_ID_OPENING);
+    NARC_dtor(v2);
 
-    {
-        Graphics_LoadPaletteFromOpenNARC(v1, 61, 4, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 59, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 63, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 58, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 62, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 60, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 64, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
-    }
 
-    {
-        Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
-        Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 13, 4, 0x20 * 0xe, 0x20 * 0xe, 0x20 * 2, HEAP_ID_OPENING);
-    }
+    Graphics_LoadPaletteFromOpenNARC(v1, 61, 4, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 59, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 63, battleScene->bgConfig, 5, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 58, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 62, battleScene->bgConfig, 6, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 60, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 64, battleScene->bgConfig, 7, 0, 0, 0, HEAP_ID_OPENING);
+
+    Graphics_LoadTilesToBgLayerFromOpenNARC(v1, 14, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(v1, 12, battleScene->bgConfig, 4, 0, 0, 0, HEAP_ID_OPENING);
+    Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(v1, 13, 4, 0x20 * 0xe, 0x20 * 0xe, 0x20 * 2, HEAP_ID_OPENING);
 
     ov77_021D5564(battleScene->spriteManager);
     ov77_021D5C3C(battleScene->spriteManager);
@@ -1839,10 +1832,6 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutscene *cutscene, OpeningCutsce
 
     switch (*sceneState) {
     case BATTLE_SCENE_STATE_POKEMON_LOGO_APPEAR:
-        if (frameNum == 640 - 1) {
-            (void)0;
-        }
-
         if (frameNum >= 640) {
             Bg_ToggleLayer(BG_LAYER_MAIN_3, 1);
             BrightnessController_StartTransition(8, 0, -16, GX_BLEND_PLANEMASK_BG3, BRIGHTNESS_MAIN_SCREEN);
@@ -1893,26 +1882,15 @@ static BOOL OpeningCutscene_Battle_Main(OpeningCutscene *cutscene, OpeningCutsce
         }
         break;
     case BATTLE_SCENE_STATE_POKEMON_LOGO_SPARKLES:
-        if (1) {
-            OpeningCutscene_Battle_Update3DMap(cutscene, battleScene, frameNum);
-            OpeningCutscene_Battle_UpdateCamera(battleScene, frameNum);
-            ov77_021D6530(battleScene->spriteManager, frameNum);
+        OpeningCutscene_Battle_Update3DMap(cutscene, battleScene, frameNum);
+        OpeningCutscene_Battle_UpdateCamera(battleScene, frameNum);
+        ov77_021D6530(battleScene->spriteManager, frameNum);
+        ov77_021D60E0(battleScene->spriteManager, frameNum);
+        ov77_021D61B8(battleScene->spriteManager, frameNum);
 
-            if (frameNum == ((40 * 30 - 15) + 6)) {
-                (void)0;
-            }
-
-            if (frameNum == (47 * 30 - 15)) {
-                (void)0;
-            }
-
-            ov77_021D60E0(battleScene->spriteManager, frameNum);
-            ov77_021D61B8(battleScene->spriteManager, frameNum);
-
-            if (frameNum >= 1576) {
-                StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE, 18, 1, HEAP_ID_OPENING);
-                (*sceneState)++;
-            }
+        if (frameNum >= 1576) {
+            StartScreenFade(FADE_BOTH_SCREENS, FADE_TYPE_BRIGHTNESS_OUT, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE, 18, 1, HEAP_ID_OPENING);
+            (*sceneState)++;
         }
 
         break;
