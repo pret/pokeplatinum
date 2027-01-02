@@ -717,7 +717,7 @@ static int ov59_021D1838(UnkStruct_020961E8 *param0, int param1)
 
 static void ov59_021D1864(UnkStruct_020961E8 *param0)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         if (CommSys_CurNetId() == 0) {
             if ((ov59_021D2528() == param0->unk_4AAC) && (param0->unk_4AB4 == 0)) {
                 u8 v0 = 1;
@@ -732,7 +732,7 @@ static void ov59_021D1864(UnkStruct_020961E8 *param0)
                 Sound_PlayEffect(SEQ_SE_DP_CUSTOM06);
             }
         }
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         if (CommSys_CurNetId()) {
             if (param0->unk_4AA0 == 0) {
                 ov59_021D2628(param0, 4, 0);
@@ -830,7 +830,7 @@ static int ov59_021D1A44(UnkStruct_020961E8 *param0, int param1)
 {
     if (CommSys_CurNetId()) {
         if (param0->unk_4AA0) {
-            if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
+            if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
                 Sound_PlayEffect(SEQ_SE_DP_CUSTOM06);
             }
 
@@ -839,7 +839,7 @@ static int ov59_021D1A44(UnkStruct_020961E8 *param0, int param1)
         }
     } else {
         if (param0->unk_4AB4 != 0) {
-            if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
+            if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
                 Sound_PlayEffect(SEQ_SE_DP_CUSTOM06);
             }
 
@@ -953,7 +953,7 @@ static int ov59_021D1C34(UnkStruct_020961E8 *param0, int param1)
 static int ov59_021D1C64(UnkStruct_020961E8 *param0, int param1)
 {
     if ((ov59_021D2528() != param0->unk_4AAC) || (param0->unk_4AB4 != 0)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
             Sound_PlayEffect(SEQ_SE_DP_CUSTOM06);
         }
 
@@ -1110,7 +1110,7 @@ static int ov59_021D1EF4(UnkStruct_020961E8 *param0, int param1)
 static int ov59_021D1F24(UnkStruct_020961E8 *param0, int param1)
 {
     if ((param0->unk_4AAC != ov59_021D2528()) || (param0->unk_4AB4 != 0)) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_KEY_UP | PAD_KEY_DOWN)) {
             Sound_PlayEffect(SEQ_SE_DP_CUSTOM06);
         }
 

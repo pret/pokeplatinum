@@ -1032,7 +1032,7 @@ static BOOL RowanIntro_DisplayMessage(RowanIntro *manager, u32 textID, BOOL endE
         }
         break;
     case DM_STATE_END:
-        if (endEarly || ((gSystem.pressedKeys & PAD_BUTTON_A) == PAD_BUTTON_A)) {
+        if (endEarly || JOY_NEW_ONLY(PAD_BUTTON_A)) {
             Window_Remove(&manager->textWindow);
             manager->displayMessageState = DM_STATE_INIT;
             isFinished = TRUE;
@@ -1239,7 +1239,7 @@ static BOOL RowanIntro_DisplayTextBlock(
         }
         break;
     case DTB_STATE_WAIT_FOR_INPUT:
-        if (((gSystem.pressedKeys & PAD_BUTTON_A) == PAD_BUTTON_A) || ((gSystem.pressedKeys & PAD_BUTTON_B) == PAD_BUTTON_B)) {
+        if (JOY_NEW_ONLY(PAD_BUTTON_A) || JOY_NEW_ONLY(PAD_BUTTON_B)) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             manager->displayTextBlockState = DTB_STATE_FADE_OUT_TEXT;
         }
@@ -2603,7 +2603,7 @@ static BOOL RowanIntro_Run(RowanIntro *manager)
         }
         break;
     case RI_STATE_GENDR_CHOICE:
-        if ((gSystem.pressedKeys & PAD_BUTTON_A) == PAD_BUTTON_A) {
+        if (JOY_NEW_ONLY(PAD_BUTTON_A)) {
             manager->fadeBgLayerCurAlpha = 6;
             manager->fadeBgLayerCurAlphaInv = 10;
             manager->fadeBgLayerState = FBL_STATE_FADE_OUT;
@@ -2616,7 +2616,7 @@ static BOOL RowanIntro_Run(RowanIntro *manager)
             break;
         }
 
-        if ((gSystem.pressedKeys & PAD_KEY_LEFT) == PAD_KEY_LEFT || (gSystem.pressedKeys & PAD_KEY_RIGHT) == PAD_KEY_RIGHT) {
+        if (JOY_NEW_ONLY(PAD_KEY_LEFT) || JOY_NEW_ONLY(PAD_KEY_RIGHT)) {
             if (manager->playerGender == GENDER_MALE) {
                 manager->playerGender = GENDER_FEMALE;
             } else {

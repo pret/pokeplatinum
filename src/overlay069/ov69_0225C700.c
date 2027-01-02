@@ -1142,7 +1142,7 @@ static u32 ov69_0225CF9C(UnkStruct_ov69_0225CE64 *param0)
         Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         return 2;
     } else {
-        if (gSystem.pressedKeys & PAD_BUTTON_X) {
+        if (JOY_NEW(PAD_BUTTON_X)) {
             {
                 UnkStruct_ov69_0225E0C0 v2;
 

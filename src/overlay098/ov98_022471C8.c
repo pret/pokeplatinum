@@ -1038,7 +1038,7 @@ static int ov98_02248350(UnkStruct_ov98_02247704 *param0)
                 param0->unk_A8++;
                 Sound_PlayEffect(SEQ_SE_CONFIRM);
             }
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             param0->unk_B8 = 2;
             param0->unk_A8 = 0xFF;
@@ -1050,19 +1050,19 @@ static int ov98_02248350(UnkStruct_ov98_02247704 *param0)
 
         break;
     case 2:
-        if (gSystem.pressedKeys & PAD_KEY_RIGHT || gSystem.pressedKeys & PAD_KEY_LEFT) {
+        if (JOY_NEW(PAD_KEY_RIGHT) || JOY_NEW(PAD_KEY_LEFT)) {
             param0->unk_B0 ^= 1;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             ov98_02247F08(param0);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             param0->unk_B8 = 2 - param0->unk_B0;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             param0->unk_A8++;
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             param0->unk_B8 = 2;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             param0->unk_A8++;
-        } else if (gSystem.pressedKeys & PAD_KEY_UP) {
+        } else if (JOY_NEW(PAD_KEY_UP)) {
             ov98_02247FA4(param0);
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             param0->unk_A8--;
@@ -1901,7 +1901,7 @@ static int ov98_02249414(UnkStruct_ov98_02247704 *param0)
 
 static int ov98_02249438(UnkStruct_ov98_02247704 *param0)
 {
-    if (gSystem.pressedKeys & PAD_BUTTON_A || gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_A) || JOY_NEW(PAD_BUTTON_B)) {
         Window_EraseStandardFrame(&param0->unk_68, 0);
         param0->unk_08 = 0;
     }

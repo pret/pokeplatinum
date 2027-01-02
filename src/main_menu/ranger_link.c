@@ -583,7 +583,7 @@ static BOOL ShowDexRequiredAlert(RangerLinkManager *param0)
         MainMenuUtil_ShowWindowAtPos(param0->bgConfig, &tmpWindow, 5, 4, MainMenuAlerts_Text_RangerLinkNoDex);
         return TRUE;
     } else {
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             Window_EraseStandardFrame(&param0->stdWindow, FALSE);
             Window_Remove(&param0->stdWindow);
             return FALSE;
@@ -935,7 +935,7 @@ enum RangerLinkRangerCommStatus DoRangerComm(RangerLinkManager *rangerLinkMan)
         *state = RANGER_COMM_STATE_30;
         break;
     case RANGER_COMM_STATE_30:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             *state = RANGER_COMM_STATE_8;
         }
 
@@ -1074,7 +1074,7 @@ enum RangerLinkRangerCommStatus DoRangerComm(RangerLinkManager *rangerLinkMan)
                 rangerLinkMan->wirelessStarted = FALSE;
             }
 
-            if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            if (JOY_NEW(PAD_BUTTON_A)) {
                 *state = RANGER_COMM_STATE_DONE;
                 return RANGER_COMM_STATUS_TRANSFER_COMPLETED;
             }
@@ -1101,7 +1101,7 @@ enum RangerLinkRangerCommStatus DoRangerComm(RangerLinkManager *rangerLinkMan)
                 rangerLinkMan->wirelessStarted = FALSE;
             }
 
-            if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            if (JOY_NEW(PAD_BUTTON_A)) {
                 OS_ResetSystem(0);
             }
         }

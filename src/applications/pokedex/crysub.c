@@ -1405,7 +1405,7 @@ static void AdvancePlayButton(PokedexCrySubPageData *pokedexCrySubPageData, Poke
 {
     enum Species species = PokedexSort_CurrentSpecies(pokedexCrySubData->sortData);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         pokedexCrySubPageData->playButtonState = PLAY_APRESS;
 
         pokedexCrySubPageData->buttonState[CRYSUB_PLAY] = TOUCH_BUTTON_PRESSED;

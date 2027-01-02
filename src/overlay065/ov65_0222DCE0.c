@@ -1664,7 +1664,7 @@ static int ov65_0222F1A8(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
 static int ov65_0222F21C(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         ov65_02232CA8(param0, 21);
         Bg_SetPriority(BG_LAYER_MAIN_3, 0);
         Bg_SetPriority(BG_LAYER_MAIN_2, 1);
@@ -1936,7 +1936,7 @@ static void ov65_0222F6EC(UnkStruct_ov65_0222EBE0 *param0)
 
 static int ov65_0222F7AC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         if (Window_IsInUse(&param0->unk_360)) {
             Window_EraseMessageBox(&param0->unk_360, 0);
             Window_Remove(&param0->unk_360);
@@ -1967,7 +1967,7 @@ static int ov65_0222F808(UnkStruct_ov65_0222EBE0 *param0, int param1)
         return param1;
     }
 
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         if (Window_IsInUse(&param0->unk_360)) {
             Window_EraseMessageBox(&param0->unk_360, 0);
             Window_Remove(&param0->unk_360);
@@ -2195,7 +2195,7 @@ static int ov65_0222FCB8(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
 static int ov65_0222FCDC(UnkStruct_ov65_0222EBE0 *param0, int param1)
 {
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         if (param0->unk_3B4 == 1) {
             param0->unk_3AC = 10;
             param0->unk_3A8 = 34;
@@ -2581,7 +2581,7 @@ static int ov65_022302C4(UnkStruct_ov65_0222EBE0 *param0, int param1)
     v4 = ov65_0222DD20(param0, &param0->unk_04->unk_00);
 
     if (param0->unk_3D0 == -1) {
-        if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        if (JOY_NEW(PAD_BUTTON_B)) {
             if (ov65_0222DDFC(v4)) {
                 Sound_PlayEffect(SEQ_SE_DP_DECIDE);
                 param0->unk_3A8 = 39;
@@ -2752,7 +2752,7 @@ static int ov65_022307B0(UnkStruct_ov65_0222EBE0 *param0, int param1)
     }
 
     if (Text_IsPrinterActive(param0->unk_180) == 0) {
-        if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             ov65_02232DFC(param0);
             param0->unk_3A8 = 24;
         } else {
@@ -2798,7 +2798,7 @@ static int ov65_02230860(UnkStruct_ov65_0222EBE0 *param0, int param1)
         ov65_02232DC0(param0, NintendoWFC_GetHostFriendIdx());
         ov65_02232B58(param0, 16, 0);
         param0->unk_3A8 = 27;
-    } else if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    } else if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         ov65_02232B58(param0, 20, 0);
         param0->unk_3A8 = 25;
     } else {
@@ -2888,7 +2888,7 @@ static int ov65_02230AF8(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
     param0->unk_3BC--;
 
-    if ((gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) || (param0->unk_3BC == 0)) {
+    if (JOY_NEW(PAD_BUTTON_B | PAD_BUTTON_A) || param0->unk_3BC == 0) {
         ov65_02232DFC(param0);
         CommManager_EndWifiMatch();
         CommManager_SetState_LoginWifi();
@@ -2916,7 +2916,7 @@ static int ov65_02230BB4(UnkStruct_ov65_0222EBE0 *param0, int param1)
         return param1;
     }
 
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         ov65_02232DFC(param0);
         ov65_02232E58(param0, 16);
         CommManager_EndWifiMatch();
@@ -2941,7 +2941,7 @@ static int ov65_02230C04(UnkStruct_ov65_0222EBE0 *param0, int param1)
 
     param0->unk_3BC--;
 
-    if ((gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) || (param0->unk_3BC == 0)) {
+    if (JOY_NEW(PAD_BUTTON_B | PAD_BUTTON_A) || param0->unk_3BC == 0) {
         ov65_02232DFC(param0);
         ov65_02232E58(param0, 16);
 
@@ -2985,7 +2985,7 @@ static int ov65_02230CB8(UnkStruct_ov65_0222EBE0 *param0, int param1)
         return param1;
     }
 
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         ov65_02232B58(param0, 26, 1);
         param0->unk_3A8 = 59;
         param0->unk_3BC = 1;
@@ -4345,7 +4345,7 @@ static int ov65_02232564(UnkStruct_ov65_0222EBE0 *param0, int param1)
         param0->unk_3A8 = 56;
     }
 
-    if (gSystem.pressedKeys & (PAD_BUTTON_B | PAD_BUTTON_A)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         param0->unk_3A8 = 56;
     }
 
@@ -4985,7 +4985,7 @@ static BOOL ov65_02233208(UnkStruct_ov65_0222EBE0 *param0, u32 param1)
         return 0;
     }
 
-    if ((gSystem.heldKeys & (PAD_KEY_LEFT | PAD_KEY_RIGHT | PAD_KEY_UP | PAD_KEY_DOWN)) || (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X)) || (param1 == 2)) {
+    if (JOY_HELD(PAD_KEY) || JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X) || param1 == 2) {
         return 1;
     }
 

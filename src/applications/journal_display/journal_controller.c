@@ -321,7 +321,7 @@ static int JournalController_IsOpeningTransitionDone(JournalManager *journalMana
 
 static int JournalController_HandleInput(JournalManager *journalManager)
 {
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         if (JournalController_NewDirectionPageExists(journalManager, -1) == TRUE) {
             return JOURNAL_STATE_TURN_LEFT;
         }
@@ -329,7 +329,7 @@ static int JournalController_HandleInput(JournalManager *journalManager)
         return JOURNAL_STATE_HANDLE_INPUT;
     }
 
-    if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_KEY_RIGHT)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_KEY_RIGHT)) {
         if (JournalController_NewDirectionPageExists(journalManager, 1) == TRUE) {
             return JOURNAL_STATE_TURN_RIGHT;
         }
@@ -337,7 +337,7 @@ static int JournalController_HandleInput(JournalManager *journalManager)
         return JOURNAL_STATE_HANDLE_INPUT;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         if (journalManager->page != 0) {
             if (JournalController_NewDirectionPageExists(journalManager, -1) == TRUE) {
                 return JOURNAL_STATE_TURN_LEFT;
@@ -348,7 +348,7 @@ static int JournalController_HandleInput(JournalManager *journalManager)
         }
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_START) {
+    if (JOY_NEW(PAD_BUTTON_START)) {
         App_StartScreenFade(TRUE, HEAP_ID_JOURNAL);
         return JOURNAL_STATE_CLOSE;
     }

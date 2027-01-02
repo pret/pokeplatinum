@@ -506,7 +506,7 @@ static BOOL FieldTask_BattleRegulationMenu(FieldTask *task)
         break;
     case STATE_WAIT_MESSAGE_INVALID_TEAM:
         if (FieldMessage_FinishedPrinting(menu->printerID)) {
-            if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+            if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
                 menu->state = STATE_PRINT_WHICH_RULESET;
             }
         }
@@ -517,7 +517,7 @@ static BOOL FieldTask_BattleRegulationMenu(FieldTask *task)
         menu->state++;
         break;
     case STATE_RESHOW_MENU_AFTER_RULES:
-        if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             RemoveRulesWindow(menu);
             PrintMessage(menu, PokemonCenter2FCommon_Text_WhichSetOfRules);
             ShowListMenuRegulations(menu);

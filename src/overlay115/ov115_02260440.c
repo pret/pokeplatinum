@@ -130,7 +130,7 @@ int ov115_0226048C(ApplicationManager *appMan, int *param1)
         }
         break;
     case 2:
-        if (gSystem.heldKeys & PAD_BUTTON_A) {
+        if (JOY_HELD(PAD_BUTTON_A)) {
             break;
         }
 

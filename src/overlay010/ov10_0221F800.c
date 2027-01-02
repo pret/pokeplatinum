@@ -466,7 +466,7 @@ static void ov10_0221F930(UnkStruct_ov10_0221FB28 *param0)
         break;
     case 2:
         if (param0->unk_BBC == 1) {
-            if (gSystem.pressedKeys & PAD_BUTTON_A) {
+            if (JOY_NEW(PAD_BUTTON_A)) {
                 param0->unk_BB0 = 3;
             }
         }

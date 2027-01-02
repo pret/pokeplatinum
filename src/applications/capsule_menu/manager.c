@@ -262,23 +262,23 @@ static BOOL CapsuleManager_HandleCapsulePadMovement(int *capsuleIndex)
 {
     int *capsuleIndex_dupe = capsuleIndex;
 
-    if (gSystem.pressedKeysRepeatable & PAD_KEY_RIGHT) {
+    if (JOY_REPEAT(PAD_KEY_RIGHT)) {
         (*capsuleIndex_dupe)++;
         (*capsuleIndex_dupe) %= CAPSULE_NUM;
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_LEFT) {
+    } else if (JOY_REPEAT(PAD_KEY_LEFT)) {
         if (*capsuleIndex_dupe > 0) {
             (*capsuleIndex_dupe)--;
         } else {
             *capsuleIndex_dupe = CAPSULE_NUM - 1;
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_UP) {
+    } else if (JOY_REPEAT(PAD_KEY_UP)) {
         if ((*capsuleIndex_dupe / 4) != 0) {
             (*capsuleIndex_dupe) -= 4;
             (*capsuleIndex_dupe) %= CAPSULE_NUM;
         } else {
             return FALSE;
         }
-    } else if (gSystem.pressedKeysRepeatable & PAD_KEY_DOWN) {
+    } else if (JOY_REPEAT(PAD_KEY_DOWN)) {
         if ((*capsuleIndex_dupe / 4) != 2) {
             (*capsuleIndex_dupe) += 4;
             (*capsuleIndex_dupe) %= CAPSULE_NUM;
@@ -394,12 +394,12 @@ static BOOL CapsuleManager_SelectionActions(CapsuleAppManager *appMan)
             SealPlacement_OffsetSeals(appMan);
 
             Sound_PlayEffect(SEQ_SE_CONFIRM);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             appMan->stateID++;
             CapsuleGraphics_PrintMessage(appMan->graphicsMan.windows, 8);
             CapsuleGraphics_OpenCapsuleSelectionMenu(appMan->graphicsMan.bgConfig, &appMan->graphicsMan.windows[1], 1, appMan, *appMan->capsuleIndex);
             Sound_PlayEffect(SEQ_SE_CONFIRM);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             appMan->stateID = CAPSULE_FADE_OUT_STATE_ID;
             Sound_PlayEffect(SEQ_SE_DP_DECIDE);
         }
@@ -1232,7 +1232,7 @@ static BOOL ov76_0223E950(CapsuleAppManager *appMan)
         appMan->stateID++;
         break;
     case CAPSULE_FADE_IN_STATE_ID:
-        if (gSystem.pressedKeys & 0xCF3) {
+        if (JOY_NEW(PAD_KEY | PAD_BUTTON_FACE)) {
             appMan->stateID++;
         }
         break;
@@ -1267,13 +1267,13 @@ static BOOL CapsuleManager_HandleSpritesAndInputs(CapsuleAppManager *appMan)
             CapsuleManager_MoveCursorToCapsule(appMan, 1, 0);
 
             Sound_PlayEffect(SEQ_SE_CONFIRM);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        } else if (JOY_NEW(PAD_BUTTON_A)) {
             CapsuleGraphics_SwapCapsules(appMan, *appMan->capsuleIndex, appMan->capsuleIndex[1]);
             CapsuleManager_MoveCursorToCapsule(appMan, 1, 1);
             CapsuleGraphics_PrintMessage(appMan->graphicsMan.windows, 11);
             appMan->stateID = CAPSULE_FADE_IN_WAIT_STATE_ID;
             Sound_PlayEffect(SEQ_SE_CONFIRM);
-        } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+        } else if (JOY_NEW(PAD_BUTTON_B)) {
             ManagedSprite_SetDrawFlag(appMan->cursor[1], 0);
             CapsuleManager_MoveCursorToCapsule(appMan, 0, 1);
             appMan->stateID = CAPSULE_CAPSULE_SELECTION_STATE_ID;
@@ -1281,7 +1281,7 @@ static BOOL CapsuleManager_HandleSpritesAndInputs(CapsuleAppManager *appMan)
         }
     } break;
     case CAPSULE_FADE_IN_WAIT_STATE_ID:
-        if (gSystem.pressedKeys & 0xCF3) {
+        if (JOY_NEW(PAD_KEY | PAD_BUTTON_FACE)) {
             appMan->stateID = CAPSULE_CAPSULE_SELECTION_STATE_ID;
         }
         break;

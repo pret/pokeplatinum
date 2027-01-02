@@ -291,7 +291,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         (*param1)++;
     } break;
     case 10:
-        if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (JOY_NEW(PAD_BUTTON_A)) {
             int v8;
             int v9;
 

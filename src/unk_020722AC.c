@@ -245,13 +245,13 @@ static void sub_02072390(SysTask *param0, void *param1)
         ScrollPrompts_UpdateAnim(v0->unk_1A4);
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         sub_02072EA4(v0, sub_02072518, sub_02072364);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
         return;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (v1) {
@@ -299,13 +299,13 @@ static void sub_02072470(SysTask *param0, void *param1)
     UnkStruct_02072334 *v0 = (UnkStruct_02072334 *)param1;
     s32 v1 = ListMenu_ProcessInput(v0->unk_160);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         sub_02072EA4(v0, sub_02072534, sub_02072370);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
         return;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (v1) {
@@ -477,7 +477,7 @@ static void sub_020726B4(SysTask *param0, void *param1)
         }
         break;
     case 2:
-        if (!(gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (!JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
             return;
         }
 
@@ -557,7 +557,7 @@ static void sub_020727F8(SysTask *param0, void *param1)
         }
         break;
     case 2:
-        if (!(gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B))) {
+        if (!(JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B))) {
             return;
         }
 

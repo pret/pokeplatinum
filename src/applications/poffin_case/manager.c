@@ -264,14 +264,14 @@ static BOOL State_SelectPoffin(PoffinManager *app)
         return FALSE;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
         app->selectedPoffin = POFFIN_LIST_SENTINEL;
         app->givePoffin = FALSE;
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (menuSelection) {
@@ -305,7 +305,7 @@ static BOOL State_SelectAction(PoffinManager *app)
 {
     u32 menuSelection = ListMenu_ProcessInput(app->actionMenu);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
         PoffinManager_FreeActionMenu(app);
         PoffinCaseApp_UpdateListSprites(app, 0);
@@ -313,7 +313,7 @@ static BOOL State_SelectAction(PoffinManager *app)
         return FALSE;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         Sound_PlayEffect(SEQ_SE_CONFIRM);
 
         switch (menuSelection) {
@@ -373,7 +373,7 @@ static BOOL State_DeletePoffin(PoffinManager *app)
         return FALSE;
     }
 
-    if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) == 0) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B) == 0) {
         return FALSE;
     }
 

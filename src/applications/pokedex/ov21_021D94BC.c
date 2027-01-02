@@ -1373,7 +1373,7 @@ static void ov21_021DA534(PokedexCursorData *param0, int param1)
 
 static void ov21_021DA5A8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 1:
@@ -1411,7 +1411,7 @@ static void ov21_021DA5A8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
         param0->unk_8C = 0;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         param0->unk_80 = 0;
         param0->unk_2C[param0->unk_80] = 2;
     }
@@ -1492,7 +1492,7 @@ static void ov21_021DA6B0(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DA7B0(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 8:
@@ -1603,7 +1603,7 @@ static void ov21_021DA888(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DA988(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -1750,7 +1750,7 @@ static void ov21_021DAAD4(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DAC08(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -1916,7 +1916,7 @@ static void ov21_021DAD74(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DAED8(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -2044,7 +2044,7 @@ static void ov21_021DB02C(UnkStruct_ov21_021D9B24 *param0, enum HeapID heapID)
 
 static void ov21_021DB12C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         if (param0->unk_8C == 0) {
             switch (PokedexPanel_GetCurrentButton(param0->unk_18)) {
             case 6:
@@ -2118,22 +2118,22 @@ static void ov21_021DB12C(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95
 
 static void ov21_021DB2FC(UnkStruct_ov21_021D9B24 *param0, UnkStruct_ov21_021D95B8 *param1)
 {
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         PokedexPanel_Move(param0->unk_18, 0, 1);
         param0->unk_8C = 1;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         PokedexPanel_Move(param0->unk_18, 0, -1);
         param0->unk_8C = 1;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         PokedexPanel_Move(param0->unk_18, 1, -1);
         param0->unk_8C = 1;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    if (JOY_NEW(PAD_KEY_DOWN)) {
         PokedexPanel_Move(param0->unk_18, 1, 1);
         param0->unk_8C = 1;
     }

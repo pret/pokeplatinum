@@ -1394,7 +1394,7 @@ static BOOL ScrCmd_WaitABPress(ScriptContext *ctx)
 static BOOL ScriptContext_CheckABPress(ScriptContext *ctx)
 {
     // this doesn't match using == TRUE or leaving off a comparison entirely
-    return (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) != FALSE;
+    return (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) != FALSE;
 }
 
 static BOOL ScrCmd_WaitABPressTime(ScriptContext *ctx)
@@ -1406,7 +1406,7 @@ static BOOL ScrCmd_WaitABPressTime(ScriptContext *ctx)
 
 static BOOL ScriptContext_DecrementABPressTimer(ScriptContext *ctx)
 {
-    if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         return TRUE;
     }
 
@@ -1423,19 +1423,19 @@ static BOOL ScrCmd_WaitButton(ScriptContext *ctx)
 
 static BOOL ScriptContext_CheckABXPadPress(ScriptContext *ctx)
 {
-    if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         PlayerAvatar_TryFace(ctx->fieldSystem->playerAvatar, DIR_NORTH);
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         PlayerAvatar_TryFace(ctx->fieldSystem->playerAvatar, DIR_SOUTH);
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         PlayerAvatar_TryFace(ctx->fieldSystem->playerAvatar, DIR_WEST);
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         PlayerAvatar_TryFace(ctx->fieldSystem->playerAvatar, DIR_EAST);
-    } else if (gSystem.pressedKeys & PAD_BUTTON_X) {
+    } else if (JOY_NEW(PAD_BUTTON_X)) {
         FieldSystem_ShowStartMenu(ctx->fieldSystem);
     } else {
         return FALSE;
@@ -1453,10 +1453,10 @@ static BOOL ScrCmd_WaitABPadPress(ScriptContext *ctx)
 static BOOL ScriptContext_CheckABPadPress(ScriptContext *ctx)
 {
     // this function doesn't match simplified further, using == TRUE, or leaving off a comparison entirely
-    if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         return TRUE;
     }
-    return (gSystem.pressedKeys & PAD_KEY) != FALSE;
+    return (JOY_NEW(PAD_KEY)) != FALSE;
 }
 
 static BOOL ScrCmd_OpenMessage(ScriptContext *ctx)
@@ -1668,13 +1668,13 @@ static BOOL WaitScrollingSignpostInput(ScriptContext *ctx)
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         dir = DIR_NORTH;
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         dir = DIR_SOUTH;
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         dir = DIR_WEST;
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         dir = DIR_EAST;
     }
 
@@ -1685,7 +1685,7 @@ static BOOL WaitScrollingSignpostInput(ScriptContext *ctx)
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_X) {
+    if (JOY_NEW(PAD_BUTTON_X)) {
         Text_RemovePrinter(*printerID);
         *destVar = 1;
         return TRUE;
@@ -1710,18 +1710,18 @@ static BOOL HandleSignpostInput(ScriptContext *ctx)
     u16 *destVar = FieldSystem_GetVarPointer(fieldSystem, ctx->data[0]);
     int dir = 0xffff;
 
-    if (gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+    if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) {
         *destVar = 0;
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         dir = DIR_NORTH;
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         dir = DIR_SOUTH;
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         dir = DIR_WEST;
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         dir = DIR_EAST;
     }
 
@@ -1731,7 +1731,7 @@ static BOOL HandleSignpostInput(ScriptContext *ctx)
         return TRUE;
     }
 
-    if (gSystem.pressedKeys & PAD_BUTTON_X) {
+    if (JOY_NEW(PAD_BUTTON_X)) {
         *destVar = 1;
         return TRUE;
     }
@@ -4421,7 +4421,7 @@ static BOOL sub_02043A4C(ScriptContext *ctx)
     u16 *v0 = FieldSystem_GetVarPointer(ctx->fieldSystem, ctx->data[0]);
     u32 v1 = UnionRoom_GetActivityProposal(ctx->fieldSystem->unionRoomMan);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    if (JOY_NEW(PAD_BUTTON_B)) {
         v1 = UnionRoom_SendChatEnded(ctx->fieldSystem->unionRoomMan, 8);
     }
 
@@ -6887,11 +6887,11 @@ static BOOL ScrCmd_CheckABPress(ScriptContext *ctx)
 
     *destVar = FALSE;
 
-    if (gSystem.heldKeys & PAD_BUTTON_A) {
+    if (JOY_HELD(PAD_BUTTON_A)) {
         *destVar = TRUE;
     }
 
-    if (gSystem.heldKeys & PAD_BUTTON_B) {
+    if (JOY_HELD(PAD_BUTTON_B)) {
         *destVar = TRUE;
     }
 

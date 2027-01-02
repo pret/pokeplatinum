@@ -266,7 +266,7 @@ int ov22_02255E50(ApplicationManager *appMan, int *param1)
         }
         break;
     case 5:
-        if ((gSystem.pressedKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) | (gSystem.touchPressed)) {
+        if ((JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B)) | (gSystem.touchPressed)) {
             ov22_0225A628(&v0->unk_5C4, 26, 385, 48);
             RenderControlFlags_SetSpeedUpOnTouch(FALSE);
             (*param1)++;

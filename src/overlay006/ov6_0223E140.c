@@ -2158,12 +2158,12 @@ static BOOL ov6_02240364(UnkStruct_ov6_022401B8 *param0, int param1, int param2)
     BOOL v1[2] = { 0, 0 };
     UnkStruct_ov6_02240260 *v2 = &param0->unk_34;
 
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         v2->unk_00++;
         v2->unk_00 %= 32;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    if (JOY_NEW(PAD_KEY_DOWN)) {
         if (v2->unk_00) {
             v2->unk_00--;
         } else {
@@ -2171,12 +2171,12 @@ static BOOL ov6_02240364(UnkStruct_ov6_022401B8 *param0, int param1, int param2)
         }
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    if (JOY_NEW(PAD_KEY_RIGHT)) {
         v2->unk_04++;
         v2->unk_04 %= 32;
     }
 
-    if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    if (JOY_NEW(PAD_KEY_LEFT)) {
         if (v2->unk_04) {
             v2->unk_04--;
         } else {

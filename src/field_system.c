@@ -287,7 +287,7 @@ static void HandleFieldInput(FieldSystem *fieldSystem)
                 ov5_021E0EEC(fieldSystem->playerAvatar);
                 FieldSystem_SendPoketchEvent(fieldSystem, POKETCH_EVENT_SLEEP, 1);
             } else {
-                if (gSystem.pressedKeys & PAD_BUTTON_A) {
+                if (JOY_NEW(PAD_BUTTON_A)) {
                     MapNamePopUp_Hide(fieldSystem->unk_04->mapPopup);
                 }
 
@@ -311,7 +311,7 @@ static void HandleFieldInput(FieldSystem *fieldSystem)
                 ov5_021E0EEC(fieldSystem->playerAvatar);
                 FieldSystem_SendPoketchEvent(fieldSystem, POKETCH_EVENT_SLEEP, 1);
             } else {
-                if (gSystem.pressedKeys & PAD_BUTTON_A) {
+                if (JOY_NEW(PAD_BUTTON_A)) {
                     MapNamePopUp_Hide(fieldSystem->unk_04->mapPopup);
                 }
 

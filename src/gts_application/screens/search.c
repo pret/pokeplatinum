@@ -387,7 +387,7 @@ static int GTSSearch_HandleInput(GTSApplicationState *appState)
 {
     GTSSearch_HandleRequirementsCursorInput(appState);
 
-    if (gSystem.pressedKeys & PAD_BUTTON_A) {
+    if (JOY_NEW(PAD_BUTTON_A)) {
         switch (GTSSearch_GetRequirementsCursorIndex(appState)) {
         case GTS_SEARCH_CURSOR_SPECIES:
             appState->currentScreenInstruction = GTS_SEARCH_SHOW_SPECIES_SEARCH_PROMPT;
@@ -422,7 +422,7 @@ static int GTSSearch_HandleInput(GTSApplicationState *appState)
             Sound_PlayEffect(SEQ_SE_CONFIRM);
             break;
         }
-    } else if (gSystem.pressedKeys & PAD_BUTTON_B) {
+    } else if (JOY_NEW(PAD_BUTTON_B)) {
         GTSSearch_ShowMessage(appState, 15, TEXT_SPEED_FAST, 0, 0xf0f);
         GTSApplication_SetCurrentAndNextScreenInstruction(appState, GTS_SEARCH_WAIT_FOR_TEXT, GTS_SEARCH_CREATE_EXIT_CONFIRM_MENU);
         Sound_PlayEffect(SEQ_SE_CONFIRM);
@@ -648,7 +648,7 @@ static int GTSSearch_GetRequirementsCursorIndex(GTSApplicationState *appState)
 
 static void GTSSearch_HandleRequirementsCursorInput(GTSApplicationState *appState)
 {
-    if (gSystem.pressedKeys & PAD_KEY_UP) {
+    if (JOY_NEW(PAD_KEY_UP)) {
         if (appState->speciesMenuState->requirementsActivePanel == 0) {
             if (appState->speciesMenuState->leftPanelCursorPos > 0) {
                 appState->speciesMenuState->leftPanelCursorPos--;
@@ -661,7 +661,7 @@ static void GTSSearch_HandleRequirementsCursorInput(GTSApplicationState *appStat
 
             appState->speciesMenuState->rightPanelCursorPos = 0;
         }
-    } else if (gSystem.pressedKeys & PAD_KEY_DOWN) {
+    } else if (JOY_NEW(PAD_KEY_DOWN)) {
         if (appState->speciesMenuState->requirementsActivePanel == 0) {
             if (appState->speciesMenuState->leftPanelCursorPos < 3) {
                 appState->speciesMenuState->leftPanelCursorPos++;
@@ -674,13 +674,13 @@ static void GTSSearch_HandleRequirementsCursorInput(GTSApplicationState *appStat
 
             appState->speciesMenuState->rightPanelCursorPos = 1;
         }
-    } else if (gSystem.pressedKeys & PAD_KEY_RIGHT) {
+    } else if (JOY_NEW(PAD_KEY_RIGHT)) {
         if (appState->speciesMenuState->requirementsActivePanel != 1) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
 
         appState->speciesMenuState->requirementsActivePanel = 1;
-    } else if (gSystem.pressedKeys & PAD_KEY_LEFT) {
+    } else if (JOY_NEW(PAD_KEY_LEFT)) {
         if (appState->speciesMenuState->requirementsActivePanel != 0) {
             Sound_PlayEffect(SEQ_SE_CONFIRM);
         }
